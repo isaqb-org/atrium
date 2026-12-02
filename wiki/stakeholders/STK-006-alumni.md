@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[DT-018-alumni]]", "[[DT-015-certificate-of-attendance]]", "[[STK-004-certification-prospect]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]"]
 tags: [stakeholder]
 aliases: ["alumnus", "alumna", "alum", "former participant"]
-german: "Alumni"
+translations: {de: "Alumni"}
 role: Person who attended at least one accredited training
 influence: low
 interest: medium

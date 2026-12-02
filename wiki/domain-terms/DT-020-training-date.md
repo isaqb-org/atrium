@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-019-training]]", "[[DT-021-training-format]]", "[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-017-trainer]]", "[[DT-030-provider-page]]", "[[ISS-002-training-format-and-diwan]]", "[[GOAL-003-fast-training-date-search]]", "[[FR-004-rank-and-group-results]]", "[[DT-034-content-tag]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["date", "session", "course date"]
-german: "Termin"
+translations: {de: "Termin"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

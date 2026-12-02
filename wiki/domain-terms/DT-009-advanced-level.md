@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-007-cpsa]]", "[[DT-008-foundation-level]]", "[[DT-010-expert-level]]", "[[DT-011-advanced-level-module]]", "[[DT-015-certificate-of-attendance]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[GOAL-004-clear-path-to-certification]]", "[[DT-012-curriculum]]"]
 tags: ["domain-term", "certification"]
 aliases: ["CPSA-A", "Advanced"]
-german: 
+translations: {}
 bounded-context: iSAQB
 agreed: false
 stereotype:

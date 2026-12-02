@@ -7,9 +7,9 @@ prefix: FR
 folder: wiki/functional-requirements
 template: _templates/functional-requirement.md
 label: Functional requirement
-block: R3
+label_de: Funktionale Anforderung
+block: R2
 lifecycle: content
-stereotypes: []
 naming: "Defined by notation; Agile defaults to epic/feature nouns and story verbs; Cockburn use cases express actor goals"
 fields:
   - {name: notation, kind: scalar, required: true, doc: "writing form and level vocabulary: an explicit choice, else default_notation in wiki.yaml, else agile"}

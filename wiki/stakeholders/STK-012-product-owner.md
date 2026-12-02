@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[STK-013-technical-owner]]", "[[STK-011-executive-board]]", "[[DT-026-diwan]]", "[[FR-001-site-search]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[ISS-012-does-the-showcase-need-pages-of-its-own]]"]
 tags: [stakeholder]
 aliases: ["PO"]
-german: "Product Owner"
+translations: {de: "Product Owner"}
 role: Elicits, clarifies and decides atrium's requirements and interfaces
 influence: high
 interest: high

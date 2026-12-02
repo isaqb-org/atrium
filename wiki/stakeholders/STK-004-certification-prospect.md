@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[DT-007-cpsa]]", "[[STK-006-alumni]]"]
 tags: [stakeholder]
 aliases: ["prospect"]
-german: "Interessierte"
+translations: {de: "Interessierte"}
 role: Person aiming for a CPSA certification
 influence: low
 interest: high

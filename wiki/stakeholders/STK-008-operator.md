@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[STK-013-technical-owner]]", "[[STK-009-is-wg]]", "[[STK-010-external-it-support]]", "[[FR-014-manage-provider-accounts]]", "[[FR-011-provider-profile-maintenance]]"]
 tags: [stakeholder]
 aliases: ["operations", "ops"]
-german: "Betreiber"
+translations: {de: "Betreiber"}
 role: Role that runs atrium in production
 influence: high
 interest: high

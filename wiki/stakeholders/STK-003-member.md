@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[DT-004-member]]", "[[DT-005-general-meeting]]", "[[ISS-007-english-labels-of-member-types]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]"]
 tags: [stakeholder]
 aliases: ["iSAQB member", "association member"]
-german: "Mitglied"
+translations: {de: "Mitglied"}
 role: Member of the iSAQB association
 influence: high
 interest: medium

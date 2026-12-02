@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-021-training-format]]", "[[DT-023-online-training]]", "[[DT-022-classroom-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["e-learning", "self-paced training"]
-german: 
+translations: {}
 bounded-context: iSAQB
 agreed: false
 stereotype:

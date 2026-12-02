@@ -7,13 +7,12 @@ prefix: STK
 folder: wiki/stakeholders
 template: _templates/stakeholder.md
 label: Stakeholder
+label_de: Stakeholder
 block: C4
 lifecycle: content
-stereotypes: []
 naming: "role or persona name"
 fields:
   - {name: aliases, kind: list, doc: "other names, incl. former titles"}
-  - {name: german, kind: scalar, required: false, doc: "optional German translation, kept apart from the aliases"}
   - {name: role, kind: scalar}
   - {name: influence, kind: enum, values: [high, medium, low]}
   - {name: interest, kind: enum, values: [high, medium, low]}
@@ -30,5 +29,5 @@ projections: [context-diagram]
 A simplified persona: goals, concerns, influence × interest. Stakeholders are also
 the **human actors of the context diagram**: their `provides` / `receives` lists are
 edges the [[proj-context-diagram]] reads, which is why human channels are *not*
-external interfaces (DR-013). Target of [[rel-primary-actor]], [[rel-actors]] and
+external interfaces (DR-013). Target of [[rel-primary-actor]], [[rel-shows]] and
 [[rel-beneficiary]].

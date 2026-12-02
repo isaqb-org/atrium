@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[STK-001-training-provider]]", "[[DT-004-member]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]"]
 tags: [stakeholder]
 aliases: ["company", "HR department"]
-german: "Arbeitgeber"
+translations: {de: "Arbeitgeber"}
 role: Organisation that qualifies its staff in software architecture
 influence: low
 interest: medium

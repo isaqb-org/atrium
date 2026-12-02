@@ -76,7 +76,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## External interfaces
 
-## Activity models
+## Diagrams
 
 ## Functional requirements
 

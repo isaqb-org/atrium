@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[DT-033-content-contributor]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-003-isaqb-gmbh]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-001-site-search]]", "[[FR-011-provider-profile-maintenance]]"]
 tags: [stakeholder]
 aliases: ["editors", "content team"]
-german: "Redaktion"
+translations: {de: "Redaktion"}
 role: Team that maintains atrium's editorial content
 influence: medium
 interest: high

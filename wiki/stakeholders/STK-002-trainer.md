@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[DT-017-trainer]]", "[[STK-001-training-provider]]"]
 tags: [stakeholder]
 aliases: ["accredited trainer"]
-german: "Trainer:in"
+translations: {de: "Trainer:in"}
 role: Accredited trainer (person)
 influence: low
 interest: medium

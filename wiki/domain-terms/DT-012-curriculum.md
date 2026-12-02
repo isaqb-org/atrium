@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]", "[[SRC-019-curriculum-pages]]"]
 related: ["[[DT-008-foundation-level]]", "[[DT-011-advanced-level-module]]", "[[DT-010-expert-level]]", "[[DT-019-training]]", "[[DT-016-training-provider]]", "[[DT-032-module-page]]", "[[GOAL-004-clear-path-to-certification]]", "[[GOAL-005-multilingual-platform]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-035-curriculum-page]]", "[[DT-009-advanced-level]]"]
 tags: ["domain-term", "certification"]
 aliases: ["curricula", "syllabus"]
-german: "Lehrplan"
+translations: {de: "Lehrplan"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

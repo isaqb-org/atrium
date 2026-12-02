@@ -7,9 +7,9 @@ prefix: CTX
 folder: wiki/context
 template: _templates/context.md
 label: Context
-block: C3
+label_de: Kontext
+block: C1
 lifecycle: content
-stereotypes: []
 naming: "system context name"
 fields:
   - {name: kind, kind: enum, values: [business, technical]}

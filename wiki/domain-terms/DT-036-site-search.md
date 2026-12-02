@@ -9,7 +9,7 @@ sources: ["[[SRC-011-site-search]]"]
 related: ["[[FR-001-site-search]]", "[[DT-034-content-tag]]", "[[DT-028-training-finder]]", "[[DT-031-public-glossary]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["search"]
-german: "Seitensuche"
+translations: {de: "Seitensuche"}
 bounded-context: atrium
 agreed: false
 stereotype:

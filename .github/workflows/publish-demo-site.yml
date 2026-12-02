@@ -28,14 +28,21 @@ jobs:
         with:
           path: atrium
 
-      # The static exporter is not in a dashboard release yet, so it comes
-      # from the dashboard's main branch. Replace with the pinned release
-      # once it ships the export (DR-001, follow-up PR).
+      # The demo site uses the dashboard release this wiki names, so it shows
+      # what ./dashboard.sh shows locally, and a change on the dashboard's
+      # main branch cannot break the deploy unseen (DR-001, atrium#6).
+      - name: Read the pinned dashboard release
+        id: dashboard
+        run: |
+          version=$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' atrium/_system/wiki.yaml | head -n 1)
+          [ -n "$version" ] || { echo "::error::_system/wiki.yaml names no dashboard_version"; exit 1; }
+          echo "ref=v$version" >> "$GITHUB_OUTPUT"
+
       - name: Check out the dashboard's static exporter
         uses: actions/checkout@v4
         with:
           repository: systems42-org/systems42-dashboard
-          ref: main
+          ref: ${{ steps.dashboard.outputs.ref }}
           path: dashboard
 
       - name: Build static site

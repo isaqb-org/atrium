@@ -27,11 +27,12 @@ check() {  # check <condition-exit-code> <message>
 only_gitkeep() { [ -z "$(find "$1" -mindepth 1 ! -name .gitkeep -print -quit)" ]; }
 
 echo "== new"
+cp "$SRC_ROOT/_system/wiki.yaml" "$TMP/src-wiki.yaml"
 "$SCRIPT" new "$TARGET" --name "Foo Shop" --tagline "Buy foo, fast." >"$TMP/new.out" 2>&1 \
   || { cat "$TMP/new.out"; echo "new-project.sh new failed"; exit 1; }
 
 # product shipped
-for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md \
+for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitignore _system/README.md _system/writing-style.md \
          _templates/goal.md _system/anchors/req42.md _system/workflows/bootstrap.md \
          _system/workflows/capture.md \
          _system/scripts/new-project.sh .agents/skills/capture/SKILL.md \
@@ -42,6 +43,15 @@ for p in AGENTS.md CLAUDE.md README.md CHANGELOG.md Makefile dashboard.sh .gitig
 done
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "AGENTS.md is byte-identical to the source"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "CLAUDE.md is byte-identical to the source"
+cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "writing style is byte-identical to the source"
+cmp -s "$SRC_ROOT/README.md" "$TARGET/README.md"; check $? "new starts the project's README from the source's"
+grep -q '^## \[Unreleased\]$' "$TARGET/CHANGELOG.md" && grep -q 'Foo Shop' "$TARGET/CHANGELOG.md" \
+  && [ "$(grep -c '^## ' "$TARGET/CHANGELOG.md")" -eq 1 ]
+check $? "new writes a fresh CHANGELOG.md, not the source's history (meta#141)"
+# the method's attribution, as arc42's "About arc42"; the licence files stay in the source
+cmp -s "$SRC_ROOT/ABOUT-SYSTEMS42.md" "$TARGET/ABOUT-SYSTEMS42.md"; check $? "new writes ABOUT-SYSTEMS42.md"
+[ ! -e "$TARGET/LICENSE" ] && [ ! -e "$TARGET/LICENSE-MIT" ] && [ ! -e "$TARGET/LICENSE-CC-BY-SA-4.0" ]
+check $? "new ships no LICENSE files"
 # Skills live once in .agents/skills; Claude Code reaches each through a link (DR-037).
 for s in "$SRC_ROOT"/.agents/skills/*/; do
   s="$(basename "$s")"
@@ -66,6 +76,8 @@ check $? "no shipped Markdown links a decision record"
 [ ! -e "$TARGET/.obsidian/workspace.json" ]; check $? "Obsidian workspace state not shipped"
 [ ! -e "$TARGET/_system/apps" ]; check $? "no dashboard code shipped (the launcher pulls a release)"
 grep -q '^dashboard_version: "[0-9]' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the dashboard release"
+grep -qF '`./dashboard.sh update` names the newest' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml keeps its comment as written (no command run)"
+cmp -s "$TMP/src-wiki.yaml" "$SRC_ROOT/_system/wiki.yaml"; check $? "new leaves the source repository's wiki.yaml alone"
 [ -z "$(find "$TARGET" -name __pycache__ -print -quit)" ]; check $? "no __pycache__ shipped"
 for d in $(cd "$SRC_ROOT/wiki" && ls -d */); do
   d="${d%/}"
@@ -75,9 +87,12 @@ done
 [ -d "$TARGET/raw/sources" ]  && only_gitkeep "$TARGET/raw/sources";  check $? "raw/sources exists and is empty"
 [ -d "$TARGET/raw/assets" ]   && only_gitkeep "$TARGET/raw/assets";   check $? "raw/assets exists and is empty"
 [ -z "$(find "$TARGET/raw" -maxdepth 1 -type f ! -name .gitkeep -print -quit)" ]; check $? "raw/ inbox is empty"
-[ "$(ls -A "$TARGET/_system/notations")" = "README.md" ]; check $? "_system/notations ships only its README"
-[ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" "$TARGET/_system/log.md" 2>/dev/null)" ]
-check $? "index/log carry no page links from the source project"
+[ "$(ls -A "$TARGET/custom/notations")" = "README.md" ]; check $? "custom/notations ships only its README"
+[ ! -e "$TARGET/custom/conventions.md" ]; check $? "new ships no custom/conventions.md (meta#142)"
+[ ! -e "$TARGET/_system/notations" ]; check $? "no _system/notations in a new project (meta#96)"
+[ -z "$(grep -rl -E '\[\[(GOAL|STK|GLO|SRC|ISS|FR|QR|CON|CTX|EIF|DM|AM|UC|DR)-[0-9]{3}' "$TARGET/_system/index.md" 2>/dev/null)" ]
+check $? "index carries no page links from the source project"
+[ ! -e "$TARGET/_system/log.md" ]; check $? "no log.md in a new project (meta#95)"
 
 # project identity reset
 grep -q '^system_name: "Foo Shop"' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml names the new system"
@@ -85,15 +100,12 @@ grep -q '^tagline: "Buy foo, fast."' "$TARGET/_system/wiki.yaml"; check $? "wiki
 ! grep -q 'Systems42' "$TARGET/_system/wiki.yaml"; check $? "wiki.yaml no longer says Systems42"
 [ -f "$TARGET/_system/dashboard.yaml" ]; check $? "dashboard.yaml created on new"
 grep -q '^hidden: \[\]' "$TARGET/_system/dashboard.yaml"; check $? "dashboard.yaml starts with nothing hidden"
-for h in "Domain terms" Goals Stakeholders Context "External interfaces" "Activity models" \
+for h in "Domain terms" Goals Stakeholders Context "External interfaces" Diagrams \
          "Functional requirements" "Quality requirements" Constraints "Building blocks" Decisions Issues Sources; do
   grep -q "^## $h\$" "$TARGET/_system/index.md"; check $? "index.md has heading '$h'"
 done
 ! grep -q '^- \[' "$TARGET/_system/index.md"; check $? "index.md lists no entries"
-grep -q 'No decision records are inherited' "$TARGET/_system/log.md"; check $? "log.md states that no decisions are inherited"
-! grep -q 'Architecture Decisions\|_system/adr' "$TARGET/_system/index.md" "$TARGET/_system/log.md"; check $? "index/log no longer mention ADRs"
-grep -q '^## \[[0-9-]*\] new-project | Foo Shop' "$TARGET/_system/log.md"; check $? "log.md has the creation entry"
-[ "$(grep -c '^## \[' "$TARGET/_system/log.md")" -eq 1 ]; check $? "log.md has exactly one entry"
+! grep -q 'Architecture Decisions\|_system/adr' "$TARGET/_system/index.md"; check $? "index no longer mentions ADRs"
 
 # git
 [ -d "$TARGET/.git" ]; check $? "git repository initialised"
@@ -108,6 +120,9 @@ mkdir -p "$TARGET/wiki/goals"
 echo "planted" > "$TARGET/wiki/goals/GOAL-001-foo.md"
 echo "project-specific edit" >> "$TARGET/CLAUDE.md"
 echo "project-specific edit" >> "$TARGET/AGENTS.md"
+echo "project-specific edit" >> "$TARGET/_system/writing-style.md"
+echo "project's own README" > "$TARGET/README.md"
+echo "project's own changelog" > "$TARGET/CHANGELOG.md"
 # a project from before DR-037: a real skill folder where a link now belongs
 rm "$TARGET/.claude/skills/capture" && mkdir -p "$TARGET/.claude/skills/capture" \
   && echo "old copy" > "$TARGET/.claude/skills/capture/SKILL.md"
@@ -116,13 +131,25 @@ printf -- '---\nid: DR-001\ntitle: "Own decision"\n---\n' > "$TARGET/wiki/decisi
 mkdir -p "$TARGET/.claude/skills/own-skill" && echo "mine" > "$TARGET/.claude/skills/own-skill/SKILL.md"
 mkdir -p "$TARGET/.agents/skills/own-agent-skill" && echo "mine" > "$TARGET/.agents/skills/own-agent-skill/SKILL.md"
 cp "$TARGET/_system/wiki.yaml" "$TMP/wiki.yaml.before"
+# the project adds a line of its own to the attribution note
+printf '\nOwn line of the project.\n' >> "$TARGET/ABOUT-SYSTEMS42.md"
+# an older project still has its log.md (meta#95): sync must leave it alone
+printf '# Log\n\n## [2026-01-01] capture | Old\n' > "$TARGET/_system/log.md"
 cp "$TARGET/_system/log.md" "$TMP/log.md.before"
 printf 'hidden: [C6]\n' > "$TARGET/_system/dashboard.yaml"
-# project-specific notations (FR-023): one new, one shadowing a name the product might ship
+# project-specific notations (FR-023): one new, one shadowing a name the product might ship,
+# still in _system/notations/ as in a project from before meta#96
+rm -rf "$TARGET/custom"
+mkdir -p "$TARGET/custom" && echo "own rule" > "$TARGET/custom/conventions.md"
+mkdir -p "$TARGET/_system/notations"
+echo "old readme" > "$TARGET/_system/notations/README.md"
 echo "mine" > "$TARGET/_system/notations/custom-theme-story.md"
 echo "mine" > "$TARGET/_system/notations/agile.md"
 # a project from before the arc42 types (DR-040): their folders do not exist yet
 rm -rf "$TARGET/wiki/deployment-nodes" "$TARGET/wiki/runtime-scenarios"
+# a project from before meta#102: an empty activity-models folder, no diagrams folder
+rm -rf "$TARGET/wiki/diagrams"
+mkdir -p "$TARGET/wiki/activity-models" && touch "$TARGET/wiki/activity-models/.gitkeep"
 # uncommitted edits to product files: sync would destroy them, so it refuses
 ! "$SCRIPT" sync "$TARGET" >"$TMP/dirty-sync.out" 2>&1; check $? "sync refuses uncommitted changes to product files"
 grep -q 'CLAUDE.md' "$TMP/dirty-sync.out" && grep -q -- '--force' "$TMP/dirty-sync.out" && grep -q 'harvest' "$TMP/dirty-sync.out"
@@ -135,23 +162,111 @@ git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test
 [ "$(cat "$TARGET/wiki/goals/GOAL-001-foo.md")" = "planted" ]; check $? "sync keeps wiki pages"
 [ -e "$TARGET/wiki/deployment-nodes/.gitkeep" ] && [ -e "$TARGET/wiki/runtime-scenarios/.gitkeep" ]
 check $? "sync creates the folders of content types added since"
+[ -e "$TARGET/wiki/diagrams/.gitkeep" ] && [ ! -e "$TARGET/wiki/activity-models" ]
+check $? "sync replaces the empty activity-models folder with diagrams (meta#102)"
 cmp -s "$SRC_ROOT/CLAUDE.md" "$TARGET/CLAUDE.md"; check $? "sync refreshes CLAUDE.md from the source"
 cmp -s "$SRC_ROOT/AGENTS.md" "$TARGET/AGENTS.md"; check $? "sync refreshes AGENTS.md from the source"
+cmp -s "$SRC_ROOT/_system/writing-style.md" "$TARGET/_system/writing-style.md"; check $? "sync refreshes the writing style from the source"
 [ -L "$TARGET/.claude/skills/capture" ]; check $? "sync turns an old real skill folder into the link"
 cmp -s "$TMP/wiki.yaml.before" "$TARGET/_system/wiki.yaml"; check $? "sync leaves wiki.yaml alone"
-cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves log.md alone"
+[ "$(cat "$TARGET/custom/conventions.md")" = "own rule" ]; check $? "sync keeps custom/conventions.md (meta#142)"
+[ "$(cat "$TARGET/README.md")" = "project's own README" ]; check $? "sync keeps the project's README (meta#141)"
+[ "$(cat "$TARGET/CHANGELOG.md")" = "project's own changelog" ]; check $? "sync keeps the project's CHANGELOG.md (meta#141)"
+cmp -s "$TMP/log.md.before" "$TARGET/_system/log.md"; check $? "sync leaves an older project's log.md alone"
+grep -q 'Own line of the project.' "$TARGET/ABOUT-SYSTEMS42.md"; check $? "sync never overwrites ABOUT-SYSTEMS42.md"
 grep -q '^hidden: \[C6\]' "$TARGET/_system/dashboard.yaml"; check $? "sync leaves dashboard.yaml alone"
 [ -e "$TARGET/wiki/decisions/DR-001-own-decision.md" ]; check $? "sync keeps the project's own decision records"
 [ ! -e "$TARGET/wiki/decisions/DR-034-decisions-as-madr-records-in-the-wiki.md" ]; check $? "sync ships no decision record of this repository"
 [ -e "$TARGET/.claude/skills/own-skill/SKILL.md" ]; check $? "sync keeps the project's own skills"
 [ -e "$TARGET/.agents/skills/own-agent-skill/SKILL.md" ]; check $? "sync keeps the project's own .agents skills"
 [ ! -e "$TARGET/docs/superpowers" ]; check $? "sync still excludes docs/superpowers"
-[ "$(cat "$TARGET/_system/notations/custom-theme-story.md")" = "mine" ]; check $? "sync keeps the project's own notation"
-[ "$(cat "$TARGET/_system/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
+[ "$(cat "$TARGET/custom/notations/custom-theme-story.md")" = "mine" ]; check $? "sync moves the project's own notation to custom/notations"
+[ "$(cat "$TARGET/custom/notations/agile.md")" = "mine" ]; check $? "sync never overwrites a project notation file"
+cmp -s "$SRC_ROOT/custom/notations/README.md" "$TARGET/custom/notations/README.md"; check $? "sync ships the README to custom/notations"
+[ ! -e "$TARGET/_system/notations" ]; check $? "sync removes the old _system/notations folder"
+grep -q 'moved 2 project notation(s)' "$TMP/sync.out"; check $? "sync reports the moved notations"
 
 # a second sync right after the first changes nothing, so the first one's
 # uncommitted result must not block it (openrsync lists unchanged files as transfers)
 "$SCRIPT" sync "$TARGET" >"$TMP/sync-again.out" 2>&1; check $? "a second sync with nothing to change is not blocked"
+# a project from before the note: sync adds it
+rm -f "$TARGET/ABOUT-SYSTEMS42.md"
+"$SCRIPT" sync "$TARGET" >"$TMP/sync-about.out" 2>&1 && cmp -s "$SRC_ROOT/ABOUT-SYSTEMS42.md" "$TARGET/ABOUT-SYSTEMS42.md"
+check $? "sync adds a missing ABOUT-SYSTEMS42.md"
+# a notation in both the old and the new folder: sync cannot tell which to keep
+mkdir -p "$TARGET/_system/notations" && echo "other" > "$TARGET/_system/notations/agile.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/clash-sync.out" 2>&1; check $? "sync refuses a notation in both folders"
+grep -q 'agile.md' "$TMP/clash-sync.out" && [ "$(cat "$TARGET/custom/notations/agile.md")" = "mine" ] \
+  && [ "$(cat "$TARGET/_system/notations/agile.md")" = "other" ]
+check $? "the refusal names the notation and leaves both copies alone"
+rm -rf "$TARGET/_system/notations"
+commit_all() { git -C "$TARGET" add -A && git -C "$TARGET" -c user.name=test -c user.email=test@example.invalid \
+  commit -q -m "$1"; }
+commit_all "synced"
+# activity models with pages: the synced metamodel no longer knows the type
+mkdir -p "$TARGET/wiki/activity-models" && echo "page" > "$TARGET/wiki/activity-models/ACT-001-x.md"
+commit_all "old activity model"
+! "$SCRIPT" sync "$TARGET" >"$TMP/act-sync.out" 2>&1 && grep -q 'wiki/diagrams' "$TMP/act-sync.out" \
+  && [ -e "$TARGET/wiki/activity-models/ACT-001-x.md" ]
+check $? "sync refuses a project that still has activity models, and keeps them"
+rm -rf "$TARGET/wiki/activity-models" && commit_all "activity models migrated"
+# quality requirements with the ISO 25010 attribute: the synced metamodel uses Q42 dimensions
+mkdir -p "$TARGET/wiki/quality-requirements"
+printf -- '---\nid: QR-001\ntype: quality-requirement\nattribute: usability\n---\n' > "$TARGET/wiki/quality-requirements/QR-001-x.md"
+commit_all "old quality requirement"
+! "$SCRIPT" sync "$TARGET" >"$TMP/qr-sync.out" 2>&1 && grep -q 'dimensions:' "$TMP/qr-sync.out" \
+  && grep -q '^attribute: usability' "$TARGET/wiki/quality-requirements/QR-001-x.md"
+check $? "sync refuses a project whose quality requirements still use attribute:, and keeps them"
+sed -i.bak 's/^attribute: usability$/dimensions: [usable]/' "$TARGET/wiki/quality-requirements/QR-001-x.md" \
+  && rm -f "$TARGET/wiki/quality-requirements/QR-001-x.md.bak" && commit_all "quality requirements migrated"
+# a dangling link with the same name counts as a clash too: mv would replace it
+mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/linked.md"
+ln -s nowhere.md "$TARGET/custom/notations/linked.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/link-clash.out" 2>&1 && [ -L "$TARGET/custom/notations/linked.md" ]
+check $? "sync refuses a dangling link in custom/notations with an old notation's name"
+rm -rf "$TARGET/_system/notations" "$TARGET/custom/notations/linked.md"
+# any name moves, even one starting with two dots
+mkdir -p "$TARGET/_system/notations" && echo "mine" > "$TARGET/_system/notations/..notes.md"
+commit_all "dotted notation"
+"$SCRIPT" sync "$TARGET" >"$TMP/dots-sync.out" 2>&1 && [ -f "$TARGET/custom/notations/..notes.md" ] \
+  && [ ! -e "$TARGET/_system/notations" ]
+check $? "sync moves a notation whose name starts with two dots"
+# names are kept exactly: one ending in a newline is not notes.md, and not the README
+echo "mine" > "$TARGET/custom/notations/notes.md"
+mkdir -p "$TARGET/_system/notations"
+echo "theirs" > "$TARGET/_system/notations/notes.md"$'\n'
+echo "theirs" > "$TARGET/_system/notations/README.md"$'\n'
+commit_all "newline names"
+"$SCRIPT" sync "$TARGET" >"$TMP/newline-sync.out" 2>&1 && [ "$(cat "$TARGET/custom/notations/notes.md")" = "mine" ] \
+  && [ -f "$TARGET/custom/notations/notes.md"$'\n' ] && [ -f "$TARGET/custom/notations/README.md"$'\n' ]
+check $? "sync keeps names exactly (a trailing newline neither clashes nor counts as the README)"
+# a name echo would swallow (-n) or one of newlines only still counts as a clash
+commit_all "newline names moved"
+for odd in "-n" $'\n'; do
+  echo "mine" > "$TARGET/custom/notations/$odd"
+  mkdir -p "$TARGET/_system/notations" && echo "theirs" > "$TARGET/_system/notations/$odd"
+  commit_all "odd name"
+  ! "$SCRIPT" sync "$TARGET" >"$TMP/odd-sync.out" 2>&1 && [ "$(cat "$TARGET/custom/notations/$odd")" = "mine" ]
+  check $? "sync refuses a clash on an odd name ($(printf %q "$odd"))"
+  rm -rf "$TARGET/_system/notations" "$TARGET/custom/notations/$odd" && commit_all "odd name gone"
+done
+commit_all "dotted notation moved"
+# a linked old folder: moving out of it would change the folder it points to
+mkdir -p "$TMP/elsewhere" && echo "mine" > "$TMP/elsewhere/x.md" && echo "theirs" > "$TMP/elsewhere/README.md"
+ln -s "$TMP/elsewhere" "$TARGET/_system/notations"
+commit_all "linked notations"
+! "$SCRIPT" sync "$TARGET" >"$TMP/linked-sync.out" 2>&1 && grep -q 'symbolic link' "$TMP/linked-sync.out" \
+  && [ -f "$TMP/elsewhere/x.md" ] && [ -f "$TMP/elsewhere/README.md" ]
+check $? "sync refuses a linked _system/notations and leaves its target alone"
+rm "$TARGET/_system/notations" && commit_all "unlinked"
+# the old README is a product file sync deletes: an uncommitted edit there blocks it
+mkdir -p "$TARGET/_system/notations" && echo "old readme" > "$TARGET/_system/notations/README.md"
+commit_all "old readme"
+echo "local edit" >> "$TARGET/_system/notations/README.md"
+! "$SCRIPT" sync "$TARGET" >"$TMP/readme-sync.out" 2>&1 && grep -q '_system/notations/README.md' "$TMP/readme-sync.out" \
+  && grep -q 'local edit' "$TARGET/_system/notations/README.md"
+check $? "sync refuses an uncommitted edit to the old notations README"
+rm -rf "$TARGET/_system/notations" && commit_all "old readme gone"
 # an uncommitted file only the project has, in a mirrored folder: sync would delete it
 echo "mine" > "$TARGET/_templates/local-only.md"
 ! "$SCRIPT" sync "$TARGET" >"$TMP/sync-delete.out" 2>&1; check $? "sync refuses to delete an uncommitted file in a mirrored folder"
@@ -234,6 +349,7 @@ grep -q '^+++ b/.claude/skills/own-skill/SKILL.md' "$TMP/h.patch"; check $? "pat
 grep -q '^+++ b/.agents/skills/own-agent-skill/SKILL.md' "$TMP/h.patch"; check $? "patch carries an .agents skill the project added"
 grep -q '^--- /dev/null' "$TMP/h.patch"; check $? "added files use /dev/null so git apply creates them"
 ! grep -q 'wiki.yaml\|GOAL-002\|identity: changed' "$TMP/h.patch"; check $? "patch excludes identity files and wiki content"
+! grep -q '^+++ b/README.md\|^+++ b/CHANGELOG.md' "$TMP/h.patch"; check $? "patch leaves the project's README and changelog out (meta#141)"
 ! grep -q '1970-01-01' "$TMP/h.patch"; check $? "no epoch timestamps left in the patch"
 [ "$(grep -c '^+# harvested skill tweak' "$TMP/h.patch")" -eq 1 ]; check $? "a skill edit appears once in the patch"
 grep -q '^+++ b/.agents/skills/capture/SKILL.md' "$TMP/h.patch"; check $? "the skill edit comes through its canonical .agents path"
@@ -256,7 +372,7 @@ grep -q 'DR-002-risk-registers — Risk registers as a content type' "$TMP/harve
 ! grep -q 'DR-001-record-architecture-decisions' "$TMP/harvest.out"; check $? "does not list this repository's decision records"
 grep -q 'as DR-[0-9][0-9][0-9] onward' "$TMP/harvest.out"; check $? "names the next free DR number here"
 ! grep -q 'decisions/DR-' "$TMP/h.patch"; check $? "patch carries no decision record"
-! grep -q '_system/notations/' "$TMP/h.patch"; check $? "patch carries no project notation"
+! grep -q 'custom-theme-story\|notations/agile\.md' "$TMP/h.patch"; check $? "patch carries no project notation"
 "$SCRIPT" harvest "$TARGET" >"$TMP/harvest2.out" 2>&1; check $? "harvest without --out succeeds"
 ls "$SRC_ROOT"/harvest-foo-shop-[0-9]*.patch >/dev/null 2>&1; check $? "default patch lands in the source root, named after the project (no yaml comment in the name)"
 rm -f "$SRC_ROOT"/harvest-foo-shop-*.patch

@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-002-isaqb-association]]", "[[DT-003-isaqb-gmbh]]", "[[DT-007-cpsa]]"]
 tags: ["domain-term", "organisation"]
 aliases: ["International Software Architecture Qualification Board"]
-german: 
+translations: {}
 bounded-context: iSAQB
 agreed: false
 stereotype:

@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-021-training-format]]", "[[DT-022-classroom-training]]", "[[DT-023-online-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["hybrid"]
-german: "Hybridtraining"
+translations: {de: "Hybridtraining"}
 bounded-context: atrium
 agreed: false
 stereotype:

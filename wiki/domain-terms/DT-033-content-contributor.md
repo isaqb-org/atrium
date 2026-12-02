@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-003-isaqb-gmbh]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-016-training-provider]]", "[[STK-007-editorial-team]]", "[[STK-013-technical-owner]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["content provider", "author"]
-german: 
+translations: {}
 bounded-context: atrium
 agreed: false
 stereotype:
