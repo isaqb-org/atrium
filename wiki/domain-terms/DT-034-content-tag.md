@@ -9,7 +9,7 @@ sources: ["[[SRC-014-categorised-results]]"]
 related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-public-glossary]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
-german: "Inhalts-Tag"
+translations: {de: "Inhalts-Tag"}
 bounded-context: atrium
 agreed: false
 stereotype:

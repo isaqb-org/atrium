@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-021-training-format]]", "[[DT-023-online-training]]", "[[DT-024-elearning]]", "[[DT-025-hybrid-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["in-person training"]
-german: "Präsenztraining"
+translations: {de: "Präsenztraining"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

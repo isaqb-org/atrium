@@ -9,7 +9,7 @@ sources: []
 related: ["[[STK-001-training-provider]]", "[[DT-002-isaqb-association]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-034-content-tag]]"]
 tags: [stakeholder]
 aliases: ["university", "university of applied sciences"]
-german: "Hochschule"
+translations: {de: "Hochschule"}
 role: University that teaches a CPSA curriculum or holds CPSA exams
 influence: low
 interest: medium

@@ -9,7 +9,7 @@ sources: ["[[SRC-019-curriculum-pages]]"]
 related: ["[[DT-012-curriculum]]", "[[DT-032-module-page]]", "[[DT-034-content-tag]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-001-site-search]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
-german: "Lehrplanseite"
+translations: {de: "Lehrplanseite"}
 bounded-context: atrium
 agreed: false
 stereotype:

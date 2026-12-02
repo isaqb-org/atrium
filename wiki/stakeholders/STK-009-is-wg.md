@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[STK-008-operator]]", "[[FR-014-manage-provider-accounts]]"]
 tags: [stakeholder]
 aliases: ["IS-WG"]
-german: "Infrastruktur-Arbeitsgruppe"
+translations: {de: "Infrastruktur-Arbeitsgruppe"}
 role: Working group that runs iSAQB's infrastructure besides atrium
 influence: medium
 interest: high

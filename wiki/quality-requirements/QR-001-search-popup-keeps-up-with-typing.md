@@ -4,20 +4,20 @@ type: quality-requirement
 title: "Search popup keeps up with typing"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-02
 sources: ["[[SRC-012-results-while-typing]]"]
 related: ["[[FR-002-show-results-while-typing]]"]
 tags: [quality-requirement, site-search]
-attribute: performance
+dimensions: [efficient]
 priority: must
 testable: true
 ---
 
 # Search popup keeps up with typing
 
-**Quality attribute.** Performance efficiency (time behaviour)
+**Q42 dimensions.** Efficient (time behaviour).
 
-**Scenario (ATAM style).**
+**Scenario (Q42 quality scenario).**
 - **Source.** A visitor.
 - **Stimulus.** Types a character into the search field while the popup is open.
 - **Environment.** Normal operation, the full public content searchable.

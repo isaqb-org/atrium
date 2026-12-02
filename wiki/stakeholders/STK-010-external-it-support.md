@@ -9,7 +9,7 @@ sources: ["[[SRC-002-stakeholder-names]]"]
 related: ["[[STK-008-operator]]", "[[STK-013-technical-owner]]", "[[FR-014-manage-provider-accounts]]"]
 tags: [stakeholder]
 aliases: ["IT service provider"]
-german: "externer IT-Support"
+translations: {de: "externer IT-Support"}
 role: External service provider for IT support, under contract
 influence: low
 interest: medium

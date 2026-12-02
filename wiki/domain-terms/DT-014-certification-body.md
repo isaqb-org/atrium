@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-016-training-provider]]", "[[DT-007-cpsa]]", "[[DT-013-accreditation]]", "[[DT-015-certificate-of-attendance]]", "[[DT-008-foundation-level]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]", "[[GOAL-004-clear-path-to-certification]]"]
 tags: ["domain-term", "certification"]
 aliases: ["licensed certification body", "exam provider"]
-german: "Zertifizierungsstelle"
+translations: {de: "Zertifizierungsstelle"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

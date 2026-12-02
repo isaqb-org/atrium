@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-021-training-format]]", "[[DT-022-classroom-training]]", "[[DT-024-elearning]]", "[[DT-025-hybrid-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["live online training", "virtual classroom"]
-german: "Online-Training"
+translations: {de: "Online-Training"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

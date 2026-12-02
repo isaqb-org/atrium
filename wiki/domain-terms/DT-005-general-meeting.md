@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[STK-003-member]]", "[[STK-011-executive-board]]"]
 tags: ["domain-term", "organisation"]
 aliases: ["General Assembly"]
-german: "Mitgliederversammlung"
+translations: {de: "Mitgliederversammlung"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

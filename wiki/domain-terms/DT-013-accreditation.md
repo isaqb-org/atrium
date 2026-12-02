@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-019-training]]", "[[DT-014-certification-body]]", "[[DT-006-reviewer]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]"]
 tags: ["domain-term", "certification"]
 aliases: ["accredited"]
-german: "Akkreditierung"
+translations: {de: "Akkreditierung"}
 bounded-context: iSAQB
 agreed: false
 stereotype:

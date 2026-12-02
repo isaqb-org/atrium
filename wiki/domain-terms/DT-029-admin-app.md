@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]", "[[SRC-022-provider-profile]]"]
 related: ["[[DT-027-atrium]]", "[[DT-016-training-provider]]", "[[DT-006-reviewer]]", "[[DT-030-provider-page]]", "[[DT-026-diwan]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["provider app", "maintenance app"]
-german: 
+translations: {}
 bounded-context: atrium
 agreed: false
 stereotype:

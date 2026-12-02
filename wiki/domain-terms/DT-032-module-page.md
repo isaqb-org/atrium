@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]", "[[SRC-019-curriculum-pages]]"]
 related: ["[[DT-027-atrium]]", "[[DT-008-foundation-level]]", "[[DT-011-advanced-level-module]]", "[[DT-012-curriculum]]", "[[DT-028-training-finder]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[FR-001-site-search]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-034-content-tag]]", "[[DT-035-curriculum-page]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
-german: "Modulseite"
+translations: {de: "Modulseite"}
 bounded-context: atrium
 agreed: false
 stereotype:

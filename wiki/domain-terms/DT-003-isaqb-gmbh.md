@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-001-isaqb]]", "[[DT-002-isaqb-association]]", "[[DT-033-content-contributor]]", "[[STK-007-editorial-team]]", "[[FR-014-manage-provider-accounts]]"]
 tags: ["domain-term", "organisation"]
 aliases: ["GmbH", "iSAQB office"]
-german: 
+translations: {}
 bounded-context: iSAQB
 agreed: false
 stereotype:

@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-007-cpsa]]", "[[DT-009-advanced-level]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]"]
 tags: ["domain-term", "certification"]
 aliases: ["CPSA-E", "Expert"]
-german: 
+translations: {}
 bounded-context: iSAQB
 agreed: false
 stereotype:

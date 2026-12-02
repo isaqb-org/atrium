@@ -9,7 +9,7 @@ sources: ["[[SRC-001-domain-terms]]"]
 related: ["[[DT-015-certificate-of-attendance]]", "[[DT-004-member]]", "[[DT-026-diwan]]", "[[DT-019-training]]", "[[STK-006-alumni]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["alumnus", "alumna", "alum", "former participant"]
-german: "Alumni"
+translations: {de: "Alumni"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
