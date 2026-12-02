@@ -7,9 +7,9 @@ prefix: ISS
 folder: wiki/issues
 template: _templates/issue.md
 label: Issue
-block: C6
+label_de: Offener Punkt
+block: C7
 lifecycle: issue
-stereotypes: []
 naming: "the open question in one line"
 fields:
   - {name: severity, kind: enum, values: [blocker, major, minor]}

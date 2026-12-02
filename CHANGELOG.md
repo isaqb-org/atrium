@@ -1,13 +1,29 @@
 # Changelog
 
 What changed in iSAQB atrium. One entry per user-visible change, newest first.
-Day-to-day operations on this wiki's content are in `_system/log.md`.
+Day-to-day work on this wiki's content is in the git history. Changes to
+the method itself are in the
+[Systems42 changelog](https://github.com/systems42-org/meta/blob/main/CHANGELOG.md).
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Added
-- Domain terms and stakeholders carry an optional `german:` field: the
-  German translation of the term or name, kept apart from the English
-  `aliases:`. Everything else stays English.
+### Changed
+- Synced to the Systems42 method at meta f0b91ac, metamodel version 0.4, and
+  dashboard 0.21.0 (was 0.14.3)
+  ([atrium#6](https://github.com/isaqb-org/atrium/issues/6)):
+  - Quality requirements name Q42 dimensions instead of an ISO 25010
+    attribute: QR-001 is efficient, QR-002 usable.
+  - `german:` on domain terms and stakeholders becomes
+    `translations: {de: …}`. The dashboard shows it under the title and
+    finds a page by it.
+  - Activity models are replaced by diagrams (`wiki/diagrams/`, PlantUML or
+    Mermaid). atrium had none.
+  - No operations log: `_system/log.md` is gone, each run is one commit.
+  - atrium's own rules for agents (everything in English, the public site's
+    exception from DR-001) move from `AGENTS.md` to
+    `custom/conventions.md`, which a sync never overwrites.
+  - The writing guide is the method's. German labels in the metamodel and
+    the German req42 framework in `docs/` come back with the method until
+    meta#65 removes them.

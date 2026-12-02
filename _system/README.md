@@ -2,8 +2,9 @@
 
 Internal machinery for the wiki. Not requirements content — this is *about* the wiki.
 
+- `writing-style.md` — writing guidance for new and changed text.
 - `workflows/` — the operating procedures the agent follows: **capture** (formerly ingest), **inspect**
-  (formerly audit; content lint), **clarify**, **implement**, **recover** (alias archeology), **relations** (graph/link lint), **report**. `AGENTS.md` points here.
+  (formerly audit; content lint), **resolve** (formerly clarify), **implement**, **recover** (alias archeology), **relations** (graph/link lint), **report**. `AGENTS.md` points here.
 - `metamodel/` — the explicit metamodel: `meta-metamodel.md` is the
   framework-agnostic language (type, relation, framework, projection, anchor,
   notation, rule); `types/`, `relations/`, `frameworks/`, `projections/`,
@@ -12,7 +13,6 @@ Internal machinery for the wiki. Not requirements content — this is *about* th
 - `anchors/` — reusable methodological standards (SMART, PAM, user-story-format,
   INVEST, MoSCoW) cited across content types. Method, not domain knowledge; see its
   own README.
-- `writing-style.md`: the binding style guide for every text in the repository.
 - `wiki.yaml` — project identity (system name, tagline). Filled in during
   bootstrap; the dashboard reads it live.
 - `scripts/` — standalone maintenance scripts: `new-project.sh` (create a fresh

@@ -3,7 +3,6 @@ type: metamodel
 construct: meta-metamodel
 name: meta-metamodel
 aliases: [meta-metamodel, metamodel-language]
-version: 0.1
 universal_fields:
   - {name: id,      kind: scalar, doc: "TYPE-NNN, stable, never reused"}
   - {name: type,    kind: scalar, doc: "the type page's `name`"}
@@ -15,11 +14,12 @@ universal_fields:
   - {name: related, kind: link-list, relation: related}
   - {name: tags,    kind: list}
   - {name: aliases, kind: list, optional: true, doc: "other names for the page (Obsidian aliases); any page may carry it, a template need not"}
+  - {name: translations, kind: map, optional: true, doc: "the page's title in other languages, keyed by ISO 639-1 code, e.g. `{de: Schulungsanbieter}`; kept apart from `aliases`; any page may carry it, a template need not"}
 lifecycles:
   content: [draft, review, accepted, deprecated]
   issue:   [open, in-progress, resolved, wontfix]
   source:  [ingested]
-field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list]
+field_kinds: [scalar, enum, bool, int, date, timestamp, list, link, link-list, structured-list, map]
 constructs: [type, relation, framework, projection, anchor, notation, rule]
 ---
 
@@ -39,19 +39,20 @@ A kind of page the wiki stores: one folder, one template, one ID prefix.
 |-----|---------|
 | `name` | the value instances carry in `type:` |
 | `prefix` | ID prefix, e.g. `FR` |
+| `old_prefixes` | optional: prefixes that pages of this type kept from an earlier type, e.g. `[ACT]` on `diagram`. New pages never use them |
 | `folder` | where instances live, e.g. `wiki/functional-requirements` |
 | `template` | the `_templates/` file instances are written from |
-| `label` | display name |
-| `block` | the framework block it belongs to (`R3`, `C4`, …) or `null` |
+| `label`, `label_de` | English and German display names |
+| `block` | the framework block it belongs to (`R2`, `C4`, …) or `null` |
 | `lifecycle` | which status list applies: `content`, `issue`, `source` |
-| `stereotypes` | closed list of sub-kinds inside the one type, or `[]` |
 | `naming` | title grammar, in words |
 | `universal` | `true` (default) ⇒ carries the universal fields (an `optional` one, like `aliases`, may be left out of the template); `false` ⇒ lists every field itself |
-| `fields` | the type-specific frontmatter fields: `{name, kind, values?, required?, relation?, doc}` |
+| `fields` | the type-specific frontmatter fields: `{name, kind, values?, required?, relation?, doc}`. A type with sub-kinds declares a field `stereotype` (`kind: enum`); its `values` are the only list of its stereotypes |
 | `anchors` | the `_system/anchors/` standards applied to instances |
 | `projections` | the projections that read this type |
 
 A field whose `kind` is `link` or `link-list` names the `relation` it instantiates.
+A `map` field maps short keys to text, as `translations: {de: Schulungsanbieter}`.
 Prose wikilinks in the body are untyped edges and are not declared.
 
 ## 2. `relation` — a frontmatter field that carries wikilinks
@@ -59,7 +60,7 @@ Prose wikilinks in the body are untyped edges and are not declared.
 |-----|---------|
 | `field` | the frontmatter key |
 | `direction` | `directed` or `symmetric` |
-| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision`, `rationale`, `dependency`, `interaction` |
+| `semantics` | one word: `hierarchy`, `association`, `provenance`, `serves`, `actor`, `beneficiary`, `structure`, `origin`, `revision`, `rationale`, `dependency`, `interaction`, `depicts` |
 | `inverse` | the name of the reverse reading (e.g. `children`) |
 | `inverse_stored` | `false` ⇒ the reverse is a **projection**; `true` ⇒ stored as `inverse_field` on the target |
 | `reciprocity` | `enforced` (the relations linter repairs missing back-links) or `none` |
@@ -75,9 +76,13 @@ types that live in it and whether it is captured.
 | key | meaning |
 |-----|---------|
 | `area` | the dashboard area key (`requirements`, `architecture`, `commons`) |
-| `blocks` | `{id, number?, title, types, projections?, scope}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned` |
+| `links` | optional map of name → `https://` URL for the method itself: `site`, `docs`, `examples`, `template` and others such as `faq` |
+| `blocks` | `{id, number?, title, title_de?, types, projections?, scope, docs?}` with `scope` ∈ `in` (captured), `out` (deliberately not), `planned`. `docs` lists `https://` URLs that explain this block in the method's own documentation; omit it where no page exists |
 
 Every wiki folder belongs to exactly one block across all frameworks.
+
+An agent that needs more than the template says looks up a block's `docs` first,
+then the framework's `links`.
 
 ## 4. `projection` — a derived view
 Something rendered from pages and never stored (context diagram, story map, goal
@@ -89,7 +94,7 @@ coverage). Declaring what it **reads** is what makes "no drift by construction" 
 | `output` | `mermaid`, `table`, `nested-list`, `matrix`, `graph` |
 | `stored` | always `false`; a projection that gets persisted has become a type |
 | `implemented` | `none` or the dashboard route |
-| `anchor`, `decision` | method and decision-record references; `decision` names full stems (`DR-013-…`), never bare IDs, because projects number their own decisions |
+| `anchor` | method reference. Shipped metamodel pages cite no decision records: a derived project has its own decisions, and the rationale stays in meta's wiki |
 
 ## 5. `anchor` — a standard applied to instances
 Already exists as `_system/anchors/` (frontmatter `type: anchor`, `applies-to`).
@@ -99,7 +104,7 @@ The metamodel does not duplicate anchors; type pages reference them by alias.
 A subclass of a type: it adds fields and defines the page body. One file per
 notation is both the definition and the page template, so there is no second
 copy. Built-in notations ship in `_system/metamodel/notations/`; a project's
-own live in `_system/notations/`, which sync never overwrites and harvest never
+own live in `custom/notations/`, which sync never overwrites and harvest never
 carries back. A new notation needs no change to the metamodel (DR-038).
 
 | key | meaning |

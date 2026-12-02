@@ -7,9 +7,9 @@ prefix: CON
 folder: wiki/constraints
 template: _templates/constraint.md
 label: Constraint
-block: C2
+label_de: Randbedingung
+block: C3
 lifecycle: content
-stereotypes: []
 naming: "constraint summary"
 fields:
   - {name: category, kind: enum, values: [technical, organizational, legal, political, economic]}
@@ -20,4 +20,4 @@ projections: []
 # Type: constraint
 
 req42 block 07: a limit on the solution space imposed from outside. Shared with
-arc42 (commons block C2).
+arc42 (commons block C3).

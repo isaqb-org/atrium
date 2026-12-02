@@ -56,7 +56,7 @@ def _lint_copy(setup) -> subprocess.CompletedProcess:
             (root / rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(REPO / rel, root / rel)
         (root / "wiki" / "functional-requirements").mkdir(parents=True)
-        (root / "_system" / "notations").mkdir()
+        (root / "custom" / "notations").mkdir(parents=True)
         setup(root)
         return subprocess.run([sys.executable, str(root / LINT)], capture_output=True, text=True, cwd=root)
 
@@ -111,13 +111,24 @@ anchors:
 """
 
     def setup(root):
-        (root / "_system" / "notations" / "custom-theme-story.md").write_text(custom, encoding="utf-8")
+        (root / "custom" / "notations" / "custom-theme-story.md").write_text(custom, encoding="utf-8")
         _fr(root, "FR-001-story-under-theme", "notation: custom-theme-story\nlevel: story\n")
     r = _lint_copy(setup)
     assert "Traceback" not in r.stderr, r.stderr
     assert "anchor acceptance-criteria names unknown level epic" in r.stdout, r.stdout
     assert "body marker names unknown level feature" in r.stdout, r.stdout
     assert "FR-001-story-under-theme" not in r.stdout, r.stdout
+
+
+def test_notations_left_in_the_old_folder_are_flagged():
+    def setup(root):
+        (root / "_system" / "notations").mkdir()
+        (root / "_system" / "notations" / "README.md").write_text("old readme\n", encoding="utf-8")
+        (root / "_system" / "notations" / "shall.md").write_text("---\n---\n", encoding="utf-8")
+    r = _lint_copy(setup)
+    assert r.returncode != 0, r.stdout
+    assert "_system/notations/shall.md: project notations live in custom/notations/" in r.stdout, r.stdout
+    assert "README.md" not in r.stdout, r.stdout
 
 
 def test_domain_terms_enforce_the_structure_contract():
@@ -217,7 +228,114 @@ if __name__ == "__main__":
     test_broken_input_is_a_finding_not_a_crash()
     test_fr_pages_need_notation_level_and_filled_required_fields()
     test_custom_notation_with_level_scoped_anchors()
+    test_notations_left_in_the_old_folder_are_flagged()
     test_delivery_states_per_notation_and_strict_timestamps()
     test_use_case_implemented_only_with_its_refining_stories()
     test_use_case_delivery_ignores_withdrawn_stories_and_resolves_path_links()
     print("ALL PASSED")
+
+
+def test_diagram_pages_hold_one_block_in_their_syntax():
+    def page(root, name, fields, body):
+        (root / "wiki" / "diagrams" / f"{name}.md").write_text(
+            f"---\nid: {name[:7]}\ntype: diagram\ntitle: x\n{fields}---\n\n# x\n\n{body}", encoding="utf-8")
+
+    uml = "```plantuml\n@startuml\nstart\nstop\n@enduml\n```\n"
+    mmd = "```mermaid\nflowchart LR\n  a --> b\n```\n"
+
+    def setup(root):
+        (root / "wiki" / "diagrams").mkdir(parents=True)
+        (root / "wiki" / "stakeholders").mkdir(parents=True)
+        (root / "wiki" / "stakeholders" / "STK-001-x.md").write_text("---\nid: STK-001\n---\n", encoding="utf-8")
+        ok = 'diagram-type: activity\nsyntax: plantuml\nshows: ["[[STK-001-x]]"]\n'
+        page(root, "DIA-001-ok", ok, uml)
+        page(root, "ACT-001-old-prefix", ok, "Some text.\n\n" + uml + "\n```yaml\nnot: a diagram\n```\n")
+        page(root, "DIA-002-two-blocks", ok, uml + mmd)
+        page(root, "DIA-003-wrong-language", ok, mmd)
+        page(root, "DIA-004-no-block", ok, "Only prose.\n")
+        page(root, "DIA-005-bad-values", "diagram-type: picture\nsyntax: svg\n", uml)
+        page(root, "DIA-006-missing-target", 'diagram-type: state\nsyntax: plantuml\nshows: ["[[FR-999-gone]]"]\n', uml)
+        page(root, "DIA-007-actors", ok + "actors: []\n", uml)
+        page(root, "XYZ-001-wrong-prefix", ok, uml)
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "DIA-001-ok" not in out, out
+    assert "ACT-001-old-prefix" not in out, out
+    assert "DIA-002-two-blocks.md: needs exactly one diagram block (plantuml or mermaid), found 2" in out, out
+    assert "DIA-003-wrong-language.md: the diagram block is mermaid, but syntax says plantuml" in out, out
+    assert "DIA-004-no-block.md: needs exactly one diagram block (plantuml or mermaid), found 0" in out, out
+    assert "DIA-005-bad-values.md: diagram-type picture is not one of" in out, out
+    assert "DIA-005-bad-values.md: syntax svg is not one of plantuml, mermaid" in out, out
+    assert "DIA-006-missing-target.md: shows FR-999-gone, which is no page" in out, out
+    assert "DIA-007-actors.md: field actors is not declared by diagram" in out, out
+    assert "XYZ-001-wrong-prefix.md: ID and filename must use the prefix DIA or ACT" in out, out
+
+
+def test_shipped_projections_cite_no_decision_records():
+    """Shipped metamodel pages cite no decision records: a derived project has
+    its own (systems42-dashboard ISS-003, meta#37)."""
+    def setup(root):
+        p = root / "_system" / "metamodel" / "projections" / "proj-goal-tree.md"
+        p.write_text(p.read_text(encoding="utf-8").replace(
+            "stored: false\n", "stored: false\ndecision: DR-016-goals-content-type\n", 1), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert "proj-goal-tree.md: shipped metamodel pages cite no decision records" in r.stdout, r.stdout
+
+
+def test_quality_requirements_name_q42_dimensions():
+    """meta#35: Q42 dimensions, one or more, replace the ISO 25010 attribute."""
+    def setup(root):
+        qr = root / "wiki" / "quality-requirements"
+        qr.mkdir(parents=True)
+        head = "---\nid: {id}\ntype: quality-requirement\ntitle: x\n{extra}---\n"
+        (qr / "QR-001-ok.md").write_text(head.format(id="QR-001", extra="dimensions: [usable, secure]\n"), encoding="utf-8")
+        (qr / "QR-002-iso.md").write_text(head.format(id="QR-002", extra="attribute: usability\n"), encoding="utf-8")
+        (qr / "QR-003-unknown.md").write_text(head.format(id="QR-003", extra="dimensions: [fast]\n"), encoding="utf-8")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "QR-002-iso.md: attribute is replaced by dimensions (Q42)" in out, out
+    assert "QR-002-iso.md: dimensions must name one or more Q42 dimensions" in out, out
+    assert "QR-003-unknown.md: dimension fast is not one of reliable" in out, out
+    assert "QR-001-ok" not in out, out
+
+
+def test_two_pages_never_share_an_id():
+    """ISS-017: parallel branches can take the same number under different
+    slugs. Git stays silent, the lint does not."""
+    def setup(root):
+        _fr(root, "FR-001-checkout", "notation: agile\nlevel: story\n")
+        _fr(root, "FR-001-living-spec", "notation: agile\nlevel: story\n")
+        _fr(root, "FR-002-ok", "notation: agile\nlevel: story\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    assert ("FR-001-living-spec.md: duplicate ID FR-001, also "
+            "wiki/functional-requirements/FR-001-checkout.md") in r.stdout, r.stdout
+    assert "FR-002-ok" not in r.stdout, r.stdout
+
+
+
+def test_translations_map_language_codes_to_text():
+    """meta#143: the title in other languages, keyed by ISO 639-1 code."""
+    def setup(root):
+        dt = root / "wiki" / "domain-terms"
+        dt.mkdir(parents=True)
+        head = "---\nid: {id}\ntype: domain-term\ntitle: x\n{extra}---\n"
+        cases = {"DT-001-ok": "translations: {de: Schulungsanbieter, fr: Organisme}\n",
+                 "DT-002-list": "translations: [Schulungsanbieter]\n",
+                 "DT-003-code": "translations: {german: Schulungsanbieter}\n",
+                 "DT-004-empty": "translations: {de: ''}\n",
+                 "DT-005-none": "translations: {}\n"}
+        for i, (stem, extra) in enumerate(cases.items(), 1):
+            (dt / f"{stem}.md").write_text(head.format(id=f"DT-00{i}", extra=extra), encoding="utf-8")
+        _fr(root, "FR-001-ok", "notation: agile\nlevel: story\ntranslations: {de: Kasse}\n")
+    r = _lint_copy(setup)
+    assert "Traceback" not in r.stderr, r.stderr
+    out = r.stdout
+    assert "DT-002-list.md: translations must map language codes to text" in out, out
+    assert "DT-003-code.md: translations key german is not a two-letter language code" in out, out
+    assert "DT-004-empty.md: translations.de must be non-empty text" in out, out
+    for ok in ("DT-001-ok", "DT-005-none", "FR-001-ok"):
+        assert ok not in out, out

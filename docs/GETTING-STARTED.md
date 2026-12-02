@@ -126,7 +126,7 @@ Ask for what you need, e.g.:
 ├── raw/                ← you drop sources here (AI never edits these)
 │   └── examples/       ← optional worked examples to seed a workshop
 ├── _templates/         ← page structures the AI follows when filing
-├── _system/            ← workflows, anchors, index.md & log.md (bookkeeping)
+├── _system/            ← workflows, anchors, index.md (bookkeeping)
 │   ├── wiki.yaml       ← project identity (system name, tagline, dashboard release) read by the dashboard
 │   ├── dashboard.yaml  ← dashboard settings (hide list)
 │   └── scripts/        ← new-project.sh (spawn / refresh another wiki) and friends
@@ -136,8 +136,8 @@ Ask for what you need, e.g.:
 ├── .claude/skills/     ← links to the same skills, for Claude Code
 ├── AGENTS.md           ← the AI's schema/rules (read first if curious)
 ├── CLAUDE.md           ← one line: imports AGENTS.md for Claude Code
-├── README.md           ← repo overview
-├── CHANGELOG.md        ← what changed in the method, templates, skills and dashboard
+├── README.md           ← repo overview, the project's own after creation
+├── CHANGELOG.md        ← what changed in this wiki's setup and conventions
 ├── Makefile            ← make dev / down / clean (dashboard); the meta repo adds new / sync / harvest
 └── dashboard.sh        ← starts the live, browsable dashboard release (Docker)
 ```

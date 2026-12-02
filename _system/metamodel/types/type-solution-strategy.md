@@ -7,9 +7,9 @@ prefix: SOL
 folder: wiki/solution-strategy
 template: _templates/solution-strategy.md
 label: Solution strategy
+label_de: Lösungsstrategie
 block: A1
 lifecycle: content
-stereotypes: []
 naming: "the system's name"
 fields:
   - {name: drivers, kind: link-list, relation: drivers, doc: "the quality goals, goals and constraints the strategy answers"}
