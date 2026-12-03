@@ -15,7 +15,7 @@ metric: "Source code, arc42 documentation and decision records are public, built
 baseline: 
 target: "All three public. No licence costs for tools."
 horizon: "At launch, then continuously"
-short_title: "openness"
+short-title: "openness"
 ---
 
 # Openness of code and architecture

@@ -15,7 +15,7 @@ metric: "Share of test persons who correctly state their next step after at most
 baseline: 
 target: "≥ 80 %"
 horizon: "At launch"
-short_title: "clear certification path"
+short-title: "clear certification path"
 ---
 
 # Clear path to certification
