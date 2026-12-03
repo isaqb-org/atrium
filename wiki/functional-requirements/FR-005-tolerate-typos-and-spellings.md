@@ -8,7 +8,7 @@ updated: 2026-11-25
 sources: ["[[SRC-015-tolerate-typos]]"]
 related: ["[[FR-004-rank-and-group-results]]"]
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []

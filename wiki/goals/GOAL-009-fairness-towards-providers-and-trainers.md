@@ -16,7 +16,6 @@ baseline: "Today's fixed order on isaqb.org: the first k providers get 100 % of 
 target: "No provider deviates by more than ±10 % from k/n"
 horizon: "From launch"
 short_title: "fairness"
-tile_claim: 
 ---
 
 # Fairness towards providers and trainers

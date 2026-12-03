@@ -13,10 +13,6 @@ translations: {de: "Akkreditierung"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # accreditation

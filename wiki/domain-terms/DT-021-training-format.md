@@ -13,10 +13,6 @@ translations: {de: "Durchführungsart"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # training format

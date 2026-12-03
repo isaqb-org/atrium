@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-022-provider-profile]]"]
 related: ["[[DT-006-reviewer]]", "[[DT-030-provider-page]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]"]
 tags: [functional-requirement, provider-profile]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-011-provider-profile-maintenance]]"]
 building-blocks: []

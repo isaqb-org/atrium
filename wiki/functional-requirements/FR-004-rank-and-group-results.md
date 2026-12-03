@@ -8,7 +8,7 @@ updated: 2026-11-25
 sources: ["[[SRC-014-categorised-results]]"]
 related: ["[[DT-034-content-tag]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[FR-005-tolerate-typos-and-spellings]]"]
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []

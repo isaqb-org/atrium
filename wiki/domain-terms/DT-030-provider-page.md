@@ -13,10 +13,6 @@ translations: {de: "Anbieterseite"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # provider page

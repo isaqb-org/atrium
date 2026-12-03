@@ -13,10 +13,6 @@ translations: {de: "Modulseite"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # module page

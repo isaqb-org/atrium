@@ -13,10 +13,6 @@ translations: {de: "Mitgliederversammlung"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # general meeting

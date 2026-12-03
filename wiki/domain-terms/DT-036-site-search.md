@@ -13,10 +13,6 @@ translations: {de: "Seitensuche"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # site search

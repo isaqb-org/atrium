@@ -13,10 +13,6 @@ translations: {de: "Online-Training"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # online training

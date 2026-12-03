@@ -13,10 +13,6 @@ translations: {de: "iSAQB e. V."}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # iSAQB association

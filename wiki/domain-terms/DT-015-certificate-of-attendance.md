@@ -13,10 +13,6 @@ translations: {de: "Teilnahmebestätigung"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # certificate of attendance

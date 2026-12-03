@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-022-provider-profile]]"]
 related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[FR-014-manage-provider-accounts]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]"]
 tags: [functional-requirement, provider-profile]
-notation: agile
+stereotype: agile
 level: feature
 parent: []
 building-blocks: []

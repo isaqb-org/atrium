@@ -13,10 +13,6 @@ translations: {de: "Advanced-Level-Modul"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # Advanced Level module

@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-021-partner-logo-marquee]]"]
 related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]"]
 tags: [functional-requirement, fairness]
-notation: agile
+stereotype: agile
 level: story
 parent: []
 building-blocks: []

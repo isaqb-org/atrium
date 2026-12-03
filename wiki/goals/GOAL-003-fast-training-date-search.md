@@ -16,7 +16,6 @@ baseline:
 target: "Success rate ≥ 90 %, median time under 60 seconds"
 horizon: "At launch"
 short_title: "fast date search"
-tile_claim: 
 ---
 
 # Find a fitting training date fast

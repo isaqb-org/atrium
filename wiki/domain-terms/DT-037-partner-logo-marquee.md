@@ -13,10 +13,6 @@ translations: {de: "Partner-Logo-Laufband"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # partner logo marquee

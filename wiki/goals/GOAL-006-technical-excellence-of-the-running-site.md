@@ -16,7 +16,6 @@ baseline:
 target: "Lighthouse ≥ 95 in each category on every page type, 0 axe violations (WCAG 2.2 AA)"
 horizon: "At launch, then continuously"
 short_title: "technical excellence"
-tile_claim: 
 ---
 
 # Technical excellence of the running site

@@ -13,10 +13,6 @@ translations: {de: "Termin"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # training date
