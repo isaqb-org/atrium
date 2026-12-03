@@ -13,10 +13,6 @@ translations: {de: "Inhalts-Tag"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # content tag

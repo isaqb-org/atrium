@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-018-search-by-keyboard]]"]
 related: []
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []

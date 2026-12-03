@@ -13,10 +13,6 @@ translations: {de: "Zertifizierungsstelle"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # certification body

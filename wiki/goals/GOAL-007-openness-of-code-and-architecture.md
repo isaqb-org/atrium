@@ -16,7 +16,6 @@ baseline:
 target: "All three public. No licence costs for tools."
 horizon: "At launch, then continuously"
 short_title: "openness"
-tile_claim: 
 ---
 
 # Openness of code and architecture

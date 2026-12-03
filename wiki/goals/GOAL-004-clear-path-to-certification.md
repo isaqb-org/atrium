@@ -16,7 +16,6 @@ baseline:
 target: "≥ 80 %"
 horizon: "At launch"
 short_title: "clear certification path"
-tile_claim: 
 ---
 
 # Clear path to certification

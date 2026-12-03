@@ -13,10 +13,6 @@ translations: {de: "Präsenztraining"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # classroom training

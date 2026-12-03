@@ -16,7 +16,6 @@ baseline:
 target: "SUS ≥ 80 on average"
 horizon: "At launch"
 short_title: "excellent usability"
-tile_claim: 
 ---
 
 # Excellent usability for every audience

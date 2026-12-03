@@ -13,10 +13,6 @@ translations: {de: "Lehrplanseite"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # curriculum page

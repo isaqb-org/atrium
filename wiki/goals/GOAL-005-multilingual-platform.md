@@ -16,7 +16,6 @@ baseline:
 target: "German and English at launch, Spanish and French within 6 months after launch. No new language needs a change to code, build or hosting."
 horizon: "Launch, and 6 months after launch"
 short_title: "multilingual"
-tile_claim: 
 ---
 
 # Multilingual platform

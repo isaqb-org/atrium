@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-022-provider-profile]]"]
 related: ["[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[STK-010-external-it-support]]", "[[DT-002-isaqb-association]]", "[[DT-003-isaqb-gmbh]]", "[[DT-030-provider-page]]", "[[DT-037-partner-logo-marquee]]", "[[FR-011-provider-profile-maintenance]]"]
 tags: [functional-requirement, provider-profile]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-011-provider-profile-maintenance]]"]
 building-blocks: []

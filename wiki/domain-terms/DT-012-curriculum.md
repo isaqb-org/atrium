@@ -13,10 +13,6 @@ translations: {de: "Lehrplan"}
 bounded-context: iSAQB
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # curriculum

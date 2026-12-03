@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-012-results-while-typing]]"]
 related: ["[[QR-001-search-popup-keeps-up-with-typing]]", "[[DT-034-content-tag]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[QR-002-every-javascript-feature-has-a-fallback]]"]
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []

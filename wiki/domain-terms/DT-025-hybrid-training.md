@@ -13,10 +13,6 @@ translations: {de: "Hybridtraining"}
 bounded-context: atrium
 agreed: false
 stereotype:
-parent: []
-source-of-truth:
-attributes: []
-relationships: []
 ---
 
 # hybrid training

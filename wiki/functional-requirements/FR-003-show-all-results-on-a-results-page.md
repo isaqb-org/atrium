@@ -8,7 +8,7 @@ updated: 2026-11-25
 sources: ["[[SRC-013-complete-results-page]]"]
 related: ["[[DT-034-content-tag]]", "[[FR-002-show-results-while-typing]]"]
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []

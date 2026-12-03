@@ -8,7 +8,7 @@ updated: 2026-11-26
 sources: ["[[SRC-019-curriculum-pages]]"]
 related: ["[[DT-035-curriculum-page]]", "[[DT-032-module-page]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]"]
 tags: [functional-requirement, site-search]
-notation: agile
+stereotype: agile
 level: story
 parent: []
 building-blocks: []

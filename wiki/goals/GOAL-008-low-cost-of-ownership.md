@@ -16,7 +16,6 @@ baseline:
 target: "Below €1,000 per year"
 horizon: "From launch, every year"
 short_title: "low cost"
-tile_claim: 
 ---
 
 # Low cost of ownership
