@@ -12,6 +12,6 @@ names the decision record behind it.
   language the human prefers.
 - **The public static site shows every page.** This contradicts the rule in
   `AGENTS.md` that anything reading `main` must filter on `status`. The demo
-  site at https://atrium-dashboard.netlify.app publishes every page with its
+  site at https://isaqb-atrium.netlify.app/demo/ publishes every page with its
   status visible
   ([DR-001](../wiki/decisions/DR-001-publish-the-whole-wiki-as-a-public-static-site.md)).

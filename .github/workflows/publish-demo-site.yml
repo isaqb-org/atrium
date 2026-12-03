@@ -1,5 +1,5 @@
 # Builds the whole wiki as a static site (DR-001) and publishes it as a demo
-# on https://atrium-dashboard.netlify.app.
+# on https://isaqb-atrium.netlify.app/demo/.
 #
 # Pull requests only build. Pushes to main build and deploy.
 # Needs two repository secrets: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
@@ -79,7 +79,7 @@ jobs:
             state=$(curl -sSf -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
               "https://api.netlify.com/api/v1/deploys/$id" | jq -r .state)
             case "$state" in
-              ready) echo "Published: https://atrium-dashboard.netlify.app/"; exit 0 ;;
+              ready) echo "Published: https://isaqb-atrium.netlify.app/demo/"; exit 0 ;;
               error) echo "::error::Netlify deploy $id failed"; exit 1 ;;
             esac
             sleep 5
