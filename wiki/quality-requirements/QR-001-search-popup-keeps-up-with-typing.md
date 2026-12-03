@@ -4,18 +4,18 @@ type: quality-requirement
 title: "Search popup keeps up with typing"
 status: draft
 created: 2026-11-25
-updated: 2026-12-02
+updated: 2026-12-03
 sources: ["[[SRC-012-results-while-typing]]"]
 related: ["[[FR-002-show-results-while-typing]]"]
 tags: [quality-requirement, site-search]
-dimensions: [efficient]
+dimensions: [usable, efficient]
 priority: must
 testable: true
 ---
 
 # Search popup keeps up with typing
 
-**Q42 dimensions.** Efficient (time behaviour).
+**Q42 dimensions.** Usable, efficient (time behaviour).
 
 **Scenario (Q42 quality scenario).**
 - **Source.** A visitor.
