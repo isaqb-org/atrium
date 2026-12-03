@@ -15,7 +15,7 @@ metric: "Annual cost of hosting and operation: services (hosting, domains, CDN, 
 baseline: 
 target: "Below €1,000 per year"
 horizon: "From launch, every year"
-short_title: "low cost"
+short-title: "low cost"
 ---
 
 # Low cost of ownership

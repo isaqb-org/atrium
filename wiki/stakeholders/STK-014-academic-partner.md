@@ -16,7 +16,7 @@ interest: medium
 provides: []
 receives: []
 nature: organization
-context_role:
+context-role:
 ---
 
 # academic partner

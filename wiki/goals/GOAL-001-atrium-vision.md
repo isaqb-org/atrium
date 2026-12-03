@@ -10,8 +10,7 @@ related: ["[[DT-027-atrium]]", "[[DT-026-diwan]]", "[[ISS-004-provider-profiles-
 tags: [goal]
 stereotype: vision
 beneficiary: ["[[STK-004-certification-prospect]]", "[[STK-005-employer]]", "[[STK-006-alumni]]", "[[STK-003-member]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]"]
-short_title: "atrium vision"
-tile_claim: "One clear way in to certification, the training market and the association's work"
+short-title: "atrium vision"
 ---
 
 # atrium vision
