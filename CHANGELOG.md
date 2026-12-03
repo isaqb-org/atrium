@@ -10,6 +10,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Synced to the Systems42 method at meta 442355f, metamodel version 0.5
+  (types and stereotypes), and dashboard 0.22.0
+  ([meta#77](https://github.com/systems42-org/meta/issues/77)):
+  - Functional requirements carry `stereotype:` instead of `notation:`.
+    Goals and domain terms have stereotype pages too.
+  - New pages come from `_system/scripts/new-page.py`, which assembles
+    them from `_system/templates/`. `_templates/` is gone.
+  - Empty fields outside a page's type and stereotype are removed.
+  - Own stereotypes and templates go in `custom/stereotypes/` and
+    `custom/templates/`, which a sync never overwrites.
 - Synced to the Systems42 method at meta f0b91ac, metamodel version 0.4, and
   dashboard 0.21.0 (was 0.14.3)
   ([atrium#6](https://github.com/isaqb-org/atrium/issues/6)):
