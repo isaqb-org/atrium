@@ -10,6 +10,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Synced to the Systems42 method at metamodel version 0.6 and dashboard
+  0.23.0 ([meta#140](https://github.com/systems42-org/meta/issues/140)):
+  - Page keys are kebab-case: `short-title` on goals, `context-role` on
+    stakeholders.
+  - The vision's `tile_claim` is gone. Its text was "One clear way in to
+    certification, the training market and the association's work".
+  - The metamodel names framework sections instead of blocks, and derives
+    what followed from other keys.
 - Synced to the Systems42 method at meta 442355f, metamodel version 0.5
   (types and stereotypes), and dashboard 0.22.0
   ([meta#77](https://github.com/systems42-org/meta/issues/77)):

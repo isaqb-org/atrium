@@ -15,7 +15,7 @@ metric: "Success rate and median time for the task \"find a fitting date\", in t
 baseline: 
 target: "Success rate ≥ 90 %, median time under 60 seconds"
 horizon: "At launch"
-short_title: "fast date search"
+short-title: "fast date search"
 ---
 
 # Find a fitting training date fast

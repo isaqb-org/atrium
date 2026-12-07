@@ -15,7 +15,7 @@ metric: "System Usability Scale (SUS) score from test persons of every audience 
 baseline: 
 target: "SUS ≥ 80 on average"
 horizon: "At launch"
-short_title: "excellent usability"
+short-title: "excellent usability"
 ---
 
 # Excellent usability for every audience

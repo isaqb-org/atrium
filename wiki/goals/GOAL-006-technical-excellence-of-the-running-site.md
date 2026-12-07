@@ -15,7 +15,7 @@ metric: "Lighthouse scores (performance, accessibility, best practices, SEO) and
 baseline: 
 target: "Lighthouse ≥ 95 in each category on every page type, 0 axe violations (WCAG 2.2 AA)"
 horizon: "At launch, then continuously"
-short_title: "technical excellence"
+short-title: "technical excellence"
 ---
 
 # Technical excellence of the running site

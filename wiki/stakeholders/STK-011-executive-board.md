@@ -16,7 +16,7 @@ interest: high
 provides: []
 receives: []
 nature: organization
-context_role: none
+context-role: none
 ---
 
 # executive board

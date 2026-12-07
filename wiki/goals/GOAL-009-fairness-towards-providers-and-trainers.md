@@ -15,7 +15,7 @@ metric: "Share of top-k positions per provider, compared with k/n, measured by s
 baseline: "Today's fixed order on isaqb.org: the first k providers get 100 % of the top positions, all others 0 %"
 target: "No provider deviates by more than ±10 % from k/n"
 horizon: "From launch"
-short_title: "fairness"
+short-title: "fairness"
 ---
 
 # Fairness towards providers and trainers
