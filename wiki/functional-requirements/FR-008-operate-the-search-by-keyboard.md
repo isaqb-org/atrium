@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Operate the search by keyboard"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-07
 sources: ["[[SRC-018-search-by-keyboard]]"]
-related: []
+related: ["[[QR-003-every-core-task-by-keyboard-alone]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story

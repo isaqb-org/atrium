@@ -4,9 +4,9 @@ type: issue
 title: "Which core tasks do alumni, members and employers have?"
 status: open
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-07
 sources: ["[[SRC-004-excellent-usability]]"]
-related: ["[[GOAL-002-excellent-usability]]", "[[STK-006-alumni]]", "[[STK-003-member]]", "[[STK-005-employer]]"]
+related: ["[[GOAL-002-excellent-usability]]", "[[STK-006-alumni]]", "[[STK-003-member]]", "[[STK-005-employer]]", "[[QR-003-every-core-task-by-keyboard-alone]]"]
 tags: [issue]
 severity: minor
 kind: gap

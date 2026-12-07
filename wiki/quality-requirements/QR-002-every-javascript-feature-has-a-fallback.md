@@ -4,9 +4,9 @@ type: quality-requirement
 title: "Every JavaScript feature has a fallback"
 status: draft
 created: 2026-11-26
-updated: 2026-12-02
+updated: 2026-12-07
 sources: ["[[SRC-021-partner-logo-marquee]]"]
-related: ["[[FR-010-show-the-partner-logo-marquee]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[DT-028-training-finder]]", "[[GOAL-002-excellent-usability]]"]
+related: ["[[FR-010-show-the-partner-logo-marquee]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[DT-028-training-finder]]", "[[GOAL-002-excellent-usability]]", "[[QR-003-every-core-task-by-keyboard-alone]]"]
 tags: [quality-requirement]
 dimensions: [usable]
 priority: must

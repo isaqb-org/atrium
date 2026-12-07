@@ -99,6 +99,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 - [[QR-001-search-popup-keeps-up-with-typing]]: Search popup keeps up with typing
 - [[QR-002-every-javascript-feature-has-a-fallback]]: Every JavaScript feature has a fallback
+- [[QR-003-every-core-task-by-keyboard-alone]]: Every core task by keyboard alone
 
 ## Constraints
 
@@ -147,3 +148,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-020-public-static-site-for-the-atrium-dashboard]]: Public static site for the atrium dashboard
 - [[SRC-021-partner-logo-marquee]]: Requirements: partner logo marquee
 - [[SRC-022-provider-profile]]: Draft: training providers maintain their profile
+- [[SRC-023-requirement-every-core-task-by-keyboard-alone]]: Requirement: every core task by keyboard alone
