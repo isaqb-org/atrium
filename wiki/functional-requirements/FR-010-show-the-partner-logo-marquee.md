@@ -13,7 +13,6 @@ level: story
 parent: []
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: display
 order: 1
 goal: ["[[GOAL-009-fairness-towards-providers-and-trainers]]"]

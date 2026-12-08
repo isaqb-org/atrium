@@ -13,7 +13,6 @@ level: story
 parent: []
 building-blocks: []
 priority: Must
-release: unscheduled
 lane: backbone
 order: 9
 goal: ["[[GOAL-004-clear-path-to-certification]]"]

@@ -13,7 +13,6 @@ level: feature
 parent: []
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: platform
 order: 1
 goal: ["[[GOAL-002-excellent-usability]]"]
