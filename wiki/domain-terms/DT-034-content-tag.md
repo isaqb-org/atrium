@@ -4,9 +4,9 @@ type: domain-term
 title: "content tag"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-08
 sources: ["[[SRC-014-categorised-results]]"]
-related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-public-glossary]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]"]
+related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-public-glossary]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]", "[[DT-038-home-page]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
 translations: {de: "Inhalts-Tag"}
@@ -33,6 +33,6 @@ stereotype:
 | Conference | Conferences and events |
 | Organisation | The [[DT-002-isaqb-association|association]]: board, working groups, statutes. No list of [[DT-004-member|members]] |
 
-Pages that fit no other tag get one of these as their main tag: the start page and the legal pages (legal notice, privacy policy, contact) get Organisation, and the [[DT-028-training-finder|training finder]] page itself gets Training date.
+Pages that fit no other tag get one of these as their main tag: the [[DT-038-home-page|home page]] and the legal pages (legal notice, privacy policy, contact) get Organisation, and the [[DT-028-training-finder|training finder]] page itself gets Training date.
 
 **Distinguish from.** Topic tags of blog articles: finer topics within "News and articles". Member types: kinds of membership, not kinds of page. Never say bare "tag" or "category".

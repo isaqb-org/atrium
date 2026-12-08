@@ -42,6 +42,7 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[DT-035-curriculum-page]]: curriculum page
 - [[DT-036-site-search]]: site search
 - [[DT-037-partner-logo-marquee]]: partner logo marquee
+- [[DT-038-home-page]]: home page
 
 ## Goals
 
@@ -103,6 +104,8 @@ every capture (`_system/workflows/capture.md`, step 7).
 
 ## Constraints
 
+- [[CON-001-atrium-lives-under-the-isaqb-org-domain]]: atrium lives under the isaqb.org domain
+
 ## Building blocks
 
 ## Decisions
@@ -149,3 +152,4 @@ every capture (`_system/workflows/capture.md`, step 7).
 - [[SRC-021-partner-logo-marquee]]: Requirements: partner logo marquee
 - [[SRC-022-provider-profile]]: Draft: training providers maintain their profile
 - [[SRC-023-requirement-every-core-task-by-keyboard-alone]]: Requirement: every core task by keyboard alone
+- [[SRC-024-atrium-s-front-door-is-www-isaqb-org]]: atrium's front door is www.isaqb.org
