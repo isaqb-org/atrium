@@ -20,7 +20,7 @@ into `raw/` and are captured.
    there is no transcript yet. Whatever you put in is the original; the capture
    records and hashes it. A transcript or markdown copy the agent derives during the
    capture is working material and leaves the original untouched.
-5. **Grill and capture.** The agent separates decisions, requirements, ideas and open
+5. **Capture.** The agent separates decisions, requirements, ideas and open
    points, and asks the closing round.
 6. **Go round again or go back.** An answer that opens a new question leads to a
    further round. What only the interviewee can answer goes back to them; what the
@@ -44,15 +44,12 @@ record's closing round holds what was decided from it.
   contradiction to the requirements owner and never picks a side. Only if the owner
   does not decide it becomes an Issue that links both sides.
 - **Something sensitive reaches `raw/`.** Redact first. `raw/` is never edited.
-- **The transcript is too long to grill in one go.** Split it by topic and capture
+- **The transcript is too long for one opening round.** Split it by topic and capture
   the parts one at a time.
 
 ## Example
 
 No interview has been captured in the Systems42 meta repository yet. What it has
-are requirements for supporting this pattern: capture a
+is a requirement for supporting this pattern: capture a
 meeting transcript or minutes
-([meta FR-014](https://github.com/systems42-org/meta/blob/main/wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md)),
-and prepare and redact a meeting source before it enters `raw/`
-([meta FR-015](https://github.com/systems42-org/meta/blob/main/wiki/functional-requirements/FR-015-prepare-and-redact-a-meeting-source-before-it-enters-raw.md),
-rated Won't for now).
+([meta FR-014](https://github.com/systems42-org/meta/blob/main/wiki/functional-requirements/FR-014-capture-a-meeting-transcript.md)).
