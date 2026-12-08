@@ -3,3 +3,6 @@ __pycache__/
 .obsidian/workspace.json
 .superpowers/
 harvest-*.patch
+
+# Private migration snapshot (isaqb-org/isaqb-org-site-content-for-migration), atrium#13
+sandbox/existing-site-2612/
