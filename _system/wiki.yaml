@@ -8,4 +8,4 @@ about: docs/atrium-brand/README.md  # optional: a page under docs/ shown at /abo
 about_label: "About atrium"  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
 brand: brand/  # optional: a folder with this wiki's marks, favicon and intro; empty → systems42
-dashboard_version: "0.23.0"  # the dashboard release this wiki uses, quoted
+dashboard_version: "0.24.0"  # the dashboard release this wiki uses, quoted

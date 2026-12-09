@@ -10,6 +10,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Dashboard 0.24.0, the first release for metamodel version 0.7, to which
+  [atrium#19](https://github.com/isaqb-org/atrium/pull/19) brought this
+  wiki. It shows roadmap entries and resources (req42 sections R5 and R4).
 - Synced to the Systems42 method at metamodel version 0.6 and dashboard
   0.23.0 ([meta#140](https://github.com/systems42-org/meta/issues/140)):
   - Page keys are kebab-case: `short-title` on goals, `context-role` on
