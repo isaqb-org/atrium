@@ -1,5 +1,6 @@
-// Rewrites links to the live isaqb.org in Markdown content to relative links within the proposal,
+// Removes stock photos (see stock-photos.mjs) and rewrites links to the live isaqb.org in Markdown content to relative links within the proposal,
 // for every page a proposal generates. Links to pages it does not generate stay on the live site.
+import { isStockPhoto } from './stock-photos.mjs';
 import { localRoute, relativeLink, providerRoute, partnerRoute, certBodyRoute } from './routes.mjs';
 
 function routeOf(file) {
@@ -27,8 +28,26 @@ function mapHref(from, href) {
   return { href, external: /^https?:/.test(href) };
 }
 
+const isBlank = (n) =>
+  (n.type === 'text' && !n.value.trim()) || (n.type === 'element' && n.tagName === 'br');
+
+/** Removes stock photos, then links, paragraphs and figures they leave empty. */
+function dropStockPhotos(node) {
+  if (!node.children) return;
+  node.children = node.children.filter((c) => {
+    if (c.type === 'element' && c.tagName === 'img' && isStockPhoto(c.properties?.src)) return false;
+    if (c.type === 'raw' && typeof c.value === 'string') {
+      c.value = c.value.replace(/<img\b[^>]*\bsrc="([^"]*)"[^>]*>/gi, (tag, src) => (isStockPhoto(src) ? '' : tag));
+    }
+    dropStockPhotos(c);
+    const emptied = c.type === 'element' && ['a', 'p', 'figure', 'picture'].includes(c.tagName) && c.children.every(isBlank);
+    return !emptied;
+  });
+}
+
 export default function rehypeSiteLinks() {
   return (tree, file) => {
+    dropStockPhotos(tree);
     const from = routeOf(file);
     visit(tree, (node) => {
       if (node.type === 'raw' && typeof node.value === 'string') {
