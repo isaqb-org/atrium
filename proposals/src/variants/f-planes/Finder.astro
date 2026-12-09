@@ -1,45 +1,122 @@
 ---
-// The training finder. Filtering runs in the browser (see lib/finder-client.ts): mark the root
-// with data-finder, each filter <select> with data-filter="level|module|format|language|month",
-// each row with data-training and data-level/-module/-format/-language/-month, and a [data-count].
+// Training finder of proposal F (Planes): the Navy search plane beside the list of dates, grouped by month.
+// Filtering runs in the browser through the shared data-finder contract (lib/finder-client.ts);
+// this proposal adds a provider filter on the same contract (data-filter="provider", data-provider on rows).
 import Layout from './Layout.astro';
-import { getTrainings, getFacets, link } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import DateRow from './DateRow.astro';
+import { getTrainings, getFacets, link, DEDICATED, type Training } from '../../lib/site';
 import { meta } from './meta';
+import { crumbsFor } from './util';
 import type { PageProps } from '../../lib/variant';
+import './finder.css';
 
 const { path } = Astro.props as PageProps;
 const trainings = getTrainings();
 const f = getFacets(trainings);
+const crumbs = await crumbsFor(path);
+const providers = [...new Map(trainings.map((t) => [t.provider.slug, t.provider.name])).entries()].sort((a, b) =>
+  a[1].localeCompare(b[1], 'en', { sensitivity: 'base' }),
+);
+const byMonth = new Map<string, Training[]>();
+for (const t of trainings) {
+  const m = t.start.slice(0, 7);
+  byMonth.set(m, [...(byMonth.get(m) ?? []), t]);
+}
+const monthLabel = (m: string) => f.months.find((x) => x.value === m)?.label ?? m;
+const nProv = providers.length;
 ---
-<Layout title="Find a CPSA Training" path={path}>
-  <h1>Find a CPSA training</h1>
-  <div data-finder>
-    <form class="filters" onsubmit="return false">
-      <label>Level <select data-filter="level"><option value="">All</option>{f.levels.map((l) => <option>{l}</option>)}</select></label>
-      <label>Module <select data-filter="module"><option value="">All</option>{f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}</select></label>
-      <label>Format <select data-filter="format"><option value="">All</option>{f.formats.map((o) => <option value={o.value}>{o.label}</option>)}</select></label>
-      <label>Language <select data-filter="language"><option value="">All</option>{f.languages.map((l) => <option>{l}</option>)}</select></label>
-      <label>Month <select data-filter="month"><option value="">All</option>{f.months.map((m) => <option value={m.value}>{m.label}</option>)}</select></label>
-    </form>
-    <p aria-live="polite"><span data-count>{trainings.length}</span> trainings</p>
-    <table>
-      <thead><tr><th>Date</th><th>Level</th><th>Format</th><th>Location</th><th>Language</th><th>Provider</th></tr></thead>
-      <tbody>
-        {trainings.map((t) => (
-          <tr data-training data-level={t.level} data-module={t.module ?? ''} data-format={t.format} data-language={t.language} data-month={t.start.slice(0, 7)}>
-            <td>{t.dateText}</td>
-            <td>{t.level}{t.module && ` · ${t.module}`}</td>
-            <td>{t.format}</td>
-            <td>{t.location}</td>
-            <td>{t.language}</td>
-            <td>{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name} · <a href={t.url} rel="noopener">Book</a></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+<Layout title="Find a CPSA Training" description="All upcoming CPSA trainings of the accredited training providers." path={path}>
+  <TitleBand
+    title="Find a CPSA training"
+    crumbs={crumbs}
+    lead={`${trainings.length} upcoming dates from ${nProv} accredited training providers. You book a training on the provider's website.`}
+  />
+
+  <div class="wrap g sec finder" data-finder>
+    <aside class="search pl-navy" aria-labelledby="h-filter">
+      <span class="rail v right" aria-hidden="true"></span>
+      <h2 id="h-filter">Filter the dates</h2>
+      <p class="result" aria-live="polite"><b data-count>{trainings.length}</b> <span>of {trainings.length} dates</span></p>
+      <form class="filters" onsubmit="return false">
+        <fieldset class="seg">
+          <legend>Level</legend>
+          <div>
+            <label><input type="radio" name="level" value="" data-filter="level" checked /><span>All</span></label>
+            {f.levels.map((l) => <label><input type="radio" name="level" value={l} data-filter="level" /><span>{l}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="fld">
+          <label for="ff-module">Advanced module</label>
+          <select class="select" id="ff-module" data-filter="module">
+            <option value="">All modules</option>
+            {f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+          </select>
+        </div>
+        <fieldset class="seg">
+          <legend>Format</legend>
+          <div>
+            <label><input type="radio" name="format" value="" data-filter="format" checked /><span>All</span></label>
+            {f.formats.map((o) => <label><input type="radio" name="format" value={o.value} data-filter="format" /><span>{o.label}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="fld">
+          <label for="ff-language">Language</label>
+          <select class="select" id="ff-language" data-filter="language">
+            <option value="">All languages</option>
+            {f.languages.map((l) => <option>{l}</option>)}
+          </select>
+        </div>
+        <div class="fld">
+          <label for="ff-month">Month</label>
+          <select class="select" id="ff-month" data-filter="month">
+            <option value="">All months</option>
+            {f.months.map((m) => <option value={m.value}>{m.label}</option>)}
+          </select>
+        </div>
+        <div class="fld">
+          <label for="ff-provider">Training provider</label>
+          <select class="select" id="ff-provider" data-filter="provider">
+            <option value="">All providers</option>
+            {providers.map(([slug, name]) => <option value={slug}>{name}</option>)}
+          </select>
+        </div>
+        <button class="reset" type="button" data-reset>Clear all filters</button>
+      </form>
+    </aside>
+
+    <div class="results">
+      <h2 class="sr">Training dates</h2>
+      {[...byMonth.entries()].map(([m, list]) => (
+        <section class="month" data-month-group aria-labelledby={`m-${m}`}>
+          <h3 id={`m-${m}`}>{monthLabel(m)}</h3>
+          <ul class="dates-list">{list.map((t) => <DateRow t={t} />)}</ul>
+        </section>
+      ))}
+      <div class="empty pl-grey" data-empty hidden>
+        <p><b>No training matches these filters.</b> Remove one of them, or look at all dates.</p>
+        <button class="btn" type="button" data-reset>Show all dates</button>
+      </div>
+      <p class="meta fine">Dates, places and booking are the providers' own. Missing a date? Ask the <a href={link(meta.id, DEDICATED.providers)}>training provider</a> directly.</p>
+    </div>
   </div>
+
   <script>
     import { initFinder } from '../../lib/finder-client';
-    initFinder();
+    const root = document.querySelector<HTMLElement>('[data-finder]')!;
+    // Months without a visible date are hidden with them.
+    root.addEventListener('finder:change', () => {
+      root.querySelectorAll<HTMLElement>('[data-month-group]').forEach((g) => {
+        g.hidden = !g.querySelector('[data-training]:not([hidden])');
+      });
+    });
+    // A module belongs to the Advanced Level: choosing one moves the level filter there.
+    const mod = root.querySelector<HTMLSelectElement>('[data-filter="module"]')!;
+    mod.addEventListener('change', () => {
+      if (!mod.value) return;
+      const adv = root.querySelector<HTMLInputElement>('input[data-filter="level"][value="Advanced"]');
+      if (adv && !adv.checked) adv.checked = true;
+    });
+    initFinder(document);
   </script>
 </Layout>

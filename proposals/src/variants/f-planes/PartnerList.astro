@@ -1,17 +1,75 @@
 ---
+// Academic partners: four universities as planes of unequal size, then all partners by country,
+// logos standing free on one Grey plane.
 import Layout from './Layout.astro';
-import { getAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getFeaturedAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
 import { meta } from './meta';
+import { crumbsFor, plain } from './util';
 import type { PageProps } from '../../lib/variant';
 const { path } = Astro.props as PageProps;
 const partners = await getAcademicPartners();
+const featured = await getFeaturedAcademicPartners();
 const page = await getPage('/partners/academic-partners/');
+const crumbs = await crumbsFor(path);
+const L = (r: string) => link(meta.id, r);
+const planes = ['pl-orange', 'pl-navy', 'pl-grey', 'pl-teal'];
+const where = (p: (typeof partners)[number]) => [p.data.details?.city, p.data.details?.country].filter(Boolean).join(', ');
+const byCountry = new Map<string, typeof partners>();
+for (const p of partners) {
+  const c = p.data.details?.country ?? 'Other';
+  byCountry.set(c, [...(byCountry.get(c) ?? []), p]);
+}
+const countries = [...byCountry.keys()].sort((a, b) => byCountry.get(b)!.length - byCountry.get(a)!.length || a.localeCompare(b));
+const arrow = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 ---
 <Layout title="Academic Partners" description={page?.data.description} path={path}>
-  <h1>Academic partners</h1>
-  <ul class="logo-grid">
-    {partners.map((p) => (
-      <li><a href={link(meta.id, partnerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+  <TitleBand
+    title="Academic partners"
+    crumbs={crumbs}
+    lead={`${partners.length} universities and colleges in ${byCountry.size} countries are academic partners of iSAQB.`}
+  >
+    <a class="go" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+  </TitleBand>
+
+  <section class="wrap sec" aria-labelledby="h-feat">
+    <div class="sec-head">
+      <h2 id="h-feat">Four of the partners</h2>
+      <p class="meta">Every academic partner has a page like these. All of them follow below, by country.</p>
+    </div>
+    <div class="g quad quad-wrap">
+      {featured.map((p, i) => (
+        <a class={planes[i]} href={L(partnerRoute(p.id))}>
+          {p.data.logo && <span class="logo-panel"><img src={p.data.logo} alt="" loading="lazy" /></span>}
+          <h3>{plain(p.data.title)}</h3>
+          <p class="sub-ink">{where(p)}</p>
+          <span class="go">See the partner page<Fragment set:html={arrow} /></span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-all">
+    <div class="sec-head">
+      <h2 id="h-all">All {partners.length} partners, by country</h2>
+    </div>
+    <div class="logo-field pl-grey">
+      {countries.map((c) => (
+        <>
+          <h3 id={`c-${c.toLowerCase().replace(/\W+/g, '-')}`}>{c} <span class="meta">· {byCountry.get(c)!.length}</span></h3>
+          <ul class="lf" aria-labelledby={`c-${c.toLowerCase().replace(/\W+/g, '-')}`}>
+            {byCountry.get(c)!.map((p) => (
+              <li>
+                <a href={L(partnerRoute(p.id))}>
+                  <span class:list={['lg', { none: !p.data.logo }]}>{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : null}</span>
+                  <span class="nm">{plain(p.data.title)}</span>
+                  <span class="sm">{p.data.details?.city}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
+    </div>
+  </section>
 </Layout>

@@ -1,0 +1,31 @@
+---
+// One training date as a row of the dates list. It carries the data attributes of the finder
+// contract (lib/finder-client.ts), so the same row works on the home page, provider pages and the finder.
+import { link, type Training } from '../../lib/site';
+import { meta } from './meta';
+import { dayMonth, dateRange, trainingTitle, trainingSub, trainingPlace } from './util';
+
+interface Props { t: Training; provider?: boolean }
+const { t, provider = true } = Astro.props;
+const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M5 13L13 5M6.5 5H13v6.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+---
+<li
+  class:list={['dr', { 'no-prov': !provider }]}
+  data-training
+  data-level={t.level}
+  data-module={t.module ?? ''}
+  data-format={t.format}
+  data-language={t.language}
+  data-month={t.start.slice(0, 7)}
+  data-provider={t.provider.slug}
+>
+  <p class="when"><time datetime={t.start}>{dayMonth(t.start)}</time><small>{dateRange(t.start, t.end)}</small></p>
+  <p class="what"><b>{trainingTitle(t)}</b><span>{trainingSub(t)}</span></p>
+  <p class="where">{trainingPlace(t)}<span>in {t.language}</span></p>
+  {provider && (
+    <p class="who">{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name}</p>
+  )}
+  <a class="book" href={t.url} rel="noopener">
+    Book<span class="sr">: {trainingTitle(t)}, {dateRange(t.start, t.end)}, {t.provider.name} (provider's website)</span><Fragment set:html={arrow} />
+  </a>
+</li>

@@ -1,16 +1,76 @@
 ---
+// Accredited training providers: four providers as planes of unequal size (hub pattern),
+// then every provider, A to Z, with its logo standing free on one Grey plane.
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getFeaturedProviders, getPage, getTrainings, link, providerRoute, DEDICATED } from '../../lib/site';
 import { meta } from './meta';
+import { crumbsFor, firstSentences, plain } from './util';
 import type { PageProps } from '../../lib/variant';
 const { path } = Astro.props as PageProps;
 const providers = await getProviders();
+const featured = await getFeaturedProviders();
+const page = await getPage(path);
+const crumbs = await crumbsFor(path);
+const trainings = getTrainings();
+const dates = (slug: string) => trainings.filter((t) => t.provider.slug === slug).length;
+const L = (r: string) => link(meta.id, r);
+const planes = ['pl-orange', 'pl-navy', 'pl-grey', 'pl-teal'];
+const places = (p: (typeof providers)[number]) =>
+  (p.data.isaqblocations ?? []).filter((x) => !/^(online)$/i.test(x)).slice(0, 3).join(', ');
+const arrow = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const withDates = providers.filter((p) => dates(p.id) > 0).length;
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description={page?.data.description} path={path}>
+  <TitleBand
+    title="Accredited training providers"
+    crumbs={crumbs}
+    lead={`${providers.length} providers are accredited to teach CPSA trainings. ${withDates} of them have dates announced.`}
+  >
+    <a class="go" href={L(DEDICATED.finder)}>Find a training date</a>
+  </TitleBand>
+
+  <section class="wrap sec" aria-labelledby="h-feat">
+    <div class="sec-head">
+      <h2 id="h-feat">Four of the providers</h2>
+      <p class="meta">Every accredited provider has a page like these. All of them follow below, A to Z.</p>
+    </div>
+    <div class="g quad quad-wrap">
+      {featured.map((p, i) => {
+        const n = dates(p.id);
+        return (
+          <a class={planes[i]} href={L(providerRoute(p.id))}>
+            {p.data.logo && <span class="logo-panel"><img src={p.data.logo} alt="" loading="lazy" /></span>}
+            <h3>{plain(p.data.title)}</h3>
+            <p class="sub-ink">{firstSentences(p.data.description ?? p.body, 170)}</p>
+            <p class="sub-ink meta">{n} upcoming {n === 1 ? 'date' : 'dates'}{places(p) && ` · ${places(p)}`}</p>
+            <span class="go">See {plain(p.data.title)}<Fragment set:html={arrow} /></span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="wrap sec" aria-labelledby="h-all">
+    <div class="sec-head">
+      <h2 id="h-all">All {providers.length} providers, A to Z</h2>
+      <p class="meta"><a href={L('/partners/become-a-training-provider/')}>Become a training provider</a></p>
+    </div>
+    <div class="logo-field pl-grey">
+      <ul>
+        {providers.map((p) => {
+          const n = dates(p.id);
+          return (
+            <li>
+              <a href={L(providerRoute(p.id))}>
+                <span class:list={['lg', { none: !p.data.logo }]}>{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : null}</span>
+                <span class="nm">{plain(p.data.title)}</span>
+                <span class="sm">{n ? `${n} upcoming ${n === 1 ? 'date' : 'dates'}` : 'No dates announced'}{places(p) && ` · ${places(p)}`}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
 </Layout>
