@@ -1,16 +1,85 @@
 ---
+// All accredited training providers as round white tiles (guide chapter 07: static grid on hub pages),
+// with a small filter by name, place or course.
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './parts/TitleBand.astro';
+import Icon from './parts/Icon.astro';
+import { getProviders, getPage, trainingsOf, providerRoute, DEDICATED } from '../../lib/site';
+import { L, crumbs } from './lib';
 import type { PageProps } from '../../lib/variant';
+
 const { path } = Astro.props as PageProps;
 const providers = await getProviders();
+const page = await getPage(path);
+const trail = await crumbs(path, 'Training providers');
+const summary = (a?: string[]) => {
+  if (!a?.length) return undefined;
+  const f = a.includes('Foundation');
+  const n = a.filter((x) => x !== 'Foundation' && x !== 'Advanced').length;
+  return [f && 'Foundation', n && `${n} Advanced module${n > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+};
+const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description={page?.data.description as string | undefined} path={path}>
+  <TitleBand eyebrow="Trainings" title="Accredited training providers" crumbs={trail}
+    lead="Only iSAQB-accredited training providers and trainers may offer CPSA courses. An accreditation for a specific CPSA training confirms that the course complies with the iSAQB curriculum and quality standards." />
+
+  <section class="sec first" aria-labelledby="all-title" data-list>
+    <div class="wrap">
+      <div class="list-tools">
+        <div>
+          <h2 id="all-title" class="sr">All providers</h2>
+          <p class="count" aria-live="polite"><b data-list-count>{providers.length}</b> accredited training providers</p>
+        </div>
+        <label class="field text"><span>Filter by name, place or course</span>
+          <input type="search" data-list-filter placeholder="e.g. Munich, DDD, online" autocomplete="off" />
+        </label>
+      </div>
+      <ul class="prov-grid">
+        {providers.map((p) => {
+          const d = p.data.details ?? {};
+          const n = trainingsOf(p.id).length;
+          const hay = [p.data.title, ...(p.data.isaqblocations ?? []), ...(d.accredited ?? []), ...(d.formats ?? [])].join(' ').toLowerCase();
+          return (
+            <li data-item data-hay={hay}>
+              <a class="prov-card" href={L(providerRoute(p.id))}>
+                <span class="tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials">{initials(p.data.title)}</span>}</span>
+                <span class="name">{p.data.title}</span>
+                <span class="meta">
+                  {p.data.isaqblocations?.length ? <>{p.data.isaqblocations.join(', ')}<br /></> : null}
+                  {summary(d.accredited)}
+                </span>
+                {n > 0 && <span class="chip-s">{n} upcoming {n === 1 ? 'date' : 'dates'}</span>}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="empty" data-list-empty hidden><p><strong>No provider matches.</strong> Try a city, a country or a module code.</p></div>
+      <div class="center-act">
+        <a class="btn btn-grad" href={L(DEDICATED.finder)}>Find a training</a>
+        <a class="btn btn-line" href={L('/partners/become-a-training-provider/')}>Become a training provider</a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-list]').forEach((root) => {
+      const input = root.querySelector<HTMLInputElement>('[data-list-filter]')!;
+      const items = [...root.querySelectorAll<HTMLElement>('[data-item]')];
+      const count = root.querySelector('[data-list-count]')!;
+      const empty = root.querySelector<HTMLElement>('[data-list-empty]')!;
+      input.addEventListener('input', () => {
+        const q = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let n = 0;
+        for (const it of items) {
+          const ok = q.every((w) => it.dataset.hay!.includes(w));
+          it.hidden = !ok;
+          if (ok) n++;
+        }
+        count.textContent = String(n);
+        empty.hidden = n > 0;
+      });
+    });
+  </script>
 </Layout>

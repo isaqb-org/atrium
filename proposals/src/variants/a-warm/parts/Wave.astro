@@ -1,0 +1,15 @@
+---
+// The signature wave of direction A. One closes the hero (or title band), one opens the footer.
+// `fill` is the colour of the ground the wave runs into.
+interface Props { fill?: string; class?: string; kind?: 'hero' | 'footer' }
+const { fill = 'var(--white)', class: cls, kind = 'hero' } = Astro.props;
+---
+{kind === 'hero' ? (
+  <svg class:list={['wave', cls]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 58 C 210 118 470 122 760 84 C 1030 48 1250 30 1440 66 L1440 120 L0 120 Z" fill={fill} />
+  </svg>
+) : (
+  <svg class:list={['wave', 'wave-footer', cls]} viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 40 C 260 4 560 0 860 26 C 1120 48 1300 52 1440 30 L1440 72 L0 72 Z" fill={fill} />
+  </svg>
+)}

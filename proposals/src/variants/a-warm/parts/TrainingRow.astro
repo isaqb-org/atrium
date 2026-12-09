@@ -1,0 +1,31 @@
+---
+// One training date as a row card. Used by the finder, the home page and provider pages.
+// With `filterable`, it carries the data-* attributes of the finder contract (lib/finder-client.ts).
+import Icon from './Icon.astro';
+import type { Training } from '../../../lib/site';
+import { L, dateBlock, courseOf } from '../lib';
+interface Props { t: Training; filterable?: boolean; showProvider?: boolean; headingLevel?: 'h3' | 'h4' }
+const { t, filterable = false, showProvider = true, headingLevel: H = 'h3' } = Astro.props;
+const d = dateBlock(t.start, t.end);
+const c = courseOf(t);
+const online = t.format === 'online';
+const where = online ? 'Online' : t.location;
+const data = filterable
+  ? { 'data-training': '', 'data-level': t.level, 'data-module': t.module ?? '', 'data-format': t.format, 'data-language': t.language, 'data-month': t.start.slice(0, 7) }
+  : {};
+---
+<li class:list={['t-row', t.level === 'Foundation' ? 'is-f' : 'is-a']} {...data}>
+  <p class:list={['t-date', { wide: d.wide }]}><span class="sr">{d.full}</span><span aria-hidden="true"><b>{d.days}</b><span>{d.sub}</span></span></p>
+  <div class="t-course">
+    <span class="t-tag">{c.tag}</span>
+    <H class="t-title">{c.title}</H>
+  </div>
+  <ul class="t-facts">
+    <li><Icon name={online ? 'online' : 'pin'} size={18} /><span><span class="sr">{online ? 'Format: online' : 'Classroom training in'} </span>{online ? 'Online, remote' : where}</span></li>
+    <li><Icon name="lang" size={18} /><span><span class="sr">Language: </span>{t.language}</span></li>
+    {showProvider && (
+      <li class="t-prov"><Icon name="school" size={18} /><span><span class="sr">Provider: </span>{t.provider.route ? <a href={L(t.provider.route)}>{t.provider.name}</a> : t.provider.name}</span></li>
+    )}
+  </ul>
+  <a class="btn btn-line btn-sm t-book" href={t.url} rel="noopener" target="_blank">Book<span class="sr"> {c.title}, {d.full}, at {t.provider.name} (opens the provider's site)</span><Icon name="external" size={16} /></a>
+</li>
