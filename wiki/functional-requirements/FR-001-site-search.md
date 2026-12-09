@@ -13,7 +13,6 @@ level: epic
 parent: []
 building-blocks: []
 priority: Must
-release: unscheduled
 lane: backbone
 order: 1
 goal: ["[[GOAL-002-excellent-usability]]"]

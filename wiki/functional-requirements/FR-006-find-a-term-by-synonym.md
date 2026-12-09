@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-001-site-search]]"]
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: backbone
 order: 6
 goal: ["[[GOAL-002-excellent-usability]]"]

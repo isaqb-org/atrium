@@ -13,7 +13,6 @@ level: story
 parent: ["[[FR-011-provider-profile-maintenance]]"]
 building-blocks: []
 priority: Should
-release: unscheduled
 lane: platform
 order: 2
 goal: ["[[GOAL-002-excellent-usability]]"]

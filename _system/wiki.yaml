@@ -2,7 +2,8 @@
 #
 # The dashboard reads this file live; edit it and refresh the browser.
 system_name: "atrium"  # the system whose requirements this vault holds
-tagline: "The iSAQB online platform"  # one line, shown under the name in the dashboard hero
+tagline: "iSAQB online, at www.isaqb.org"  # one line, shown under the name in the dashboard hero
+language: en  # the project language (ISO 639-1): pages are captured in it; templates come from _system/templates/<language>/, else en
 about: docs/atrium-brand/README.md  # optional: a page under docs/ shown at /about (hero mark + link)
 about_label: "About atrium"  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
