@@ -1,38 +1,232 @@
 ---
+// Home page, guide ch. 08 "Home": tall hero with the slanted teal panel, intro with one action,
+// certification levels, next trainings, provider logos, news, figure, newsletter band, footer.
 import Layout from './Layout.astro';
+import Marker from './Marker.astro';
+import Icon from './Icon.astro';
+import TrainingRow from './TrainingRow.astro';
 import LogoMarquee from '../../components/LogoMarquee.astro';
-import { getPage, getTrainingSample, getAdvancedModules, getFeaturedProviders, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
+import {
+  getPage, getTrainings, getTrainingSample, getAdvancedModules, getFeaturedProviders, getProviders, getAcademicPartners,
+  link, providerRoute, DEDICATED, BRAND,
+} from '../../lib/site';
+import { latestPosts, longDate, excerpt, fmt } from './lib';
 import { meta } from './meta';
 import type { PageProps } from '../../lib/variant';
 
 const { path } = Astro.props as PageProps;
 const page = await getPage('/');
-const trainings = getTrainingSample(8);
+const all = getTrainings();
+// a varied handful: the sample mixes Foundation and Advanced, online and classroom, German and English
+const sample = getTrainingSample();
+const pickNext = [
+  sample.find((t) => t.level === 'Foundation' && t.format === 'online'),
+  sample.find((t) => t.level === 'Foundation' && t.format === 'classroom'),
+  ...sample.filter((t) => t.level === 'Advanced').slice(0, 4),
+  sample.find((t) => t.language === 'English' && t.level === 'Advanced' && t.start > all[0].start),
+].filter((t, i, a): t is NonNullable<typeof t> => !!t && a.findIndex((x) => x?.id === t.id) === i);
+const next = pickNext.sort((a, b) => a.start.localeCompare(b.start)).slice(0, 6);
 const modules = getAdvancedModules();
-const providers = await getFeaturedProviders();
+const featured = await getFeaturedProviders();
+const providerCount = (await getProviders()).length;
+const partnerCount = (await getAcademicPartners()).length;
+const news = latestPosts('news', 3);
+const posts = latestPosts('blog', 3);
 const L = (r: string) => link(meta.id, r);
+const FOUNDATION = '/certifications/cpsa-certifications/cpsa-foundation-level/';
+const ADVANCED = '/certifications/cpsa-certifications/advanced-level/';
+const nextOf = (slug: string) => all.filter((t) => t.provider.slug === slug).length;
+const short = (s: string) => s.replace(/\s*[–-]\s*Software Creators’ Academy$/, '');
 ---
 <Layout title="Homepage" description={page?.data.description} path={path}>
-  <section class="hero">
-    <h1>Certified Professional for Software Architecture</h1>
-    <p>iSAQB defines the CPSA certification scheme and accredits training providers and independent certification bodies.</p>
-    <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+  <!-- Tall hero: the teal panel with the cut edge, the three levels as a stair -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-panel on-dark">
+        <Marker />
+        <p class="eyebrow">Certified Professional for Software Architecture</p>
+        <h1 id="hero-title">The international standard for software architecture training and certification</h1>
+        <p class="lead">Public curricula, accredited trainings, independent exams.</p>
+        <div class="actions">
+          <a class="btn btn-light" href={L(DEDICATED.finder)}>Find a training</a>
+          <a class="btn btn-ghost" href={L('/certifications/cpsa-certifications/')}>See the levels</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <ol class="stair" aria-label="The three CPSA levels, from the top">
+          <li class="lv lv-e"><b>CPSA-E</b><span>Expert Level</span></li>
+          <li class="lv lv-a"><a href={L(ADVANCED)}><b>CPSA-A</b><span>Advanced Level</span><small>{modules.length} modules</small></a></li>
+          <li class="lv lv-f"><a href={L(FOUNDATION)}><b>CPSA-F</b><span>Foundation Level</span><small>The entry point</small></a></li>
+        </ol>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Certification levels</h2>
-    <ul class="levels">
-      <li><img src={BRAND.cpsaFoundation} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
-      <li><img src={BRAND.cpsaAdvanced} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a> ({modules.length} modules)</li>
-    </ul>
+
+  <!-- Intro, one action -->
+  <section class="sec" aria-labelledby="intro-title">
+    <div class="wrap intro">
+      <div class="intro-head">
+        <Marker />
+        <p class="eyebrow">About iSAQB</p>
+        <h2 id="intro-title">Standards for software architecture education, set by a non-profit association</h2>
+      </div>
+      <div class="intro-text">
+        <p class="lead">iSAQB is an international association of experts in software architecture. As a non-profit organization, it develops technology standards and certifications that advance professional education and quality in the field of software architecture.</p>
+        <p>As the owner of the Certified Professional for Software Architecture (CPSA) certification scheme, iSAQB does not deliver trainings or conduct examinations itself. It defines training and examination standards and accredits <strong>training providers</strong> and independent <strong>certification bodies</strong>.</p>
+        <p><a class="btn btn-alt" href={L('/about/association/')}>About the association</a></p>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Next trainings</h2>
-    <ul>{trainings.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.format} · {t.location} · {t.provider.name}</li>)}</ul>
-    <a href={L(DEDICATED.finder)}>All trainings</a>
+
+  <!-- Certification levels: entry cards without photos, the CPSA marks complete on white -->
+  <section class="sec sec-mist" aria-labelledby="levels-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <Marker />
+        <p class="eyebrow">Your CPSA pathway</p>
+        <h2 id="levels-title">A clear path for your development</h2>
+        <p class="sec-lead">The Foundation Level covers the fundamentals. The Advanced Level lets you go deeper in the areas that matter to your work, one module at a time.</p>
+      </div>
+      <div class="level-cards">
+        <a class="card level-card" href={L(FOUNDATION)}>
+          <img src={BRAND.cpsaFoundation} alt="CPSA-F, Certified Professional for Software Architecture, Foundation Level" width="360" height="75" loading="lazy" />
+          <h3>Foundation Level</h3>
+          <p>Introduction to software architecture with a high proportion of practice.</p>
+          <span class="card-go">Explore the Foundation Level</span>
+        </a>
+        <a class="card level-card" href={L(ADVANCED)}>
+          <img src={BRAND.cpsaAdvanced} alt="CPSA-A, Certified Professional for Software Architecture, Advanced Level" width="360" height="75" loading="lazy" />
+          <h3>Advanced Level</h3>
+          <p>For advanced skills in technology, methodology and communication.</p>
+          <span class="card-go">Explore the Advanced Level</span>
+        </a>
+      </div>
+      <h3 class="modules-title">The {modules.length} Advanced Level modules</h3>
+      <ul class="modules">
+        {modules.map((m) => (
+          <li>{m.route ? <a href={L(m.route)}><b>{m.code}</b><span>{m.name}</span></a> : <span class="mod-nolink"><b>{m.code}</b><span>{m.name}</span></span>}</li>
+        ))}
+      </ul>
+    </div>
   </section>
-  <section>
-    <h2>Training providers</h2>
-    <ul>{providers.map((p) => <li><a href={L(providerRoute(p.id))}>{p.data.title}</a></li>)}</ul>
+
+  <!-- Next trainings -->
+  <section class="sec" aria-labelledby="next-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <Marker />
+          <p class="eyebrow">Trainings</p>
+          <h2 id="next-title">Next trainings</h2>
+          <p class="sec-lead">Accredited providers run the trainings, online and in classrooms: {fmt(all.length)} upcoming dates in the finder.</p>
+        </div>
+        <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+      </div>
+      <ul class="chips" aria-label="Jump into the training finder">
+        <li><a class="chip" href={L(`${DEDICATED.finder}?level=Foundation`)}>Foundation Level</a></li>
+        <li><a class="chip" href={L(`${DEDICATED.finder}?level=Advanced`)}>Advanced Level</a></li>
+        <li><a class="chip" href={L(`${DEDICATED.finder}?format=online`)}>Online</a></li>
+        <li><a class="chip" href={L(`${DEDICATED.finder}?format=classroom`)}>Classroom</a></li>
+        <li><a class="chip" href={L(`${DEDICATED.finder}?language=English`)}>In English</a></li>
+      </ul>
+      <ul class="tr-list">
+        {next.map((t) => <TrainingRow t={t} />)}
+      </ul>
+    </div>
   </section>
-  <LogoMarquee variantId={meta.id} label="Accredited training providers" />
+
+  <!-- Training providers: four featured providers, then the logo marquee (FR-010) -->
+  <section class="sec sec-mist sec-providers" aria-labelledby="prov-title">
+    <div class="wrap">
+      <div class="sec-head sec-head-row">
+        <div>
+          <Marker />
+          <p class="eyebrow">Accredited training providers</p>
+          <h2 id="prov-title">Learn with an accredited provider</h2>
+          <p class="sec-lead">Accredited training providers and trainers undergo a thorough review before they may offer and deliver CPSA trainings.</p>
+        </div>
+        <a class="btn btn-alt" href={L(DEDICATED.providers)}>All {providerCount} training providers</a>
+      </div>
+      <ul class="prov-cards">
+        {featured.map((p) => {
+          const d = p.data.details ?? {};
+          const n = nextOf(p.id);
+          return (
+            <li>
+              <a class="card prov-card" href={L(providerRoute(p.id))}>
+                <span class="logo-tile">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                <h3>{short(p.data.title)}</h3>
+                {d.accredited && <p class="meta">Accredited for {d.accredited.join(', ')}</p>}
+                <p class="meta">{n > 0 ? `${n} upcoming ${n === 1 ? 'date' : 'dates'}` : 'No dates published at the moment'}</p>
+                <span class="card-go">View the provider</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <div class="marquee-wrap">
+      <h3 class="wrap marquee-title" id="logos-title">All accredited training providers</h3>
+      <LogoMarquee variantId={meta.id} label="Logos of all accredited training providers" class="mq mq-1" />
+      <div class="mq-2" aria-hidden="true" inert>
+        <LogoMarquee variantId={meta.id} label="Logos of all accredited training providers, second row" class="mq" />
+      </div>
+    </div>
+  </section>
+
+  <!-- News and blog (they link to the live site; this snapshot has no article pages) -->
+  <section class="sec" aria-labelledby="news-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <Marker />
+        <p class="eyebrow">News and blog</p>
+        <h2 id="news-title">What is new at iSAQB</h2>
+      </div>
+      <div class="news-grid">
+        <div>
+          <h3 class="col-title">News</h3>
+          <ul class="post-list">
+            {news.map((n) => (
+              <li class="post">
+                <p class="meta"><time datetime={n.date.slice(0, 10)}>{longDate(n.date)}</time></p>
+                <h4><a href={n.url} rel="noopener">{n.title}</a></h4>
+                {n.description && <p>{excerpt(n.description, 150)}</p>}
+              </li>
+            ))}
+          </ul>
+          <p><a class="more" href="https://www.isaqb.org/news/" rel="noopener">All news on isaqb.org</a></p>
+        </div>
+        <div>
+          <h3 class="col-title">From the blog</h3>
+          <ul class="post-list">
+            {posts.map((n) => (
+              <li class="post">
+                <p class="meta"><time datetime={n.date.slice(0, 10)}>{longDate(n.date)}</time></p>
+                <h4><a href={n.url} rel="noopener">{n.title}</a></h4>
+                {n.description && <p>{excerpt(n.description, 150)}</p>}
+              </li>
+            ))}
+          </ul>
+          <p><a class="more" href={L('/blog/')}>All blog articles</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Figure: drawn in type, always names what it counts -->
+  <section class="sec sec-mist" aria-labelledby="fig-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <Marker />
+        <p class="eyebrow">In figures</p>
+        <h2 id="fig-title">The CPSA network today</h2>
+      </div>
+      <ul class="figures">
+        <li><b>{fmt(all.length)}</b><span>upcoming training dates</span></li>
+        <li><b>{providerCount}</b><span>accredited training providers</span></li>
+        <li><b>{modules.length}</b><span>Advanced Level modules to choose from</span></li>
+        <li><b>{partnerCount}</b><span>academic partners</span></li>
+      </ul>
+    </div>
+  </section>
 </Layout>

@@ -1,0 +1,39 @@
+---
+// One dated training: date, course, where, language, provider, booking link.
+// Used on the home page, in the finder (with the data-* attributes of the finder contract) and on provider pages.
+import Icon from './Icon.astro';
+import { link, type Training } from '../../lib/site';
+import { dayRange, weekdayLine, levelShort, courseTitle, moduleRoute } from './lib';
+import { meta } from './meta';
+
+interface Props { t: Training; finder?: boolean; showProvider?: boolean; tag?: 'li' | 'div' }
+const { t, finder = false, showProvider = true, tag: Tag = 'li' } = Astro.props;
+const course = courseTitle(t);
+const courseRoute = t.level === 'Foundation' ? '/certifications/cpsa-certifications/cpsa-foundation-level/' : moduleRoute(t.module);
+const attrs = finder
+  ? { 'data-training': '', 'data-level': t.level, 'data-module': t.module ?? '', 'data-format': t.format, 'data-language': t.language, 'data-month': t.start.slice(0, 7) }
+  : {};
+const online = t.format === 'online';
+---
+<Tag class="tr" {...attrs}>
+  <div class="tr-date">
+    <span class="tr-days">{dayRange(t.start, t.end)}</span>
+    <span class="tr-wd">{weekdayLine(t.start, t.end)}</span>
+  </div>
+  <div class="tr-course">
+    <span class:list={['lvl', t.level === 'Foundation' ? 'lvl-f' : 'lvl-a']}>{levelShort(t)}{t.module && <> · {t.module}</>}</span>
+    <span class="tr-title">{courseRoute ? <a href={link(meta.id, courseRoute)}>{course}</a> : course}</span>
+  </div>
+  <div class="tr-where">
+    <span class="tr-fmt"><Icon name={online ? 'online' : 'classroom'} />{online ? 'Online' : 'Classroom'}{!online && t.location && <>, {t.location}</>}</span>
+    <span class="tr-lang"><Icon name="globe" />{t.language}</span>
+  </div>
+  {showProvider && (
+    <div class="tr-prov">
+      <span class="sr">Provider: </span>{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : <span>{t.provider.name}</span>}
+    </div>
+  )}
+  <div class="tr-book">
+    <a class="btn btn-alt btn-sm" href={t.url} rel="noopener" aria-label={`Book ${course}, ${dayRange(t.start, t.end)}, with ${t.provider.name}`}>Book<Icon name="external" /></a>
+  </div>
+</Tag>
