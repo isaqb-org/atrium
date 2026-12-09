@@ -1,0 +1,81 @@
+---
+// The head of every inner page: one Ink frame, the clause tab beside the page title, the breadcrumb,
+// and a title block at the right that points to other clauses by number (guide chapters 05 and 08).
+import { link } from '../../lib/site';
+import { ancestorsOf, nextOf, type Clause } from './clauses';
+import { meta } from './meta';
+
+export interface BlockRow {
+  label: string;
+  /** a plain value, or cross-references */
+  value?: string;
+  refs?: { num?: string; text: string; href?: string; external?: boolean }[];
+}
+interface Props {
+  clause?: Clause;
+  title: string;
+  lead?: string;
+  /** rows of the title block; the clause rows (part of, next) are added unless `plain` */
+  rows?: BlockRow[];
+  plain?: boolean;
+  /** leave out the "Next" row */
+  noNext?: boolean;
+  /** an image in the first cell of the title block, e.g. a provider logo */
+  logo?: { src: string; alt: string };
+}
+const { clause, title, lead, rows = [], plain = false, noNext = false, logo } = Astro.props;
+const chain = clause ? ancestorsOf(clause) : [];
+const parent = clause?.parent;
+const next = clause ? nextOf(clause) : undefined;
+const ref = (c: Clause) => ({ num: c.num, text: c.label, href: c.href, external: c.external });
+const block: BlockRow[] = [...rows];
+if (!plain && clause) {
+  block.push({ label: 'Part of', refs: parent ? [ref(parent)] : [{ text: 'iSAQB', href: link(meta.id, '/') }] });
+  if (next && !noNext) block.push({ label: 'Next', refs: [ref(next)] });
+}
+const hasBlock = block.length > 0 || !!logo;
+---
+<div class="wrap">
+  <header class:list={['band', { 'band-solo': !hasBlock }]}>
+    <div class="band-main">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href={link(meta.id, '/')}>iSAQB</a></li>
+          {chain.map((c) => <li><a href={c.href}><span class="n">{c.num}</span> {c.label}</a></li>)}
+          <li><span aria-current="page">{clause ? <><span class="n">{clause.num}</span> </> : null}{clause?.label ?? title}</span></li>
+        </ol>
+      </nav>
+      <div class="band-title">
+        {clause && <span class="tab" aria-hidden="true">{clause.num}</span>}
+        <h1>{clause && <span class="sr">Clause {clause.num}: </span>}{title}</h1>
+      </div>
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {hasBlock && (
+      <dl class="tblock">
+        {logo && (
+          <div class="tb-logo"><dt class="sr">Logo</dt><dd><img src={logo.src} alt={logo.alt} /></dd></div>
+        )}
+        {block.map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>
+              {r.value}
+              {r.refs?.map((x, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {x.href ? (
+                    <a href={x.href} rel={x.external ? 'noopener' : undefined}>{x.num && <b class="n">{x.num}</b>}{x.num && ' '}{x.text}</a>
+                  ) : (
+                    <span>{x.num && <b class="n">{x.num}</b>}{x.num && ' '}{x.text}</span>
+                  )}
+                </>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    )}
+  </header>
+</div>
