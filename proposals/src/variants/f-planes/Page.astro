@@ -1,18 +1,65 @@
 ---
-// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown.
-// Also used for certification bodies.
+// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown,
+// and the certification bodies. Title band on Orange, the reading column, and a Grey plane
+// beside it: the section's pages, or a certification body's facts.
 import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
 import { render } from 'astro:content';
-import type { Page, CertBody } from '../../lib/site';
+import { link, type Page, type CertBody } from '../../lib/site';
+import { meta } from './meta';
+import { crumbsFor, sectionOf, plain, CERT_BODIES_ROUTE, type Crumb } from './util';
 import type { PageProps } from '../../lib/variant';
 type Props = PageProps & { entry: Page | CertBody };
 const { path, entry } = Astro.props;
 const { Content } = await render(entry);
+const isBody = path.startsWith('/partner/');
+const data = entry.data as Record<string, any>;
+const crumbs: Crumb[] = isBody
+  ? [{ label: 'Home', route: '/' }, { label: 'Certifications', route: '/certifications/' }, { label: 'Certification bodies', route: CERT_BODIES_ROUTE }]
+  : await crumbsFor(path);
+const section = isBody ? sectionOf(CERT_BODIES_ROUTE) : sectionOf(path);
+const d = (data.details ?? {}) as Record<string, any>;
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const logo = data.logo ? { src: data.logo as string, alt: (data.logo_alt as string) ?? `${data.title} logo` } : undefined;
+const lead = isBody ? undefined : (data.description as string | undefined);
+const hasBody = !!entry.body?.trim();
+const cur = (route?: string) => (route && route === path ? 'page' : undefined);
 ---
-<Layout title={entry.data.title} description={entry.data.description as string | undefined} path={path}>
-  <article class="prose">
-    <h1>{entry.data.title}</h1>
-    {'logo' in entry.data && entry.data.logo && <img src={entry.data.logo as string} alt="" width="240" />}
-    <Content />
-  </article>
+<Layout title={plain(data.title)} description={data.description as string | undefined} path={path}>
+  <TitleBand title={plain(data.title)} crumbs={crumbs} lead={lead} logo={logo}>
+    {isBody && <p class="meta">Independent certification body for CPSA exams</p>}
+  </TitleBand>
+
+  <div class="wrap g sec body-grid">
+    <article class="body-main">
+      {hasBody ? <div class="prose"><Content /></div> : <p class="lead">{data.description ?? 'There is no text on this page yet.'}</p>}
+    </article>
+
+    {isBody ? (
+      <aside class="body-aside pl-grey" aria-labelledby="h-facts">
+        <span class="rail v left" aria-hidden="true"></span>
+        <h2 id="h-facts">Contact</h2>
+        <dl class="facts">
+          {d.address && <div><dt>Address</dt><dd>{(d.address as string[]).map((l, i) => <>{i > 0 && <br />}{l}</>)}</dd></div>}
+          {d.phone && <div><dt>Phone</dt><dd><a href={`tel:${String(d.phone).replace(/[^+\d]/g, '')}`}>{d.phone}</a></dd></div>}
+          {d.email && <div><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
+          {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>}
+        </dl>
+        <p style="margin-top: var(--s4)"><a class="go" href={link(meta.id, CERT_BODIES_ROUTE)}>All certification bodies</a></p>
+      </aside>
+    ) : section?.children?.length ? (
+      <aside class="body-aside pl-grey secnav" aria-labelledby="h-sec">
+        <span class="rail v left" aria-hidden="true"></span>
+        <h2 id="h-sec"><a href={section.href} aria-current={cur(section.route)} style="font-weight: 500">{section.label}</a></h2>
+        <ul>
+          {section.children.map((c) => (
+            <li>
+              <a href={c.href} aria-current={cur(c.route)}>{c.label}</a>
+              {c.children?.length && <ul>{c.children.map((g) => <li><a href={g.href} aria-current={cur(g.route)}>{g.label}</a></li>)}</ul>}
+            </li>
+          ))}
+        </ul>
+      </aside>
+    ) : null}
+  </div>
 </Layout>

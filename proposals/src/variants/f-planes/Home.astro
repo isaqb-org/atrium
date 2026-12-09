@@ -1,38 +1,328 @@
 ---
+// Home page of proposal F (Planes), after the guide's first-screen specimen and home pattern:
+// tall hero of three planes (headline, search, intro), next dates, the sliding level planes,
+// the Advanced modules, who does what, providers with the logo marquee, news.
 import Layout from './Layout.astro';
+import DateRow from './DateRow.astro';
 import LogoMarquee from '../../components/LogoMarquee.astro';
-import { getPage, getTrainingSample, getAdvancedModules, getFeaturedProviders, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
+import {
+  getPage, getTrainings, getTrainingSample, getFeaturedProviders, getProviders, getNavigation,
+  link, providerRoute, DEDICATED, BRAND, type Training,
+} from '../../lib/site';
 import { meta } from './meta';
+import {
+  MODULES, dayMonth, firstSentences, longDate, trainingTitle, trainingPlace, getNews,
+  FOUNDATION_ROUTE, ADVANCED_ROUTE, MODULES_ROUTE, CERT_BODIES_ROUTE,
+} from './util';
 import type { PageProps } from '../../lib/variant';
+import './home.css';
 
 const { path } = Astro.props as PageProps;
-const page = await getPage('/');
-const trainings = getTrainingSample(8);
-const modules = getAdvancedModules();
-const providers = await getFeaturedProviders();
 const L = (r: string) => link(meta.id, r);
+const finder = L(DEDICATED.finder);
+const page = await getPage('/');
+const all = getTrainings();
+// eight dates: the next Foundation dates online and in a classroom, the rest the next Advanced modules
+const pool = getTrainingSample(30);
+const pick = new Set<Training>();
+for (const fo of ['online', 'classroom']) { const t = pool.find((x) => x.level === 'Foundation' && x.format === fo); if (t) pick.add(t); }
+for (const t of pool) { if (pick.size >= 8) break; if (t.level === 'Advanced' && ![...pick].some((p) => p.module === t.module)) pick.add(t); }
+const sample = [...pick].sort((a, b) => a.start.localeCompare(b.start));
+const providers = await getProviders();
+const featured = await getFeaturedProviders();
+const news = getNews(3);
+const nav = getNavigation(meta.id);
+const newsHref = nav.main.flatMap((i) => i.children ?? []).find((c) => c.label === 'News')?.href ?? 'https://www.isaqb.org/news/';
+
+// the opening paragraphs of the home page Markdown
+const paras = (page?.body ?? '').split(/\n\s*\n/).map((p) => p.trim()).filter((p) => p && !/^[#!\[]/.test(p));
+const intro = paras.find((p) => p.startsWith('iSAQB is')) ?? paras[1] ?? '';
+
+// hero search: count and next date for every combination of level, language and format
+const languages = [...new Set(all.map((t) => t.language))].sort();
+const combos: Record<string, { n: number; d?: string; w?: string; p?: string }> = {};
+for (const lv of ['', 'Foundation', 'Advanced'])
+  for (const la of ['', ...languages])
+    for (const fo of ['', 'online', 'classroom']) {
+      const m = all.filter((t) => (!lv || t.level === lv) && (!la || t.language === la) && (!fo || t.format === fo));
+      const f = m[0];
+      combos[`${lv}|${la}|${fo}`] = f
+        ? { n: m.length, d: dayMonth(f.start), w: trainingTitle(f), p: `${trainingPlace(f)}, in ${f.language}` }
+        : { n: 0 };
+    }
+const first = all[0];
+
+// levels
+const count = (pred: (t: Training) => boolean) => all.filter(pred).length;
+const nF = count((t) => t.level === 'Foundation');
+const nFo = count((t) => t.level === 'Foundation' && t.format === 'online');
+const nA = count((t) => t.level === 'Advanced');
+const nAo = count((t) => t.level === 'Advanced' && t.format === 'online');
+
+// Advanced modules with their credit points, read from the module overview page
+const overview = (await getPage(MODULES_ROUTE))?.body ?? '';
+const points = new Map<string, { tec: number; method: number; comm: number }>();
+for (const m of overview.matchAll(/Credit Points for (\S+) Training Courses\s+tec\s+(\d+)\s+method\s+(\d+)\s+comm\s+(\d+)/g))
+  points.set(m[1], { tec: +m[2], method: +m[3], comm: +m[4] });
+const mods = MODULES.map((m) => ({
+  ...m,
+  pts: points.get(m.code),
+  n: count((t) => t.module === m.code),
+}));
+
+const arrowRight = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const plus = '<svg class="op" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+const locs = (p: (typeof featured)[number]) => (p.data.isaqblocations ?? []).filter((x) => !/^(germany|online)$/i.test(x)).slice(0, 3).join(', ');
 ---
 <Layout title="Homepage" description={page?.data.description} path={path}>
-  <section class="hero">
-    <h1>Certified Professional for Software Architecture</h1>
-    <p>iSAQB defines the CPSA certification scheme and accredits training providers and independent certification bodies.</p>
-    <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+  <section class="wrap g hero" aria-labelledby="h-hero">
+    <div class="h-orange pl-orange">
+      <h1 id="h-hero">The CPSA certificate for software architects</h1>
+      <span class="rail h bottom" aria-hidden="true"></span>
+    </div>
+    <div class="h-navy pl-navy">
+      <h2>Find a training</h2>
+      <p class="sub-ink">Trainings are run by accredited providers.</p>
+      <form class="find" action={finder} method="get" data-hero-find>
+        <div class="wide">
+          <label for="hf-level">Level</label>
+          <select id="hf-level" name="level">
+            <option value="">All levels</option><option value="Foundation">Foundation Level</option><option value="Advanced">Advanced Level</option>
+          </select>
+        </div>
+        <div>
+          <label for="hf-language">Language</label>
+          <select id="hf-language" name="language"><option value="">Any</option>{languages.map((l) => <option>{l}</option>)}</select>
+        </div>
+        <div>
+          <label for="hf-format">Format</label>
+          <select id="hf-format" name="format"><option value="">Any</option><option value="online">Online</option><option value="classroom">Classroom</option></select>
+        </div>
+        <button class="btn" type="submit"><span data-hf-count>Show all {all.length} dates</span><Fragment set:html={arrowRight} /></button>
+      </form>
+      <p class="nextd" role="status" aria-live="polite" data-hf-next>
+        <small>Next date for this search</small><b>{first && dayMonth(first.start)}</b><span><strong>{first && trainingTitle(first)}</strong>{first && `${trainingPlace(first)}, in ${first.language}`}</span>
+      </p>
+    </div>
+    <div class="h-grey pl-grey">
+      <p>{intro}</p>
+      <a class="go" href={L('/certifications/cpsa-certifications/')}>Compare the certification levels</a>
+    </div>
+    <span class="rail v" aria-hidden="true"></span>
   </section>
-  <section>
-    <h2>Certification levels</h2>
-    <ul class="levels">
-      <li><img src={BRAND.cpsaFoundation} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
-      <li><img src={BRAND.cpsaAdvanced} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a> ({modules.length} modules)</li>
+  <script type="application/json" id="hf-data" set:html={JSON.stringify(combos)} />
+
+  <section class="wrap g sec next" id="dates" aria-labelledby="h-dates">
+    <div class="next-head">
+      <h2 id="h-dates">Next trainings</h2>
+      <p class="meta">A selection of upcoming dates, Foundation Level and Advanced modules, online and in a classroom.</p>
+    </div>
+    <div class="next-list">
+      <span class="rail v left" aria-hidden="true"></span>
+      <ul class="dates-list">{sample.map((t) => <DateRow t={t} />)}</ul>
+      <div class="under">
+        <p class="meta">{all.length} upcoming dates from {new Set(all.map((t) => t.provider.slug)).size} accredited providers.</p>
+        <a class="btn" href={finder}>All {all.length} dates</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="levels" aria-labelledby="h-levels">
+    <div class="sec-head"><h2 id="h-levels">Two levels, the second built on the first</h2></div>
+    <div class="levels" data-open="f" data-levels>
+      <div class="lv pl-orange open">
+        <h3><button type="button" aria-expanded="true" aria-controls="lv-f" data-k="f">
+          <span class="ltr" aria-hidden="true">F</span><span class="nm">Foundation Level<small>CPSA-F</small></span><Fragment set:html={plus} />
+        </button></h3>
+        <div class="det" id="lv-f">
+          <div>
+            <p class="lv-lead">An introduction to software architecture with a high proportion of practice.</p>
+            <p class="lv-text">For software developers, aspiring software architects and IT professionals who want to learn how to design, document and evaluate the architecture of small to medium-sized systems.</p>
+            <dl class="lfacts">
+              <dt>Dates</dt><dd>{nF} upcoming, {nFo} of them online</dd>
+              <dt>Exam</dt><dd>Held by independent certification bodies</dd>
+            </dl>
+          </div>
+          <p class="acts"><a class="btn" href={`${finder}?level=Foundation`}>Foundation dates</a><a href={L(FOUNDATION_ROUTE)}>About the Foundation Level</a></p>
+        </div>
+      </div>
+      <div class="lv pl-navy">
+        <h3><button type="button" aria-expanded="false" aria-controls="lv-a" data-k="a">
+          <span class="ltr" aria-hidden="true">A</span><span class="nm">Advanced Level<small>CPSA-A</small></span><Fragment set:html={plus} />
+        </button></h3>
+        <div class="det" id="lv-a">
+          <div>
+            <p class="lv-lead">Advanced skills in technology, methodology and communication.</p>
+            <p class="lv-text">You collect credit points in modules of your choice, then take the Advanced exam. The Foundation Level comes first.</p>
+            <dl class="lfacts">
+              <dt>Modules</dt><dd>{MODULES.length} modules, at least 70 credit points for the exam</dd>
+              <dt>Dates</dt><dd>{nA} upcoming, {nAo} of them online</dd>
+            </dl>
+          </div>
+          <p class="acts"><a class="btn" href="#modules">See the modules</a><a href={L(ADVANCED_ROUTE)}>About the Advanced Level</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap g sec mods" id="modules" aria-labelledby="h-mods">
+    <div class="m-plane pl-grey">
+      <img src={BRAND.cpsaAdvanced} alt="CPSA Advanced Level mark" width="200" height="60" loading="lazy" />
+      <h2 id="h-mods">Advanced modules</h2>
+      <p class="cap">70 credit points take you to the Advanced exam.</p>
+      <p>You choose the modules. All three areas of competence, methodology, technology and communication, must be covered with at least 10 credit points each.</p>
+      <a class="go" href={L(MODULES_ROUTE)}>All modules and curricula</a>
+    </div>
+    <div class="m-table">
+      <span class="rail h top" aria-hidden="true"></span>
+      <span class="rail v left" aria-hidden="true"></span>
+      <table>
+        <caption>Credit points per area as published in the module overview. Dates: upcoming trainings in the finder.</caption>
+        <thead>
+          <tr>
+            <th scope="col">Module</th>
+            <th scope="col" class="nmc">Curriculum</th>
+            <th scope="col" class="n"><span class="full">Method</span><abbr class="short" title="Methodology">M</abbr></th>
+            <th scope="col" class="n"><span class="full">Tech</span><abbr class="short" title="Technology">T</abbr></th>
+            <th scope="col" class="n"><span class="full">Comm</span><abbr class="short" title="Communication">C</abbr></th>
+            <th scope="col" class="dts">Dates</th>
+          </tr>
+        </thead>
+        <tbody>
+          {mods.map((m) => (
+            <tr>
+              <th scope="row">{m.route ? <a href={L(m.route)} title={m.name}>{m.code}</a> : m.code}</th>
+              <td class="nmc">{m.name}</td>
+              {m.pts ? (
+                <>
+                  <td class:list={['n', { z: !m.pts.method }]}>{m.pts.method}</td>
+                  <td class:list={['n', { z: !m.pts.tec }]}>{m.pts.tec}</td>
+                  <td class:list={['n', { z: !m.pts.comm }]}>{m.pts.comm}</td>
+                </>
+              ) : (
+                <td class="n z" colspan="3">–</td>
+              )}
+              <td class="dts">{m.n ? <a href={`${finder}?level=Advanced&module=${m.code}`} aria-label={`${m.n} dates for ${m.code}`}>{m.n}</a> : <span class="meta">none yet</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap g sec who" aria-labelledby="h-who">
+    <h2 id="h-who">Curriculum, training and exam are in three separate hands</h2>
+    <a class="wa pl-teal" href={L('/about/association/')}>
+      <h3>iSAQB sets the standard</h3>
+      <p>An international non-profit association of software architecture experts. It owns the CPSA certification scheme, defines the training and examination standards and accredits training providers and certification bodies.</p>
+      <p class="no">It delivers no trainings and conducts no exams itself.</p>
+      <span class="go">About the association<Fragment set:html={arrowRight} /></span>
+    </a>
+    <a class="wb pl-grey" href={L(DEDICATED.providers)}>
+      <span class="rail v left" aria-hidden="true"></span>
+      <h3>Accredited providers train</h3>
+      <p>They pass a review before they may offer CPSA trainings, and teach along the CPSA curricula.</p>
+      <span class="go">All training providers<Fragment set:html={arrowRight} /></span>
+    </a>
+    <a class="wc" href={L(CERT_BODIES_ROUTE)}>
+      <h3>Certification bodies examine</h3>
+      <p>Independent bodies hold the CPSA exams and issue the certificates.</p>
+      <span class="go">Certification bodies<Fragment set:html={arrowRight} /></span>
+    </a>
+  </section>
+
+  <section class="wrap g sec provs" aria-labelledby="h-provs">
+    <div class="pv-fig">
+      <h2 id="h-provs" class="sr">Accredited training providers</h2>
+      <p class="fig"><b>{providers.length}</b><span>accredited training providers</span></p>
+      <p>Accredited training providers and trainers pass a thorough review before they may offer and deliver CPSA trainings, in line with the CPSA curricula.</p>
+      <a class="btn" href={L(DEDICATED.providers)}>All training providers</a>
+    </div>
+    <ul class="pv-feat" aria-label="Some of the providers">
+      {featured.map((p) => {
+        const n = all.filter((t) => t.provider.slug === p.id).length;
+        return (
+          <li>
+            <a href={L(providerRoute(p.id))}>
+              <span class="lgo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+              <span><b>{p.data.title}</b><span>{locs(p) || (p.data.details?.formats ?? []).join(', ')}</span></span>
+              <span class="cnt"><strong>{n}</strong>{n === 1 ? 'date' : 'dates'}</span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   </section>
-  <section>
-    <h2>Next trainings</h2>
-    <ul>{trainings.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.format} · {t.location} · {t.provider.name}</li>)}</ul>
-    <a href={L(DEDICATED.finder)}>All trainings</a>
-  </section>
-  <section>
-    <h2>Training providers</h2>
-    <ul>{providers.map((p) => <li><a href={L(providerRoute(p.id))}>{p.data.title}</a></li>)}</ul>
-  </section>
-  <LogoMarquee variantId={meta.id} label="Accredited training providers" />
+  <div class="wrap marquee-wrap">
+    <LogoMarquee variantId={meta.id} label="Logos of the accredited training providers" class="f-marquee" />
+  </div>
+
+  {news.length > 0 && (
+    <section class="wrap g sec news" aria-labelledby="h-news">
+      <h2 id="h-news">News</h2>
+      <ul class="news-list">
+        {news.map((n) => (
+          <li>
+            <time datetime={n.date}>{longDate(n.date)}</time>
+            <a href={n.url}>{n.title}</a>
+            {n.description && <p>{firstSentences(n.description, 170)}</p>}
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a class="go" href={newsHref}>All news</a></p>
+    </section>
+  )}
+
+  <script>
+    // Sliding level planes: the opened plane widens, the other narrows (700ms, guide chapter 09).
+    const lv = document.querySelector<HTMLElement>('[data-levels]');
+    lv?.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-k]');
+      if (!b) return;
+      const narrow = !window.matchMedia('(min-width: 921px)').matches;
+      const plane = b.closest('.lv')!;
+      const closing = narrow && plane.classList.contains('open');
+      lv.dataset.open = b.dataset.k;
+      lv.querySelectorAll<HTMLElement>('.lv').forEach((p) => {
+        const on = p === plane && !closing;
+        p.classList.toggle('open', on);
+        p.querySelector('button')!.setAttribute('aria-expanded', String(on));
+      });
+    });
+
+    // Hero search: count and next date for the chosen level, language and format.
+    const form = document.querySelector<HTMLFormElement>('[data-hero-find]');
+    const data = JSON.parse(document.getElementById('hf-data')?.textContent ?? '{}');
+    const countEl = document.querySelector('[data-hf-count]');
+    const next = document.querySelector('[data-hf-next]');
+    const update = () => {
+      if (!form || !countEl || !next) return;
+      const v = (n: string) => (form.elements.namedItem(n) as HTMLSelectElement).value;
+      const any = v('level') || v('language') || v('format');
+      const c = data[`${v('level')}|${v('language')}|${v('format')}`] ?? { n: 0 };
+      countEl.textContent = c.n ? (any ? `Show ${c.n} ${c.n === 1 ? 'date' : 'dates'}` : `Show all ${c.n} dates`) : 'No dates match';
+      next.replaceChildren();
+      const small = document.createElement('small');
+      if (!c.n) {
+        small.textContent = 'No date matches this search. Change one of the three fields.';
+        next.append(small);
+        return;
+      }
+      small.textContent = 'Next date for this search';
+      const b = document.createElement('b');
+      b.textContent = c.d;
+      const span = document.createElement('span');
+      const strong = document.createElement('strong');
+      strong.textContent = c.w;
+      span.append(strong, c.p);
+      next.append(small, b, span);
+    };
+    form?.addEventListener('change', update);
+    form?.addEventListener('submit', () => {
+      // send only the fields that filter, so the finder URL stays short
+      form.querySelectorAll('select').forEach((s) => (s.disabled = !s.value));
+      setTimeout(() => form.querySelectorAll('select').forEach((s) => (s.disabled = false)));
+    });
+    update();
+  </script>
 </Layout>

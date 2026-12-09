@@ -1,19 +1,23 @@
 ---
-// Page shell of this proposal: head, header with the full navbar, footer, proposal switcher.
-// Every page component of the proposal wraps its content in this Layout.
+// Page shell of proposal F (Planes): head, the white header bar with the full navbar,
+// the newsletter band and the closing Navy plane, the base on white, the proposal switcher.
 import '@fontsource/jost/400.css';
-import '@fontsource/jost/600.css';
-import '@fontsource/jost/700.css';
+import '@fontsource/jost/500.css';
 import './styles.css';
 import ProposalSwitcher from '../../components/ProposalSwitcher.astro';
-import { getNavigation, link, BRAND } from '../../lib/site';
+import { getNavigation, link, BRAND, type NavItem } from '../../lib/site';
+import { socialName } from './util';
 import { meta } from './meta';
 
 interface Props { title: string; description?: string; path: string }
 const { title, description, path } = Astro.props;
 const nav = getNavigation(meta.id);
 const home = link(meta.id, '/');
-const isCurrent = (route?: string) => !!route && (route === path || (route !== '/' && path.startsWith(route)));
+const newsletter = link(meta.id, '/service/newsletter/');
+const isCurrent = (route?: string) => !!route && route === path;
+const inSection = (i: NavItem): boolean =>
+  (!!i.route && i.route !== '/' && path.startsWith(i.route)) || !!i.children?.some(inSection);
+const chevron = '<svg width="14" height="9" viewBox="0 0 14 9" aria-hidden="true"><path d="M1 1l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 ---
 <!doctype html>
 <html lang="en" data-proposal={meta.id}>
@@ -23,46 +27,128 @@ const isCurrent = (route?: string) => !!route && (route === path || (route !== '
     <meta name="robots" content="noindex" />
     <title>{title === 'Homepage' ? 'iSAQB' : `${title} · iSAQB`} · Proposal {meta.letter}</title>
     {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#FFFFFF" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href={home}><img src={BRAND.logo} alt="iSAQB" width="140" height="40" /></a>
-      <nav aria-label="Main">
-        <ul class="menu">
-          {nav.main.map((item) => (
-            <li>
-              <a href={item.href} aria-current={isCurrent(item.route) ? 'page' : undefined}>{item.label}</a>
-              {item.children && (
-                <ul>
-                  {item.children.map((c) => (
-                    <li>
-                      <a href={c.href}>{c.label}</a>
-                      {c.children && <ul>{c.children.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-      </nav>
-      <a class="lang" href="https://www.isaqb.org/de/" hreflang="de" lang="de">DE</a>
-    </header>
-    <main id="main"><slot /></main>
-    <footer class="site-footer">
-      <div class="cols">
-        {nav.footerColumns.map((col) => (
-          <section>
-            <h2>{col.title}</h2>
-            <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-          </section>
-        ))}
+    <header class="site-header" data-header>
+      <div class="wrap bar">
+        <a class="brand" href={home}><img src={BRAND.logo} alt="iSAQB home" width="128" height="60" /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <ul class="menu">
+            {nav.main.map((item, i) =>
+              item.children?.length ? (
+                <li data-sub>
+                  <button class:list={['top-btn', { current: inSection(item) }]} type="button" aria-expanded="false" aria-controls={`sub-${i}`}>
+                    {item.label}<Fragment set:html={chevron} />
+                  </button>
+                  <ul class:list={['sub', { groups: item.children.some((c) => c.children?.length) }]} id={`sub-${i}`}>
+                    <li class="overview-li"><a class="overview" href={item.href} aria-current={isCurrent(item.route) ? 'page' : undefined}>{item.label}: overview</a></li>
+                    {item.children.map((c) => (
+                      <li>
+                        <a href={c.href} aria-current={isCurrent(c.route) ? 'page' : undefined}>{c.label}</a>
+                        {c.children?.length && (
+                          <ul>{c.children.map((g) => <li><a href={g.href} aria-current={isCurrent(g.route) ? 'page' : undefined}>{g.label}</a></li>)}</ul>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li><a class="top-link" href={item.href} aria-current={isCurrent(item.route) ? 'page' : inSection(item) ? 'true' : undefined}>{item.label}</a></li>
+              ),
+            )}
+          </ul>
+        </nav>
+        <p class="lang">
+          <a href="https://www.isaqb.org/de/" hreflang="de" lang="de" title="Deutsch">DE</a>
+          <span aria-hidden="true">·</span>
+          <span aria-current="true" lang="en" title="English">EN</span>
+        </p>
       </div>
-      <ul class="legal">{nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-      <ul class="social">{nav.social.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
-      <p class="copy">{nav.copyright}</p>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="closing pl-navy">
+          <span class="rail h top" aria-hidden="true"></span>
+          <div class="newsletter">
+            <h2>Stay informed</h2>
+            <p>The iSAQB newsletter brings news about the CPSA certification, curricula, events and trainings.</p>
+            <a class="btn" href={newsletter}>Subscribe to the newsletter</a>
+            <p class="org"><b>International Software Architecture Qualification Board e.&nbsp;V.</b><a href="mailto:info@isaqb.org">info@isaqb.org</a></p>
+          </div>
+          <nav class="cols" aria-label="Footer">
+            {nav.footerColumns.map((col) => (
+              <section>
+                <h2>{col.title}</h2>
+                <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+              </section>
+            ))}
+          </nav>
+        </div>
+        <div class="base">
+          <a href={home} class="base-logo"><img src={BRAND.logo} alt="iSAQB home" width="120" height="56" loading="lazy" /></a>
+          <ul aria-label="Legal">{nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          <ul aria-label="iSAQB elsewhere">{nav.social.map((l) => <li><a href={l.href} rel="noopener" aria-label={l.label}>{socialName(l.label)}</a></li>)}</ul>
+          <p class="copy">{nav.copyright.replace(' - ', ' · ')}</p>
+        </div>
+      </div>
     </footer>
+    <script>
+      // Header: sub-menus open on click or Enter/Space, close with Escape (focus returns to their button),
+      // on a click outside and when focus leaves them. Below 921px the "Menu" button opens the whole list.
+      const header = document.querySelector<HTMLElement>('[data-header]')!;
+      const menuBtn = header.querySelector<HTMLButtonElement>('.menu-btn')!;
+      const subs = [...header.querySelectorAll<HTMLElement>('[data-sub]')];
+      const desktop = window.matchMedia('(min-width: 921px)');
+      const btnOf = (li: HTMLElement) => li.querySelector<HTMLButtonElement>('.top-btn')!;
+      const setOpen = (li: HTMLElement, open: boolean) => {
+        li.classList.toggle('open', open);
+        btnOf(li).setAttribute('aria-expanded', String(open));
+      };
+      const closeAll = (except?: HTMLElement) => subs.forEach((li) => li !== except && setOpen(li, false));
+      subs.forEach((li) => {
+        btnOf(li).addEventListener('click', () => {
+          const open = !li.classList.contains('open');
+          if (desktop.matches) closeAll(li);
+          setOpen(li, open);
+        });
+        li.addEventListener('focusout', (e) => {
+          if (desktop.matches && !li.contains(e.relatedTarget as Node)) setOpen(li, false);
+        });
+        li.addEventListener('mouseleave', () => li.classList.remove('suppress'));
+      });
+      const setMenu = (open: boolean) => {
+        header.classList.toggle('menu-open', open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.textContent = open ? 'Close' : 'Menu';
+      };
+      menuBtn.addEventListener('click', () => setMenu(!header.classList.contains('menu-open')));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const li = subs.find((l) => l.classList.contains('open') || (desktop.matches && l.matches(':hover')));
+        if (li) {
+          setOpen(li, false);
+          li.classList.add('suppress');
+          if (li.contains(document.activeElement)) btnOf(li).focus();
+          return;
+        }
+        if (header.classList.contains('menu-open')) {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (header.contains(e.target as Node)) return;
+        if (desktop.matches) closeAll();
+        else if (header.classList.contains('menu-open')) setMenu(false);
+      });
+      desktop.addEventListener('change', () => { closeAll(); setMenu(false); });
+    </script>
     <ProposalSwitcher current={meta.id} path={path} />
   </body>
 </html>

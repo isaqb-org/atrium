@@ -1,30 +1,106 @@
 ---
+// A training provider: title band with the logo on a white panel, the description beside a Grey
+// facts plane (accreditation, formats, places, contact), then the provider's upcoming dates.
 import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import DateRow from './DateRow.astro';
 import { render } from 'astro:content';
 import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
 import { meta } from './meta';
+import { moduleRoute, moduleName, FOUNDATION_ROUTE, plain } from './util';
 import type { PageProps } from '../../lib/variant';
 type Props = PageProps & { entry: Provider };
 const { path, entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data.details ?? {};
-const upcoming = trainingsOf(entry.id).slice(0, 12);
+const all = trainingsOf(entry.id);
+const shown = all.slice(0, 10);
+const L = (r: string) => link(meta.id, r);
+const finder = L(DEDICATED.finder);
+const crumbs = [
+  { label: 'Home', route: '/' },
+  { label: 'Trainings', route: '/trainings/' },
+  { label: 'Training providers', route: DEDICATED.providers },
+];
+const accredited = d.accredited ?? [];
+const accRoute = (a: string) => (/^foundation$/i.test(a) ? FOUNDATION_ROUTE : moduleRoute(a));
+const accTitle = (a: string) => (/^foundation$/i.test(a) ? 'Foundation Level' : moduleName(a));
+const places = (entry.data.isaqblocations ?? []).filter((x) => !/^online$/i.test(x));
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const social = Object.entries(d.social ?? {}).filter(([, u]) => u);
+const socialLabel: Record<string, string> = { x: 'X', xing: 'XING', youtube: 'YouTube', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', twitter: 'X', mastodon: 'Mastodon', github: 'GitHub' };
+const hasBody = !!entry.body?.trim();
 ---
 <Layout title={entry.data.title} description={entry.data.description} path={path}>
-  <a href={link(meta.id, DEDICATED.providers)}>All training providers</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <Content />
-  <dl>
-    {d.accredited && <><dt>Accredited for</dt><dd>{d.accredited.join(', ')}</dd></>}
-    {d.formats && <><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></>}
-    {d.address && <><dt>Address</dt><dd>{d.address.join(', ')}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
-  {upcoming.length > 0 && (
-    <section>
-      <h2>Upcoming trainings</h2>
-      <ul>{upcoming.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.location}</li>)}</ul>
-    </section>
-  )}
+  <TitleBand title={plain(entry.data.title)} crumbs={crumbs} logo={entry.data.logo ? { src: entry.data.logo, alt: entry.data.logo_alt ?? `${entry.data.title} logo` } : undefined}>
+    <p class="meta">Accredited CPSA training provider{places.length > 0 && ` · ${places.slice(0, 2).join(", ")}`}</p>
+  </TitleBand>
+
+  <div class="wrap g sec body-grid">
+    <div class="body-main">
+      {hasBody ? <div class="prose"><Content /></div> : <p class="lead">{entry.data.description ?? 'This provider has not published a description yet.'}</p>}
+    </div>
+    <aside class="body-aside pl-grey" aria-labelledby="h-facts">
+      <span class="rail v left" aria-hidden="true"></span>
+      <h2 id="h-facts">At a glance</h2>
+      <dl class="facts">
+        {accredited.length > 0 && (
+          <div>
+            <dt>Accredited for</dt>
+            <dd><ul class="chips">
+              {accredited.map((a) => {
+                const r = accRoute(a);
+                return <li>{r ? <a href={L(r)} title={accTitle(a)}>{/^foundation$/i.test(a) ? 'Foundation' : a}</a> : <span>{a}</span>}</li>;
+              })}
+            </ul></dd>
+          </div>
+        )}
+        {d.formats && d.formats.length > 0 && (<div><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></div>)}
+        {places.length > 0 && (<div><dt>Places</dt><dd>{places.join(', ')}</dd></div>)}
+        {(d.address || d.phone || d.email) && (
+          <div>
+            <dt>Contact</dt>
+            <dd>
+              {d.address && <p>{d.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</p>}
+              <ul>
+                {d.phone && <li><a href={`tel:${d.phone.replace(/[^+\d]/g, '')}`}>{d.phone}</a></li>}
+                {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+              </ul>
+            </dd>
+          </div>
+        )}
+        {d.website && (<div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>)}
+        {social.length > 0 && (
+          <div><dt>Elsewhere</dt><dd><ul class="inline-list">{social.map(([k, u]) => <li><a href={u} rel="noopener">{socialLabel[k] ?? k}</a></li>)}</ul></dd></div>
+        )}
+      </dl>
+    </aside>
+  </div>
+
+  <section class="wrap sec prov-dates" aria-labelledby="h-dates">
+    <div class="sec-head">
+      <h2 id="h-dates">Upcoming trainings</h2>
+      {all.length > 0 && <p class="meta">{all.length} {all.length === 1 ? 'date' : 'dates'} with {plain(entry.data.title)}{all.length > shown.length && `, the next ${shown.length} below`}.</p>}
+    </div>
+    {all.length > 0 ? (
+      <>
+        <ul class="dates-list">{shown.map((t) => <DateRow t={t} provider={false} />)}</ul>
+        <p class="under-p">
+          <a class="btn" href={`${finder}?provider=${entry.id}`}>{all.length > shown.length ? `All ${all.length} dates in the finder` : 'Open these dates in the finder'}</a>
+          <a class="go" href={L(DEDICATED.providers)}>All training providers</a>
+        </p>
+      </>
+    ) : (
+      <div class="none pl-grey">
+        <p>No dates are announced at the moment.{d.website && <> Ask the provider on <a href={d.website} rel="noopener">{host(d.website)}</a>.</>}</p>
+        <p><a class="go" href={finder}>All upcoming trainings</a></p>
+      </div>
+    )}
+  </section>
 </Layout>
+<style is:global>
+  .inline-list { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .prov-dates .under-p { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-top: var(--s4); }
+  .prov-dates .none { padding: var(--s5); max-width: 48rem; }
+  .prov-dates .none p + p { margin-top: var(--s2); }
+</style>
