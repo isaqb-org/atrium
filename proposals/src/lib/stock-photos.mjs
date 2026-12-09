@@ -33,6 +33,7 @@ const BRANDED_WITH_STOCK = [
   '2026-09-iSAQB-blog-architectural-patterns-production-ai', // stock 3D layers
   '2026-10-iSAQB-Generative-AI', // woman with headset
   '2026-11-iSAQB-Blog-Cosmo-Interview', // sticky notes on a wall
+  '2026-09-SAG-2026-EB-NL-Header', // Software Architecture Gathering banner, photo of the Berlin TV tower
 ];
 
 /** true if the image URL is a stock photo */
