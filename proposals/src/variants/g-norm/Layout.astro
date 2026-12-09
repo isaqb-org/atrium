@@ -1,10 +1,9 @@
 ---
 // Page shell of proposal G "Norm": a white bar with numbered entries (clause numbers), the
 // newsletter band, and the Navy footer. Every page component wraps its content in this Layout.
-import '@fontsource/archivo/400.css';
-import '@fontsource/archivo/400-italic.css';
-import '@fontsource/archivo/600.css';
-import '@fontsource/archivo/700.css';
+// variable Archivo with weight and width axes: the guide sets navigation at 88% and clause numbers at 75% width
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
 import './styles.css';
 import ProposalSwitcher from '../../components/ProposalSwitcher.astro';
 import { getNavigation, link, BRAND } from '../../lib/site';

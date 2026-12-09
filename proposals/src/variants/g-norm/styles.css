@@ -22,7 +22,7 @@
   --tab: 2.5rem;
   --w-label: 88%;      /* font-stretch: needs Archivo with the width axis (see report) */
   --w-number: 75%;
-  --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font: "Archivo Variable", "Archivo", "Helvetica Neue", Arial, sans-serif;
 
   --s1: 4px; --s2: 8px; --s3: 16px; --s4: 24px; --s5: 40px; --s6: 64px; --s7: 96px;
   --gutter: clamp(20px, 4vw, 40px);
