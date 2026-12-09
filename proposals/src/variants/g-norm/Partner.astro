@@ -1,18 +1,80 @@
 ---
+// One academic partner, clause 4.2.n: title band with logo and title block, then the other
+// partners in the same country.
 import Layout from './Layout.astro';
-import { link, DEDICATED, type AcademicPartner } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { render } from 'astro:content';
+import { getAcademicPartners, link, partnerRoute, type AcademicPartner } from '../../lib/site';
+import { clauseOf } from './clauses';
 import { meta } from './meta';
 import type { PageProps } from '../../lib/variant';
 type Props = PageProps & { entry: AcademicPartner };
 const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const hasBody = !!entry.body?.trim();
 const d = entry.data.details ?? {};
+const clause = await clauseOf(path);
+const become = await clauseOf('/partners/become-an-academic-partner/');
+const foundation = await clauseOf('/certifications/cpsa-certifications/cpsa-foundation-level/');
+const others = (await getAcademicPartners()).filter((p) => p.id !== entry.id && p.data.details?.country && p.data.details.country === d.country);
+const nums = Object.fromEntries(await Promise.all(others.map(async (p) => [p.id, (await clauseOf(partnerRoute(p.id)))?.num ?? ''])));
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const rows = [
+  ...(d.city ? [{ label: 'City', value: d.city }] : []),
+  ...(d.country ? [{ label: 'Country', value: d.country }] : []),
+  ...(d.website ? [{ label: 'Website', refs: [{ text: host(d.website), href: d.website, external: true }] }] : []),
+];
 ---
 <Layout title={entry.data.title} path={path}>
-  <a href={link(meta.id, DEDICATED.partners)}>All academic partners</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <dl>
-    {d.city && <><dt>Location</dt><dd>{d.city}, {d.country}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
+  <TitleBand clause={clause} title={entry.data.title} rows={rows} logo={entry.data.logo ? { src: entry.data.logo, alt: entry.data.logo_alt ?? `${entry.data.title} logo` } : undefined}>
+    <p class="lead">An iSAQB academic partner{d.city ? ` in ${d.city}` : ''}. Its students can take the optional CPSA Foundation Level exam in addition to their regular university exams.</p>
+    <p class="acts">
+      {d.website && <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}</a>}
+      {foundation && <a class="btn btn-2" href={foundation.href}>About the Foundation Level</a>}
+    </p>
+  </TitleBand>
+
+  {hasBody && (
+    <section class="page-sec">
+      <div class="wrap"><div class="prose"><Content /></div></div>
+    </section>
+  )}
+
+  {others.length > 0 && (
+    <section class="page-sec" aria-labelledby="h-more">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="h-more">More academic partners in {d.country}</h2>
+          {clause?.parent && <a class="more" href={clause.parent.href}><b class="n">{clause.parent.num}</b> All academic partners</a>}
+        </div>
+        <ul class="pgrid">
+          {others.map((p) => (
+            <li>
+              <a href={link(meta.id, partnerRoute(p.id))}>
+                <span class="p-num">{nums[p.id]}</span>
+                <span class:list={['p-logo', { empty: !p.data.logo }]}>{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : p.data.title.slice(0, 2)}</span>
+                <span class="p-name">{p.data.title}</span>
+                <span class="meta">{p.data.details?.city}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+  {become && (
+    <section class="page-sec" aria-labelledby="h-become">
+      <div class="wrap">
+        <ul class="clauses">
+          <li>
+            <a href={become.href}>
+              <span class="tab">{become.num}</span>
+              <span><span class="c-t" id="h-become">{become.label}</span><span class="c-d">The academic partner programme: how universities join.</span></span>
+              <span class="c-go">Read the programme</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )}
 </Layout>
