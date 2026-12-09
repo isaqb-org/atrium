@@ -1,18 +1,70 @@
 ---
+// One academic partner: logo, city and country, website; other partners in the same country.
 import Layout from './Layout.astro';
-import { link, DEDICATED, type AcademicPartner } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import Icon from './Icon.astro';
+import { render } from 'astro:content';
+import { getAcademicPartners, link, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
 import { meta } from './meta';
 import type { PageProps } from '../../lib/variant';
+
 type Props = PageProps & { entry: AcademicPartner };
 const { path, entry } = Astro.props;
+const { Content } = await render(entry);
 const d = entry.data.details ?? {};
+const hasBody = !!entry.body?.trim();
+const L = (r: string) => link(meta.id, r);
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const where = [d.city, d.country].filter(Boolean).join(', ');
+const neighbours = (await getAcademicPartners()).filter((p) => p.id !== entry.id && d.country && p.data.details?.country === d.country).slice(0, 6);
 ---
 <Layout title={entry.data.title} path={path}>
-  <a href={link(meta.id, DEDICATED.partners)}>All academic partners</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <dl>
-    {d.city && <><dt>Location</dt><dd>{d.city}, {d.country}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
+  <TitleBand path={path} title={entry.data.title} eyebrow="Academic partner">
+    {where && <ul class="tb-meta"><li><Icon name="pin" />{where}</li></ul>}
+  </TitleBand>
+
+  <section class="sec">
+    <div class="wrap detail">
+      <div class="detail-main">
+        <h2>An iSAQB academic partner</h2>
+        {hasBody ? <div class="prose"><Content /></div> : (
+          <div class="prose">
+            <p>{entry.data.title} is a recognized academic partner of iSAQB. Students at iSAQB partner universities can take the optional CPSA Foundation Level exam in addition to their regular university exams.</p>
+            <p><a href={L('/partners/become-an-academic-partner/')}>About the Academic Partner Program</a></p>
+          </div>
+        )}
+
+        {neighbours.length > 0 && (
+          <>
+            <h2>More academic partners in {d.country}</h2>
+            <ul class="tiles">
+              {neighbours.map((p) => (
+                <li>
+                  <a class="card tile" href={L(partnerRoute(p.id))}>
+                    <span class="logo-tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="no-logo" aria-hidden="true">{p.data.title.slice(0, 2)}</span>}</span>
+                    <h3>{p.data.title}</h3>
+                    {p.data.details?.city && <p class="meta">{p.data.details.city}</p>}
+                    <span class="card-go">View the partner</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+
+      <aside class="facts" aria-label={`Facts about ${entry.data.title}`}>
+        <div class="facts-card">
+          {entry.data.logo && <span class="logo-tile"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></span>}
+          <dl>
+            {d.city && <div><dt>City</dt><dd>{d.city}</dd></div>}
+            {d.country && <div><dt>Country</dt><dd>{d.country}</dd></div>}
+            {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>}
+          </dl>
+          {d.website && <a class="btn" href={d.website} rel="noopener">Visit the website<Icon name="external" /></a>}
+        </div>
+        <p><a href={L(DEDICATED.partners)}>All academic partners</a></p>
+      </aside>
+    </div>
+  </section>
 </Layout>

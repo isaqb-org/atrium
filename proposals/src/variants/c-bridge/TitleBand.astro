@@ -1,0 +1,28 @@
+---
+// Short title band for every page except the home page (guide ch. 08): breadcrumb, marker, eyebrow, page title.
+// Teal ground, white text (11.87:1); focus turns orange on this dark ground.
+import Marker from './Marker.astro';
+import { link } from '../../lib/site';
+import { crumbsFor, sectionOf } from './lib';
+import { meta } from './meta';
+
+interface Props { path: string; title: string; eyebrow?: string; lead?: string }
+const { path, title, eyebrow, lead } = Astro.props;
+const crumbs = await crumbsFor(path);
+const eb = eyebrow ?? sectionOf(path)?.label;
+---
+<section class="title-band on-dark">
+  <div class="wrap tb-in">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {crumbs.map((c) => <li><a href={link(meta.id, c.route)}>{c.label}</a></li>)}
+        <li><span aria-current="page">{title}</span></li>
+      </ol>
+    </nav>
+    <Marker />
+    {eb && <p class="eyebrow">{eb}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,7 @@
+---
+// A line icon from lib.ts (guide ch. 06). Decorative: the text next to it carries the meaning.
+import { ICONS } from './lib';
+interface Props { name: string; class?: string }
+const { name, class: cls } = Astro.props;
+---
+<svg class:list={['ico', cls]} viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={ICONS[name] ?? ''} />

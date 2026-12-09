@@ -1,16 +1,104 @@
 ---
+// All accredited training providers: bordered 6px logo tiles in an even grid, no shadow (guide ch. 07).
+// A small filter narrows the list by accreditation (Foundation or an Advanced module) and by name.
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getAdvancedModules, getTrainings, link, providerRoute, FEATURED_PROVIDERS } from '../../lib/site';
 import { meta } from './meta';
 import type { PageProps } from '../../lib/variant';
+
 const { path } = Astro.props as PageProps;
 const providers = await getProviders();
+const modules = getAdvancedModules();
+const trainings = getTrainings();
+const count = (slug: string) => trainings.filter((t) => t.provider.slug === slug).length;
+const featured = FEATURED_PROVIDERS.map((s) => providers.find((p) => p.id === s)!).filter(Boolean);
+const accredited = (p: (typeof providers)[number]) => p.data.details?.accredited ?? [];
+const place = (p: (typeof providers)[number]) => {
+  const a = p.data.details?.address;
+  const noCode = (l: string) => l.split(/\s+/).filter((w) => !/\d/.test(w)).join(' ').replace(/^[,\s]+|[,\s]+$/g, '');
+  if (a && a.length >= 2) return a.slice(-2).map(noCode).filter(Boolean).join(', ');
+  return (p.data.isaqblocations ?? []).join(', ');
+};
+const short = (s: string) => s.replace(/\s*[–-]\s*Software Creators’ Academy$/, '');
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description="The training providers accredited by iSAQB to deliver CPSA trainings." path={path}>
+  <TitleBand path={path} title="Accredited training providers" lead={`${providers.length} providers are accredited to deliver CPSA trainings. Providers and their trainers undergo a thorough review before they may offer and deliver CPSA trainings.`} />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="featured-strip">
+        <h2>Featured providers <span class="n">{featured.length}</span></h2>
+        <ul class="prov-cards">
+          {featured.map((p) => {
+            const n = count(p.id);
+            return (
+              <li>
+                <a class="card prov-card" href={link(meta.id, providerRoute(p.id))}>
+                  <span class="logo-tile">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                  <h3>{short(p.data.title)}</h3>
+                  <p class="meta">{place(p)}</p>
+                  {accredited(p).length > 0 && <ul class="tags" aria-label="Accredited for">{accredited(p).map((a) => <li class:list={{ 'tag-f': a === 'Foundation' }}>{a}</li>)}</ul>}
+                  <p class="meta" style="margin-top: .75rem">{n > 0 ? `${n} upcoming ${n === 1 ? 'date' : 'dates'}` : 'No dates published at the moment'}</p>
+                  <span class="card-go">View the provider</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <div data-plist>
+        <h2 class="sr">All training providers</h2>
+        <div class="list-tools">
+          <label class="field"><span>Accredited for</span>
+            <select data-pfilter="acc">
+              <option value="">Any level or module</option>
+              <option value="Foundation">Foundation Level</option>
+              {modules.map((m) => <option value={m.code}>{m.code}: {m.name}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Name or city</span>
+            <input type="search" data-pfilter="q" autocomplete="off" />
+          </label>
+          <p aria-live="polite"><span data-pcount>{providers.length}</span> providers</p>
+        </div>
+        <ul class="tiles">
+          {providers.map((p) => (
+            <li data-acc={` ${accredited(p).join(' ')} `} data-q={`${p.data.title} ${place(p)}`.toLowerCase()}>
+              <a class="card tile" href={link(meta.id, providerRoute(p.id))}>
+                <span class="logo-tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="no-logo" aria-hidden="true">{p.data.title.slice(0, 2)}</span>}</span>
+                <h3>{p.data.title}</h3>
+                {place(p) && <p class="meta">{place(p)}</p>}
+                {accredited(p).length > 0 && <ul class="tags" aria-label="Accredited for">{accredited(p).map((a) => <li class:list={{ 'tag-f': a === 'Foundation' }}>{a}</li>)}</ul>}
+                <span class="card-go">View the provider</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="empty" data-pempty hidden>No provider matches. Clear the filter or try another name.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-plist]')!;
+    const acc = root.querySelector<HTMLSelectElement>('[data-pfilter="acc"]')!;
+    const q = root.querySelector<HTMLInputElement>('[data-pfilter="q"]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.tiles > li')];
+    const apply = () => {
+      const a = acc.value;
+      const s = q.value.trim().toLowerCase();
+      let n = 0;
+      for (const li of items) {
+        const ok = (!a || li.dataset.acc!.includes(` ${a} `)) && (!s || li.dataset.q!.includes(s));
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      root.querySelector('[data-pcount]')!.textContent = String(n);
+      root.querySelector<HTMLElement>('[data-pempty]')!.hidden = n > 0;
+    };
+    acc.addEventListener('change', apply);
+    q.addEventListener('input', apply);
+  </script>
 </Layout>
