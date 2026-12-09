@@ -1,0 +1,71 @@
+---
+// Page shell of this proposal: head, header with the full navbar, footer, proposal switcher.
+// Every page component of the proposal wraps its content in this Layout.
+import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/600.css';
+import '@fontsource/montserrat/700.css';
+import '@fontsource/source-sans-3/400.css';
+import '@fontsource/source-sans-3/600.css';
+import '@fontsource/source-sans-3/700.css';
+import './styles.css';
+import ProposalSwitcher from '../../components/ProposalSwitcher.astro';
+import { getNavigation, link, BRAND } from '../../lib/site';
+import { meta } from './meta';
+
+interface Props { title: string; description?: string; path: string }
+const { title, description, path } = Astro.props;
+const nav = getNavigation(meta.id);
+const home = link(meta.id, '/');
+const isCurrent = (route?: string) => !!route && (route === path || (route !== '/' && path.startsWith(route)));
+---
+<!doctype html>
+<html lang="en" data-proposal={meta.id}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title === 'Homepage' ? 'iSAQB' : `${title} · iSAQB`} · Proposal {meta.letter}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={home}><img src={BRAND.logo} alt="iSAQB" width="140" height="40" /></a>
+      <nav aria-label="Main">
+        <ul class="menu">
+          {nav.main.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.route) ? 'page' : undefined}>{item.label}</a>
+              {item.children && (
+                <ul>
+                  {item.children.map((c) => (
+                    <li>
+                      <a href={c.href}>{c.label}</a>
+                      {c.children && <ul>{c.children.map((g) => <li><a href={g.href}>{g.label}</a></li>)}</ul>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a class="lang" href="https://www.isaqb.org/de/" hreflang="de" lang="de">DE</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="cols">
+        {nav.footerColumns.map((col) => (
+          <section>
+            <h2>{col.title}</h2>
+            <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </section>
+        ))}
+      </div>
+      <ul class="legal">{nav.legal.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <ul class="social">{nav.social.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      <p class="copy">{nav.copyright}</p>
+    </footer>
+    <ProposalSwitcher current={meta.id} path={path} />
+  </body>
+</html>

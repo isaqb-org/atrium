@@ -1,0 +1,18 @@
+---
+import Layout from './Layout.astro';
+import { link, DEDICATED, type AcademicPartner } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: AcademicPartner };
+const { path, entry } = Astro.props;
+const d = entry.data.details ?? {};
+---
+<Layout title={entry.data.title} path={path}>
+  <a href={link(meta.id, DEDICATED.partners)}>All academic partners</a>
+  <h1>{entry.data.title}</h1>
+  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
+  <dl>
+    {d.city && <><dt>Location</dt><dd>{d.city}, {d.country}</dd></>}
+    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
+  </dl>
+</Layout>

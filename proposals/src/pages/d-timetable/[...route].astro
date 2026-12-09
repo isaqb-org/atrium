@@ -1,0 +1,9 @@
+---
+import Page from '../../variants/d-timetable/Page.astro';
+import { getGenericPages } from '../../lib/site';
+export async function getStaticPaths() {
+  return (await getGenericPages()).map((entry) => ({ params: { route: entry.data.route!.replace(/^\/|\/$/g, '') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Page entry={entry} path={entry.data.route!} />

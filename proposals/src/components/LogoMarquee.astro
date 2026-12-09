@@ -1,0 +1,35 @@
+---
+// Partner logo marquee (atrium FR-010): the training providers' logos, scrolling slowly.
+// Pauses on hover and focus; stands still for prefers-reduced-motion, then it wraps as a grid.
+// Style it from the proposal through these custom properties on any ancestor:
+//   --marquee-bg, --marquee-gap, --marquee-logo-height, --marquee-duration, --marquee-filter
+import { getMarqueeLogos, link } from '../lib/site';
+interface Props { variantId: string; label?: string; class?: string }
+const { variantId, label = 'Accredited training providers', class: cls } = Astro.props;
+const logos = await getMarqueeLogos();
+---
+<section class:list={['marquee', cls]} aria-label={label}>
+  <div class="track">
+    {[0, 1].map((copy) => (
+      <ul aria-hidden={copy === 1 ? 'true' : undefined}>
+        {logos.map((l) => (
+          <li><a href={link(variantId, l.route)} tabindex={copy === 1 ? -1 : undefined}><img src={l.src} alt={copy === 1 ? '' : l.alt} loading="lazy" decoding="async" /></a></li>
+        ))}
+      </ul>
+    ))}
+  </div>
+</section>
+<style>
+  .marquee { overflow: hidden; background: var(--marquee-bg, transparent); padding-block: 1.25rem; }
+  .track { display: flex; width: max-content; animation: scroll var(--marquee-duration, 160s) linear infinite; }
+  .marquee:hover .track, .marquee:focus-within .track { animation-play-state: paused; }
+  ul { display: flex; align-items: center; gap: var(--marquee-gap, 3rem); padding: 0 calc(var(--marquee-gap, 3rem) / 2); margin: 0; list-style: none; }
+  li a { display: block; }
+  img { display: block; height: var(--marquee-logo-height, 3rem); width: auto; max-width: 10rem; object-fit: contain; filter: var(--marquee-filter, none); }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .track { animation: none; width: auto; }
+    ul { flex-wrap: wrap; justify-content: center; row-gap: 1.5rem; }
+    ul[aria-hidden] { display: none; }
+  }
+</style>

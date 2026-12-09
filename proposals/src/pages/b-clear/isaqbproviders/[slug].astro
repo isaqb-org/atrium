@@ -1,0 +1,9 @@
+---
+import Provider from '../../../variants/b-clear/Provider.astro';
+import { getProviders, providerRoute } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await getProviders()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Provider entry={entry} path={providerRoute(entry.id)} />

@@ -1,0 +1,58 @@
+---
+// A small bar on every proposal page: which proposal this is, and a jump to the same page
+// in another proposal. Neutral on purpose; it is not part of any design.
+import { variants } from '../variants/registry';
+interface Props { current: string; path: string }
+const { current, path } = Astro.props;
+const i = variants.findIndex((v) => v.id === current);
+const v = variants[i];
+const prev = variants[(i - 1 + variants.length) % variants.length];
+const next = variants[(i + 1) % variants.length];
+---
+<nav class="ps" aria-label="Layout proposals" data-proposal-switcher>
+  <a class="ps-home" href="/" title="All proposals">▦ <span>All proposals</span></a>
+  <a class="ps-step" href={`/${prev.id}${path}`} title={`Same page in ${prev.letter} · ${prev.name}`} aria-label={`Previous proposal: ${prev.letter}, ${prev.name}`}>‹</a>
+  <label class="ps-cur">
+    <span class="ps-sr">Proposal</span>
+    <select onchange="location.href='/'+this.value+this.dataset.path" data-path={path}>
+      {variants.map((o) => <option value={o.id} selected={o.id === current}>{o.letter} · {o.name}</option>)}
+    </select>
+  </label>
+  <a class="ps-step" href={`/${next.id}${path}`} title={`Same page in ${next.letter} · ${next.name}`} aria-label={`Next proposal: ${next.letter}, ${next.name}`}>›</a>
+  <button class="ps-hide" type="button" aria-label="Hide this bar" title="Hide (press p to show again)" onclick="this.closest('[data-proposal-switcher]').hidden=true">×</button>
+</nav>
+<script is:inline>
+  // inside the dashboard previews and the compare view the bar would only be in the way
+  if (window.self !== window.top) document.querySelector('[data-proposal-switcher]').hidden = true;
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('input,select,textarea')) return;
+    const bar = document.querySelector('[data-proposal-switcher]');
+    if (e.key === 'p') bar.hidden = !bar.hidden;
+    if (e.key === '[') bar.querySelectorAll('.ps-step')[0].click();
+    if (e.key === ']') bar.querySelectorAll('.ps-step')[1].click();
+  });
+</script>
+<style>
+  .ps {
+    all: initial;
+    position: fixed; z-index: 2147483000; inset-inline-end: 12px; inset-block-end: 12px;
+    display: flex; align-items: center; gap: 2px; padding: 4px;
+    font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
+    background: rgba(17, 17, 17, .88); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+    backdrop-filter: blur(6px);
+  }
+  .ps[hidden] { display: none; }
+  .ps a, .ps button, .ps select {
+    all: unset; box-sizing: border-box; cursor: pointer; color: #fff; font: inherit;
+    min-height: 36px; min-width: 36px; padding: 0 10px; border-radius: 7px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .ps select { padding-inline: 10px 6px; font-weight: 700; }
+  .ps select option { color: #111; }
+  .ps a:hover, .ps button:hover, .ps select:hover { background: rgba(255,255,255,.14); }
+  .ps :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .ps-step { font-size: 20px; }
+  .ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 560px) { .ps-home span { display: none; } }
+  @media print { .ps { display: none; } }
+</style>

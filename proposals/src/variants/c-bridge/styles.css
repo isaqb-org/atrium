@@ -1,0 +1,18 @@
+/* Neutral baseline. Each proposal replaces this with its brand-guide direction. */
+:root { --ink: #091C24; --body: #33434C; --accent: #0E3C4C; --line: #D5DEE6; font-family: "Montserrat", "Source Sans 3", system-ui, sans-serif; color: var(--body); }
+body { margin: 0; font-size: 1.125rem; line-height: 1.55; }
+main, .site-header, .site-footer { max-width: 72rem; margin-inline: auto; padding-inline: 1.25rem; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 1rem; top: 1rem; }
+.site-header { display: flex; gap: 1.5rem; align-items: center; padding-block: 1rem; }
+.menu { display: flex; gap: 1.25rem; list-style: none; padding: 0; margin: 0; }
+.menu ul { display: none; }
+.menu > li:hover > ul, .menu > li:focus-within > ul { display: block; position: absolute; background: #fff; border: 1px solid var(--line); padding: .5rem 1rem; list-style: none; }
+a { color: var(--accent); }
+h1, h2, h3 { color: var(--ink); }
+.logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.logo-grid img { display: block; width: 100%; height: 6rem; object-fit: contain; }
+.prose img { max-width: 100%; height: auto; }
+table { width: 100%; border-collapse: collapse; } td, th { text-align: left; padding: .35rem .5rem; border-bottom: 1px solid var(--line); }
+.site-footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.site-footer .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.site-footer ul { list-style: none; padding: 0; }

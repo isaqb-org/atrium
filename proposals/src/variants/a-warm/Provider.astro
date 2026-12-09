@@ -1,0 +1,30 @@
+---
+import Layout from './Layout.astro';
+import { render } from 'astro:content';
+import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: Provider };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.details ?? {};
+const upcoming = trainingsOf(entry.id).slice(0, 12);
+---
+<Layout title={entry.data.title} description={entry.data.description} path={path}>
+  <a href={link(meta.id, DEDICATED.providers)}>All training providers</a>
+  <h1>{entry.data.title}</h1>
+  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
+  <Content />
+  <dl>
+    {d.accredited && <><dt>Accredited for</dt><dd>{d.accredited.join(', ')}</dd></>}
+    {d.formats && <><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></>}
+    {d.address && <><dt>Address</dt><dd>{d.address.join(', ')}</dd></>}
+    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
+  </dl>
+  {upcoming.length > 0 && (
+    <section>
+      <h2>Upcoming trainings</h2>
+      <ul>{upcoming.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.location}</li>)}</ul>
+    </section>
+  )}
+</Layout>

@@ -1,0 +1,17 @@
+---
+import Layout from './Layout.astro';
+import { getAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+const { path } = Astro.props as PageProps;
+const partners = await getAcademicPartners();
+const page = await getPage('/partners/academic-partners/');
+---
+<Layout title="Academic Partners" description={page?.data.description} path={path}>
+  <h1>Academic partners</h1>
+  <ul class="logo-grid">
+    {partners.map((p) => (
+      <li><a href={link(meta.id, partnerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
+    ))}
+  </ul>
+</Layout>
