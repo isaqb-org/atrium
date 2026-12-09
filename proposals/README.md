@@ -28,8 +28,13 @@ snapshot somewhere else (default: `../sandbox/existing-site-2612`, git-ignored).
 Without Docker (Node 22 or later): `make install`, then `make dev` for live reload on
 http://localhost:4321/.
 
-**Do not publish the image or `dist/`.** Both contain the private snapshot: trainer names,
-provider contact data, third-party logos. This repository is public; only code lives here.
+**Online:** every push to `select-layout` that touches `proposals/` rebuilds the site and
+publishes it on Netlify (`.github/workflows/publish-proposals.yml`). The published preview
+carries `noindex` and a `robots.txt` that keeps search engines out.
+
+This repository is public and holds only code. The snapshot stays in its private repo:
+never commit its files, `dist/` or `public/assets/` here, and don't push the Docker image
+to a registry.
 
 ## What reviewers get
 

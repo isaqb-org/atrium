@@ -1,0 +1,62 @@
+# Builds the layout proposals (atrium#12, atrium#18) and publishes them on Netlify,
+# on every push to select-layout that touches proposals/.
+#
+# Needs three repository secrets:
+#   NETLIFY_AUTH_TOKEN          (already used by publish-demo-site.yml)
+#   NETLIFY_PROPOSALS_SITE_ID   the Netlify site of the proposals
+#   CONTENT_DEPLOY_KEY          read-only deploy key of isaqb-org/isaqb-org-site-content-for-migration
+name: Publish layout proposals
+
+on:
+  push:
+    branches: [select-layout]
+    paths: ['proposals/**', '.github/workflows/publish-proposals.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-proposals
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out atrium
+        uses: actions/checkout@v4
+        with:
+          path: atrium
+
+      - name: Check out the isaqb.org content snapshot (private)
+        uses: actions/checkout@v4
+        with:
+          repository: isaqb-org/isaqb-org-site-content-for-migration
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          path: content
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: atrium/proposals/package-lock.json
+
+      - name: Build
+        working-directory: atrium/proposals
+        env:
+          CONTENT_DIR: ${{ github.workspace }}/content
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/check-links.mjs
+
+      - name: Deploy to Netlify
+        working-directory: atrium/proposals
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_PROPOSALS_SITE_ID }}
+        run: |
+          npx -y netlify-cli@27 deploy --prod --dir dist --no-build \
+            --message "select-layout ${GITHUB_SHA::7}"

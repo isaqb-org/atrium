@@ -1,7 +1,7 @@
 # Layout proposals for isaqb.org (atrium#12, atrium#18).
 # The build needs the private snapshot as a named build context "content":
 #   docker build --build-context content=../sandbox/existing-site-2612 -t isaqb-proposals .
-# `make up` does this for you. Never push this image: it contains the private snapshot.
+# `make up` does this for you. Don't push the image to a registry: it contains the snapshot.
 FROM node:22-alpine AS build
 WORKDIR /app/proposals
 COPY package.json package-lock.json ./
