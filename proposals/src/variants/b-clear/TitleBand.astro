@@ -1,0 +1,26 @@
+---
+// The short title band every page but home opens with (guide ch. 08): breadcrumb, short rule, eyebrow, title.
+import type { Crumb } from './lib';
+interface Props { title: string; eyebrow?: string; crumbs: Crumb[]; lead?: string }
+const { title, eyebrow, crumbs, lead } = Astro.props;
+const hasAside = Astro.slots.has('default');
+---
+<div class="title-band">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {crumbs.map((c, i) => (
+          <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+        ))}
+      </ol>
+    </nav>
+    <div class:list={{ 'title-band__grid': hasAside }}>
+      <div class="ruled">
+        {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+        <h1>{title}</h1>
+        {lead && <p class="lead">{lead}</p>}
+      </div>
+      {hasAside && <div><slot /></div>}
+    </div>
+  </div>
+</div>
