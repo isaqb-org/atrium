@@ -28,9 +28,13 @@ snapshot somewhere else (default: `../sandbox/existing-site-2612`, git-ignored).
 Without Docker (Node 22 or later): `make install`, then `make dev` for live reload on
 http://localhost:4321/.
 
-**Online:** every push to `select-layout` that touches `proposals/` rebuilds the site and
-publishes it on Netlify (`.github/workflows/publish-proposals.yml`). The published preview
-carries `noindex` and a `robots.txt` that keeps search engines out.
+**Online:** the proposals are published on Netlify; the preview carries `noindex` and a
+`robots.txt` that keeps search engines out. For now, publish by hand: run `make build`, then
+drag `proposals/dist` onto the project's Deploys page in the Netlify web app.
+`.github/workflows/publish-proposals.yml` takes over once the repository secrets
+`CONTENT_DEPLOY_KEY` (read-only deploy key of the content repo) and
+`NETLIFY_PROPOSALS_SITE_ID` exist: then every push to `select-layout` that touches
+`proposals/` rebuilds and publishes the site. Until then the workflow skips with a notice.
 
 This repository is public and holds only code. The snapshot stays in its private repo:
 never commit its files, `dist/` or `public/assets/` here, and don't push the Docker image
