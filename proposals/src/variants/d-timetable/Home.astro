@@ -1,38 +1,256 @@
 ---
+// Home page of proposal D: the departure board is the hero. Then the route through the levels,
+// the Advanced modules as a timetable, who does what, providers and the logo marquee, news, figures.
 import Layout from './Layout.astro';
+import Board from './Board.astro';
 import LogoMarquee from '../../components/LogoMarquee.astro';
-import { getPage, getTrainingSample, getAdvancedModules, getFeaturedProviders, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
+import {
+  getPage, getTrainings, getTrainingSample, getAdvancedModules, getFeaturedProviders, getProviders,
+  getCertBodies, getAcademicPartners, trainingsOf, link, providerRoute, DEDICATED, BRAND,
+} from '../../lib/site';
 import { meta } from './meta';
+import { latestNews, longDate, weekday, dayMonth } from './util';
 import type { PageProps } from '../../lib/variant';
 
 const { path } = Astro.props as PageProps;
-const page = await getPage('/');
-const trainings = getTrainingSample(8);
-const modules = getAdvancedModules();
-const providers = await getFeaturedProviders();
 const L = (r: string) => link(meta.id, r);
+const page = await getPage('/');
+const all = getTrainings();
+const board = getTrainingSample().slice(0, 14);
+const modules = getAdvancedModules();
+const featured = await getFeaturedProviders();
+const providers = await getProviders();
+const certBodies = await getCertBodies();
+const partners = await getAcademicPartners();
+const news = latestNews(4);
+const finder = L(DEDICATED.finder);
+
+// the two sentences of the live home page that say what iSAQB is
+const paras = (page?.body ?? '').split(/\n\s*\n/).map((s) => s.trim());
+const intro = paras.filter((p) => /^(iSAQB is|As the owner)/.test(p));
+
+const count = (pred: (t: (typeof all)[number]) => boolean) => all.filter(pred).length;
+const nextOf = (code: string) => all.find((t) => t.module === code);
+const foundationDates = count((t) => t.level === 'Foundation');
+const advancedDates = count((t) => t.level === 'Advanced');
+const arrow = '<svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
 ---
 <Layout title="Homepage" description={page?.data.description} path={path}>
-  <section class="hero">
-    <h1>Certified Professional for Software Architecture</h1>
-    <p>iSAQB defines the CPSA certification scheme and accredits training providers and independent certification bodies.</p>
-    <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+  <section class="board band" aria-labelledby="h-board" data-finder>
+    <div class="wrap">
+      <div class="intro">
+        <h1 id="h-board">Find your training for the CPSA certificate</h1>
+        <p class="lead">iSAQB publishes the curricula for the Certified Professional for Software Architecture (CPSA). Accredited providers train, and independent certification bodies examine.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="sheet">
+      <div class="side">
+        <form class="filters sticky-side" onsubmit="return false" aria-label="Filter the next training dates">
+          <fieldset>
+            <legend>Level</legend>
+            <div class="seg">
+              <label><input type="radio" name="level" value="" data-filter="level" checked /><span>All</span></label>
+              <label><input type="radio" name="level" value="Foundation" data-filter="level" /><span>Foundation</span></label>
+              <label><input type="radio" name="level" value="Advanced" data-filter="level" /><span>Advanced</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Format</legend>
+            <div class="seg">
+              <label><input type="radio" name="format" value="" data-filter="format" checked /><span>All</span></label>
+              <label><input type="radio" name="format" value="online" data-filter="format" /><span>Online</span></label>
+              <label><input type="radio" name="format" value="classroom" data-filter="format" /><span>Classroom</span></label>
+            </div>
+          </fieldset>
+          <p class="count" role="status" aria-live="polite"><b data-count>{board.length}</b> <span data-noun>training dates</span> on this board, {all.length} in the finder</p>
+          <ul class="key" aria-label="Key">
+            <li><span class="sq" aria-hidden="true">F</span>Foundation Level</li>
+            <li><span class="sq" aria-hidden="true">A</span>Advanced Level</li>
+          </ul>
+        </form>
+      </div>
+      <div class="main">
+        <Board trainings={board} caption="The next CPSA training dates" />
+        <div class="empty" data-empty hidden>
+          <p>None of the next dates matches. The finder has all {all.length}.</p>
+          <button class="btn btn--line" type="button" data-reset>Show all dates</button>
+        </div>
+        <div class="board-foot">
+          <p>Trainings are run by accredited providers, not by iSAQB. Each row leads to the provider's booking page.</p>
+          <a class="btn" href={finder} data-carry>All {all.length} training dates <Fragment set:html={arrow} /></a>
+        </div>
+      </div>
+    </div></div>
   </section>
-  <section>
-    <h2>Certification levels</h2>
-    <ul class="levels">
-      <li><img src={BRAND.cpsaFoundation} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
-      <li><img src={BRAND.cpsaAdvanced} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a> ({modules.length} modules)</li>
-    </ul>
+
+  <section class="band" aria-labelledby="h-route">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-route">Your route to the certificate</h2>
+        <p>Two levels. The Foundation Level comes first, the Advanced Level builds on it, one module at a time.</p>
+        <a class="tl" href={L('/certifications/cpsa-certifications/')}>CPSA level overview</a>
+      </div>
+      <div class="main">
+        <ol class="rows levels" role="list">
+          <li class="row">
+            <span class="sq sq--lg" aria-hidden="true">F</span>
+            <div>
+              <h3><a class="stretch" href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a><small>CPSA-F</small></h3>
+              <p>Introduction to software architecture with a high proportion of practice.</p>
+            </div>
+            <span class="mark"><img src={BRAND.cpsaFoundation} alt="" width="360" height="75" loading="lazy" /></span>
+            <span class="acts raise"><a class="tl" href={`${finder}?level=Foundation`}>{foundationDates} Foundation dates</a></span>
+          </li>
+          <li class="row">
+            <span class="sq sq--lg" aria-hidden="true">A</span>
+            <div>
+              <h3><a class="stretch" href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a><small>CPSA-A</small></h3>
+              <p>For advanced skills in technology, methodology and communication. {modules.length} modules to choose from.</p>
+            </div>
+            <span class="mark"><img src={BRAND.cpsaAdvanced} alt="" width="360" height="75" loading="lazy" /></span>
+            <span class="acts raise"><a class="tl" href={`${finder}?level=Advanced`}>{advancedDates} Advanced dates</a></span>
+          </li>
+        </ol>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Next trainings</h2>
-    <ul>{trainings.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.format} · {t.location} · {t.provider.name}</li>)}</ul>
-    <a href={L(DEDICATED.finder)}>All trainings</a>
+
+  <section class="band" aria-labelledby="h-mod">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-mod">Advanced Level modules</h2>
+        <p>Choose the modules that matter to your work. Each row shows the next date and how many are planned.</p>
+        <a class="tl" href={L('/certifications/cpsa-certifications/cpsa-advanced-level/')}>All modules and curricula</a>
+      </div>
+      <div class="main">
+        <table class="tbl">
+          <caption class="vh">Advanced Level modules with their next training date</caption>
+          <thead>
+            <tr><th scope="col">Module</th><th scope="col" class="nm-col">Curriculum</th><th scope="col">Next date</th><th scope="col" class="num">Dates</th><th scope="col"><span class="vh">Find dates</span></th></tr>
+          </thead>
+          <tbody>
+            {modules.map((m) => {
+              const next = nextOf(m.code);
+              const n = count((t) => t.module === m.code);
+              return (
+                <tr>
+                  <th scope="row" class="code">
+                    {m.route ? <a href={L(m.route)}>{m.code}</a> : m.code}
+                    <small>{m.name}</small>
+                  </th>
+                  <td class="nm nm-col">{m.name}</td>
+                  <td class="when">{next ? <><span class="vh">{longDate(next.start)}</span><span aria-hidden="true">{weekday(next.start)} {dayMonth(next.start)}</span></> : <span class="none">None planned</span>}</td>
+                  <td class:list={['num', { z: n === 0 }]}>{n}</td>
+                  <td class="act">{n > 0 ? <a href={`${finder}?level=Advanced&module=${m.code}`} aria-label={`${m.code} dates`}>Dates</a> : ''}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Training providers</h2>
-    <ul>{providers.map((p) => <li><a href={L(providerRoute(p.id))}>{p.data.title}</a></li>)}</ul>
+
+  <section class="band" aria-labelledby="h-who">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-who">Who does what</h2>
+        <p>Curriculum, training and exam are in three separate hands.</p>
+      </div>
+      <div class="main">
+        <div class="intro-text">{intro.map((p) => <p>{p}</p>)}</div>
+        <table class="who">
+          <thead><tr><th scope="col">Who</th><th scope="col">Does</th><th scope="col"><span class="vh">Find them</span></th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">iSAQB</th>
+              <td data-h="Does">Owns the CPSA certification scheme. Defines training and examination standards. Accredits training providers and independent certification bodies.</td>
+              <td><a class="tl" href={L('/about/association/')}>About the association</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Accredited training providers</th>
+              <td data-h="Does">Offer and deliver CPSA trainings, after a review and assessment by iSAQB.</td>
+              <td><a class="tl" href={L(DEDICATED.providers)}>{providers.length} providers</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Certification bodies</th>
+              <td data-h="Does">Conduct and evaluate the exams and issue the certificates, independently of the trainings.</td>
+              <td><a class="tl" href={L('/certifications/certification-bodies/')}>{certBodies.length} certification bodies</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </section>
-  <LogoMarquee variantId={meta.id} label="Accredited training providers" />
+
+  <section class="marquee-band" aria-labelledby="h-prov">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-prov">Accredited training providers</h2>
+        <p>{providers.length} providers teach along the CPSA curricula, in classrooms and online.</p>
+        <a class="tl" href={L(DEDICATED.providers)}>All {providers.length} providers</a>
+      </div>
+      <div class="main">
+        <ul class="cells cells--4" role="list">
+          {featured.map((p) => {
+            const n = trainingsOf(p.id).length;
+            return (
+              <li>
+                <div class="cell">
+                  <span class="logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                  <div>
+                    <h3><a class="stretch" href={L(providerRoute(p.id))}>{p.data.title}</a></h3>
+                    <p class="meta">{(p.data.isaqblocations ?? []).join(', ')}</p>
+                    <p class="meta">{n > 0 ? `${n} upcoming dates` : 'No dates published'}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </div>
+    <LogoMarquee variantId={meta.id} class="d-marquee" label="Logos of all accredited training providers" />
+  </section>
+
+  {news.length > 0 && (
+    <section class="band" aria-labelledby="h-news">
+      <div class="wrap sheet">
+        <div class="side">
+          <h2 id="h-news">News</h2>
+          <p>From the association: new modules, curricula and events.</p>
+          <a class="tl" href="https://www.isaqb.org/news/" rel="noopener">All news on isaqb.org</a>
+        </div>
+        <div class="main">
+          <ul class="notes" role="list">
+            {news.map((n) => (
+              <li>
+                <time datetime={n.date}>{longDate(n.date)}</time>
+                <a href={n.url} rel="noopener">{n.title}</a>
+                <span class="where">isaqb.org</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="band" aria-labelledby="h-figs">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-figs">iSAQB in figures</h2>
+        <a class="tl" href={L('/about/association/')}>The association</a>
+      </div>
+      <div class="main">
+        <ul class="figs" role="list">
+          <li><b>40,000+</b><span>CPSA-certified professionals worldwide</span></li>
+          <li><b>190+</b><span>members and member companies</span></li>
+          <li><b>{providers.length}</b><span>accredited training providers</span></li>
+          <li><b>{partners.length}</b><span>academic partners</span></li>
+        </ul>
+        <p class="fig-src">The first two figures are quoted from the page “The Association”. The others are counted from this site.</p>
+      </div>
+    </div>
+  </section>
 </Layout>

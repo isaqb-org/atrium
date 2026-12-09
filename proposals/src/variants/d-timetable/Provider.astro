@@ -1,30 +1,103 @@
 ---
+// One training provider: title band with the logo on a white plate, the profile with its facts in
+// the ruling, then the provider's own departure board.
 import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import Board from './Board.astro';
 import { render } from 'astro:content';
 import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
 import { meta } from './meta';
+import { moduleName, moduleRoute } from './util';
 import type { PageProps } from '../../lib/variant';
 type Props = PageProps & { entry: Provider };
 const { path, entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data.details ?? {};
-const upcoming = trainingsOf(entry.id).slice(0, 12);
+const all = trainingsOf(entry.id);
+const SHOW = 12;
+const upcoming = all.slice(0, SHOW);
+const name = entry.data.title;
+const acc = d.accredited ?? [];
+const mods = acc.filter((a) => a !== 'Foundation');
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const SOCIAL: Record<string, string> = { linkedin: 'LinkedIn', xing: 'XING', x: 'X', twitter: 'X', youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', github: 'GitHub' };
+const finder = `${link(meta.id, DEDICATED.finder)}?provider=${entry.id}`;
+const L = (r: string) => link(meta.id, r);
 ---
-<Layout title={entry.data.title} description={entry.data.description} path={path}>
-  <a href={link(meta.id, DEDICATED.providers)}>All training providers</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <Content />
-  <dl>
-    {d.accredited && <><dt>Accredited for</dt><dd>{d.accredited.join(', ')}</dd></>}
-    {d.formats && <><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></>}
-    {d.address && <><dt>Address</dt><dd>{d.address.join(', ')}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
-  {upcoming.length > 0 && (
-    <section>
-      <h2>Upcoming trainings</h2>
-      <ul>{upcoming.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.location}</li>)}</ul>
+<Layout title={name} description={entry.data.description} path={path}>
+  <TitleBand title={name} crumbs={[{ label: 'Trainings', route: '/trainings/' }, { label: 'Training providers', route: DEDICATED.providers }]}
+    lead={(entry.data.isaqblocations ?? []).length ? `Accredited training provider · ${(entry.data.isaqblocations ?? []).join(', ')}` : 'Accredited training provider'}>
+    {entry.data.logo && <span class="logo-plate"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${name} logo`} /></span>}
+  </TitleBand>
+
+  <section class="band" aria-labelledby="h-profile">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-profile">Profile</h2>
+        <p>{all.length > 0 ? `${all.length} upcoming training ${all.length === 1 ? 'date' : 'dates'}.` : 'No training dates published right now.'}</p>
+        {all.length > 0 && <a class="tl" href="#dates">See the dates</a>}
+      </div>
+      <div class="main">
+        <div class="prose"><Content /></div>
+        <dl class="facts">
+          {acc.length > 0 && (
+            <>
+              <dt>Accredited for</dt>
+              <dd>
+                <ul class="acc">
+                  {acc.includes('Foundation') && (
+                    <li><span class="sq" aria-hidden="true">F</span> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
+                  )}
+                  {mods.map((m) => {
+                    const r = moduleRoute(m);
+                    return <li><span class="sq" aria-hidden="true">A</span> {r ? <a href={L(r)} title={moduleName(m)}>{m}</a> : m}<span class="vh">, {moduleName(m)}</span></li>;
+                  })}
+                </ul>
+              </dd>
+            </>
+          )}
+          {!!d.formats?.length && <><dt>Formats</dt><dd>{d.formats.join(' · ')}</dd></>}
+          {!!d.address?.length && <><dt>Address</dt><dd>{d.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</dd></>}
+          {d.phone && <><dt>Phone</dt><dd><a href={`tel:${d.phone.replace(/\s/g, '')}`}>{d.phone}</a></dd></>}
+          {d.email && <><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></>}
+          {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></>}
+          {d.social && Object.keys(d.social).length > 0 && (
+            <><dt>Social media</dt><dd><ul>{Object.entries(d.social).map(([k, u]) => <li><a href={u} rel="noopener">{SOCIAL[k] ?? k}</a></li>)}</ul></dd></>
+          )}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  {all.length > 0 ? (
+    <section class="board band" id="dates" aria-labelledby="h-dates">
+      <div class="wrap"><div class="sheet">
+        <div class="side">
+          <h2 id="h-dates">Next dates at {name}</h2>
+          <p class="count"><b>{all.length}</b> upcoming training {all.length === 1 ? 'date' : 'dates'}</p>
+          <ul class="key" aria-label="Key">
+            <li><span class="sq" aria-hidden="true">F</span>Foundation Level</li>
+            <li><span class="sq" aria-hidden="true">A</span>Advanced Level</li>
+          </ul>
+        </div>
+        <div class="main">
+          <Board trainings={upcoming} provider={false} caption={`Upcoming trainings at ${name}`} />
+          <div class="board-foot">
+            <p>{all.length > SHOW ? `The next ${SHOW} of ${all.length} dates.` : 'All published dates.'} Booking is on the provider's website.</p>
+            <a class="btn" href={finder}>{all.length > SHOW ? `All ${all.length} dates in the finder` : 'Compare in the finder'}</a>
+          </div>
+        </div>
+      </div></div>
+    </section>
+  ) : (
+    <section class="band" aria-labelledby="h-dates">
+      <div class="wrap sheet">
+        <div class="side"><h2 id="h-dates">Training dates</h2></div>
+        <div class="main">
+          <p>{name} has no dates published on isaqb.org right now. Other providers offer the same trainings.</p>
+          <p><a class="tl" href={link(meta.id, DEDICATED.finder)}>Find a CPSA training</a></p>
+        </div>
+      </div>
     </section>
   )}
 </Layout>
