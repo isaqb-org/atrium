@@ -1,0 +1,38 @@
+---
+// One training date as a row: date, course, place and language, provider, booking link.
+// Carries the data-* attributes of the finder contract (lib/finder-client.ts).
+import type { Training } from '../../lib/site';
+import { L, dateRange, dayRange, moduleName, where } from './lib';
+interface Props { t: Training; showProvider?: boolean }
+const { t, showProvider = true } = Astro.props;
+---
+<li
+  class="tr"
+  data-training
+  data-level={t.level}
+  data-module={t.module ?? ''}
+  data-format={t.format}
+  data-language={t.language}
+  data-month={t.start.slice(0, 7)}
+  data-provider={t.provider.slug}
+>
+  <div class="d"><b>{dateRange(t)}</b><small>{dayRange(t)}</small></div>
+  <div class="c">
+    {t.level === 'Foundation' ? (
+      <b><span class="tag f">CPSA-F</span>Foundation Level</b>
+    ) : (
+      <b><span class="tag a">{t.module}</span>{moduleName(t.module)}</b>
+    )}
+    <small>{t.level === 'Foundation' ? 'Foundation Level training' : 'Advanced Level module'}</small>
+  </div>
+  <div class="w"><b>{where(t)}</b><small>{t.format === 'online' ? t.language : `Classroom · ${t.language}`}</small></div>
+  {showProvider ? (
+    <div class="p">
+      {t.provider.route ? <a href={L(t.provider.route)}>{t.provider.name}</a> : t.provider.name}
+      {t.trainer && <small>{t.trainer}</small>}
+    </div>
+  ) : (
+    <div class="p">{t.trainer ? <small>Trainer: {t.trainer}</small> : <small>&nbsp;</small>}</div>
+  )}
+  <a class="btn bk" href={t.url} rel="noopener">Book<span class="sr"> {t.level === 'Foundation' ? 'Foundation Level' : t.module} from {dateRange(t)} with {t.provider.name} (provider website)</span></a>
+</li>

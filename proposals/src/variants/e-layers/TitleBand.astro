@@ -1,0 +1,14 @@
+---
+// Every page but the home page opens with a short title band: breadcrumb and page title, as one Teal layer.
+import type { Crumb } from './lib';
+interface Props { title: string; crumbs: Crumb[]; lead?: string }
+const { title, crumbs, lead } = Astro.props;
+---
+<div class="band l-teal dk title-band">
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <ol>{crumbs.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ol>
+  </nav>
+  <h1>{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>

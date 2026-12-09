@@ -1,16 +1,112 @@
 ---
+// Training providers (hub): four providers as a stack of layers, then every provider as a square logo tile
+// with a 1px line on a White layer (guide chapter 07), with a filter by name, place and accreditation.
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getFeaturedProviders, getTrainings, getAdvancedModules, getPage, providerRoute, DEDICATED } from '../../lib/site';
+import { L, breadcrumbs, finderLink } from './lib';
 import type { PageProps } from '../../lib/variant';
+
 const { path } = Astro.props as PageProps;
+const page = await getPage(DEDICATED.providers);
 const providers = await getProviders();
+const featured = await getFeaturedProviders();
+const trainings = getTrainings();
+const modules = getAdvancedModules();
+const count = (slug: string) => trainings.filter((t) => t.provider.slug === slug).length;
+const places = (p: (typeof providers)[number]) => (p.data.isaqblocations ?? []).join(', ');
+const acc = (p: (typeof providers)[number]) => p.data.details?.accredited ?? [];
+const initials = (s: string) => s.replace(/[^A-Za-z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const crumbs = await breadcrumbs(path);
+const withDates = new Set(trainings.map((t) => t.provider.slug)).size;
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description={page?.data.description} path={path}>
+  <TitleBand
+    title="Accredited training providers"
+    crumbs={crumbs}
+    lead={`iSAQB accredits training providers and their trainers to teach the CPSA curricula. ${providers.length} providers are accredited; ${withDates} of them have dates in the training finder.`}
+  />
+
+  <section class="band l-white" aria-labelledby="feat-h">
+    <div class="band-head">
+      <h2 id="feat-h">Some of the providers</h2>
+    </div>
+    <ul class="stack">
+      {featured.map((p) => (
+        <li>
+          <a href={L(providerRoute(p.id))}>
+            <span class="logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+            <span class="tx">
+              <b>{p.data.title}</b>
+              <span>{[places(p), acc(p).length ? `accredited for ${acc(p).map((a) => (a === 'Foundation' ? 'Foundation Level' : a)).join(', ')}` : '', count(p.id) ? `${count(p.id)} upcoming dates` : ''].filter(Boolean).join(' · ')}</span>
+            </span>
+            <span class="go">See the provider</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band l-mist" aria-labelledby="all-h" data-plist>
+    <div class="band-head row">
+      <div><h2 id="all-h">All {providers.length} providers</h2></div>
+      <p class="meta" aria-live="polite"><span data-pcount>{providers.length}</span> shown</p>
+    </div>
+    <form class="ff-row" style="margin-bottom: var(--s5)" onsubmit="return false">
+      <label class="fd"><span>Name or place</span><input type="search" data-q placeholder="e.g. Hamburg" /></label>
+      <label class="fd"><span>Accredited for</span>
+        <select data-acc>
+          <option value="">Any level or module</option>
+          <option value="Foundation">Foundation Level</option>
+          {modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+        </select>
+      </label>
+    </form>
+    <ul class="tiles">
+      {providers.map((p) => (
+        <li data-p data-name={`${p.data.title} ${places(p)}`.toLowerCase()} data-acc={` ${acc(p).join(' ')} `}>
+          <a href={L(providerRoute(p.id))}>
+            <span class="lg">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{initials(p.data.title)}</span>}</span>
+            <span>
+              <b>{p.data.title}</b>
+              <small>{places(p) || 'Location not listed'}</small>
+              {count(p.id) > 0 && <small>{count(p.id)} upcoming {count(p.id) === 1 ? 'date' : 'dates'}</small>}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="meta" data-pnone hidden style="margin-top: var(--s4)">No provider matches. Clear the name or choose another module.</p>
+  </section>
+
+  <section class="band l-open" aria-labelledby="go-h">
+    <div class="next">
+      <div>
+        <h2 id="go-h">Looking for a date?</h2>
+        <p>The training finder lists {trainings.length} upcoming dates of all providers, by level, module, format, language and month.</p>
+      </div>
+      <a class="btn" href={finderLink()}>Find a training</a>
+    </div>
+  </section>
+
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-plist]')!;
+    const q = root.querySelector<HTMLInputElement>('[data-q]')!;
+    const acc = root.querySelector<HTMLSelectElement>('[data-acc]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-p]')];
+    const apply = () => {
+      const s = q.value.trim().toLowerCase();
+      const a = acc.value;
+      let n = 0;
+      for (const it of items) {
+        const ok = (!s || it.dataset.name!.includes(s)) && (!a || it.dataset.acc!.includes(` ${a} `));
+        it.hidden = !ok;
+        if (ok) n++;
+      }
+      root.querySelector('[data-pcount]')!.textContent = String(n);
+      root.querySelector<HTMLElement>('[data-pnone]')!.hidden = n > 0;
+    };
+    q.addEventListener('input', apply);
+    acc.addEventListener('change', apply);
+  </script>
 </Layout>
