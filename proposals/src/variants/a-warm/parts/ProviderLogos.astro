@@ -1,0 +1,15 @@
+---
+// The partner logo marquee (atrium FR-010) in the shape of guide chapter 07: round white tiles
+// with a soft shadow, two rows. The second row only repeats the first for the eye: it is inert
+// and hidden from assistive technology, and it disappears with prefers-reduced-motion.
+import LogoMarquee from '../../../components/LogoMarquee.astro';
+import { meta } from '../meta';
+interface Props { label?: string }
+const { label = 'Logos of all accredited training providers' } = Astro.props;
+---
+<div class="logo-rows">
+  <LogoMarquee variantId={meta.id} label={label} class="row-1" />
+  <div class="row-2-wrap" aria-hidden="true" inert>
+    <LogoMarquee variantId={meta.id} label={label} class="row-2" />
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+// Short title band that opens every page except the home page (guide chapter 08):
+// eyebrow, page title, breadcrumb, on the gradient, closed by the wave.
+import Wave from './Wave.astro';
+interface Props { eyebrow?: string; title: string; crumbs?: { label: string; href?: string }[]; lead?: string; next?: 'white' | 'mist' }
+const { eyebrow, title, crumbs = [], lead, next = 'white' } = Astro.props;
+---
+<div class="title-band">
+  <div class="wrap tb-inner">
+    {crumbs.length > 1 && (
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          {crumbs.map((c, i) => (
+            <li>{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}</li>
+          ))}
+        </ol>
+      </nav>
+    )}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1 set:html={title} />
+    {lead && <p class="tb-lead">{lead}</p>}
+    <slot />
+  </div>
+  <Wave fill={next === 'mist' ? 'var(--mist)' : 'var(--white)'} />
+</div>
