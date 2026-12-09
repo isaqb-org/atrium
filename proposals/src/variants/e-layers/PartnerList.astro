@@ -1,17 +1,81 @@
 ---
+// Academic partners (hub): four partners as a stack of layers, then all partners as logo tiles, by country.
 import Layout from './Layout.astro';
-import { getAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getFeaturedAcademicPartners, getPage, partnerRoute } from '../../lib/site';
+import { L, breadcrumbs } from './lib';
 import type { PageProps } from '../../lib/variant';
+
 const { path } = Astro.props as PageProps;
 const partners = await getAcademicPartners();
+const featured = await getFeaturedAcademicPartners();
 const page = await getPage('/partners/academic-partners/');
+const crumbs = await breadcrumbs(path);
+const place = (p: (typeof partners)[number]) => [p.data.details?.city, p.data.details?.country].filter(Boolean).join(', ');
+const byCountry = new Map<string, typeof partners>();
+for (const p of partners) {
+  const c = p.data.details?.country ?? 'Other';
+  if (!byCountry.has(c)) byCountry.set(c, []);
+  byCountry.get(c)!.push(p);
+}
+const countries = [...byCountry.entries()].sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const initials = (s: string) => s.replace(/[^A-Za-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 ---
 <Layout title="Academic Partners" description={page?.data.description} path={path}>
-  <h1>Academic partners</h1>
-  <ul class="logo-grid">
-    {partners.map((p) => (
-      <li><a href={link(meta.id, partnerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
+  <TitleBand
+    title="Academic partners"
+    crumbs={crumbs}
+    lead={`${partners.length} universities in ${byCountry.size} countries are recognized academic partners of iSAQB. Their students can take the CPSA Foundation Level exam during their studies.`}
+  />
+
+  <section class="band l-white" aria-labelledby="feat-h">
+    <div class="band-head row">
+      <div><h2 id="feat-h">Four of our partners</h2></div>
+      <a class="lnk" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+    </div>
+    <ul class="stack">
+      {featured.map((p) => (
+        <li>
+          <a href={L(partnerRoute(p.id))}>
+            <span class="logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+            <span class="tx"><b>{p.data.title}</b><span>{place(p)}</span></span>
+            <span class="go">See the partner</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band l-mist" aria-labelledby="all-h">
+    <div class="band-head"><h2 id="all-h">All {partners.length} academic partners</h2></div>
+    <nav aria-label="Countries">
+      <ul class="jump">{countries.map(([c, ps]) => <li><a href={`#c-${slug(c)}`}>{c} ({ps.length})</a></li>)}</ul>
+    </nav>
+    {countries.map(([c, ps]) => (
+      <section class="country" id={`c-${slug(c)}`} aria-labelledby={`h-${slug(c)}`}>
+        <h2 id={`h-${slug(c)}`}>{c} <small>{ps.length} {ps.length === 1 ? 'partner' : 'partners'}</small></h2>
+        <ul class="tiles">
+          {ps.map((p) => (
+            <li>
+              <a href={L(partnerRoute(p.id))}>
+                <span class="lg">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="ini" aria-hidden="true">{initials(p.data.title)}</span>}</span>
+                <span><b>{p.data.title}</b><small>{p.data.details?.city ?? ''}</small></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
     ))}
-  </ul>
+  </section>
+
+  <section class="band l-open" aria-labelledby="go-h">
+    <div class="next">
+      <div>
+        <h2 id="go-h">Teach software architecture?</h2>
+        <p>Universities can join the academic partner program. There are no fees.</p>
+      </div>
+      <a class="btn" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+    </div>
+  </section>
 </Layout>

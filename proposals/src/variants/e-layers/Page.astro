@@ -1,18 +1,141 @@
 ---
-// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown.
-// Also used for certification bodies.
+// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown, and the
+// certification bodies. Title band, reading column of 720px with the section beside it, and the open layer
+// with the step that fits the page.
 import Layout from './Layout.astro';
-import { render } from 'astro:content';
-import type { Page, CertBody } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { getCollection } from 'astro:content';
+import { getAdvancedModules, getCertBodies, getTrainings, certBodyRoute, type Page, type CertBody } from '../../lib/site';
+import { L, breadcrumbs, cleanHtml, countsByModule, finderLink, shortDate, where } from './lib';
 import type { PageProps } from '../../lib/variant';
+
 type Props = PageProps & { entry: Page | CertBody };
 const { path, entry } = Astro.props;
-const { Content } = await render(entry);
+const isBody = entry.collection === 'certBodies';
+const data = entry.data as Record<string, any>;
+const html = await cleanHtml(entry.rendered?.html ?? '', path);
+const tidy = (s: string) => s.replace(/\s*®/g, '').trim();
+
+// breadcrumb and the section this page belongs to
+const BODIES = '/certifications/certification-bodies/';
+const crumbs = isBody
+  ? await breadcrumbs(BODIES, [{ label: 'Certification Bodies', href: L(BODIES) }])
+  : await breadcrumbs(path);
+const pages = await getCollection('pages');
+const parentRoute: string | undefined = isBody ? undefined : data.parent;
+const kids = pages.filter((p) => p.data.parent === path);
+const siblings = parentRoute ? pages.filter((p) => p.data.parent === parentRoute) : [];
+const order = (a: Page, b: Page) => ((a.data as any).menu_order ?? 0) - ((b.data as any).menu_order ?? 0) || a.data.title.localeCompare(b.data.title);
+const sectionHead = parentRoute ? pages.find((p) => p.data.route === parentRoute) : kids.length ? entry : undefined;
+const sectionList = (parentRoute ? siblings : kids).sort(order);
+
+// pages that get a list the WordPress widgets used to render
+const MODULES_HUB = '/certifications/cpsa-certifications/cpsa-advanced-level/';
+const modules = getAdvancedModules();
+const counts = countsByModule();
+const bodies = path === BODIES ? await getCertBodies() : [];
+
+// the open layer: the step that fits the page
+const trainings = getTrainings();
+const mod = modules.find((m) => m.route === path);
+const FOUNDATION = ['/certifications/cpsa-certifications/cpsa-foundation-level/', '/certifications/cpsa-exams/foundation-level-exam/'];
+const ADVANCED = ['/certifications/cpsa-certifications/advanced-level/', MODULES_HUB, '/certifications/cpsa-exams/advanced-level-exam/'];
+const LEGAL = ['/imprint/', '/privacy-policy/', '/privacy-policy-copy-2020/', '/trademarks/'];
+type Next = { h: string; p: string; label: string; href: string; ext?: boolean; first?: (typeof trainings)[number] };
+let next: Next | undefined;
+if (isBody) {
+  const w = data.details?.website;
+  if (w) next = { h: `Take your exam with ${data.title}`, p: 'Exam dates, languages and prices are on the certification body’s own website.', label: `Visit ${String(w).replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '')}`, href: w, ext: true };
+} else if (mod) {
+  const ts = trainings.filter((t) => t.module === mod.code);
+  next = ts.length
+    ? { h: `${mod.code} trainings`, p: `${ts.length} upcoming ${ts.length === 1 ? 'date' : 'dates'} for ${mod.name}.`, label: `Show the ${mod.code} dates`, href: finderLink({ level: 'Advanced', module: mod.code }), first: ts[0] }
+    : { h: `${mod.code} trainings`, p: `No dates for ${mod.name} in the training finder right now. Accredited providers can tell you more.`, label: 'See the training providers', href: L('/trainings/accredited-training-providers/') };
+} else if (FOUNDATION.includes(path)) {
+  const ts = trainings.filter((t) => t.level === 'Foundation');
+  next = { h: 'Start with the Foundation Level', p: `${ts.length} upcoming Foundation Level dates, online and in classrooms.`, label: 'Find a Foundation Level training', href: finderLink({ level: 'Foundation' }), first: ts[0] };
+} else if (ADVANCED.includes(path)) {
+  const ts = trainings.filter((t) => t.level === 'Advanced');
+  next = { h: 'Go deeper with the Advanced Level', p: `${ts.length} upcoming dates across ${modules.filter((m) => counts[m.code]).length} Advanced Level modules.`, label: 'Find an Advanced Level training', href: finderLink({ level: 'Advanced' }), first: ts[0] };
+} else if (!LEGAL.includes(path) && !path.startsWith('/service/') && !path.startsWith('/partners/') && path !== '/faq/') {
+  next = { h: 'Your next step', p: `${trainings.length} upcoming CPSA training dates from accredited providers.`, label: 'Find a training', href: finderLink() };
+}
+const firstLine = (t: (typeof trainings)[number]) => `${t.level === 'Foundation' ? 'Foundation Level' : t.module}, ${where(t)}, in ${t.language}`;
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const d = (data.details ?? {}) as Record<string, any>;
+const hasAside = isBody || sectionList.length > 1;
 ---
-<Layout title={entry.data.title} description={entry.data.description as string | undefined} path={path}>
-  <article class="prose">
-    <h1>{entry.data.title}</h1>
-    {'logo' in entry.data && entry.data.logo && <img src={entry.data.logo as string} alt="" width="240" />}
-    <Content />
-  </article>
+<Layout title={tidy(entry.data.title)} description={data.description as string | undefined} path={path}>
+  <TitleBand title={tidy(entry.data.title)} crumbs={crumbs} lead={!isBody && data.description ? String(data.description).replace(/\s*®/g, '') : undefined} />
+
+  <section class="band l-white" aria-label="Page content">
+    <div class:list={[hasAside ? 'page-grid' : 'reading']}>
+      <article class="prose">
+        {html.trim() ? <Fragment set:html={html} /> : <p>This page has no text yet.</p>}
+        {path === MODULES_HUB && (
+          <>
+            <h2>All {modules.length} modules</h2>
+            <ul class="mods" style="grid-template-columns: minmax(0, 1fr)">
+              {modules.map((m) => (
+                <li><a href={m.route ? L(m.route) : finderLink({ level: 'Advanced', module: m.code })}><b>{m.code}</b><span>{m.name}</span><small>{counts[m.code] ? `${counts[m.code]} upcoming dates` : 'No dates yet'}</small></a></li>
+              ))}
+            </ul>
+          </>
+        )}
+      </article>
+
+      {isBody ? (
+        <aside class="facts" aria-label="Facts">
+          {data.logo && <div class="logo-tile"><img src={data.logo} alt={data.logo_alt ?? `${data.title} logo`} /></div>}
+          <dl>
+            {data.isaqbexamtypes?.length > 0 && <div><dt>Exam types</dt><dd><ul>{data.isaqbexamtypes.map((x: string) => <li>{x}</li>)}</ul></dd></div>}
+            {d.address?.length > 0 && <div><dt>Address</dt><dd>{d.address.map((l: string, i: number) => <>{l}{i < d.address.length - 1 && <br />}</>)}</dd></div>}
+            {(d.email || d.phone) && <div><dt>Contact</dt><dd>{d.email && <a href={`mailto:${d.email}`}>{d.email}</a>}{d.email && d.phone && <br />}{d.phone && <a href={`tel:${String(d.phone).replace(/[^+\d]/g, '')}`}>{d.phone}</a>}</dd></div>}
+            {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>}
+          </dl>
+        </aside>
+      ) : hasAside && sectionHead ? (
+        <aside class="aside">
+          <nav aria-labelledby="sec-h">
+            <h2 id="sec-h">In this section</h2>
+            <ul>
+              {parentRoute && <li><a href={L(parentRoute)}>{tidy(sectionHead.data.title)}</a></li>}
+              {sectionList.map((p) => (
+                <li><a href={L(p.data.route!)} aria-current={p.data.route === path ? 'page' : undefined}>{tidy(p.data.title)}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+      ) : null}
+    </div>
+  </section>
+
+  {bodies.length > 0 && (
+    <section class="band l-mist" aria-labelledby="bodies-h">
+      <div class="band-head"><h2 id="bodies-h">{bodies.length} recognized certification bodies</h2></div>
+      <ul class="tiles">
+        {bodies.map((b) => (
+          <li>
+            <a href={L(certBodyRoute(b.id))}>
+              <span class="lg">{b.data.logo && <img src={b.data.logo} alt="" loading="lazy" />}</span>
+              <span><b>{b.data.title}</b><small>{(b.data.details?.address ?? []).slice(-1)[0] ?? ''}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {next && (
+    <section class="band l-open" aria-labelledby="go-h">
+      <div class="next">
+        <div>
+          <h2 id="go-h">{next.h}</h2>
+          <p>{next.p}</p>
+          {next.first && <p class="nx">Next date <b>{shortDate(next.first.start)}</b> {firstLine(next.first)}</p>}
+        </div>
+        <a class="btn" href={next.href} rel={next.ext ? 'noopener' : undefined}>{next.label}</a>
+      </div>
+    </section>
+  )}
 </Layout>

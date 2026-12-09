@@ -1,30 +1,111 @@
 ---
+// One training provider: title band, description beside the facts (logo on a white tile, accreditation,
+// formats, address, contact), the open layer with the next step, and the provider's upcoming dates.
 import Layout from './Layout.astro';
-import { render } from 'astro:content';
-import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
+import { trainingsOf, getAdvancedModules, DEDICATED, type Provider } from '../../lib/site';
+import { L, breadcrumbs, cleanHtml, finderLink, shortDate, where, moduleName, pageIndex } from './lib';
 import type { PageProps } from '../../lib/variant';
+
 type Props = PageProps & { entry: Provider };
 const { path, entry } = Astro.props;
-const { Content } = await render(entry);
+const html = await cleanHtml(entry.rendered?.html ?? '', path);
 const d = entry.data.details ?? {};
-const upcoming = trainingsOf(entry.id).slice(0, 12);
+const all = trainingsOf(entry.id);
+const shown = all.slice(0, 10);
+const modules = getAdvancedModules();
+const idx = await pageIndex();
+const foundation = '/certifications/cpsa-certifications/cpsa-foundation-level/';
+const accLink = (a: string) => (a === 'Foundation' ? foundation : modules.find((m) => m.code === a)?.route);
+const accName = (a: string) => (a === 'Foundation' ? 'Foundation Level' : moduleName(a));
+const places = (entry.data.isaqblocations ?? []).join(', ');
+const crumbs = await breadcrumbs(DEDICATED.providers, [{ label: 'Training providers', href: L(DEDICATED.providers) }]);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const n = all[0];
+const fmt = (f: string) => f.replace('Online / Remote Training', 'Online').replace('Classroom Training', 'Classroom');
+const socialName: Record<string, string> = { linkedin: 'LinkedIn', xing: 'XING', x: 'X', twitter: 'X', youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', github: 'GitHub', bluesky: 'Bluesky' };
 ---
 <Layout title={entry.data.title} description={entry.data.description} path={path}>
-  <a href={link(meta.id, DEDICATED.providers)}>All training providers</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <Content />
-  <dl>
-    {d.accredited && <><dt>Accredited for</dt><dd>{d.accredited.join(', ')}</dd></>}
-    {d.formats && <><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></>}
-    {d.address && <><dt>Address</dt><dd>{d.address.join(', ')}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
-  {upcoming.length > 0 && (
-    <section>
-      <h2>Upcoming trainings</h2>
-      <ul>{upcoming.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.location}</li>)}</ul>
+  <TitleBand title={entry.data.title} crumbs={crumbs} lead={`Accredited CPSA training provider${places ? ` · ${places}` : ''}`} />
+
+  <section class="band l-white" aria-label="About the provider">
+    <div class="detail">
+      <div class="prose">
+        {html.trim() ? <Fragment set:html={html} /> : <p>{entry.data.title} has not published a description on isaqb.org yet.</p>}
+      </div>
+      <aside class="facts" aria-label="Facts">
+        {entry.data.logo && <div class="logo-tile"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></div>}
+        <dl>
+          {d.accredited?.length ? (
+            <div>
+              <dt>Accredited for</dt>
+              <dd>
+                <ul class="codes">
+                  {d.accredited.map((a) => (accLink(a) ? <li><a href={L(accLink(a)!)} title={accName(a)}>{a === 'Foundation' ? 'Foundation Level' : a}</a></li> : <li><span>{a}</span></li>))}
+                </ul>
+              </dd>
+            </div>
+          ) : null}
+          {d.formats?.length ? <div><dt>Formats</dt><dd>{d.formats.map(fmt).join(', ')}</dd></div> : null}
+          {d.address?.length ? <div><dt>Address</dt><dd>{d.address.map((l, i) => <>{l}{i < d.address!.length - 1 && <br />}</>)}</dd></div> : null}
+          {(d.email || d.phone) && (
+            <div>
+              <dt>Contact</dt>
+              <dd>
+                {d.email && <a href={`mailto:${d.email}`}>{d.email}</a>}
+                {d.email && d.phone && <br />}
+                {d.phone && <a href={`tel:${d.phone.replace(/[^+\d]/g, '')}`}>{d.phone}</a>}
+              </dd>
+            </div>
+          )}
+          {d.social && Object.keys(d.social).length > 0 && (
+            <div>
+              <dt>Elsewhere</dt>
+              <dd>{Object.entries(d.social).map(([k, u], i) => <>{i > 0 && ' · '}<a href={u} rel="noopener">{socialName[k] ?? k}</a></>)}</dd>
+            </div>
+          )}
+        </dl>
+        {d.website && (
+          <div class="actions">
+            <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}</a>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  <section class="band l-open" aria-labelledby="go-h">
+    <div class="next">
+      {all.length ? (
+        <div>
+          <h2 id="go-h">Train with {entry.data.title}</h2>
+          <p>{all.length} upcoming {all.length === 1 ? 'date' : 'dates'} in the training finder.</p>
+          {n && <p class="nx">Next date <b>{shortDate(n.start)}</b> {n.level === 'Foundation' ? 'Foundation Level' : n.module}, {where(n)}, in {n.language}</p>}
+        </div>
+      ) : (
+        <div>
+          <h2 id="go-h">Ask {entry.data.title} for dates</h2>
+          <p>The training finder has no upcoming dates of this provider right now.</p>
+        </div>
+      )}
+      {all.length ? (
+        <a class="btn" href={finderLink({ provider: entry.id })}>Show {all.length === 1 ? 'the date' : `all ${all.length} dates`}</a>
+      ) : d.website ? (
+        <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}</a>
+      ) : (
+        <a class="btn" href={finderLink()}>Find a training</a>
+      )}
+    </div>
+  </section>
+
+  {shown.length > 0 && (
+    <section class="band l-white" aria-labelledby="dates-h">
+      <div class="band-head row">
+        <div><h2 id="dates-h">Upcoming dates</h2></div>
+        {all.length > shown.length && <a class="lnk" href={finderLink({ provider: entry.id })}>All {all.length} dates in the finder</a>}
+      </div>
+      <ul class="rows">{shown.map((t) => <TrainingRow t={t} showProvider={false} />)}</ul>
     </section>
   )}
 </Layout>
