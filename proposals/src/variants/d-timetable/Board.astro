@@ -1,0 +1,133 @@
+---
+// The departure board: training dates as rows between Ink rules, grouped by month under Sun rows.
+// Each row carries the data-* attributes of the finder contract (lib/finder-client.ts); the row's one
+// action is "Book" (the provider's booking page), the provider name links to the provider page.
+import { link, type Training } from '../../lib/site';
+import { meta } from './meta';
+import { byMonth, weekday, dayMonth, moduleName, place, longDate } from './util';
+interface Props {
+  trainings: Training[];
+  /** show the provider column */
+  provider?: boolean;
+  /** thead sticks below the header while the board scrolls */
+  sticky?: boolean;
+  /** client-side paging: show this many matching rows, then a "Show more" button (0 = all) */
+  page?: number;
+  caption: string;
+}
+const { trainings, provider = true, sticky = false, page = 0, caption } = Astro.props;
+const groups = byMonth(trainings);
+const cols = provider ? 7 : 6;
+const what = (t: Training) => (t.level === 'Foundation' ? 'Foundation Level' : `${t.module} ${moduleName(t.module)}`);
+---
+<table class:list={['dep', { 'dep--sticky': sticky }]} data-dep data-page={page || undefined}>
+  <caption class="vh">{caption}</caption>
+  <thead>
+    <tr>
+      <th scope="col">Starts</th>
+      <th scope="col">Level</th>
+      <th scope="col">Training</th>
+      <th scope="col">Place</th>
+      <th scope="col">Language</th>
+      {provider && <th scope="col">Provider</th>}
+      <th scope="col"><span class="vh">Booking</span></th>
+    </tr>
+  </thead>
+  {groups.map((g) => (
+    <tbody data-group>
+      <tr class="month"><th colspan={cols} scope="colgroup">{g.label}</th></tr>
+      {g.items.map((t) => {
+        const p = place(t);
+        return (
+          <tr class="trip" data-training data-level={t.level} data-module={t.module ?? ''} data-format={t.format}
+            data-language={t.language} data-month={t.start.slice(0, 7)} data-provider={t.provider.slug}>
+            <td class="date">
+              <small>{weekday(t.start)}</small><b>{dayMonth(t.start)}</b>
+              {t.end && t.end !== t.start && <small class="to">to <span class="ewd">{weekday(t.end)} </span>{dayMonth(t.end)}</small>}
+            </td>
+            <td class="lvl"><span class="sq" aria-hidden="true">{t.level === 'Foundation' ? 'F' : 'A'}</span><span class="vh">{t.level} Level</span></td>
+            <td class="what">
+              {t.level === 'Foundation'
+                ? <><b>Foundation Level</b><span class="sub">CPSA-F</span></>
+                : <><b>{t.module}</b><span class="sub">{moduleName(t.module)}</span></>}
+            </td>
+            <td class="place" data-lang={t.language}>{p.city}{p.rest && <span class="sub">{p.rest}</span>}</td>
+            <td class="lng">{t.language}</td>
+            {provider && (
+              <td class="prov">{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name}</td>
+            )}
+            <td class="go">
+              <a class="book" href={t.url} rel="noopener" aria-label={`Book ${what(t)}, ${longDate(t.start)}, ${p.city}, at ${t.provider.name} (provider website)`}>
+                <span>Book</span>
+                <svg width="20" height="20" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>
+              </a>
+            </td>
+          </tr>
+        );
+      })}
+    </tbody>
+  ))}
+</table>
+
+<script>
+  // Works for every board on the page: hides empty month groups, pages long result lists, lets the
+  // matching rows arrive one after the other (within 420ms), and keeps "all dates" links in step with
+  // the filters. Listeners are registered before initFinder() so the first finder:change is seen.
+  import { initFinder } from '../../lib/finder-client';
+
+  const motionOK = () => !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((finder) => {
+    const table = finder.querySelector<HTMLTableElement>('[data-dep]');
+    if (!table) return;
+    const step = Number(table.dataset.page || 0);
+    let limit = step;
+    let first = true;
+    const more = finder.querySelector<HTMLButtonElement>('[data-more]');
+
+    const layout = (animate: boolean) => {
+      const rows = [...table.querySelectorAll<HTMLElement>('.trip')];
+      let i = 0;
+      for (const r of rows) {
+        if (r.hidden) { r.classList.remove('beyond'); continue; }
+        const beyond = limit > 0 && i >= limit;
+        r.classList.toggle('beyond', beyond);
+        r.style.setProperty('--i', String(Math.min(i, 14)));
+        i++;
+      }
+      table.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => {
+        g.hidden = !g.querySelector('.trip:not([hidden]):not(.beyond)');
+      });
+      const n = i;
+      const shown = limit > 0 ? Math.min(limit, n) : n;
+      finder.querySelectorAll('[data-shown]').forEach((e) => (e.textContent = String(shown)));
+      finder.querySelectorAll('[data-noun]').forEach((e) => (e.textContent = n === 1 ? 'training date' : 'training dates'));
+      finder.querySelectorAll<HTMLElement>('[data-paging]').forEach((e) => (e.hidden = !(limit > 0 && n > limit)));
+      table.querySelector('thead')!.hidden = n === 0;
+      if (animate && motionOK()) {
+        table.classList.remove('shuffled');
+        void table.offsetWidth;
+        table.classList.add('shuffled');
+      }
+    };
+
+    finder.addEventListener('finder:change', (e) => {
+      const { filters } = (e as CustomEvent).detail as { filters: Record<string, string>; count: number };
+      limit = step;
+      layout(!first);
+      first = false;
+      const q = new URLSearchParams(filters).toString();
+      finder.querySelectorAll<HTMLAnchorElement>('[data-carry]').forEach((a) => {
+        a.href = a.href.split('?')[0] + (q ? `?${q}` : '');
+      });
+    });
+    more?.addEventListener('click', () => {
+      const firstNew = [...table.querySelectorAll<HTMLElement>('.trip:not([hidden])')][limit];
+      limit += step;
+      layout(false);
+      firstNew?.querySelector<HTMLElement>('.book')?.focus({ preventScroll: true });
+    });
+  });
+
+  initFinder();
+</script>

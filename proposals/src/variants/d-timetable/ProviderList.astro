@@ -1,16 +1,149 @@
 ---
+// All accredited training providers as rows between rules (no cards): logo, name and place,
+// accreditation (level squares and module codes), upcoming dates. Filters in the label column.
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getTrainings, getAdvancedModules, getPage, link, providerRoute } from '../../lib/site';
 import { meta } from './meta';
 import type { PageProps } from '../../lib/variant';
 const { path } = Astro.props as PageProps;
 const providers = await getProviders();
+const page = await getPage('/trainings/accredited-training-providers/');
+const trainings = getTrainings();
+const dates = new Map<string, number>();
+for (const t of trainings) dates.set(t.provider.slug, (dates.get(t.provider.slug) ?? 0) + 1);
+const modules = getAdvancedModules();
+const FORMAT: Record<string, string> = { 'Classroom Training': 'classroom', 'Online / Remote Training': 'online', eLearning: 'elearning' };
+const COUNTRY: Record<string, string> = { 'The Netherlands': 'Netherlands', England: 'United Kingdom', 'England, UK': 'United Kingdom', 'California, USA': 'USA' };
+const country = (d: { country?: string; address?: string[] } = {}) => {
+  const c = d.country ?? d.address?.at(-1)?.replace(/^\d[\d\s-]*\s/, '') ?? '';
+  return COUNTRY[c] ?? c;
+};
+const rows = providers.map((p) => {
+  const d = p.data.details ?? {};
+  const acc = d.accredited ?? [];
+  return {
+    p,
+    acc,
+    foundation: acc.includes('Foundation'),
+    mods: acc.filter((a) => a !== 'Foundation'),
+    formats: (d.formats ?? []).map((f) => FORMAT[f] ?? f.toLowerCase()),
+    country: country(d),
+    places: (p.data.isaqblocations ?? []).join(', '),
+    n: dates.get(p.id) ?? 0,
+  };
+});
+const countries = [...new Set(rows.map((r) => r.country).filter(Boolean))].sort();
+const usedModules = modules.filter((m) => rows.some((r) => r.mods.includes(m.code)));
+const arrow = '<svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>';
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description={page?.data.description as string | undefined} path={path}>
+  <TitleBand title="Accredited training providers" crumbs={[{ label: 'Trainings', route: '/trainings/' }]}
+    lead="Only iSAQB accredited training providers and trainers are authorized to offer CPSA courses. An additional accreditation for each training confirms that it complies with the curriculum." />
+
+  <section class="band on-white" aria-label="Training providers" data-plist>
+    <div class="wrap sheet">
+      <div class="side">
+        <form class="filters sticky-side" onsubmit="return false" aria-label="Filter the providers">
+          <p class="count" role="status" aria-live="polite"><b data-pcount>{rows.length}</b> providers</p>
+          <div>
+            <label class="lbl" for="p-acc">Accredited for</label>
+            <select class="select" id="p-acc" data-pf="acc">
+              <option value="">Any training</option>
+              <option value="Foundation">Foundation Level</option>
+              {usedModules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+            </select>
+          </div>
+          <fieldset>
+            <legend>Format</legend>
+            <div class="seg">
+              <label><input type="radio" name="pformat" value="" data-pf="format" checked /><span>All</span></label>
+              <label><input type="radio" name="pformat" value="classroom" data-pf="format" /><span>Classroom</span></label>
+              <label><input type="radio" name="pformat" value="online" data-pf="format" /><span>Online</span></label>
+              <label><input type="radio" name="pformat" value="elearning" data-pf="format" /><span>eLearning</span></label>
+            </div>
+          </fieldset>
+          <div>
+            <label class="lbl" for="p-country">Country</label>
+            <select class="select" id="p-country" data-pf="country">
+              <option value="">All countries</option>
+              {countries.map((c) => <option>{c}</option>)}
+            </select>
+          </div>
+          <ul class="key" aria-label="Key">
+            <li><span class="sq" aria-hidden="true">F</span>Foundation Level</li>
+            <li><span class="sq" aria-hidden="true">A</span>Advanced Level modules</li>
+          </ul>
+        </form>
+      </div>
+      <div class="main">
+        <ul class="rows prov-rows" role="list">
+          {rows.map((r) => (
+            <li data-acc={` ${r.acc.join(' ')} `} data-format={` ${r.formats.join(' ')} `} data-country={r.country}>
+              <div class="row">
+                <span class="logo">{r.p.data.logo && <img src={r.p.data.logo} alt="" loading="lazy" />}</span>
+                <div>
+                  <h2><a class="stretch" href={link(meta.id, providerRoute(r.p.id))}>{r.p.data.title}</a></h2>
+                  {r.places && <p class="meta">{r.places}</p>}
+                </div>
+                <div class="acc-cell">
+                  {(r.foundation || r.mods.length > 0) ? (
+                    <p class="acc">
+                      {r.foundation && <><span class="sq" aria-hidden="true">F</span><span class="vh">Foundation Level</span></>}
+                      {r.mods.length > 0 && <><span class="sq" aria-hidden="true">A</span><span class="codes"><span class="vh">Advanced modules: </span>{r.mods.join(' · ')}</span></>}
+                    </p>
+                  ) : <p class="meta">No accreditation listed</p>}
+                </div>
+                <p class="n">{r.n > 0 ? <>{r.n}<small>{r.n === 1 ? 'date' : 'dates'}</small></> : <small>No dates</small>}</p>
+                <Fragment set:html={arrow} />
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="empty" data-pempty hidden>
+          <p>No provider matches these filters.</p>
+          <button class="btn" type="button" data-preset>Clear all filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Provider filters: accreditation and format are lists, so a row matches when it contains the value.
+    const root = document.querySelector<HTMLElement>('[data-plist]');
+    if (root) {
+      const controls = [...root.querySelectorAll<HTMLInputElement | HTMLSelectElement>('[data-pf]')];
+      const items = [...root.querySelectorAll<HTMLElement>('li[data-acc]')];
+      const params = new URLSearchParams(location.search);
+      for (const c of controls) {
+        const v = params.get(c.dataset.pf!);
+        if (v === null) continue;
+        if (c instanceof HTMLInputElement) c.checked = c.value === v;
+        else c.value = v;
+      }
+      const apply = () => {
+        const f: Record<string, string> = {};
+        for (const c of controls) {
+          if (c instanceof HTMLInputElement) { if (c.checked && c.value) f[c.dataset.pf!] = c.value; }
+          else if (c.value) f[c.dataset.pf!] = c.value;
+        }
+        let n = 0;
+        for (const li of items) {
+          const ok = Object.entries(f).every(([k, v]) => (k === 'country' ? li.dataset.country === v : (li.dataset[k] ?? '').includes(` ${v} `)));
+          li.hidden = !ok;
+          if (ok) n++;
+        }
+        root.querySelector('[data-pcount]')!.textContent = String(n);
+        root.querySelector<HTMLElement>('[data-pempty]')!.hidden = n > 0;
+        const q = new URLSearchParams(f).toString();
+        history.replaceState(null, '', q ? `?${q}` : location.pathname);
+      };
+      controls.forEach((c) => c.addEventListener('change', apply));
+      root.querySelector('[data-preset]')?.addEventListener('click', () => {
+        for (const c of controls) { if (c instanceof HTMLInputElement) c.checked = c.value === ''; else c.value = ''; }
+        apply();
+      });
+      apply();
+    }
+  </script>
 </Layout>

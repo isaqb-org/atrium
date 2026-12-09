@@ -1,0 +1,22 @@
+---
+// The short title band that opens every page except home: breadcrumb, page title, optional lead,
+// on White above an Ink line (guide chapter 08).
+import { link } from '../../lib/site';
+import { meta } from './meta';
+interface Props { title: string; crumbs?: { label: string; route: string }[]; lead?: string }
+const { title, crumbs = [], lead } = Astro.props;
+const all = [{ label: 'Home', route: '/' }, ...crumbs];
+const hasAside = Astro.slots.has('default');
+---
+<div class:list={['title-band', { 'title-band--row': hasAside }]}>
+  <div class="wrap">
+    <div>
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>{all.map((c) => <li><a href={link(meta.id, c.route)}>{c.label}</a></li>)}</ol>
+      </nav>
+      <h1>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    {hasAside && <div class="aside"><slot /></div>}
+  </div>
+</div>
