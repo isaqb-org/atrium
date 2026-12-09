@@ -1,38 +1,303 @@
 ---
+// Home page of proposal B "Clear", after the guide's home pattern (ch. 08): tall hero carried by type,
+// intro with one action, then the CPSA path, next dates, providers with the logo marquee, blog, news.
 import Layout from './Layout.astro';
+import TrainingRow from './TrainingRow.astro';
 import LogoMarquee from '../../components/LogoMarquee.astro';
-import { getPage, getTrainingSample, getAdvancedModules, getFeaturedProviders, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
-import { meta } from './meta';
+import {
+  getPage, getTrainings, getTrainingSample, getFeaturedProviders, getProviders, getAcademicPartners,
+  trainingsOf, providerRoute, DEDICATED, BRAND,
+} from '../../lib/site';
+import { L, MODULES, FOUNDATION_ROUTE, ADVANCED_ROUTE, homeTeasers, paragraphs } from './lib';
 import type { PageProps } from '../../lib/variant';
 
 const { path } = Astro.props as PageProps;
 const page = await getPage('/');
-const trainings = getTrainingSample(8);
-const modules = getAdvancedModules();
-const providers = await getFeaturedProviders();
-const L = (r: string) => link(meta.id, r);
+const md = page?.body ?? '';
+const all = getTrainings();
+const sample = getTrainingSample(30);
+// eight dates that show the range: Foundation online and in a classroom, an English date, then the soonest
+const nextIds = new Set<number>();
+for (const pick of [
+  (t: typeof sample[number]) => t.level === 'Foundation' && t.format === 'online',
+  (t: typeof sample[number]) => t.level === 'Foundation' && t.format === 'classroom',
+  (t: typeof sample[number]) => t.language === 'English' && t.level === 'Advanced',
+  (t: typeof sample[number]) => t.format === 'classroom' && t.level === 'Advanced',
+]) { const t = sample.find((x) => pick(x) && !nextIds.has(x.id)); if (t) nextIds.add(t.id); }
+for (const t of sample) { if (nextIds.size >= 8) break; nextIds.add(t.id); }
+const next = sample.filter((t) => nextIds.has(t.id));
+const featured = await getFeaturedProviders();
+const providers = await getProviders();
+const partners = await getAcademicPartners();
+const teasers = homeTeasers(md);
+const intro = paragraphs(md, 2);
+const providerText = md.match(/## Accredited[^\n]*\n+([^\n]+)/)?.[1]?.replace(/\*\*/g, '');
+const blog = teasers['Blog'] ?? [];
+const news = teasers['News'] ?? [];
+const events = Object.entries(teasers).find(([k]) => k.startsWith('Events'))?.[1] ?? [];
+const finder = L(DEDICATED.finder);
+const q = (s: string) => `${finder}?${s}`;
+const advancedSummary = (codes: string[] = []) => {
+  const n = codes.filter((c) => c !== 'Foundation').length;
+  return [codes.includes('Foundation') ? 'Foundation Level' : '', n ? `${n} Advanced ${n === 1 ? 'module' : 'modules'}` : ''].filter(Boolean).join(' · ');
+};
 ---
 <Layout title="Homepage" description={page?.data.description} path={path}>
-  <section class="hero">
-    <h1>Certified Professional for Software Architecture</h1>
-    <p>iSAQB defines the CPSA certification scheme and accredits training providers and independent certification bodies.</p>
-    <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy ruled">
+        <p class="hero-eyebrow">Certified Professional for Software Architecture</p>
+        <h1 id="hero-title">The international standard for software architecture training and certification</h1>
+        <p class="lead">Public curricula, accredited trainings, independent exams.</p>
+        <div class="hero-actions">
+          <a class="btn" href={finder}>Find a training</a>
+          <a class="textlink" href={L('/certifications/cpsa-certifications/')}>See the certification levels</a>
+        </div>
+      </div>
+      <ol class="stairs" aria-label="The three CPSA levels, from the first to the highest">
+        <li class="step step--f"><a href={L(FOUNDATION_ROUTE)}><b>CPSA-F</b><span>Foundation Level</span></a></li>
+        <li class="step step--a"><a href={L(ADVANCED_ROUTE)}><b>CPSA-A</b><span>Advanced Level</span></a></li>
+        <li class="step step--e"><div><b>CPSA-E</b><span>Expert Level</span></div></li>
+      </ol>
+    </div>
   </section>
-  <section>
-    <h2>Certification levels</h2>
-    <ul class="levels">
-      <li><img src={BRAND.cpsaFoundation} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
-      <li><img src={BRAND.cpsaAdvanced} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a> ({modules.length} modules)</li>
-    </ul>
+
+  <section class="band band--canvas" aria-labelledby="about-title">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <div class="ruled">
+          <span class="eyebrow">About iSAQB</span>
+          <h2 id="about-title">The International Software Architecture Qualification Board</h2>
+        </div>
+        {intro.map((p) => <p>{p}</p>)}
+        <a class="textlink" href={L('/about/association/')}>About the association</a>
+      </div>
+      <dl class="figures">
+        <div><dt>Advanced Level modules</dt><dd>{MODULES.length}</dd></div>
+        <div><dt>accredited training providers</dt><dd>{providers.length}</dd></div>
+        <div><dt>upcoming training dates in the finder</dt><dd>{all.length}</dd></div>
+        <div><dt>academic partners</dt><dd>{partners.length}</dd></div>
+      </dl>
+    </div>
   </section>
-  <section>
-    <h2>Next trainings</h2>
-    <ul>{trainings.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.format} · {t.location} · {t.provider.name}</li>)}</ul>
-    <a href={L(DEDICATED.finder)}>All trainings</a>
+
+  <section class="band band--white" aria-labelledby="levels-title">
+    <div class="wrap">
+      <div class="section-head ruled">
+        <span class="eyebrow">Your CPSA pathway</span>
+        <h2 id="levels-title">Discover our certification levels</h2>
+      </div>
+      <ul class="cards cards--2 levels">
+        <li class="card">
+          <img class="mark" src={BRAND.cpsaFoundation} alt="CPSA-F, Certified Professional for Software Architecture, Foundation Level" width="288" height="60" />
+          <h3><a href={L(FOUNDATION_ROUTE)}>Foundation Level</a></h3>
+          <p>Introduction to software architecture with a high proportion of practice.</p>
+          <span class="go" aria-hidden="true">About the Foundation Level</span>
+        </li>
+        <li class="card">
+          <img class="mark" src={BRAND.cpsaAdvanced} alt="CPSA-A, Certified Professional for Software Architecture, Advanced Level" width="288" height="60" />
+          <h3><a href={L(ADVANCED_ROUTE)}>Advanced Level</a></h3>
+          <p>For advanced skills in technology, methodology and communication, in {MODULES.length} modules.</p>
+          <span class="go" aria-hidden="true">About the Advanced Level</span>
+        </li>
+      </ul>
+      <h3 class="modules-title" id="modules-title">Advanced Level modules</h3>
+      <ul class="modules" aria-labelledby="modules-title">
+        {MODULES.map((m) => (
+          <li><a href={m.route ? L(m.route) : L('/certifications/cpsa-certifications/cpsa-advanced-level/')}><b>{m.code}</b><span>{m.name}</span></a></li>
+        ))}
+      </ul>
+      <div class="section-foot">
+        <a class="textlink" href={L('/certifications/cpsa-certifications/')}>CPSA level overview</a>
+        <a class="textlink" href={L('/certifications/cpsa-exams/')}>How the exams work</a>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>Training providers</h2>
-    <ul>{providers.map((p) => <li><a href={L(providerRoute(p.id))}>{p.data.title}</a></li>)}</ul>
+
+  <section class="band band--canvas" aria-labelledby="dates-title">
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div class="ruled">
+          <span class="eyebrow">Trainings</span>
+          <h2 id="dates-title">Next training dates</h2>
+          <p>Accredited providers run the trainings, online and in the classroom. You book with the provider.</p>
+        </div>
+        <ul class="chips" aria-label="Open the training finder with a filter">
+          <li><a class="chip" href={q('level=Foundation')}>Foundation Level</a></li>
+          <li><a class="chip" href={q('level=Advanced')}>Advanced Level</a></li>
+          <li><a class="chip" href={q('format=online')}>Online</a></li>
+          <li><a class="chip" href={q('format=classroom')}>Classroom</a></li>
+          <li><a class="chip" href={q('language=English')}>In English</a></li>
+        </ul>
+      </div>
+      <table class="tt">
+        <caption class="vh">The next training dates, a selection</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Training</th><th scope="col">Format, place, language</th><th scope="col">Provider</th><th scope="col"><span class="vh">Booking</span></th></tr></thead>
+        <tbody>{next.map((t) => <TrainingRow t={t} year />)}</tbody>
+      </table>
+      <div class="section-foot">
+        <a class="btn" href={finder}>See all {all.length} training dates</a>
+      </div>
+    </div>
   </section>
-  <LogoMarquee variantId={meta.id} label="Accredited training providers" />
+
+  <section class="band band--white providers" aria-labelledby="prov-title">
+    <div class="wrap">
+      <div class="section-head ruled">
+        <span class="eyebrow">Accredited partners</span>
+        <h2 id="prov-title">Accredited training providers</h2>
+        {providerText && <p>{providerText}</p>}
+      </div>
+      <ul class="cards prov-cards">
+        {featured.map((p) => {
+          const d = p.data.details ?? {};
+          const n = trainingsOf(p.id).length;
+          return (
+            <li class="card">
+              <div class="logo-box">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</div>
+              <h3><a href={L(providerRoute(p.id))}>{p.data.title}</a></h3>
+              <p class="meta">{advancedSummary(d.accredited)}{p.data.isaqblocations?.length ? <><br />{p.data.isaqblocations.join(', ')}</> : null}</p>
+              <span class="go" aria-hidden="true">{n > 0 ? `${n} upcoming ${n === 1 ? 'date' : 'dates'}` : 'Provider profile'}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <div class="section-foot">
+        <a class="textlink" href={L(DEDICATED.providers)}>All {providers.length} training providers</a>
+        <a class="textlink" href={L('/partners/become-a-training-provider/')}>Become a training provider</a>
+      </div>
+    </div>
+    <div class="marquee-wrap">
+      <LogoMarquee variantId="b-clear" label="Logos of all accredited training providers" />
+    </div>
+  </section>
+
+  {blog.length > 0 && (
+    <section class="band band--canvas" aria-labelledby="blog-title">
+      <div class="wrap">
+        <div class="section-head ruled">
+          <span class="eyebrow">Blog</span>
+          <h2 id="blog-title">From the blog</h2>
+        </div>
+        <ul class="cards cards--3">
+          {blog.slice(0, 3).map((b) => (
+            <li class="card">
+              <h3 class="h-card"><a href={b.href} rel={b.external ? 'noopener' : undefined}>{b.title}</a></h3>
+              <p>{b.text}</p>
+              <span class="go" aria-hidden="true">Read the article{b.external && ' ↗'}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="section-foot"><a class="textlink" href={L('/blog/')}>All blog posts</a></div>
+      </div>
+    </section>
+  )}
+
+  {(news.length > 0 || events.length > 0) && (
+    <section class="band band--white" aria-labelledby="news-title">
+      <div class="wrap news-grid">
+        <div>
+          <div class="section-head ruled">
+            <span class="eyebrow">News</span>
+            <h2 id="news-title">What is new at iSAQB</h2>
+          </div>
+          <ul class="list">
+            {news.slice(0, 3).map((n) => (
+              <li>
+                <h3><a href={n.href} class:list={{ ext: n.external }}>{n.title}</a></h3>
+                <p>{n.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div class="section-foot"><a class="textlink ext" href="https://www.isaqb.org/news/">All news</a></div>
+        </div>
+        <div>
+          <div class="section-head events-head">
+            <span class="eyebrow">Events</span>
+            <h2 id="events-title">Conferences and meetups</h2>
+          </div>
+          <ul class="list events">
+            {events.map((e) => (
+              <li>
+                <h3><a href={e.href} class:list={{ ext: e.external }}>{e.title}</a></h3>
+                {e.lines.map((l, i) => <p class:list={{ when: i === 0 }}>{l}</p>)}
+              </li>
+            ))}
+          </ul>
+          <div class="section-foot"><a class="textlink" href={L('/events/')}>All events</a></div>
+        </div>
+      </div>
+    </section>
+  )}
 </Layout>
+
+<style>
+  /* hero: the headline carries it; the drawn level staircase replaces the stock photo */
+  .hero { background: var(--white); border-bottom: 1px solid var(--line); padding-block: var(--s7); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s6); align-items: center; min-height: 26rem; }
+  .hero-eyebrow { color: var(--ink); font: 500 1.25rem/1.3 var(--font); margin-bottom: var(--s4); max-width: 22em; }
+  .hero h1 { max-width: 15em; font-size: var(--t-h1); hyphens: manual; }
+  .hero .lead { margin-top: var(--s4); }
+  .hero-actions { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+  .stairs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: var(--s3); }
+  .step a, .step div { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); min-height: 5.5rem; align-content: center; padding: var(--s4); background: var(--soft); color: var(--ink); text-decoration: none; max-width: 24rem; border: 2px solid transparent; transition: border-color var(--motion), background-color var(--motion); }
+  .step a:hover { border-color: var(--violet); background: var(--white); }
+  .step a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; color: var(--violet); }
+  .step b { font: 700 1.75rem/1.1 var(--font); }
+  .step span { font: 500 1.125rem/1.25 var(--font); }
+  .step--f a { margin-inline-start: 0; }
+  .step--a a { margin-inline-start: 12%; }
+  .step--e div { margin-inline-start: 24%; }
+
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .intro-copy { display: grid; gap: var(--s4); justify-items: start; max-width: var(--reading); }
+  .intro-copy .ruled { margin-bottom: var(--s2); }
+  .figures { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+  .figures > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s2); padding: var(--s4) var(--s4) var(--s4) 0; border-bottom: 1px solid var(--line); }
+  .figures > div:nth-child(odd) { border-inline-end: 1px solid var(--line); }
+  .figures > div:nth-child(even) { padding-inline-start: var(--s4); }
+  .figures dd { margin: 0; font: 700 clamp(3rem, 6vw, 4.5rem)/1 var(--font); color: var(--ink); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .figures dt { font-size: 1.125rem; line-height: 1.4; }
+
+  .levels .mark { width: 18rem; max-width: 100%; height: auto; margin-bottom: var(--s2); }
+  .modules-title { margin-top: var(--s6); margin-bottom: var(--s4); font-size: var(--t-h3); }
+  .modules { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--s5); border-top: 1px solid var(--line); }
+  .modules li { display: grid; }
+  .modules a { display: grid; grid-template-columns: 7.75rem minmax(0, 1fr); gap: var(--s3); align-items: baseline; min-height: 3.5rem; padding: var(--s3) 0; border-bottom: 1px solid var(--line); color: var(--body); text-decoration: none; font-size: 1.0625rem; line-height: 1.35; }
+  .modules a:hover { color: var(--violet); }
+  .modules a:hover span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .modules b { color: var(--ink); font-weight: 700; overflow-wrap: anywhere; }
+  .modules a:hover b { color: var(--violet); }
+
+  .providers { padding-bottom: 0; }
+  .prov-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+  .prov-cards h3 { font-size: 1.5rem; line-height: 1.25; }
+  .marquee-wrap { margin-top: var(--s6); border-top: 1px solid var(--line); padding-block: var(--s3); }
+
+  .h-card { font-size: 1.5rem !important; line-height: 1.3 !important; }
+  .news-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--s6); }
+  .news-grid .section-head { margin-bottom: var(--s4); }
+  .news-grid h2 { font-size: 2rem; line-height: 1.2; }
+  .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .list li { padding-block: var(--s4); border-bottom: 1px solid var(--line); display: grid; gap: var(--s2); }
+  .list h3 { font-size: 1.375rem; line-height: 1.3; }
+  .list h3 a { color: var(--ink); text-decoration: none; }
+  .list h3 a:hover { color: var(--violet); text-decoration: underline; text-decoration-thickness: 2px; }
+  .list p { font-size: 1.125rem; line-height: 1.5; }
+  .events .when { color: var(--ink); font-weight: 500; }
+  .events-head { padding-top: 22px; }
+
+  @media (max-width: 920.98px) {
+    .hero { padding-block: var(--s6); }
+    .hero-grid, .intro-grid, .news-grid { grid-template-columns: 1fr; gap: var(--s5); min-height: 0; }
+    .stairs { max-width: 32rem; }
+  }
+  @media (max-width: 543.98px) {
+    .hero { padding-block: var(--s5) var(--s6); }
+    .step a, .step div { min-height: 4.5rem; padding: var(--s3); }
+    .step b { font-size: 1.5rem; }
+    .figures > div { padding-inline-end: var(--s3); }
+    .figures > div:nth-child(even) { padding-inline-start: var(--s3); }
+    .modules a { grid-template-columns: 1fr; gap: var(--s1); }
+  }
+</style>

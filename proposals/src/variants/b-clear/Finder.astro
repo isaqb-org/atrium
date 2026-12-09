@@ -1,45 +1,189 @@
 ---
-// The training finder. Filtering runs in the browser (see lib/finder-client.ts): mark the root
-// with data-finder, each filter <select> with data-filter="level|module|format|language|month",
-// each row with data-training and data-level/-module/-format/-language/-month, and a [data-count].
+// The training finder of proposal B. Filtering runs in the browser through the shared data-finder
+// contract (lib/finder-client.ts); this file adds month groups and "show more" on top of it.
 import Layout from './Layout.astro';
-import { getTrainings, getFacets, link } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
+import { getTrainings, getFacets, DEDICATED } from '../../lib/site';
+import { L, crumbsFor, monthLabel } from './lib';
 import type { PageProps } from '../../lib/variant';
 
 const { path } = Astro.props as PageProps;
 const trainings = getTrainings();
 const f = getFacets(trainings);
+const groups = new Map<string, typeof trainings>();
+for (const t of trainings) {
+  const k = t.start.slice(0, 7);
+  if (!groups.has(k)) groups.set(k, []);
+  groups.get(k)!.push(t);
+}
+const providerCount = new Set(trainings.map((t) => t.provider.slug)).size;
+const crumbs = crumbsFor(path, 'Find a CPSA training');
 ---
-<Layout title="Find a CPSA Training" path={path}>
-  <h1>Find a CPSA training</h1>
-  <div data-finder>
-    <form class="filters" onsubmit="return false">
-      <label>Level <select data-filter="level"><option value="">All</option>{f.levels.map((l) => <option>{l}</option>)}</select></label>
-      <label>Module <select data-filter="module"><option value="">All</option>{f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}</select></label>
-      <label>Format <select data-filter="format"><option value="">All</option>{f.formats.map((o) => <option value={o.value}>{o.label}</option>)}</select></label>
-      <label>Language <select data-filter="language"><option value="">All</option>{f.languages.map((l) => <option>{l}</option>)}</select></label>
-      <label>Month <select data-filter="month"><option value="">All</option>{f.months.map((m) => <option value={m.value}>{m.label}</option>)}</select></label>
-    </form>
-    <p aria-live="polite"><span data-count>{trainings.length}</span> trainings</p>
-    <table>
-      <thead><tr><th>Date</th><th>Level</th><th>Format</th><th>Location</th><th>Language</th><th>Provider</th></tr></thead>
-      <tbody>
-        {trainings.map((t) => (
-          <tr data-training data-level={t.level} data-module={t.module ?? ''} data-format={t.format} data-language={t.language} data-month={t.start.slice(0, 7)}>
-            <td>{t.dateText}</td>
-            <td>{t.level}{t.module && ` · ${t.module}`}</td>
-            <td>{t.format}</td>
-            <td>{t.location}</td>
-            <td>{t.language}</td>
-            <td>{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name} · <a href={t.url} rel="noopener">Book</a></td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+<Layout title="Find a CPSA Training" description="All upcoming CPSA trainings of iSAQB accredited training providers." path={path}>
+  <TitleBand
+    eyebrow="Trainings"
+    title="Find a CPSA training"
+    crumbs={crumbs}
+    lead={`${trainings.length} upcoming dates from ${providerCount} accredited training providers: the Foundation Level and ${f.modules.length} Advanced Level modules, online and in the classroom.`}
+  />
+  <section class="band band--canvas finder" data-finder aria-label="Training dates">
+    <div class="wrap finder-grid">
+      <form class="filters" onsubmit="return false" aria-labelledby="filter-title">
+        <div class="filters-head">
+          <h2 id="filter-title">Filter</h2>
+          <button class="reset" type="button" data-reset>Clear all filters</button>
+        </div>
+        <fieldset>
+          <legend>Level</legend>
+          <div class="chips">
+            <label><input class="chip-input" type="radio" name="level" value="" data-filter="level" checked /><span class="chip">All levels</span></label>
+            {f.levels.map((l) => (
+              <label><input class="chip-input" type="radio" name="level" value={l} data-filter="level" /><span class="chip">{l}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-module">Advanced Level module</label>
+          <select id="f-module" data-filter="module">
+            <option value="">All modules</option>
+            {f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+          </select>
+        </div>
+        <fieldset>
+          <legend>Format</legend>
+          <div class="chips">
+            <label><input class="chip-input" type="radio" name="format" value="" data-filter="format" checked /><span class="chip">All formats</span></label>
+            {f.formats.map((o) => (
+              <label><input class="chip-input" type="radio" name="format" value={o.value} data-filter="format" /><span class="chip">{o.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-language">Language of the training</label>
+          <select id="f-language" data-filter="language">
+            <option value="">All languages</option>
+            {f.languages.map((l) => <option>{l}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-month">Start month</label>
+          <select id="f-month" data-filter="month">
+            <option value="">Any month</option>
+            {f.months.map((m) => <option value={m.value}>{m.label}</option>)}
+          </select>
+        </div>
+        <p class="hint">Trainings are run by accredited providers, not by iSAQB. You book with the provider.</p>
+      </form>
+
+      <div class="results">
+        <div class="results-head">
+          <p aria-live="polite" aria-atomic="true"><b data-count>{trainings.length}</b> <span>training dates</span></p>
+          <a class="textlink" href={L(DEDICATED.providers)}>All training providers</a>
+        </div>
+        <div class="empty" data-empty hidden>
+          <h3>No training matches these filters</h3>
+          <p>Try another month or format, or clear the filters.</p>
+          <button class="btn" type="button" data-reset>Clear all filters</button>
+        </div>
+        <table class="tt">
+          <caption class="vh">Upcoming CPSA trainings, sorted by start date</caption>
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">Training</th><th scope="col">Format, place, language</th><th scope="col">Provider</th><th scope="col"><span class="vh">Booking</span></th></tr>
+          </thead>
+          {[...groups].map(([month, list]) => (
+            <tbody data-group>
+              <tr class="month"><th colspan="5" scope="colgroup">{monthLabel(month)}<span class="n" data-group-count>{list.length} {list.length === 1 ? 'date' : 'dates'}</span></th></tr>
+              {list.map((t) => <TrainingRow t={t} />)}
+            </tbody>
+          ))}
+        </table>
+        <div class="more">
+          <button class="btn" type="button" data-more hidden>Show more dates</button>
+        </div>
+      </div>
+    </div>
+  </section>
   <script>
     import { initFinder } from '../../lib/finder-client';
+    const PAGE = 40;
+    const finder = document.querySelector<HTMLElement>('[data-finder]')!;
+    const rows = [...finder.querySelectorAll<HTMLElement>('[data-training]')];
+    const groups = [...finder.querySelectorAll<HTMLElement>('[data-group]')];
+    const more = finder.querySelector<HTMLButtonElement>('[data-more]')!;
+    const level = [...finder.querySelectorAll<HTMLInputElement>('input[name="level"]')];
+    const module = finder.querySelector<HTMLSelectElement>('[data-filter="module"]')!;
+    let limit = PAGE;
+
+    const layout = () => {
+      let shown = 0;
+      let total = 0;
+      for (const r of rows) {
+        if (r.hidden) { r.classList.remove('beyond'); continue; }
+        total++;
+        r.classList.toggle('beyond', shown >= limit);
+        if (shown < limit) shown++;
+      }
+      for (const g of groups) {
+        const match = [...g.querySelectorAll<HTMLElement>('[data-training]')].filter((r) => !r.hidden);
+        g.hidden = !match.some((r) => !r.classList.contains('beyond'));
+        const n = g.querySelector('[data-group-count]');
+        if (n) n.textContent = `${match.length} ${match.length === 1 ? 'date' : 'dates'}`;
+      }
+      const left = total - shown;
+      more.hidden = left <= 0;
+      more.textContent = `Show ${Math.min(PAGE, left)} more dates (${left} not shown yet)`;
+    };
+
+    finder.addEventListener('finder:change', () => { limit = PAGE; layout(); });
+    more.addEventListener('click', () => {
+      const first = rows.find((r) => !r.hidden && r.classList.contains('beyond'));
+      limit += PAGE;
+      layout();
+      first?.querySelector<HTMLElement>('a')?.focus();
+    });
+    // a module implies the Advanced Level; Foundation clears the module
+    module.addEventListener('change', () => {
+      const adv = level.find((r) => r.value === 'Advanced');
+      if (module.value && adv && !adv.checked) { adv.checked = true; adv.dispatchEvent(new Event('change')); }
+    });
+    level.forEach((r) => r.addEventListener('change', () => {
+      if (r.checked && r.value === 'Foundation' && module.value) { module.value = ''; module.dispatchEvent(new Event('change')); }
+    }));
     initFinder();
   </script>
 </Layout>
+
+<style>
+  .finder { padding-block: var(--s5) var(--s6); }
+  .finder-grid { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .filters { position: sticky; top: calc(var(--header-h) + var(--s4)); display: grid; gap: var(--s4); background: var(--white); border: 1px solid var(--line); padding: var(--s4); max-height: calc(100vh - var(--header-h) - 3rem); overflow-y: auto; }
+  .filters-head { display: flex; justify-content: space-between; align-items: center; gap: var(--s3); }
+  .filters h2 { font-size: 1.5rem; line-height: 1.25; }
+  .reset { background: none; border: 0; padding: 0; min-height: 44px; color: var(--violet); font: 500 1rem/1.2 var(--font); text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+  .reset:hover { color: var(--hover); text-decoration-thickness: 2px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend, .field label { display: block; padding: 0; margin-bottom: var(--s2); color: var(--ink); font: 500 1.125rem/1.25 var(--font); }
+  .chips label { display: inline-flex; }
+  select {
+    width: 100%; min-height: 48px; padding: 0 2.5rem 0 .875rem; border: 2px solid var(--control); border-radius: 0;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233B009A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right .75rem center / 1rem;
+    color: var(--ink); font: 400 1.0625rem/1.2 var(--font); appearance: none; cursor: pointer;
+  }
+  select:hover { border-color: var(--violet); }
+  .hint { font-size: 1rem; line-height: 1.45; border-top: 1px solid var(--line); padding-top: var(--s3); }
+  .results-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s3); }
+  .results-head p { font-size: 1.25rem; color: var(--ink); }
+  .results-head b { font-size: 2rem; font-weight: 700; margin-inline-end: .15em; font-variant-numeric: tabular-nums; }
+  .empty { background: var(--white); border: 1px solid var(--line); padding: var(--s5); display: grid; gap: var(--s3); justify-items: start; margin-bottom: var(--s4); }
+  .empty h3 { font-size: 1.75rem; }
+  .more { margin-top: var(--s4); }
+  @media (min-width: 921px) {
+    .tt :global(thead) { position: sticky; top: var(--header-h); z-index: 2; }
+    .tt :global(thead th) { background: var(--canvas); }
+  }
+  @media (max-width: 920.98px) {
+    .finder-grid { grid-template-columns: 1fr; gap: var(--s4); }
+    .filters { position: static; max-height: none; }
+  }
+</style>

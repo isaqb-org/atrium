@@ -1,30 +1,117 @@
 ---
+// One accredited training provider: logo, description, accreditations, contact, upcoming dates.
 import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
 import { render } from 'astro:content';
-import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
-import { meta } from './meta';
+import { trainingsOf, DEDICATED, type Provider } from '../../lib/site';
+import { L, crumbsFor, moduleByCode, FOUNDATION_ROUTE, accreditationLabel, formatLabel } from './lib';
 import type { PageProps } from '../../lib/variant';
 type Props = PageProps & { entry: Provider };
 const { path, entry } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data.details ?? {};
-const upcoming = trainingsOf(entry.id).slice(0, 12);
+const upcoming = trainingsOf(entry.id);
+const SHOW = 10;
+const crumbs = crumbsFor(path, entry.data.title, [
+  { route: '/trainings/' },
+  { route: DEDICATED.providers, label: 'Training Providers' },
+]);
+const courseRoute = (c: string) => (c === 'Foundation' ? FOUNDATION_ROUTE : moduleByCode.get(c)?.route);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const formatsOffered = [...new Set(upcoming.map((t) => formatLabel(t.format)))];
+const socialName: Record<string, string> = { x: 'X', xing: 'XING', linkedin: 'LinkedIn', youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', github: 'GitHub', bluesky: 'Bluesky' };
 ---
 <Layout title={entry.data.title} description={entry.data.description} path={path}>
-  <a href={link(meta.id, DEDICATED.providers)}>All training providers</a>
-  <h1>{entry.data.title}</h1>
-  {entry.data.logo && <img src={entry.data.logo} alt={entry.data.logo_alt ?? ''} width="240" />}
-  <Content />
-  <dl>
-    {d.accredited && <><dt>Accredited for</dt><dd>{d.accredited.join(', ')}</dd></>}
-    {d.formats && <><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></>}
-    {d.address && <><dt>Address</dt><dd>{d.address.join(', ')}</dd></>}
-    {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website}</a></dd></>}
-  </dl>
-  {upcoming.length > 0 && (
-    <section>
-      <h2>Upcoming trainings</h2>
-      <ul>{upcoming.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.location}</li>)}</ul>
-    </section>
-  )}
+  <TitleBand eyebrow="Accredited training provider" title={entry.data.title} crumbs={crumbs}>
+    {entry.data.logo && <div class="logo-panel"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></div>}
+  </TitleBand>
+
+  <section class="band band--canvas" aria-label="About this provider">
+    <div class="wrap pgrid">
+      <div>
+        {d.accredited?.length ? (
+          <section class="acc" aria-labelledby="acc-title">
+            <h2 id="acc-title">Accredited for</h2>
+            <ul class="tags">
+              {d.accredited.map((c) => {
+                const r = courseRoute(c);
+                const label = c === 'Foundation' ? 'Foundation Level' : accreditationLabel(c);
+                return <li>{r ? <a class="tag" href={L(r)}>{c !== 'Foundation' && <b>{c}</b>}{label}</a> : <span class="tag">{c !== 'Foundation' && <b>{c}</b>}{label}</span>}</li>;
+              })}
+            </ul>
+          </section>
+        ) : null}
+        <div class="prose"><Content /></div>
+      </div>
+      <aside class="facts-panel" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact and formats</h2>
+        <dl class="facts">
+          {d.formats?.length ? <div><dt>Formats</dt><dd>{d.formats.join(', ')}</dd></div> : null}
+          {entry.data.isaqblocations?.length ? <div><dt>Locations</dt><dd>{entry.data.isaqblocations.join(', ')}</dd></div> : null}
+          {d.address?.length ? <div><dt>Address</dt><dd>{d.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</dd></div> : null}
+          {d.phone && <div><dt>Phone</dt><dd><a href={`tel:${d.phone.replace(/[^+\d]/g, '')}`}>{d.phone}</a></dd></div>}
+          {d.email && <div><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
+          {d.social && Object.keys(d.social).length > 0 && (
+            <div><dt>Social media</dt><dd class="soc">{Object.entries(d.social).map(([k, u]) => <a href={u} rel="noopener" class="ext">{socialName[k] ?? k}</a>)}</dd></div>
+          )}
+        </dl>
+        {d.website && <a class="btn web" href={d.website} rel="noopener">Visit {host(d.website)}<span aria-hidden="true">&nbsp;&#8599;</span></a>}
+      </aside>
+    </div>
+  </section>
+
+  <section class="band band--white" aria-labelledby="dates-title" data-dates>
+    <div class="wrap">
+      <div class="section-head section-head--split">
+        <div class="ruled">
+          <span class="eyebrow">Trainings</span>
+          <h2 id="dates-title">Upcoming dates at {entry.data.title}</h2>
+          <p>{upcoming.length > 0 ? `${upcoming.length} upcoming ${upcoming.length === 1 ? 'date' : 'dates'}${formatsOffered.length ? `, ${formatsOffered.join(' and ').toLowerCase()}` : ''}. You book directly with the provider.` : 'This provider has no dates in the training finder at the moment.'}</p>
+        </div>
+        <a class="textlink" href={L(DEDICATED.finder)}>Dates of all providers</a>
+      </div>
+      {upcoming.length > 0 && (
+        <>
+          <table class="tt">
+            <caption class="vh">Upcoming trainings at {entry.data.title}</caption>
+            <thead><tr><th scope="col">Date</th><th scope="col">Training</th><th scope="col">Format, place, language</th><th scope="col"><span class="vh">Booking</span></th></tr></thead>
+            <tbody>{upcoming.map((t, i) => <TrainingRow t={t} year provider={false} />)}</tbody>
+          </table>
+          {upcoming.length > SHOW && <div class="section-foot"><button class="btn" type="button" data-all>Show all {upcoming.length} dates</button></div>}
+        </>
+      )}
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-dates]');
+    const btn = root?.querySelector<HTMLButtonElement>('[data-all]');
+    if (root && btn) {
+      const rows = [...root.querySelectorAll<HTMLElement>('[data-training]')];
+      rows.forEach((r, i) => r.classList.toggle('beyond', i >= 10));
+      btn.addEventListener('click', () => {
+        rows.forEach((r) => r.classList.remove('beyond'));
+        rows[10]?.querySelector<HTMLElement>('a')?.focus();
+        btn.parentElement!.remove();
+      });
+    }
+  </script>
 </Layout>
+
+<style>
+  .logo-panel { background: var(--white); border: 1px solid var(--line); padding: var(--s4); display: flex; align-items: center; justify-content: center; width: 18rem; max-width: 100%; height: 9rem; }
+  .logo-panel img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+  .pgrid { display: grid; grid-template-columns: minmax(0, var(--reading)) minmax(0, 24rem); justify-content: space-between; gap: var(--s6); align-items: start; }
+  .acc { margin-bottom: var(--s5); padding-bottom: var(--s5); border-bottom: 1px solid var(--line); }
+  .acc h2, .facts-panel h2 { font-size: 1.5rem; line-height: 1.25; margin-bottom: var(--s3); }
+  .facts-panel { background: var(--white); border: 1px solid var(--line); padding: var(--s4); position: sticky; top: calc(var(--header-h) + var(--s4)); }
+  .facts-panel :global(.facts > div) { grid-template-columns: 7rem minmax(0, 1fr); }
+  .soc { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .soc a { display: inline-flex; align-items: center; min-height: 44px; }
+  .web { margin-top: var(--s4); width: 100%; overflow-wrap: anywhere; }
+  @media (max-width: 920.98px) {
+    .pgrid { grid-template-columns: 1fr; gap: var(--s5); }
+    .facts-panel { position: static; order: -1; }
+    .logo-panel { width: 14rem; height: 7rem; }
+  }
+</style>

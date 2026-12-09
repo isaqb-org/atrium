@@ -1,16 +1,116 @@
 ---
+// All accredited training providers, as uniform tiles with a small filter (course, format, place).
 import Layout from './Layout.astro';
-import { getProviders, link, providerRoute } from '../../lib/site';
-import { meta } from './meta';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getPage, trainingsOf, providerRoute, DEDICATED } from '../../lib/site';
+import { L, crumbsFor, paragraphs, MODULES, accreditationLabel } from './lib';
 import type { PageProps } from '../../lib/variant';
 const { path } = Astro.props as PageProps;
 const providers = await getProviders();
+const page = await getPage(DEDICATED.providers);
+const lead = paragraphs(page?.body, 1)[0];
+const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
+const courses = ['Foundation', ...MODULES.map((m) => m.code)].filter((c) => providers.some((p) => p.data.details?.accredited?.includes(c)));
+const formats = uniq(providers.flatMap((p) => p.data.details?.formats ?? []));
+const places = uniq(providers.flatMap((p) => p.data.isaqblocations ?? []));
+const bar = (xs: string[] = []) => `|${xs.join('|')}|`;
+const summary = (codes: string[] = []) => {
+  const n = codes.filter((c) => c !== 'Foundation').length;
+  return [codes.includes('Foundation') ? 'Foundation Level' : '', n ? `${n} Advanced ${n === 1 ? 'module' : 'modules'}` : ''].filter(Boolean).join(' · ');
+};
+const initials = (t: string) => t.split(/\s+/).filter((w) => /^[A-Za-z]/.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
 ---
-<Layout title="Accredited Training Providers" path={path}>
-  <h1>Accredited training providers</h1>
-  <ul class="logo-grid">
-    {providers.map((p) => (
-      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
-    ))}
-  </ul>
+<Layout title="Accredited Training Providers" description={page?.data.description} path={path}>
+  <TitleBand eyebrow="Trainings" title="Accredited training providers" crumbs={crumbsFor(path, 'Accredited training providers')} lead={lead}>
+    <a class="btn" href={L(DEDICATED.finder)}>Find a training date</a>
+  </TitleBand>
+  <section class="band band--canvas plist" aria-label="Training providers" data-plist>
+    <div class="wrap">
+      <form class="pfilter" onsubmit="return false" aria-label="Filter the providers">
+        <div class="field">
+          <label for="p-course">Accredited for</label>
+          <select id="p-course" data-pf="course">
+            <option value="">All CPSA trainings</option>
+            {courses.map((c) => <option value={c}>{c === 'Foundation' ? 'Foundation Level' : `${c} · ${accreditationLabel(c)}`}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-format">Format</label>
+          <select id="p-format" data-pf="format">
+            <option value="">All formats</option>
+            {formats.map((f) => <option value={f}>{f}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-place">Country or city</label>
+          <select id="p-place" data-pf="place">
+            <option value="">Anywhere</option>
+            {places.map((f) => <option value={f}>{f}</option>)}
+          </select>
+        </div>
+        <p class="count" aria-live="polite"><b data-pcount>{providers.length}</b> providers</p>
+      </form>
+      <p class="empty" data-pempty hidden>No provider matches these filters. <button type="button" class="reset" data-preset>Clear the filters</button></p>
+      <ul class="cards pgrid">
+        {providers.map((p) => {
+          const d = p.data.details ?? {};
+          const n = trainingsOf(p.id).length;
+          return (
+            <li class="card" data-p data-course={bar(d.accredited)} data-format={bar(d.formats)} data-place={bar(p.data.isaqblocations)}>
+              <div class="logo-box">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials" aria-hidden="true">{initials(p.data.title)}</span>}</div>
+              <h3><a href={L(providerRoute(p.id))}>{p.data.title}</a></h3>
+              <p class="meta">
+                {summary(d.accredited) && <span class="acc">{summary(d.accredited)}</span>}
+                {p.data.isaqblocations?.length ? <span>{p.data.isaqblocations.join(', ')}</span> : null}
+              </p>
+              <span class="go" aria-hidden="true">{n > 0 ? `${n} upcoming ${n === 1 ? 'date' : 'dates'}` : 'Provider profile'}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-plist]')!;
+    const selects = [...root.querySelectorAll<HTMLSelectElement>('[data-pf]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-p]')];
+    const params = new URLSearchParams(location.search);
+    selects.forEach((s) => { const v = params.get(s.dataset.pf!); if (v) s.value = v; });
+    const apply = () => {
+      let n = 0;
+      for (const c of cards) {
+        const ok = selects.every((s) => !s.value || (c.dataset[s.dataset.pf!] ?? '').includes(`|${s.value}|`));
+        c.hidden = !ok;
+        if (ok) n++;
+      }
+      root.querySelector('[data-pcount]')!.textContent = String(n);
+      root.querySelector<HTMLElement>('[data-pempty]')!.hidden = n > 0;
+      const q = new URLSearchParams(Object.fromEntries(selects.filter((s) => s.value).map((s) => [s.dataset.pf!, s.value]))).toString();
+      history.replaceState(null, '', q ? `?${q}` : location.pathname);
+    };
+    selects.forEach((s) => s.addEventListener('change', apply));
+    root.querySelector('[data-preset]')!.addEventListener('click', () => { selects.forEach((s) => (s.value = '')); apply(); selects[0].focus(); });
+    apply();
+  </script>
 </Layout>
+
+<style>
+  .plist { padding-block: var(--s5) var(--s7); }
+  .pfilter { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: var(--s4); align-items: end; background: var(--white); border: 1px solid var(--line); padding: var(--s4); margin-bottom: var(--s5); }
+  .field label { display: block; margin-bottom: var(--s2); color: var(--ink); font: 500 1.125rem/1.25 var(--font); }
+  select {
+    width: 100%; min-height: 48px; padding: 0 2.5rem 0 .875rem; border: 2px solid var(--control); border-radius: 0;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%233B009A' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right .75rem center / 1rem;
+    color: var(--ink); font: 400 1.0625rem/1.2 var(--font); appearance: none; cursor: pointer;
+  }
+  select:hover { border-color: var(--violet); }
+  .count { color: var(--ink); font-size: 1.125rem; min-height: 48px; display: flex; align-items: center; gap: .3em; white-space: nowrap; }
+  .count b { font-size: 1.75rem; }
+  .empty { background: var(--white); border: 1px solid var(--line); padding: var(--s4); margin-bottom: var(--s4); }
+  .reset { background: none; border: 0; padding: 0; min-height: 44px; color: var(--violet); font: 500 1.125rem/1.2 var(--font); text-decoration: underline; cursor: pointer; }
+  .pgrid h3 { font-size: 1.375rem; line-height: 1.3; }
+  .pgrid .meta { display: grid; gap: var(--s1); }
+  .pgrid .acc { color: var(--ink); font-weight: 500; }
+  @media (max-width: 920.98px) { .pfilter { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 543.98px) { .pfilter { grid-template-columns: 1fr; } }
+</style>
