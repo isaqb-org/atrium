@@ -1,0 +1,184 @@
+---
+// Every other page (About, Certifications, module pages, FAQ, …) and the certification bodies.
+// Title band, then the "Hub" pattern (entry cards) where the page has sub-pages in the menu,
+// a section navigation, and the Markdown in a 720px reading column.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import Icon from './parts/Icon.astro';
+import { render, getCollection } from 'astro:content';
+import { getNavigation, getCertBodies, getTrainings, getAdvancedModules, certBodyRoute, DEDICATED, type Page, type CertBody, type NavItem } from '../../lib/site';
+import { L, crumbs, sectionOf, firstSentence } from './lib';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: Page | CertBody };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data as Record<string, any>;
+const isBody = path.startsWith('/partner/');
+const section = sectionOf(path);
+const trail = await crumbs(path, entry.data.title);
+const eyebrow = isBody ? 'Certification body' : section && section.route !== path ? section.label : undefined;
+
+// hub: this page's own menu entry has children
+const nav = getNavigation(meta.id);
+const flat = (items: NavItem[]): NavItem[] => items.flatMap((i) => [i, ...flat(i.children ?? [])]);
+const own = flat(nav.main).find((i) => i.route === path && i.children?.length);
+const pages = await getCollection('pages');
+const descOf = (route?: string) => firstSentence(pages.find((p) => p.data.route === route)?.data.description as string | undefined, 140);
+
+const ICON: [RegExp, string][] = [
+  [/association/, 'people'], [/working-groups/, 'group'], [/community/, 'people'], [/code-of-conduct/, 'shield'],
+  [/cpsa-advanced-level\/$/, 'map'], [/exam/, 'exam'], [/certification-bodies/, 'body'], [/cpsa-certifications|foundation|advanced/, 'cert'],
+  [/find-a-training/, 'search'], [/become-a/, 'handshake'], [/training-providers|academic-partners/, 'school'],
+  [/contact/, 'mail'], [/news\/?$/, 'news'], [/newsletter/, 'mail'], [/downloads/, 'download'], [/literature/, 'book'],
+  [/glossary/, 'glossary'], [/faq/, 'question'], [/events/, 'calendar'],
+];
+const iconOf = (href: string) => ICON.find(([r]) => r.test(href))?.[1] ?? 'arrow';
+const ACTION: Record<string, string> = {
+  '/about/association/': 'Meet the association', '/about/working-groups/': 'See the working groups', '/about/community/': 'Explore the community',
+  '/about/code-of-conduct/': 'Read the code of conduct', '/certifications/cpsa-certifications/': 'See the levels',
+  '/certifications/cpsa-exams/': 'Read about the exams', '/certifications/certification-bodies/': 'Find a certification body',
+  '/certifications/cpsa-certifications/cpsa-foundation-level/': 'See the Foundation Level', '/certifications/cpsa-certifications/advanced-level/': 'See the Advanced Level',
+  '/certifications/cpsa-certifications/cpsa-advanced-level/': 'See all modules', '/certifications/cpsa-exams/foundation-level-exam/': 'Read about the exam',
+  '/certifications/cpsa-exams/advanced-level-exam/': 'Read about the exam', '/trainings/find-a-training/': 'Find a training',
+  '/trainings/accredited-training-providers/': 'See the providers', '/partners/become-a-training-provider/': 'Become a provider',
+  '/partners/academic-partners/': 'See the academic partners', '/partners/become-an-academic-partner/': 'Become a partner',
+  '/service/contact/': 'Contact iSAQB', '/service/newsletter/': 'Subscribe', '/service/downloads/': 'Open the downloads',
+  '/certifications/recommended-literature/': 'Open the reading list', '/service/cpsa-glossary/': 'Open the glossary', '/faq/': 'Read the FAQ',
+};
+
+// section navigation: the menu entries of this page's section
+const local = section?.children ?? [];
+const showNav = !own && !isBody && local.length > 1;
+
+// certification bodies page: show the bodies as tiles
+const bodies = path === '/certifications/certification-bodies/' ? await getCertBodies() : [];
+const d = (data.details ?? {}) as Record<string, any>;
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const examTypes = (data.isaqbexamtypes ?? []) as string[];
+
+// level and module pages lead to their trainings in the finder
+const mod = getAdvancedModules().find((m) => m.route === path);
+const isF = path === '/certifications/cpsa-certifications/cpsa-foundation-level/';
+const isA = path === '/certifications/cpsa-certifications/advanced-level/';
+const cta = (() => {
+  const all = getTrainings();
+  if (isF) return { n: all.filter((t) => t.level === 'Foundation').length, what: 'Foundation Level', q: '?level=Foundation', label: 'Find a Foundation Level training' };
+  if (isA) return { n: all.filter((t) => t.level === 'Advanced').length, what: 'Advanced Level', q: '?level=Advanced', label: 'Find an Advanced Level training' };
+  if (mod) return { n: all.filter((t) => t.module === mod.code).length, what: `${mod.code} · ${mod.name}`, q: `?level=Advanced&module=${mod.code}`, label: `Find a ${mod.code} training` };
+  return undefined;
+})();
+---
+<Layout title={entry.data.title} description={data.description as string | undefined} path={path} logos={path.startsWith('/trainings/') || path === '/partners/become-a-training-provider/'}>
+  <TitleBand eyebrow={eyebrow} title={entry.data.title} crumbs={trail} />
+
+  {own && (
+    <section class="sec first" aria-labelledby="hub-title">
+      <div class="wrap">
+        <h2 id="hub-title" class="sr">In this section</h2>
+        <ul class="cards">
+          {own.children!.map((c) => (
+            <li>
+              <a class="entry" href={c.href} rel={c.external ? 'noopener' : undefined}>
+                <div class="entry-top">
+                  <Icon name={iconOf(c.route ?? c.href)} size={32} />
+                  {descOf(c.route) && <p>{descOf(c.route)}</p>}
+                </div>
+                <div class="entry-band">
+                  <h3>{c.label}</h3>
+                  <span class="btn btn-grad btn-sm">{(c.route && ACTION[c.route]) ?? `Open ${c.label}`}{c.external && <><span class="sr"> (on isaqb.org)</span><Icon name="external" size={16} /></>}</span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {bodies.length > 0 && (
+    <section class="sec first" aria-labelledby="bodies-title">
+      <div class="wrap">
+        <div class="center-head"><h2 id="bodies-title">{bodies.length} licensed certification bodies</h2><p>Independent bodies that examine and certify. iSAQB itself does not conduct exams.</p></div>
+        <ul class="prov-grid">
+          {bodies.map((b) => (
+            <li>
+              <a class="prov-card" href={L(certBodyRoute(b.id))}>
+                <span class="tile">{b.data.logo ? <img src={b.data.logo} alt="" loading="lazy" /> : <span class="initials">{b.data.title.slice(0, 2)}</span>}</span>
+                <span class="name">{b.data.title}</span>
+                {!!(b.data.details as any)?.address?.length && <span class="meta">{(b.data.details as any).address.at(-1)}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['sec', { first: !own && !bodies.length, cont: !!own || bodies.length > 0 }]}>
+    <div class="wrap">
+      <div class:list={['page-grid', { solo: !showNav && !isBody, 'with-card': isBody }]}>
+        {showNav && (
+          <nav class="local-nav" aria-label={`${section!.label} section`}>
+            <h2>{section!.label}</h2>
+            <ul>
+              <li><a href={section!.href} aria-current={section!.route === path ? 'page' : undefined}>Overview</a></li>
+              {local.map((c) => (
+                <li>
+                  <a href={c.href} aria-current={c.route === path ? 'page' : undefined}>{c.label}</a>
+                  {c.children && (
+                    <ul>{c.children.map((g) => <li><a href={g.href} aria-current={g.route === path ? 'page' : undefined}>{g.label}</a></li>)}</ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+        <article class:list={['prose', { 'is-hub': !!own }]} data-prose>
+          {cta && cta.n > 0 && (
+            <div class="train-cta">
+              <p><b>{cta.n} upcoming {cta.n === 1 ? 'training' : 'trainings'}</b>{cta.what}</p>
+              <a class="btn btn-teal" href={L(DEDICATED.finder + cta.q)}>{cta.label}</a>
+            </div>
+          )}
+          <Content />
+        </article>
+        {isBody && (
+          <aside class="aside-card" aria-label={`About ${entry.data.title}`}>
+            {data.logo && <span class="tile big"><img src={data.logo} alt={data.logo_alt ?? `${entry.data.title} logo`} /></span>}
+            <dl>
+              {examTypes.length > 0 && <div><dt>Exam formats</dt><dd><ul class="chips">{examTypes.map((x) => <li><span class="chip-s">{x}</span></li>)}</ul></dd></div>}
+              {!!d.address?.length && <div><dt>Address</dt><dd><address>{d.address.map((l: string, i: number) => <>{l}{i < d.address.length - 1 && <br />}</>)}</address></dd></div>}
+              {(d.email || d.phone) && (
+                <div><dt>Contact</dt><dd><ul class="contact-list">
+                  {d.email && <li><a href={`mailto:${d.email}`}><Icon name="mail" size={18} />{d.email}</a></li>}
+                  {d.phone && <li><a href={`tel:${String(d.phone).replace(/\s+/g, '')}`}><Icon name="phone" size={18} />{d.phone}</a></li>}
+                </ul></dd></div>
+              )}
+            </dl>
+            {d.website && <a class="btn btn-teal" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" size={18} /></a>}
+            <a class="btn btn-line" href={L('/certifications/certification-bodies/')}>All certification bodies</a>
+          </aside>
+        )}
+      </div>
+    </div>
+  </section>
+  <script is:inline>
+    // A link that stands alone in a paragraph was a button in WordPress: show it as an outlined pill.
+    // "Read more" names no destination (guide chapter 07): use the link's title instead, and drop the caption it repeats.
+    document.querySelectorAll('[data-prose] p').forEach(function (p) {
+      // leftovers of the old site's filter widgets
+      if (/^(Loading…|Loading\.\.\.|Load more|Reset filter)$/.test(p.textContent.trim())) { p.hidden = true; return; }
+      var a = p.querySelectorAll('a');
+      if (a.length !== 1 || a[0].querySelector('img') || p.textContent.trim() !== a[0].textContent.trim()) return;
+      var link = a[0];
+      link.classList.add('cta');
+      var t = (link.getAttribute('title') || '').trim();
+      if (/^(read|learn) more$/i.test(link.textContent.trim()) && t) {
+        link.textContent = t;
+        var prev = p.previousElementSibling;
+        if (prev && prev.tagName === 'P' && prev.textContent.trim() === t) prev.hidden = true;
+      }
+    });
+  </script>
+</Layout>

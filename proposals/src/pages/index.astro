@@ -1,0 +1,137 @@
+---
+// The comparison dashboard (atrium#18): one tile per proposal with a live preview of its home page.
+// A click on a tile opens the proposal; the links below it open the same page type in that proposal.
+import { variants } from '../variants/registry';
+import { DEDICATED, FEATURED_PROVIDERS, FEATURED_ACADEMIC_PARTNERS, providerRoute, partnerRoute } from '../lib/site';
+
+const pages = [
+  { label: 'Home page', route: DEDICATED.home },
+  { label: 'Training finder', route: DEDICATED.finder },
+  { label: 'Provider page', route: providerRoute(FEATURED_PROVIDERS[0]) },
+  { label: 'Academic partners', route: DEDICATED.partners },
+  { label: 'Academic partner', route: partnerRoute(FEATURED_ACADEMIC_PARTNERS[0]) },
+  { label: 'Content page', route: '/about/association/' },
+];
+const built = new Date().toISOString().slice(0, 10);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>isaqb.org layout proposals</title>
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>isaqb.org layout proposals</h1>
+        <p class="lead">
+          {variants.length} designs for the same site, built on the same content: today's isaqb.org, snapshot of 8&nbsp;December&nbsp;2026.
+          Open one and click around. The dark bar in the corner of every page switches to the same page in another proposal
+          (keys <kbd>[</kbd> and <kbd>]</kbd>; <kbd>p</kbd> hides it).
+        </p>
+      </div>
+      <form class="view" aria-label="Preview">
+        <span>Preview</span>
+        {pages.slice(0, 2).map((p, i) => (
+          <label><input type="radio" name="pv" value={p.route} checked={i === 0} /> {p.label}</label>
+        ))}
+        <label><input type="radio" name="pv" value="phone" /> Phone</label>
+      </form>
+    </header>
+
+    <main>
+      <ol class="tiles">
+        {variants.map((v) => (
+          <li class="tile" data-id={v.id}>
+            <a class="shot" href={`/${v.id}/`} aria-label={`Open proposal ${v.letter}, ${v.name}`}>
+              <div class="frame"><iframe src={`/${v.id}/`} title={`Preview of proposal ${v.letter}, ${v.name}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+            </a>
+            <div class="info">
+              <h2><a href={`/${v.id}/`}><span class="letter">{v.letter}</span> {v.name}</a></h2>
+              <p>{v.idea}</p>
+              <ul class="sw" aria-label="Key colours">{v.swatches.map((c) => <li style={`background:${c}`} title={c}></li>)}</ul>
+              <p class="fonts">{v.fonts.join(' + ')}</p>
+              <ul class="go">{pages.map((p) => <li><a href={`/${v.id}${p.route}`}>{p.label}</a></li>)}</ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <section class="cmp" aria-labelledby="cmp-h">
+        <h2 id="cmp-h">Side by side</h2>
+        <form action="/compare/" method="get" class="cmp-form">
+          <label>Left <select name="l">{variants.map((v, i) => <option value={v.id} selected={i === 0}>{v.letter} · {v.name}</option>)}</select></label>
+          <label>Right <select name="r">{variants.map((v, i) => <option value={v.id} selected={i === 1}>{v.letter} · {v.name}</option>)}</select></label>
+          <label>Page <select name="p">{pages.map((p) => <option value={p.route}>{p.label}</option>)}</select></label>
+          <button type="submit">Compare</button>
+        </form>
+      </section>
+    </main>
+    <footer class="foot">
+      <p>
+        Prototype for <a href="https://github.com/isaqb-org/atrium/issues/12">atrium#12</a> and <a href="https://github.com/isaqb-org/atrium/issues/18">atrium#18</a>. Built {built}. A preview for reviewers, not
+        the real site: content from a snapshot of isaqb.org, not kept up to date. All typefaces are free (SIL Open Font License).
+      </p>
+    </footer>
+
+    <script is:inline>
+      const form = document.querySelector('.view');
+      form.addEventListener('change', () => {
+        const v = form.querySelector('input:checked').value;
+        document.body.classList.toggle('phone', v === 'phone');
+        document.querySelectorAll('.tile').forEach((t) => {
+          const route = v === 'phone' ? '/' : v;
+          const f = t.querySelector('iframe');
+          const src = `/${t.dataset.id}${route}`;
+          if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+          t.querySelector('.shot').href = src;
+        });
+      });
+    </script>
+    <style is:global>
+      :root { --ink: #111; --body: #3a3a3a; --line: #ddd; --bg: #f4f4f2; color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 400 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--body); background: var(--bg); }
+      a { color: inherit; }
+      .top { display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: end; justify-content: space-between; padding: 2rem clamp(1rem, 3vw, 2.5rem) 1.5rem; }
+      h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.25rem); color: var(--ink); letter-spacing: -.01em; }
+      .lead { margin: .5rem 0 0; max-width: 62ch; }
+      kbd { font: 600 .85em/1 ui-monospace, monospace; padding: .15em .4em; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+      .view { display: flex; gap: .25rem 1rem; flex-wrap: wrap; align-items: center; font-size: .95rem; }
+      .view span { font-weight: 700; color: var(--ink); }
+      .view label { display: inline-flex; gap: .35rem; align-items: center; min-height: 44px; cursor: pointer; }
+      main { padding: 0 clamp(1rem, 3vw, 2.5rem); }
+      .tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 25rem), 1fr)); gap: 1.5rem; }
+      .tile { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+      .shot { display: block; position: relative; aspect-ratio: 16 / 11; overflow: hidden; border-bottom: 1px solid var(--line); background: #fff; }
+      .shot:hover, .shot:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
+      .frame { position: absolute; inset: 0; container-type: inline-size; }
+      /* render the page at 1440px wide and scale it into the tile */
+      .frame iframe { width: 1440px; height: 990px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1440px)); pointer-events: none; }
+      @supports not (transform: scale(calc(100cqw / 1440px))) { .frame iframe { transform: scale(.28); } }
+      body.phone .shot { aspect-ratio: 9 / 13; max-width: 60%; margin-inline: auto; border-inline: 1px solid var(--line); }
+      body.phone .frame iframe { width: 390px; height: 564px; transform: scale(calc(100cqw / 390px)); }
+      .info { padding: 1rem 1.25rem 1.25rem; display: grid; gap: .6rem; }
+      .info h2 { margin: 0; font-size: 1.35rem; color: var(--ink); }
+      .info h2 a { text-decoration: none; }
+      .info h2 a:hover { text-decoration: underline; }
+      .letter { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; margin-right: .3em; border-radius: 6px; background: var(--ink); color: #fff; font-size: .8em; }
+      .info p { margin: 0; }
+      .fonts { font-size: .9rem; color: #666; }
+      .sw { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+      .sw li { width: 28px; height: 18px; border-radius: 3px; border: 1px solid rgba(0,0,0,.12); }
+      .go { display: flex; flex-wrap: wrap; gap: .25rem .9rem; list-style: none; margin: .25rem 0 0; padding: .6rem 0 0; border-top: 1px solid var(--line); font-size: .95rem; }
+      .go a { display: inline-flex; min-height: 32px; align-items: center; text-underline-offset: .2em; }
+      .cmp { margin-top: 2.5rem; padding: 1.25rem; background: #fff; border: 1px solid var(--line); border-radius: 10px; }
+      .cmp h2 { margin: 0 0 .75rem; font-size: 1.2rem; color: var(--ink); }
+      .cmp-form { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; }
+      .cmp-form label { display: grid; gap: .2rem; font-size: .9rem; font-weight: 600; }
+      .cmp-form select, .cmp-form button { font: inherit; min-height: 40px; padding: 0 .6rem; border: 1px solid #999; border-radius: 6px; background: #fff; }
+      .cmp-form button { background: var(--ink); color: #fff; border-color: var(--ink); padding-inline: 1.2rem; cursor: pointer; }
+      .foot { padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; font-size: .9rem; color: #666; }
+      :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
+    </style>
+  </body>
+</html>

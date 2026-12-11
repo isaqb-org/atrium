@@ -1,0 +1,70 @@
+---
+// One academic partner: title band with the logo on a white plate, facts in the ruling,
+// then the other partners in the same country.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { render } from 'astro:content';
+import { getAcademicPartners, link, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: AcademicPartner };
+const { path, entry } = Astro.props;
+const d = entry.data.details ?? {};
+const { Content } = await render(entry);
+const hasBody = !!entry.body?.trim();
+const near = (await getAcademicPartners()).filter((p) => p.id !== entry.id && d.country && p.data.details?.country === d.country);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const place = [d.city, d.country].filter(Boolean).join(', ');
+---
+<Layout title={entry.data.title} path={path}>
+  <TitleBand title={entry.data.title} crumbs={[{ label: 'Partners', route: '/partners/' }, { label: 'Academic partners', route: DEDICATED.partners }]}
+    lead={place ? `Academic partner of iSAQB · ${place}` : 'Academic partner of iSAQB'}>
+    {entry.data.logo && <span class="logo-plate"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></span>}
+  </TitleBand>
+
+  <section class="band" aria-labelledby="h-facts">
+    <div class="wrap sheet">
+      <div class="side">
+        <h2 id="h-facts">Partner</h2>
+        <p>Students at iSAQB partner universities can take the CPSA Foundation Level exam in addition to their regular university exams.</p>
+        <a class="tl" href={link(meta.id, '/partners/become-an-academic-partner/')}>About the programme</a>
+      </div>
+      <div class="main">
+        {hasBody && <div class="prose"><Content /></div>}
+        <dl class:list={['facts', { 'facts-first': !hasBody }]}>
+          <dt>Name</dt><dd>{entry.data.title}</dd>
+          {d.city && <><dt>City</dt><dd>{d.city}</dd></>}
+          {d.country && <><dt>Country</dt><dd>{d.country}</dd></>}
+          {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></>}
+        </dl>
+        <p><a class="tl" href={link(meta.id, DEDICATED.partners)}>All academic partners</a></p>
+      </div>
+    </div>
+  </section>
+
+  {near.length > 0 && (
+    <section class="band" aria-labelledby="h-near">
+      <div class="wrap sheet">
+        <div class="side">
+          <h2 id="h-near">Also in {d.country}</h2>
+          <p>{near.length} more academic {near.length === 1 ? 'partner' : 'partners'}.</p>
+        </div>
+        <div class="main">
+          <ul class="cells" role="list">
+            {near.map((p) => (
+              <li>
+                <div class="cell">
+                  <span class="logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                  <div>
+                    <h3><a class="stretch" href={link(meta.id, partnerRoute(p.id))}>{p.data.title}</a></h3>
+                    <p class="meta">{p.data.details?.city}</p>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

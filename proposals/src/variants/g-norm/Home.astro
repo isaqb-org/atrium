@@ -1,0 +1,305 @@
+---
+// Home page, guide chapter 08 "Home": the title sheet in an Ink frame (headline, the training search
+// as clause 3.1 and the title block that says who does what), then numbered sections, each divided
+// by a 2px Ink line: levels and modules, next dates, figures, providers with the logo marquee, news.
+import Layout from './Layout.astro';
+import LogoMarquee from '../../components/LogoMarquee.astro';
+import TrainingTable from './TrainingTable.astro';
+import { getPage, getTrainings, getTrainingSample, getAdvancedModules, getFeaturedProviders, getProviders, getAcademicPartners, getFacets, trainingsOf, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
+import { localRoute } from '../../lib/routes.mjs';
+import { clauseOf, clauseIndex, topClauses, type Clause } from './clauses';
+import { shortDate, courseName, placeOf } from './format';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const L = (r: string) => link(meta.id, r);
+const page = await getPage('/');
+const all = getTrainings();
+const facets = getFacets(all);
+const sample = getTrainingSample().slice(0, 10);
+const modules = getAdvancedModules();
+const featured = await getFeaturedProviders();
+const providers = await getProviders();
+const partners = await getAcademicPartners();
+await clauseIndex();
+const tops = await topClauses();
+const C = async (r: string) => (await clauseOf(r))!;
+
+const R = {
+  overview: '/certifications/cpsa-certifications/',
+  foundation: '/certifications/cpsa-certifications/cpsa-foundation-level/',
+  advanced: '/certifications/cpsa-certifications/advanced-level/',
+  modules: '/certifications/cpsa-certifications/cpsa-advanced-level/',
+  bodies: '/certifications/certification-bodies/',
+  association: '/about/association/',
+};
+const cl = {
+  finder: await C(DEDICATED.finder),
+  providers: await C(DEDICATED.providers),
+  partners: await C(DEDICATED.partners),
+  overview: await C(R.overview),
+  foundation: await C(R.foundation),
+  advanced: await C(R.advanced),
+  modules: await C(R.modules),
+  bodies: await C(R.bodies),
+  association: await C(R.association),
+};
+const find = (pred: (c: Clause) => boolean, list: Clause[] = tops): Clause | undefined => {
+  for (const c of list) {
+    if (pred(c)) return c;
+    const k = find(pred, c.children);
+    if (k) return k;
+  }
+};
+const clNews = find((c) => c.label === 'News');
+const clEvents = find((c) => c.label === 'Events');
+const clBlog = find((c) => c.label === 'Blog');
+
+// next date per level and per module
+const nextOf = (pred: (t: (typeof all)[number]) => boolean) => all.find(pred);
+const nextF = nextOf((t) => t.level === 'Foundation');
+const nextA = nextOf((t) => t.level === 'Advanced');
+const countF = all.filter((t) => t.level === 'Foundation').length;
+const countA = all.length - countF;
+
+// quick search: counts and next date for every combination of level, format and language
+const combos: Record<string, { n: number; d?: string; w?: string }> = {};
+for (const lv of ['', ...facets.levels])
+  for (const fm of ['', ...facets.formats.map((f) => f.value)])
+    for (const lg of ['', ...facets.languages]) {
+      const ts = all.filter((t) => (!lv || t.level === lv) && (!fm || t.format === fm) && (!lg || t.language === lg));
+      const t = ts[0];
+      combos[`${lv}|${fm}|${lg}`] = { n: ts.length, d: t && shortDate(t.start), w: t && `${courseName(t)}, ${placeOf(t)}, in ${t.language}` };
+    }
+const first = combos['||'];
+
+// news, events and blog teasers from the home page Markdown of the live site
+type Teaser = { title: string; href: string; external: boolean; text: string };
+function teasers(section: string): Teaser[] {
+  const body = page?.body ?? '';
+  const part = body.split(/^## /m).find((s) => s.startsWith(section)) ?? '';
+  return part.split(/^#### /m).slice(1).map((chunk) => {
+    const m = chunk.match(/^\[([^\]]+)\]\(([^ )]+)/);
+    const rest = chunk.split('\n').slice(1).map((l) => l.trim()).filter((l) => l && !l.startsWith('[') && !l.startsWith('!'));
+    const route = m ? localRoute(m[2]) : undefined;
+    return { title: m?.[1] ?? '', href: route ? L(route) : (m?.[2] ?? '#'), external: !route, text: rest.join(' · ') };
+  }).filter((t) => t.title);
+}
+const columns = [
+  { clause: clNews, title: 'News', more: 'All news', items: teasers('News').slice(0, 3) },
+  { clause: clEvents, title: 'Events and meetups', more: 'All events', items: teasers('Events').slice(0, 3) },
+  { clause: clBlog, title: 'Blog', more: 'All blog articles', items: teasers('Blog').slice(0, 3) },
+].filter((c) => c.items.length);
+
+const figures = [
+  { n: '40,000+', what: 'CPSA-certified professionals worldwide', src: cl.association },
+  { n: '190+', what: 'members and member companies', src: cl.association },
+  { n: String(providers.length), what: 'accredited training providers', src: cl.providers },
+  { n: String(modules.length), what: 'Advanced Level modules', src: cl.modules },
+  { n: String(all.length), what: 'upcoming training dates', src: cl.finder },
+  { n: String(partners.length), what: 'academic partners', src: cl.partners },
+];
+---
+<Layout title="Homepage" description={page?.data.description} path={path}>
+  <!-- the title sheet -->
+  <div class="wrap">
+    <section class="sheet" aria-labelledby="h-title">
+      <div class="sheet-head">
+        <div>
+          <h1 id="h-title">Certified Professional for Software Architecture</h1>
+          <p class="lead">iSAQB is an international association of experts in software architecture. As owner of the CPSA certification scheme, it defines the training and examination standards and accredits training providers and independent certification bodies.</p>
+        </div>
+        <p class="sheet-mark" aria-hidden="true">CPSA</p>
+      </div>
+      <div class="sheet-search">
+        <h2 class="clause-h"><span class="tab">{cl.finder.num}</span><span>Find a training</span></h2>
+        <form class="qf" action={L(DEDICATED.finder)} method="get" data-qf>
+          <div class="qf-fields">
+            <label class="fld">
+              <span>Level</span>
+              <select name="level"><option value="">Any</option>{facets.levels.map((l) => <option>{l}</option>)}</select>
+            </label>
+            <label class="fld">
+              <span>Format</span>
+              <select name="format"><option value="">Any</option>{facets.formats.map((f) => <option value={f.value}>{f.label}</option>)}</select>
+            </label>
+            <label class="fld">
+              <span>Language</span>
+              <select name="language"><option value="">Any</option>{facets.languages.map((l) => <option>{l}</option>)}</select>
+            </label>
+          </div>
+          <button class="btn" type="submit"><span>Show <span data-qf-n>{first.n}</span> dates</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" /></svg></button>
+          <p class="qf-next" aria-live="polite" data-qf-next>
+            {first.d && <>Next date <b>{first.d}</b> {first.w}</>}
+          </p>
+          <script type="application/json" data-qf-data set:html={JSON.stringify(combos)} />
+        </form>
+      </div>
+      <dl class="tblock sheet-block">
+        <div><dt>Standards</dt><dd>iSAQB defines the curricula and the examination rules. <a href={cl.overview.href}><b class="n">{cl.overview.num}</b> CPSA levels</a></dd></div>
+        <div><dt>Trainings</dt><dd>Accredited training providers run them. <a href={cl.providers.href}><b class="n">{cl.providers.num}</b> Providers</a></dd></div>
+        <div><dt>Exams</dt><dd>Independent certification bodies hold them. <a href={cl.bodies.href}><b class="n">{cl.bodies.num}</b> Bodies</a></dd></div>
+        <div><dt>Levels</dt><dd><a href={cl.foundation.href}><b class="n">{cl.foundation.num}</b> Foundation</a>, <a href={cl.advanced.href}><b class="n">{cl.advanced.num}</b> Advanced</a></dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <!-- levels and modules -->
+  <section class="sec" aria-labelledby="h-levels">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-levels" class="clause-h"><span class="tab">{cl.overview.num}</span><span>Two levels, one scheme</span></h2>
+        <a class="more" href={cl.overview.href}>All CPSA levels</a>
+      </div>
+      <div class="levels">
+        <article class="level">
+          <img src={BRAND.cpsaFoundation} alt="CPSA-F, Certified Professional for Software Architecture, Foundation Level" width="300" height="63" />
+          <h3><span class="n">{cl.foundation.num}</span> Foundation Level</h3>
+          <p>A practical introduction to software architecture, and the starting point for further qualification.</p>
+          <dl class="kv">
+            <div><dt>Upcoming dates</dt><dd class="num">{countF}</dd></div>
+            {nextF && <div><dt>Next date</dt><dd>{shortDate(nextF.start)}, {placeOf(nextF)}</dd></div>}
+          </dl>
+          <p class="acts"><a class="btn btn-2" href={cl.foundation.href}>About the Foundation Level</a></p>
+        </article>
+        <article class="level">
+          <img src={BRAND.cpsaAdvanced} alt="CPSA-A, Certified Professional for Software Architecture, Advanced Level" width="300" height="63" />
+          <h3><span class="n">{cl.advanced.num}</span> Advanced Level</h3>
+          <p>Advanced skills in technology, methodology and communication: {modules.length} modules to choose from, completed by a final examination.</p>
+          <dl class="kv">
+            <div><dt>Upcoming dates</dt><dd class="num">{countA}</dd></div>
+            {nextA && <div><dt>Next date</dt><dd>{shortDate(nextA.start)}, {nextA.module}</dd></div>}
+          </dl>
+          <p class="acts"><a class="btn btn-2" href={cl.advanced.href}>About the Advanced Level</a></p>
+        </article>
+      </div>
+
+      <h3 class="sub-h" id="h-modules"><span class="n">{cl.modules.num}</span> {cl.modules.label}</h3>
+      <ul class="modules" aria-labelledby="h-modules">
+        {modules.map((m) => {
+          const next = all.find((t) => t.module === m.code);
+          const n = all.filter((t) => t.module === m.code).length;
+          return (
+            <li>
+              <a href={m.route ? L(m.route) : `${L(DEDICATED.finder)}?level=Advanced&module=${m.code}`}>
+                <span class="code">{m.code}</span>
+                <span class="name">{m.name}</span>
+                <span class="meta">{next ? <>{n} {n === 1 ? 'date' : 'dates'}, next {shortDate(next.start)}</> : 'No dates yet'}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- next dates -->
+  <section class="sec" aria-labelledby="h-dates">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-dates" class="clause-h"><span class="tab">{cl.finder.num}</span><span>Next training dates</span></h2>
+        <a class="more" href={L(DEDICATED.finder)}>All {all.length} dates</a>
+      </div>
+      <p class="sec-intro">A selection across levels, modules and formats. Book directly with the accredited training provider.</p>
+      <TrainingTable trainings={sample} caption="Next training dates, a selection" />
+      <p class="acts"><a class="btn" href={L(DEDICATED.finder)}>Find a training<svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 10h13M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" /></svg></a></p>
+    </div>
+  </section>
+
+  <!-- providers -->
+  <section class="sec" aria-labelledby="h-prov">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-prov" class="clause-h"><span class="tab">{cl.providers.num}</span><span>Accredited training providers</span></h2>
+        <a class="more" href={L(DEDICATED.providers)}>All {providers.length} providers</a>
+      </div>
+      <p class="sec-intro">Providers and trainers pass a review and assessment before they may deliver CPSA trainings.</p>
+      <ul class="provs">
+        {featured.map((p) => {
+          const next = trainingsOf(p.id)[0];
+          return (
+            <li>
+              <a href={L(providerRoute(p.id))}>
+                <span class="prov-logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                <span class="prov-name">{p.data.title}</span>
+                <span class="meta">{(p.data.isaqblocations ?? []).slice(0, 2).join(', ')}</span>
+                <span class="meta">{trainingsOf(p.id).length} upcoming dates{next && <>, next {shortDate(next.start)}</>}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+    <div class="wrap">
+      <div class="marquee-frame">
+        <LogoMarquee variantId={meta.id} label={`All ${providers.length} accredited training providers`} />
+      </div>
+    </div>
+  </section>
+
+  <!-- figures -->
+  <section class="sec" aria-labelledby="h-fig">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-fig" class="clause-h"><span class="tab">{cl.association.num}</span><span>The association in figures</span></h2>
+        <a class="more" href={cl.association.href}>About the association</a>
+      </div>
+      <ul class="figs">
+        {figures.map((f) => (
+          <li><b>{f.n}</b><span>{f.what}</span><a href={f.src.href}><span class="sr">Source: </span>{f.src.num}</a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- news, events, blog -->
+  {columns.length > 0 && (
+    <section class="sec" aria-label="News, events and blog">
+      <div class="wrap news">
+        {columns.map((col) => (
+          <section aria-labelledby={`h-${col.title.slice(0, 4)}`}>
+            <h2 class="clause-h h3" id={`h-${col.title.slice(0, 4)}`}>{col.clause && <span class="tab">{col.clause.num}</span>}<span>{col.title}</span></h2>
+            <ul class="teasers">
+              {col.items.map((t) => (
+                <li>
+                  <a href={t.href} rel={t.external ? 'noopener' : undefined}>{t.title}</a>
+                  {t.text && <p>{t.text}</p>}
+                </li>
+              ))}
+            </ul>
+            {col.clause && <p class="col-more"><a class="more" href={col.clause.href} rel={col.clause.external ? 'noopener' : undefined}>{col.more}</a></p>}
+          </section>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <script>
+    // quick search: show how many dates the choice gives, and the next one
+    const form = document.querySelector<HTMLFormElement>('[data-qf]');
+    if (form) {
+      const data = JSON.parse(form.querySelector('[data-qf-data]')!.textContent!);
+      const n = form.querySelector('[data-qf-n]')!;
+      const next = form.querySelector<HTMLElement>('[data-qf-next]')!;
+      const update = () => {
+        const fd = new FormData(form);
+        const c = data[`${fd.get('level')}|${fd.get('format')}|${fd.get('language')}`];
+        n.textContent = String(c?.n ?? 0);
+        next.innerHTML = '';
+        if (c?.d) {
+          const b = document.createElement('b');
+          b.textContent = c.d;
+          next.append('Next date ', b, ` ${c.w}`);
+        } else next.textContent = 'No dates for this choice yet.';
+      };
+      form.addEventListener('change', update);
+      form.addEventListener('submit', () => {
+        // leave out empty choices, so the finder URL stays short
+        form.querySelectorAll('select').forEach((s) => (s.disabled = !s.value));
+        setTimeout(() => form.querySelectorAll('select').forEach((s) => (s.disabled = false)));
+      });
+      update();
+    }
+  </script>
+</Layout>

@@ -1,0 +1,105 @@
+---
+// One training provider: title band, description (Markdown), upcoming trainings; a facts panel with logo,
+// accreditation, formats, locations, contact and website.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
+import Icon from './Icon.astro';
+import { render } from 'astro:content';
+import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
+import { moduleRoute, moduleName } from './lib';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+type Props = PageProps & { entry: Provider };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.details ?? {};
+const upcoming = trainingsOf(entry.id);
+const first = upcoming.slice(0, 8);
+const rest = upcoming.slice(8);
+const L = (r: string) => link(meta.id, r);
+const accRoute = (a: string) => (a === 'Foundation' ? '/certifications/cpsa-certifications/cpsa-foundation-level/' : moduleRoute(a));
+const accLabel = (a: string) => (a === 'Foundation' ? 'Foundation Level' : moduleName(a) || a);
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const locations = (entry.data.isaqblocations ?? []).filter((l) => l && l !== d.country);
+const social = Object.entries(d.social ?? {}).filter(([, u]) => u);
+const socialName: Record<string, string> = { x: 'X', xing: 'XING', linkedin: 'LinkedIn', youtube: 'YouTube', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', bluesky: 'Bluesky' };
+const hasBody = !!entry.body?.trim();
+const online = upcoming.filter((t) => t.format === 'online').length;
+---
+<Layout title={entry.data.title} description={entry.data.description} path={path}>
+  <TitleBand path={path} title={entry.data.title} eyebrow="Accredited training provider">
+    <ul class="tb-meta">
+      {d.address && d.address.length > 1 && <li><Icon name="pin" />{d.address.slice(-2).map((l) => l.split(/\s+/).filter((w) => !/\d/.test(w)).join(' ').replace(/^[,\s]+|[,\s]+$/g, '')).filter(Boolean).join(', ')}</li>}
+      {(d.accredited ?? []).length > 0 && <li><Icon name="cert" />Accredited for {(d.accredited ?? []).length === 1 ? accLabel(d.accredited![0]) : `${d.accredited!.length} levels and modules`}</li>}
+      <li><Icon name="find" />{upcoming.length} upcoming {upcoming.length === 1 ? 'date' : 'dates'}</li>
+    </ul>
+  </TitleBand>
+
+  <section class="sec">
+    <div class="wrap detail">
+      <div class="detail-main">
+        {hasBody && <h2>About {entry.data.title}</h2>}
+        {hasBody && <div class="prose"><Content /></div>}
+
+        <h2 id="dates">Upcoming trainings</h2>
+        {upcoming.length > 0 ? (
+          <>
+            <p class="meta">{upcoming.length} {upcoming.length === 1 ? 'date' : 'dates'}{online > 0 && `, ${online} of them online`}. Booking goes to {entry.data.title}.</p>
+            <ul class="tr-list">{first.map((t) => <TrainingRow t={t} showProvider={false} />)}</ul>
+            {rest.length > 0 && (
+              <details class="more-dates">
+                <summary>Show {rest.length} more {rest.length === 1 ? 'date' : 'dates'}</summary>
+                <ul class="tr-list" style="border-top: 0">{rest.map((t) => <TrainingRow t={t} showProvider={false} />)}</ul>
+              </details>
+            )}
+          </>
+        ) : (
+          <p class="none-yet">{entry.data.title} has no dates in the training finder at the moment. {d.website && <>Ask the provider directly, or </>}<a href={L(DEDICATED.finder)}>see all trainings</a>.</p>
+        )}
+      </div>
+
+      <aside class="facts" aria-label={`Facts about ${entry.data.title}`}>
+        <div class="facts-card">
+          {entry.data.logo && <span class="logo-tile"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></span>}
+          <dl>
+            {d.accredited && d.accredited.length > 0 && (
+              <div>
+                <dt>Accredited for</dt>
+                <dd>
+                  <ul class="tags">
+                    {d.accredited.map((a) => {
+                      const r = accRoute(a);
+                      return <li class:list={{ 'tag-f': a === 'Foundation' }}>{r ? <a href={L(r)} title={accLabel(a)}>{a === 'Foundation' ? 'Foundation' : a}</a> : a}</li>;
+                    })}
+                  </ul>
+                </dd>
+              </div>
+            )}
+            {d.formats && <div><dt>Formats</dt><dd><ul>{d.formats.map((x) => <li>{x}</li>)}</ul></dd></div>}
+            {locations.length > 0 && <div><dt>Locations</dt><dd>{locations.join(', ')}</dd></div>}
+            {d.address && <div><dt>Address</dt><dd><ul>{d.address.map((x) => <li>{x}</li>)}</ul></dd></div>}
+            {(d.email || d.phone) && (
+              <div>
+                <dt>Contact</dt>
+                <dd>
+                  {d.email && <a class="contact-line" href={`mailto:${d.email}`}><Icon name="mail" />{d.email}</a>}
+                  {d.phone && <a class="contact-line" href={`tel:${d.phone.replace(/[^+\d]/g, '')}`}><Icon name="phone" />{d.phone}</a>}
+                </dd>
+              </div>
+            )}
+            {social.length > 0 && (
+              <div>
+                <dt>Elsewhere</dt>
+                <dd><ul class="tags">{social.map(([k, u]) => <li><a href={u} rel="noopener">{socialName[k] ?? k}</a></li>)}</ul></dd>
+              </div>
+            )}
+          </dl>
+          {d.website && <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" /></a>}
+        </div>
+        <p><a href={L(DEDICATED.providers)}>All accredited training providers</a></p>
+      </aside>
+    </div>
+  </section>
+</Layout>

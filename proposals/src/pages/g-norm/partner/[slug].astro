@@ -1,0 +1,9 @@
+---
+import Page from '../../../variants/g-norm/Page.astro';
+import { getCertBodies, certBodyRoute } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await getCertBodies()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Page entry={entry} path={certBodyRoute(entry.id)} />

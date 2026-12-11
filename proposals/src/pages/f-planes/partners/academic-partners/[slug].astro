@@ -1,0 +1,9 @@
+---
+import Partner from '../../../../variants/f-planes/Partner.astro';
+import { getAcademicPartners, partnerRoute } from '../../../../lib/site';
+export async function getStaticPaths() {
+  return (await getAcademicPartners()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+---
+<Partner entry={entry} path={partnerRoute(entry.id)} />

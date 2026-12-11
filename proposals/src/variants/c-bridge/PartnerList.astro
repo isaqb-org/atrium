@@ -1,0 +1,76 @@
+---
+// Academic partners, grouped by country; logo tiles in an even grid.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getPage, link, partnerRoute, FEATURED_ACADEMIC_PARTNERS } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const partners = await getAcademicPartners();
+const page = await getPage('/partners/academic-partners/');
+const featured = FEATURED_ACADEMIC_PARTNERS.map((s) => partners.find((p) => p.id === s)!).filter(Boolean);
+const countryOf = (p: (typeof partners)[number]) => p.data.details?.country || 'Other';
+const countries = [...new Set(partners.map(countryOf))].sort((a, b) => {
+  const n = (c: string) => partners.filter((p) => countryOf(p) === c).length;
+  return n(b) - n(a) || a.localeCompare(b);
+});
+const where = (p: (typeof partners)[number]) => [p.data.details?.city, p.data.details?.country].filter(Boolean).join(', ');
+const L = (r: string) => link(meta.id, r);
+---
+<Layout title="Academic Partners" description={page?.data.description} path={path}>
+  <TitleBand path={path} title="Academic partners" lead={`${partners.length} universities and colleges in ${countries.length} countries. Their students can take the optional CPSA Foundation Level exam in addition to their regular university exams.`} />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="featured-strip">
+        <h2>Featured partners <span class="n">{featured.length}</span></h2>
+        <ul class="tiles">
+          {featured.map((p) => (
+            <li>
+              <a class="card tile" href={L(partnerRoute(p.id))}>
+                <span class="logo-tile">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                <h3>{p.data.title}</h3>
+                <p class="meta">{where(p)}</p>
+                <span class="card-go">View the partner</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <nav class="chips-nav" aria-label="Countries">
+        <ul class="chips">
+          {countries.map((c) => <li><a class="chip" href={`#c-${c.toLowerCase().replace(/\W+/g, '-')}`}>{c}&nbsp;({partners.filter((p) => countryOf(p) === c).length})</a></li>)}
+        </ul>
+      </nav>
+
+      {countries.map((c) => {
+        const list = partners.filter((p) => countryOf(p) === c);
+        return (
+          <section class="country" id={`c-${c.toLowerCase().replace(/\W+/g, '-')}`} aria-labelledby={`h-${c.toLowerCase().replace(/\W+/g, '-')}`}>
+            <h2 id={`h-${c.toLowerCase().replace(/\W+/g, '-')}`}>{c} <span class="n">{list.length} {list.length === 1 ? 'partner' : 'partners'}</span></h2>
+            <ul class="tiles">
+              {list.map((p) => (
+                <li>
+                  <a class="card tile" href={L(partnerRoute(p.id))}>
+                    <span class="logo-tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="no-logo" aria-hidden="true">{p.data.title.slice(0, 2)}</span>}</span>
+                    <h3>{p.data.title}</h3>
+                    {p.data.details?.city && <p class="meta">{p.data.details.city}</p>}
+                    <span class="card-go">View the partner</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+
+      <div class="sec-head" style="margin: 4rem 0 0">
+        <h2>Join the academic network</h2>
+        <p>The Academic Partner Program has no fees. Read what it offers your institution and your students.</p>
+        <a class="btn" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+      </div>
+    </div>
+  </section>
+</Layout>

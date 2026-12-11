@@ -1,0 +1,129 @@
+---
+// Training finder, guide ch. 08 "List": title band, topic filter (chips), the list.
+// Filtering runs in the browser through the shared data-finder contract (lib/finder-client.ts):
+// chips are radio inputs, the rest are selects; each row carries data-level/-module/-format/-language/-month.
+// The dates are grouped by month; a month heading hides when none of its dates match.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
+import { getTrainings, getFacets, link } from '../../lib/site';
+import { monthLabel, fmt } from './lib';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+const byMonth = f.months.map((m) => ({ ...m, rows: trainings.filter((t) => t.start.startsWith(m.value)) }));
+---
+<Layout title="Find a CPSA Training" description="All upcoming CPSA trainings of the accredited training providers, online and in classrooms." path={path}>
+  <TitleBand path={path} title="Find a CPSA training" lead={`${fmt(trainings.length)} upcoming dates from accredited training providers. Filter by level, module, format, language and month; the provider takes your booking.`} />
+
+  <section class="finder-sec">
+    <div class="wrap" data-finder>
+      <details class="filter-box" open data-filter-box>
+      <summary class="filter-sum"><span>Filter the trainings</span><span class="filter-state" data-filter-state></span></summary>
+      <form class="filters" onsubmit="return false" aria-label="Filter the trainings">
+        <div class="filter-row">
+          <fieldset>
+            <legend>Level</legend>
+            <div class="chip-group">
+              <label class="chip-radio"><input type="radio" name="level" value="" data-filter="level" checked /><span class="chip">All levels</span></label>
+              {f.levels.map((l) => <label class="chip-radio"><input type="radio" name="level" value={l} data-filter="level" /><span class="chip">{l}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Format</legend>
+            <div class="chip-group">
+              <label class="chip-radio"><input type="radio" name="format" value="" data-filter="format" checked /><span class="chip">All formats</span></label>
+              {f.formats.map((o) => <label class="chip-radio"><input type="radio" name="format" value={o.value} data-filter="format" /><span class="chip">{o.label}</span></label>)}
+            </div>
+          </fieldset>
+        </div>
+        <div class="filter-selects">
+          <label class="field"><span>Advanced Level module</span>
+            <select data-filter="module" data-module-select>
+              <option value="">All modules</option>
+              {f.modules.map((m) => <option value={m.code}>{m.code}: {m.name}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Language</span>
+            <select data-filter="language">
+              <option value="">All languages</option>
+              {f.languages.map((l) => <option>{l}</option>)}
+            </select>
+          </label>
+          <label class="field"><span>Month</span>
+            <select data-filter="month">
+              <option value="">All months</option>
+              {f.months.map((m) => <option value={m.value}>{m.label}</option>)}
+            </select>
+          </label>
+        </div>
+      </form>
+      </details>
+
+      <div class="result-bar">
+        <p aria-live="polite"><span data-count>{trainings.length}</span> <span data-count-label>training dates</span></p>
+        <button type="button" class="linkish" data-reset>Clear all filters</button>
+      </div>
+
+      {byMonth.map((m) => (
+        <section class="month-group" data-month-group aria-labelledby={`m-${m.value}`}>
+          <h2 id={`m-${m.value}`}>{monthLabel(m.value)} <span class="n" data-month-count>{m.rows.length} {m.rows.length === 1 ? 'date' : 'dates'}</span></h2>
+          <ul class="tr-list">
+            {m.rows.map((t) => <TrainingRow t={t} finder />)}
+          </ul>
+        </section>
+      ))}
+
+      <div class="empty" data-empty hidden>
+        <h2>No training matches these filters</h2>
+        <p>Remove a filter, or choose another month. Not every Advanced Level module is offered in every language and format.</p>
+        <button type="button" class="btn btn-alt" data-reset>Clear all filters</button>
+      </div>
+      <p class="meta" style="margin-top: 2.5rem">Dates, prices and seats are set by the training providers. Something missing? See all <a href={link(meta.id, '/trainings/accredited-training-providers/')}>accredited training providers</a>.</p>
+    </div>
+  </section>
+
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    const root = document.querySelector<HTMLElement>('[data-finder]')!;
+    // month headings follow the rows: hide a month without matches, update its count
+    root.addEventListener('finder:change', ((e: CustomEvent) => {
+      root.querySelectorAll<HTMLElement>('[data-month-group]').forEach((g) => {
+        const n = g.querySelectorAll('[data-training]:not([hidden])').length;
+        g.hidden = n === 0;
+        const c = g.querySelector('[data-month-count]');
+        if (c) c.textContent = `${n} ${n === 1 ? 'date' : 'dates'}`;
+      });
+      const st = root.querySelector('[data-filter-state]');
+      const k = Object.keys(e.detail.filters).length;
+      if (st) st.textContent = k ? `${k} active` : '';
+      const label = root.querySelector('[data-count-label]');
+      if (label) label.textContent = e.detail.count === 1 ? 'training date' : 'training dates';
+    }) as EventListener);
+    // a module only exists at Advanced Level: choosing one selects that level
+    const mod = root.querySelector<HTMLSelectElement>('[data-module-select]')!;
+    mod.addEventListener('change', () => {
+      if (!mod.value) return;
+      const adv = root.querySelector<HTMLInputElement>('input[name="level"][value="Advanced"]');
+      if (adv && !adv.checked) {
+        adv.checked = true;
+        adv.dispatchEvent(new Event('change'));
+      }
+    });
+    root.querySelectorAll<HTMLInputElement>('input[name="level"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        if (r.checked && r.value === 'Foundation' && mod.value) {
+          mod.value = '';
+          mod.dispatchEvent(new Event('change'));
+        }
+      }),
+    );
+    // on phones the filter panel starts closed, unless the link already carries filters
+    const box = root.querySelector<HTMLDetailsElement>('[data-filter-box]')!;
+    if (window.matchMedia('(max-width: 720px)').matches && !location.search) box.open = false;
+    initFinder();
+  </script>
+</Layout>

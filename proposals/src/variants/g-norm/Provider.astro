@@ -1,0 +1,101 @@
+---
+// One accredited training provider, clause 3.2.n: title band with logo and title block,
+// then accreditations, upcoming dates, the provider's own description and contact.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingTable from './TrainingTable.astro';
+import { render } from 'astro:content';
+import { trainingsOf, link, DEDICATED, type Provider } from '../../lib/site';
+import { clauseOf } from './clauses';
+import { accreditations, excerpt } from './format';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: Provider };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data.details ?? {};
+const clause = await clauseOf(path);
+const finder = await clauseOf(DEDICATED.finder);
+const upcoming = trainingsOf(entry.id);
+const shown = upcoming.slice(0, 20);
+const acc = accreditations(d.accredited);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const formats = (d.formats ?? []).map((f) => f.replace(/ Training$/, '').replace('Online / Remote', 'Online'));
+const social = Object.entries(d.social ?? {});
+const SOCIAL: Record<string, string> = { x: 'X', xing: 'XING', youtube: 'YouTube', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', bluesky: 'Bluesky' };
+const rows = [
+  ...(entry.data.isaqblocations?.length ? [{ label: 'Location', value: entry.data.isaqblocations.join(', ') }] : []),
+  ...(formats.length ? [{ label: 'Formats', value: formats.join(', ') }] : []),
+  ...(d.website ? [{ label: 'Website', refs: [{ text: host(d.website), href: d.website, external: true }] }] : []),
+  { label: 'Dates', value: upcoming.length ? `${upcoming.length} upcoming` : 'None published at the moment' },
+];
+---
+<Layout title={entry.data.title} description={entry.data.description} path={path}>
+  <TitleBand clause={clause} title={entry.data.title} lead={excerpt(entry.data.description, 200)} rows={rows} logo={entry.data.logo ? { src: entry.data.logo, alt: entry.data.logo_alt ?? `${entry.data.title} logo` } : undefined}>
+    <p class="acts">
+      {d.website && <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}</a>}
+      {upcoming.length > 0 && <a class="btn btn-2" href="#h-dates">See the {upcoming.length} {upcoming.length === 1 ? 'date' : 'dates'}</a>}
+    </p>
+  </TitleBand>
+
+  {acc.length > 0 && (
+    <section class="page-sec" aria-labelledby="h-acc">
+      <div class="wrap">
+        <div class="sec-head"><h2 id="h-acc">Accredited for {acc.length} {acc.length === 1 ? 'curriculum' : 'curricula'}</h2></div>
+        <ul class="modules">
+          {acc.map((a) => {
+            const n = upcoming.filter((t) => (a.code === 'CPSA-F' ? t.level === 'Foundation' : t.module === a.code)).length;
+            return (
+              <li>
+                <a href={a.route ? link(meta.id, a.route) : link(meta.id, DEDICATED.finder)}>
+                  <span class="code">{a.code}</span>
+                  <span class="name">{a.name}</span>
+                  <span class="meta">{n ? `${n} ${n === 1 ? 'date' : 'dates'}` : 'No dates yet'}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="page-sec" aria-labelledby="h-dates">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-dates">Upcoming dates</h2>
+        {finder && <a class="more" href={finder.href}><b class="n">{finder.num}</b> All providers' dates</a>}
+      </div>
+      {shown.length ? (
+        <>
+          <TrainingTable trainings={shown} provider={false} caption={`Upcoming dates of ${entry.data.title}`} />
+          {upcoming.length > shown.length && <p class="sec-intro" style="margin-top: 16px">The next {shown.length} of {upcoming.length} dates. The training finder lists them all.</p>}
+        </>
+      ) : (
+        <div class="empty"><p>{entry.data.title} has no dates published at the moment.{d.website && <> See <a href={d.website} rel="noopener">{host(d.website)}</a> for its offer.</>}</p></div>
+      )}
+    </div>
+  </section>
+
+  <section class="page-sec" aria-labelledby="h-about">
+    <div class="wrap page-body">
+      <div class="prose">
+        <h2 id="h-about" style="border-top: 0; padding-top: 0; margin-top: 0">About {entry.data.title}</h2>
+        <Content />
+      </div>
+      {(d.address || d.email || d.phone || social.length > 0) && (
+        <aside class="aside" aria-labelledby="h-contact">
+          <div class="aside-box">
+            <h2 id="h-contact">Contact</h2>
+            <dl class="tblock">
+              {d.address && <div><dt>Address</dt><dd>{d.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</dd></div>}
+              {d.email && <div><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
+              {d.phone && <div><dt>Phone</dt><dd><a href={`tel:${d.phone.replace(/\s/g, '')}`}>{d.phone}</a></dd></div>}
+              {social.length > 0 && <div><dt>Social</dt><dd>{social.map(([k, u], i) => <>{i > 0 && ', '}<a href={u} rel="noopener">{SOCIAL[k] ?? k}</a></>)}</dd></div>}
+            </dl>
+          </div>
+        </aside>
+      )}
+    </div>
+  </section>
+</Layout>

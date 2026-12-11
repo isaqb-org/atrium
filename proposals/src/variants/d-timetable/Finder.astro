@@ -1,0 +1,116 @@
+---
+// The training finder: the whole board. Every upcoming date, filtered in the browser through the
+// data-finder contract (lib/finder-client.ts). Filters sit in the label column of the ruling.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import Board from './Board.astro';
+import { getTrainings, getFacets, getProviders, link, DEDICATED } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+const PAGE = 40;
+const withDates = new Set(trainings.map((t) => t.provider.slug));
+const providers = (await getProviders()).filter((p) => withDates.has(p.id));
+const span = f.months.length ? `${f.months[0].label} to ${f.months.at(-1)!.label}` : '';
+---
+<Layout title="Find a CPSA Training" description="All upcoming CPSA trainings of the iSAQB accredited training providers." path={path}>
+  <TitleBand title="Find a CPSA training" crumbs={[{ label: 'Trainings', route: '/trainings/' }]}
+    lead={`All ${trainings.length} upcoming dates of the accredited training providers, ${span}. Filter by level, module, format, language, month or provider, then book with the provider.`} />
+
+  <section class="board band" aria-label="Training dates" data-finder>
+    <div class="wrap"><div class="sheet">
+      <div class="side">
+        <form class="filters sticky-side" onsubmit="return false" aria-label="Filter the training dates" data-collapsed>
+          <p class="count" role="status" aria-live="polite"><b data-count>{trainings.length}</b> <span data-noun>training dates</span></p>
+          <button class="btn btn--line filters-toggle" type="button" aria-expanded="false" data-filters-toggle>Show filters</button>
+          <fieldset class="fgroup">
+            <legend>Level</legend>
+            <div class="seg">
+              <label><input type="radio" name="level" value="" data-filter="level" checked /><span>All</span></label>
+              {f.levels.map((l) => <label><input type="radio" name="level" value={l} data-filter="level" /><span>{l}</span></label>)}
+            </div>
+          </fieldset>
+          <div class="fgroup">
+            <label class="lbl" for="f-module">Advanced module</label>
+            <select class="select" id="f-module" data-filter="module">
+              <option value="">All modules</option>
+              {f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+            </select>
+          </div>
+          <fieldset class="fgroup">
+            <legend>Format</legend>
+            <div class="seg">
+              <label><input type="radio" name="format" value="" data-filter="format" checked /><span>All</span></label>
+              {f.formats.map((o) => <label><input type="radio" name="format" value={o.value} data-filter="format" /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="fgroup">
+            <legend>Language</legend>
+            <div class="seg">
+              <label><input type="radio" name="language" value="" data-filter="language" checked /><span>All</span></label>
+              {f.languages.map((l) => <label><input type="radio" name="language" value={l} data-filter="language" /><span>{l}</span></label>)}
+            </div>
+          </fieldset>
+          <div class="fgroup">
+            <label class="lbl" for="f-month">Month</label>
+            <select class="select" id="f-month" data-filter="month">
+              <option value="">All months</option>
+              {f.months.map((m) => <option value={m.value}>{m.label}</option>)}
+            </select>
+          </div>
+          <div class="fgroup">
+            <label class="lbl" for="f-provider">Training provider</label>
+            <select class="select" id="f-provider" data-filter="provider">
+              <option value="">All providers</option>
+              {providers.map((p) => <option value={p.id}>{p.data.title}</option>)}
+            </select>
+          </div>
+          <button class="btn btn--line reset fgroup" type="button" data-reset>Clear all filters</button>
+          <ul class="key fgroup" aria-label="Key">
+            <li><span class="sq" aria-hidden="true">F</span>Foundation Level</li>
+            <li><span class="sq" aria-hidden="true">A</span>Advanced Level</li>
+          </ul>
+          <p class="note fgroup">Trainings are run by accredited providers, not by iSAQB. Dates, places and booking are the providers' own.</p>
+        </form>
+      </div>
+      <div class="main">
+        <Board trainings={trainings} sticky page={PAGE} caption="Upcoming CPSA trainings, by start date" />
+        <div class="empty" data-empty hidden>
+          <p>No training matches these filters.</p>
+          <button class="btn" type="button" data-reset>Clear all filters</button>
+        </div>
+        <div class="board-foot">
+          <p>Showing <b data-shown>{Math.min(PAGE, trainings.length)}</b> of <b data-count>{trainings.length}</b>. <a href={link(meta.id, DEDICATED.providers)}>All accredited training providers</a></p>
+          <button class="btn" type="button" data-more data-paging>Show {PAGE} more dates</button>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <script>
+    // Choosing a module implies the Advanced Level; choosing Foundation clears the module.
+    // The follow-up change event lets the finder apply the corrected state, whatever the listener order.
+    const form = document.querySelector<HTMLFormElement>('[data-finder] form');
+    if (form) {
+      const mod = form.querySelector<HTMLSelectElement>('[data-filter="module"]')!;
+      const lvl = (v: string) => form.querySelector<HTMLInputElement>(`[data-filter="level"][value="${v}"]`)!;
+      mod.addEventListener('change', () => {
+        const adv = lvl('Advanced');
+        if (mod.value && !adv.checked) { adv.checked = true; adv.dispatchEvent(new Event('change')); }
+      });
+      lvl('Foundation').addEventListener('change', () => {
+        if (mod.value) { mod.value = ''; mod.dispatchEvent(new Event('change')); }
+      });
+      const toggle = form.querySelector<HTMLButtonElement>('[data-filters-toggle]')!;
+      toggle.addEventListener('click', () => {
+        const open = form.toggleAttribute('data-collapsed') === false;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Hide filters' : 'Show filters';
+      });
+      if (location.search) form.removeAttribute('data-collapsed'), toggle.setAttribute('aria-expanded', 'true'), (toggle.textContent = 'Hide filters');
+    }
+  </script>
+</Layout>

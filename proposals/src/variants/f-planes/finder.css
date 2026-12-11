@@ -1,0 +1,53 @@
+/* Training finder of proposal F (Planes): the Navy search plane and the dates grouped by month. */
+.finder { align-items: start; }
+.search { position: relative; grid-column: 1 / 5; grid-row: 1; padding: var(--s5) var(--s4) var(--s5) var(--s5); }
+@media (min-width: 921px) and (min-height: 960px) {
+  .search { position: sticky; top: calc(var(--header-h) + var(--s4)); }
+}
+.search h2 { font-size: 1.625rem; line-height: 1.2; letter-spacing: 0; }
+.result { display: flex; align-items: baseline; gap: .6rem; margin-top: var(--s3); padding-bottom: var(--s3); border-bottom: 1px solid var(--isaqb-line-dark); }
+.result b { font: 500 3rem/1 var(--isaqb-font); letter-spacing: -.03em; color: #fff; font-variant-numeric: tabular-nums; }
+.result span { color: var(--isaqb-on-dark); }
+.filters { display: grid; gap: var(--s3); margin-top: var(--s4); }
+.fld label, .seg legend { display: block; margin-bottom: 6px; padding: 0; font: 500 1rem/1.2 var(--isaqb-font); color: #fff; }
+.seg { margin: 0; padding: 0; border: 0; min-width: 0; }
+.seg > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg label { position: relative; display: inline-flex; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 4px 14px;
+  border: 2px solid var(--isaqb-on-dark); color: #fff; font: 500 1.0625rem/1.2 var(--isaqb-font);
+}
+.seg label:hover span { border-color: var(--isaqb-sun); }
+.seg input:checked + span { background: #fff; border-color: #fff; color: var(--isaqb-ink); }
+.seg input:focus-visible + span { outline: 3px solid var(--isaqb-sun); outline-offset: 3px; }
+.search .select {
+  width: 100%; min-height: 48px; padding: 0 2.6rem 0 .9rem; border: 0; border-radius: 0;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23091C24' stroke-width='2'/%3E%3C/svg%3E") no-repeat right .9rem center;
+  color: var(--isaqb-ink); font: 400 1.0625rem/1.2 var(--isaqb-font); appearance: none; cursor: pointer; text-overflow: ellipsis;
+}
+.reset {
+  justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--s1); padding: 0;
+  background: none; border: 0; color: #fff; font: 500 var(--isaqb-text-control)/1.2 var(--isaqb-font);
+  text-decoration: underline 1px; text-underline-offset: .22em; cursor: pointer;
+}
+.reset:hover { text-decoration-thickness: 2px; color: var(--isaqb-sun); }
+
+.results { grid-column: 5 / 13; grid-row: 1; padding-left: var(--s5); min-width: 0; }
+.month + .month { margin-top: var(--s5); }
+.month h3 { padding-bottom: var(--s2); border-bottom: 2px solid var(--isaqb-ink); }
+.empty { padding: var(--s5); }
+.empty .btn { margin-top: var(--s4); }
+.fine { margin-top: var(--s5); }
+
+@media (max-width: 920.98px) {
+  .search { grid-column: 1 / 13; padding: var(--s4); }
+  .search > .rail.v { display: none; }
+  .results { grid-column: 1 / 13; grid-row: 2; padding: var(--s5) 0 0; }
+  .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters .seg, .filters .reset { grid-column: 1 / -1; }
+}
+@media (max-width: 543.98px) {
+  .filters { grid-template-columns: minmax(0, 1fr); }
+  .result b { font-size: 2.5rem; }
+}

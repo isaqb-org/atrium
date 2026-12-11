@@ -1,0 +1,114 @@
+---
+// The training finder of proposal E "Layers": the filters are the open layer (the step the visitor takes next),
+// the dates follow below as rows on White, one Navy layer per month.
+// Filtering runs in the browser (lib/finder-client.ts, data-finder contract); this page adds a provider filter.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingRow from './TrainingRow.astro';
+import { getTrainings, getFacets } from '../../lib/site';
+import { breadcrumbs, monthLabel } from './lib';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+const providers = [...new Map(trainings.map((t) => [t.provider.slug, t.provider.name])).entries()].sort((a, b) =>
+  a[1].localeCompare(b[1], 'en', { sensitivity: 'base' }),
+);
+const byMonth = new Map<string, typeof trainings>();
+for (const t of trainings) {
+  const m = t.start.slice(0, 7);
+  if (!byMonth.has(m)) byMonth.set(m, []);
+  byMonth.get(m)!.push(t);
+}
+const nModules = f.modules.length;
+const crumbs = await breadcrumbs(path);
+const reset = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+---
+<Layout title="Find a CPSA Training" path={path}>
+  <TitleBand
+    title="Find a CPSA training"
+    crumbs={crumbs}
+    lead={`${trainings.length} upcoming dates from ${providers.length} accredited training providers: the Foundation Level and ${nModules} Advanced Level modules, online and in classrooms.`}
+  />
+
+  <div data-finder>
+    <section class="band l-open" aria-labelledby="ff-h" style="padding-block: var(--s5)">
+      <h2 id="ff-h" class="sr">Filter the dates</h2>
+      <form class="ff" onsubmit="return false">
+        <div class="ff-chips">
+          <fieldset class="chips">
+            <legend>Level</legend>
+            <div>
+              <label><input type="radio" name="level" value="" data-filter="level" checked /><span>All levels</span></label>
+              {f.levels.map((l) => <label><input type="radio" name="level" value={l} data-filter="level" /><span>{l} Level</span></label>)}
+            </div>
+          </fieldset>
+          <fieldset class="chips">
+            <legend>Format</legend>
+            <div>
+              <label><input type="radio" name="format" value="" data-filter="format" checked /><span>Any format</span></label>
+              {f.formats.map((o) => <label><input type="radio" name="format" value={o.value} data-filter="format" /><span>{o.label}</span></label>)}
+            </div>
+          </fieldset>
+        </div>
+        <details class="ff-more" open data-more>
+          <summary>More filters <span class="sub">module, language, month, provider</span></summary>
+          <div class="ff-row">
+          <label class="fd"><span>Advanced Level module</span>
+            <select data-filter="module"><option value="">Any module</option>{f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}</select>
+          </label>
+          <label class="fd"><span>Language</span>
+            <select data-filter="language"><option value="">Any language</option>{f.languages.map((l) => <option>{l}</option>)}</select>
+          </label>
+          <label class="fd"><span>Month</span>
+            <select data-filter="month"><option value="">Any month</option>{f.months.map((m) => <option value={m.value}>{m.label}</option>)}</select>
+          </label>
+          <label class="fd"><span>Training provider</span>
+            <select data-filter="provider"><option value="">Any provider</option>{providers.map(([slug, name]) => <option value={slug}>{name}</option>)}</select>
+          </label>
+        </div>
+        </details>
+        <div class="ff-res">
+          <p aria-live="polite"><b data-count>{trainings.length}</b> dates match</p>
+          <button type="button" class="reset" data-reset><Fragment set:html={reset} />Clear all filters</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="band l-white" aria-labelledby="res-h" style="padding-top: var(--s5)">
+      <h2 id="res-h" class="sr">Dates</h2>
+      <div data-months>
+        {[...byMonth.entries()].map(([m, ts]) => (
+          <section class="month" data-month-group aria-labelledby={`m-${m}`}>
+            <div class="month-h"><h2 id={`m-${m}`}>{monthLabel(m)}</h2><span data-month-count>{ts.length === 1 ? '1 date' : `${ts.length} dates`}</span></div>
+            <ul class="rows">{ts.map((t) => <TrainingRow t={t} />)}</ul>
+          </section>
+        ))}
+      </div>
+      <div class="empty" data-empty hidden>
+        <p>No dates match these filters.</p>
+        <p class="meta">Try another month, format or language, or clear the filters.</p>
+        <button type="button" class="btn" data-reset>Clear all filters</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    // hide month layers without a visible date, and keep their counts right
+    const finder = document.querySelector<HTMLElement>('[data-finder]')!;
+    finder.addEventListener('finder:change', () => {
+      finder.querySelectorAll<HTMLElement>('[data-month-group]').forEach((g) => {
+        const n = g.querySelectorAll('[data-training]:not([hidden])').length;
+        g.hidden = n === 0;
+        g.querySelector('[data-month-count]')!.textContent = n === 1 ? '1 date' : `${n} dates`;
+      });
+    });
+    initFinder();
+    // on phones the four selects start folded, unless one of them is set
+    const more = finder.querySelector<HTMLDetailsElement>('[data-more]')!;
+    const set = [...more.querySelectorAll<HTMLSelectElement>('select')].some((x) => x.value);
+    if (window.matchMedia('(max-width: 543px)').matches && !set) more.open = false;
+  </script>
+</Layout>

@@ -1,0 +1,72 @@
+---
+// One academic partner: title band, logo and facts, the open layer (CPSA-F for students), other partners nearby.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
+import { L, breadcrumbs, cleanHtml } from './lib';
+import type { PageProps } from '../../lib/variant';
+
+type Props = PageProps & { entry: AcademicPartner };
+const { path, entry } = Astro.props;
+const d = entry.data.details ?? {};
+const html = await cleanHtml(entry.rendered?.html ?? '', path);
+const crumbs = await breadcrumbs(DEDICATED.partners, [{ label: 'Academic partners', href: L(DEDICATED.partners) }]);
+const place = [d.city, d.country].filter(Boolean).join(', ');
+const others = (await getAcademicPartners()).filter((p) => p.id !== entry.id && p.data.details?.country === d.country);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+---
+<Layout title={entry.data.title} path={path}>
+  <TitleBand title={entry.data.title} crumbs={crumbs} lead={`Recognized academic partner of iSAQB${place ? ` · ${place}` : ''}`} />
+
+  <section class="band l-white" aria-label="About the partner">
+    <div class="detail">
+      <div class="prose">
+        {html.trim() ? <Fragment set:html={html} /> : (
+          <>
+            <p class="lead">{entry.data.title}{place && ` in ${place}`} is a recognized academic partner of iSAQB.</p>
+            <p>The partner program recognizes universities that teach software architecture to a high standard. Their students can take the CPSA Foundation Level exam as an option, in addition to their regular university exams.</p>
+            <p class="act"><a href={L('/partners/become-an-academic-partner/')}>About the academic partner program</a></p>
+          </>
+        )}
+      </div>
+      <aside class="facts" aria-label="Facts">
+        {entry.data.logo && <div class="logo-tile"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></div>}
+        <dl>
+          {d.city && <div><dt>City</dt><dd>{d.city}</dd></div>}
+          {d.country && <div><dt>Country</dt><dd>{d.country}</dd></div>}
+          {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>}
+        </dl>
+        {d.website && <div class="actions"><a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}</a></div>}
+      </aside>
+    </div>
+  </section>
+
+  <section class="band l-open" aria-labelledby="go-h">
+    <div class="next">
+      <div>
+        <h2 id="go-h">Studying here?</h2>
+        <p>Take the CPSA Foundation Level exam during your studies. Students of partner universities get a 50 percent discount on the exam.</p>
+      </div>
+      <a class="btn" href={L('/certifications/cpsa-exams/foundation-level-exam/')}>Read about the Foundation Level exam</a>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="band l-mist" aria-labelledby="more-h">
+      <div class="band-head row">
+        <div><h2 id="more-h">More academic partners in {d.country}</h2></div>
+        <a class="lnk" href={L(DEDICATED.partners)}>All academic partners</a>
+      </div>
+      <ul class="tiles">
+        {others.map((p) => (
+          <li>
+            <a href={L(partnerRoute(p.id))}>
+              <span class="lg">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+              <span><b>{p.data.title}</b><small>{p.data.details?.city}</small></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Layout>

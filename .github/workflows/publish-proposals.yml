@@ -1,0 +1,82 @@
+# Builds the layout proposals (atrium#12, atrium#18) and publishes them on Netlify,
+# on every push to select-layout that touches proposals/.
+#
+# Needs three repository secrets:
+#   NETLIFY_AUTH_TOKEN          (already used by publish-demo-site.yml)
+#   NETLIFY_PROPOSALS_SITE_ID   the Netlify site of the proposals
+#   CONTENT_DEPLOY_KEY          read-only deploy key of isaqb-org/isaqb-org-site-content-for-migration
+# Until the last two exist, the job skips with a notice instead of failing; publish by
+# uploading proposals/dist in the Netlify web app (see proposals/README.md).
+name: Publish layout proposals
+
+on:
+  push:
+    branches: [select-layout]
+    paths: ['proposals/**', '.github/workflows/publish-proposals.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-proposals
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check the secrets
+        id: secrets
+        env:
+          CONTENT_DEPLOY_KEY: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          SITE_ID: ${{ secrets.NETLIFY_PROPOSALS_SITE_ID }}
+        run: |
+          if [ -n "$CONTENT_DEPLOY_KEY" ] && [ -n "$SITE_ID" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped: CONTENT_DEPLOY_KEY or NETLIFY_PROPOSALS_SITE_ID is not set. Publish by uploading proposals/dist in the Netlify web app."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out atrium
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          path: atrium
+
+      - name: Check out the isaqb.org content snapshot (private)
+        if: steps.secrets.outputs.ready == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: isaqb-org/isaqb-org-site-content-for-migration
+          ssh-key: ${{ secrets.CONTENT_DEPLOY_KEY }}
+          path: content
+
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: atrium/proposals/package-lock.json
+
+      - name: Build
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: atrium/proposals
+        env:
+          CONTENT_DIR: ${{ github.workspace }}/content
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+          node scripts/check-links.mjs
+
+      - name: Deploy to Netlify
+        if: steps.secrets.outputs.ready == 'true'
+        working-directory: atrium/proposals
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_PROPOSALS_SITE_ID }}
+        run: |
+          npx -y netlify-cli@27 deploy --prod --dir dist --no-build \
+            --message "select-layout ${GITHUB_SHA::7}"

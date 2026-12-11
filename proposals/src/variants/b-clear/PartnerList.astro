@@ -1,0 +1,77 @@
+---
+// Academic partners: the guide's topic filter (square chips) by country over uniform logo tiles.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getPage, partnerRoute, DEDICATED } from '../../lib/site';
+import { L, crumbsFor } from './lib';
+import type { PageProps } from '../../lib/variant';
+const { path } = Astro.props as PageProps;
+const partners = await getAcademicPartners();
+const page = await getPage(DEDICATED.partners);
+const countries = [...new Set(partners.map((p) => p.data.details?.country).filter(Boolean) as string[])].sort((a, b) => a.localeCompare(b));
+const count = (c: string) => partners.filter((p) => p.data.details?.country === c).length;
+const initials = (t: string) => t.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+<Layout title="Academic Partners" description={page?.data.description} path={path}>
+  <TitleBand
+    eyebrow="Partners"
+    title="Academic partners"
+    crumbs={crumbsFor(path, 'Academic partners')}
+    lead={`${partners.length} recognised universities and colleges in ${countries.length} countries.`}
+  >
+    <a class="textlink" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+  </TitleBand>
+  <section class="band band--canvas alist" aria-label="Academic partners" data-alist>
+    <div class="wrap">
+      <fieldset class="country">
+        <legend>Country</legend>
+        <div class="chips">
+          <label><input class="chip-input" type="radio" name="country" value="" checked /><span class="chip">All countries <span class="n">{partners.length}</span></span></label>
+          {countries.map((c) => (
+            <label><input class="chip-input" type="radio" name="country" value={c} /><span class="chip">{c} <span class="n">{count(c)}</span></span></label>
+          ))}
+        </div>
+      </fieldset>
+      <p class="vh" aria-live="polite" data-acount></p>
+      <ul class="cards agrid">
+        {partners.map((p) => {
+          const d = p.data.details ?? {};
+          return (
+            <li class="card" data-country={d.country ?? ''}>
+              <div class="logo-box">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials" aria-hidden="true">{initials(p.data.title)}</span>}</div>
+              <h3><a href={L(partnerRoute(p.id))}>{p.data.title}</a></h3>
+              <p class="meta">{[d.city, d.country].filter(Boolean).join(', ')}</p>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-alist]')!;
+    const radios = [...root.querySelectorAll<HTMLInputElement>('input[name="country"]')];
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-country]')];
+    const live = root.querySelector<HTMLElement>('[data-acount]')!;
+    const v0 = new URLSearchParams(location.search).get('country');
+    if (v0) radios.forEach((r) => (r.checked = r.value === v0));
+    const apply = (announce = true) => {
+      const v = radios.find((r) => r.checked)?.value ?? '';
+      let n = 0;
+      cards.forEach((c) => { c.hidden = !!v && c.dataset.country !== v; if (!c.hidden) n++; });
+      if (announce) live.textContent = `${n} academic partners shown`;
+      history.replaceState(null, '', v ? `?country=${encodeURIComponent(v)}` : location.pathname);
+    };
+    radios.forEach((r) => r.addEventListener('change', () => apply()));
+    apply(false);
+  </script>
+</Layout>
+
+<style>
+  .alist { padding-block: var(--s5) var(--s7); }
+  .country { border: 0; margin: 0 0 var(--s5); padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: var(--s3); color: var(--ink); font: 500 1.125rem/1.25 var(--font); }
+  .chips label { display: inline-flex; }
+  .chip .n { margin-inline-start: .4em; font-weight: 400; }
+  .agrid h3 { font-size: 1.375rem; line-height: 1.3; }
+  .agrid .logo-box { height: 5rem; }
+</style>

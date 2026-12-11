@@ -1,0 +1,62 @@
+---
+// Academic partners: logos in one ruled grid of cells that share their 1px lines, filterable by
+// country through the shared data-finder contract.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+const { path } = Astro.props as PageProps;
+const partners = await getAcademicPartners();
+const page = await getPage('/partners/academic-partners/');
+const countries = [...new Set(partners.map((p) => p.data.details?.country).filter(Boolean) as string[])].sort();
+const initials = (t: string) => t.split(/\s+/).filter((w) => /^[A-ZÄÖÜ]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+<Layout title="Academic Partners" description={page?.data.description as string | undefined} path={path}>
+  <TitleBand title="Academic partners" crumbs={[{ label: 'Partners', route: '/partners/' }]}
+    lead={`${partners.length} universities and colleges in ${countries.length} countries are academic partners of iSAQB.`} />
+
+  <section class="band on-white" aria-label="Academic partners" data-finder>
+    <div class="wrap sheet">
+      <div class="side">
+        <form class="filters sticky-side" onsubmit="return false" aria-label="Filter the academic partners">
+          <p class="count" role="status" aria-live="polite"><b data-count>{partners.length}</b> academic partners</p>
+          <div>
+            <label class="lbl" for="a-country">Country</label>
+            <select class="select" id="a-country" data-filter="country">
+              <option value="">All countries</option>
+              {countries.map((c) => <option>{c}</option>)}
+            </select>
+          </div>
+          <p class="note"><a class="tl" href={link(meta.id, '/partners/become-an-academic-partner/')}>Become an academic partner</a></p>
+        </form>
+      </div>
+      <div class="main">
+        <ul class="cells" role="list">
+          {partners.map((p) => {
+            const d = p.data.details ?? {};
+            return (
+              <li data-training data-country={d.country ?? ''}>
+                <div class="cell">
+                  <span class="logo">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials" aria-hidden="true">{initials(p.data.title)}</span>}</span>
+                  <div>
+                    <h2 class="h3"><a class="stretch" href={link(meta.id, partnerRoute(p.id))}>{p.data.title}</a></h2>
+                    <p class="meta">{[d.city, d.country].filter(Boolean).join(', ')}</p>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+        <div class="empty" data-empty hidden>
+          <p>No academic partner in this country yet.</p>
+          <button class="btn" type="button" data-reset>Show all countries</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    initFinder();
+  </script>
+</Layout>

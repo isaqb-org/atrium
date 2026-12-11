@@ -1,0 +1,54 @@
+---
+// Training dates as a ruled table in one Ink frame, Mist head, hairlines between rows.
+// With `finder`, rows carry the data-* attributes of the finder contract (lib/finder-client.ts);
+// with `group`, one tbody per month with a month row (hidden by the Finder when it has no match).
+import { link, type Training } from '../../lib/site';
+import { courseCode, courseName, placeOf } from './format';
+import { meta } from './meta';
+
+interface Props { trainings: Training[]; provider?: boolean; finder?: boolean; group?: boolean; caption: string }
+const { trainings, provider = true, finder = false, group = false, caption } = Astro.props;
+const monthLabel = (m: string) => new Date(`${m}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const groups = group
+  ? [...Map.groupBy(trainings, (t) => t.start.slice(0, 7))].map(([m, ts]) => ({ m, ts }))
+  : [{ m: '', ts: trainings }];
+const cols = provider ? 6 : 5;
+const attrs = (t: Training) =>
+  finder ? { 'data-training': '', 'data-level': t.level, 'data-module': t.module ?? '', 'data-format': t.format, 'data-language': t.language, 'data-month': t.start.slice(0, 7) } : {};
+---
+<div class="tt-frame">
+  <table class="tt">
+    <caption class="sr">{caption}</caption>
+    <thead>
+      <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Course</th>
+        <th scope="col">Format and place</th>
+        <th scope="col">Language</th>
+        {provider && <th scope="col">Provider</th>}
+        <th scope="col"><span class="sr">Booking</span></th>
+      </tr>
+    </thead>
+    {groups.map((g) => (
+      <tbody data-group={group ? g.m : undefined}>
+        {group && (
+          <tr class="tt-month">
+            <th scope="colgroup" colspan={cols}>{monthLabel(g.m)} <span class="tt-mcount"><span data-group-count>{g.ts.length}</span> <span data-group-unit>{g.ts.length === 1 ? 'date' : 'dates'}</span></span></th>
+          </tr>
+        )}
+        {g.ts.map((t) => (
+          <tr {...attrs(t)}>
+            <td class="tt-date">{t.dateText.replace(/ - /, '–')}</td>
+            <td class="tt-course"><span class="code">{courseCode(t)}</span> <span class="name">{courseName(t)}</span></td>
+            <td class="tt-place"><span class="fmt">{t.format === 'online' ? 'Online' : 'Classroom'}</span>{t.format !== 'online' && <span class="where">{placeOf(t)}</span>}</td>
+            <td class="tt-lang">{t.language}</td>
+            {provider && <td class="tt-prov">{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name}</td>}
+            <td class="tt-go">
+              <a class="go" href={t.url} rel="noopener">Book<span class="sr">: {courseName(t)}, {t.dateText}, {t.provider.name} (provider website)</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.75" /></svg></a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>

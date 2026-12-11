@@ -1,0 +1,111 @@
+---
+// Every other page of the snapshot (About, Certifications, module pages, FAQ, …) and the certification bodies.
+// Guide ch. 08: title band, then "Hub" (entry cards for the sub-pages, then the text) or "Article"
+// (reading column of 720px). A side list shows the other pages of the same section.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import Icon from './Icon.astro';
+import { render } from 'astro:content';
+import { link, type Page, type CertBody } from '../../lib/site';
+import { hubChildren, sectionOf, descriptionOf, iconFor } from './lib';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+type Props = PageProps & { entry: Page | CertBody };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const L = (r: string) => link(meta.id, r);
+const isCertBody = path.startsWith('/partner/');
+const data = entry.data as Record<string, any>;
+const d = (data.details ?? {}) as Record<string, any>;
+const children = isCertBody ? [] : hubChildren(path);
+const cards = await Promise.all(children.map(async (c) => ({ ...c, text: await descriptionOf(c.route) })));
+const section = sectionOf(path);
+const siblings = !isCertBody && children.length === 0 ? section?.children ?? [] : [];
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
+const navTitle = section && section.route === path ? section.label : undefined;
+const title = navTitle ?? String(entry.data.title).replace(/\s*®\s*/g, ' ').replace(/\s+/g, ' ').trim();
+const hasBody = !!entry.body?.trim();
+---
+<Layout title={title} description={data.description as string | undefined} path={path}>
+  <TitleBand path={path} title={title} eyebrow={isCertBody ? 'Certification body' : undefined} />
+
+  <section class="sec">
+    <div class="wrap">
+      {cards.length > 0 && (
+        <ul class="entry-cards">
+          {cards.map((c) => (
+            <li>
+              <a class="card" href={c.href} rel={c.external ? 'noopener' : undefined}>
+                <Icon name={iconFor(c.label)} />
+                <h2>{c.label}</h2>
+                {c.text && <p>{c.text}</p>}
+                <span class="card-go">Go to {c.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {isCertBody ? (
+        <div class="detail">
+          <article class="prose detail-main">
+            {hasBody ? <Content /> : <p>{title} is an independent certification body for CPSA exams.</p>}
+          </article>
+          <aside class="facts" aria-label={`Facts about ${title}`}>
+            <div class="facts-card">
+              {data.logo && <span class="logo-tile"><img src={data.logo} alt={data.logo_alt ?? `${title} logo`} /></span>}
+              <dl>
+                {d.address && <div><dt>Address</dt><dd><ul>{(d.address as string[]).map((x) => <li>{x}</li>)}</ul></dd></div>}
+                {d.country && !d.address && <div><dt>Country</dt><dd>{d.country}</dd></div>}
+                {(d.email || d.phone) && (
+                  <div>
+                    <dt>Contact</dt>
+                    <dd>
+                      {d.email && <a class="contact-line" href={`mailto:${d.email}`}><Icon name="mail" />{d.email}</a>}
+                      {d.phone && <a class="contact-line" href={`tel:${String(d.phone).replace(/[^+\d]/g, '')}`}><Icon name="phone" />{d.phone}</a>}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+              {d.website && <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" /></a>}
+            </div>
+            <p><a href={L('/certifications/certification-bodies/')}>All certification bodies</a></p>
+          </aside>
+        </div>
+      ) : (
+        <div class:list={['page-body', { wide: siblings.length === 0 && cards.length > 0 }]}>
+          <article class="prose">
+            <Content />
+          </article>
+          {siblings.length > 0 && section && (
+            <nav class="side-nav" aria-label={`In ${section.label}`}>
+              <h2>In {section.label}</h2>
+              <ul>
+                <li><a href={section.href} aria-current={section.route === path ? 'page' : undefined}>Overview</a></li>
+                {siblings.map((s) => (
+                  <li>
+                    <a href={s.href} aria-current={s.route === path ? 'page' : undefined}>{s.label}</a>
+                    {s.children?.length && path.startsWith(s.route ?? '#') && (
+                      <ul>{s.children.map((g) => <li><a href={g.href} aria-current={g.route === path ? 'page' : undefined}>{g.label}</a></li>)}</ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+  <script>
+    // Guide ch. 06: no stock photos. The converted WordPress pages carry iStock pictures and page backgrounds;
+    // drop them, and the links and paragraphs they leave empty. Diagrams, logos and real photos stay.
+    document.querySelectorAll<HTMLImageElement>('.prose img').forEach((img) => {
+      if (!/istock|pages-bg|pages-exams|photro|spinner\.gif/i.test(img.getAttribute('src') ?? '')) return;
+      let el: HTMLElement | null = img;
+      while (el && el.parentElement && !el.parentElement.classList.contains('prose') && !el.parentElement.textContent?.trim()) el = el.parentElement;
+      el?.remove();
+    });
+  </script>
+</Layout>

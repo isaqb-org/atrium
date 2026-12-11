@@ -1,0 +1,73 @@
+---
+// Academic partners, clause 4.2: four partners in the cells of one frame, then all partners
+// grouped by country, each a numbered cell (4.2.n).
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getAcademicPartners, getFeaturedAcademicPartners, getPage, link, partnerRoute } from '../../lib/site';
+import { clauseOf } from './clauses';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const partners = await getAcademicPartners();
+const featured = await getFeaturedAcademicPartners();
+const page = await getPage(path);
+const clause = await clauseOf(path);
+const become = await clauseOf('/partners/become-an-academic-partner/');
+const nums = Object.fromEntries(await Promise.all(partners.map(async (p) => [p.id, (await clauseOf(partnerRoute(p.id)))?.num ?? ''])));
+const byCountry = [...Map.groupBy(partners, (p) => p.data.details?.country ?? 'Other')]
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]));
+const countries = byCountry.length;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+---
+<Layout title="Academic Partners" description={page?.data.description} path={path}>
+  <TitleBand
+    clause={clause}
+    noNext
+    title="Academic partners"
+    lead="Universities in the iSAQB academic partner programme. Their students can take the optional CPSA Foundation Level exam in addition to their regular university exams."
+    rows={[
+      { label: 'Partners', value: `${partners.length} in ${countries} countries` },
+      { label: 'Countries', refs: byCountry.map(([c, ps]) => ({ text: `${c} (${ps.length})`, href: `#c-${slug(c)}` })) },
+      ...(become ? [{ label: 'Apply', refs: [{ num: become.num, text: become.label, href: become.href }] }] : []),
+    ]}
+  />
+
+  <section class="page-sec" aria-labelledby="h-feat">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-feat">Featured partners</h2></div>
+      <ul class="provs">
+        {featured.map((p) => (
+          <li>
+            <a href={link(meta.id, partnerRoute(p.id))}>
+              <span class="p-num meta"><b>{nums[p.id]}</b></span>
+              <span class="prov-logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+              <span class="prov-name">{p.data.title}</span>
+              <span class="meta">{[p.data.details?.city, p.data.details?.country].filter(Boolean).join(', ')}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {byCountry.map(([country, ps]) => (
+    <section class="page-sec" aria-labelledby={`c-${slug(country)}`}>
+      <div class="wrap">
+        <div class="sec-head"><h2 id={`c-${slug(country)}`} tabindex="-1">{country} <span class="tt-mcount">{ps.length} {ps.length === 1 ? 'partner' : 'partners'}</span></h2></div>
+        <ul class="pgrid">
+          {ps.map((p) => (
+            <li>
+              <a href={link(meta.id, partnerRoute(p.id))}>
+                <span class="p-num">{nums[p.id]}</span>
+                <span class:list={['p-logo', { empty: !p.data.logo }]}>{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : p.data.title.slice(0, 2)}</span>
+                <span class="p-name">{p.data.title}</span>
+                <span class="meta">{p.data.details?.city}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
+</Layout>

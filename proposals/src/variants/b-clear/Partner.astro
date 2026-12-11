@@ -1,0 +1,76 @@
+---
+// One academic partner: logo, city and country, website, and the other partners in that country.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { render } from 'astro:content';
+import { getAcademicPartners, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
+import { L, crumbsFor } from './lib';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: AcademicPartner };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const hasText = !!entry.body?.trim();
+const d = entry.data.details ?? {};
+const others = (await getAcademicPartners()).filter((p) => p.id !== entry.id && d.country && p.data.details?.country === d.country);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const crumbs = crumbsFor(path, entry.data.title, [{ route: '/partners/' }, { route: DEDICATED.partners, label: 'Academic Partners' }]);
+---
+<Layout title={entry.data.title} path={path}>
+  <TitleBand eyebrow="Academic partner" title={entry.data.title} crumbs={crumbs}>
+    {entry.data.logo && <div class="logo-panel"><img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /></div>}
+  </TitleBand>
+  <section class="band band--canvas" aria-label="About this partner">
+    <div class="wrap agrid">
+      <div>
+        <dl class="facts">
+          {d.city && <div><dt>City</dt><dd>{d.city}</dd></div>}
+          {d.country && <div><dt>Country</dt><dd>{d.country}</dd></div>}
+          {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{d.website.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a></dd></div>}
+          {d.email && <div><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
+        </dl>
+        {hasText && <div class="prose text"><Content /></div>}
+        <div class="actions">
+          {d.website && <a class="btn" href={d.website} rel="noopener">Visit {host(d.website)}<span aria-hidden="true">&nbsp;&#8599;</span></a>}
+          <a class="textlink" href={L(DEDICATED.partners)}>All academic partners</a>
+        </div>
+      </div>
+      <aside class="about" aria-labelledby="ap-title">
+        <h2 id="ap-title">Academic partners of iSAQB</h2>
+        <p>Universities and colleges can become academic partners of iSAQB.</p>
+        <a class="textlink" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+      </aside>
+    </div>
+  </section>
+  {others.length > 0 && (
+    <section class="band band--white" aria-labelledby="more-title">
+      <div class="wrap">
+        <div class="section-head ruled">
+          <span class="eyebrow">{d.country}</span>
+          <h2 id="more-title">More academic partners in {d.country}</h2>
+        </div>
+        <ul class="more">
+          {others.map((p) => (
+            <li><a href={L(partnerRoute(p.id))}><span>{p.data.title}</span>{p.data.details?.city && <span class="city">{p.data.details.city}</span>}</a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</Layout>
+
+<style>
+  .logo-panel { background: var(--white); border: 1px solid var(--line); padding: var(--s4); display: flex; align-items: center; justify-content: center; width: 18rem; max-width: 100%; height: 9rem; }
+  .logo-panel img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+  .agrid { display: grid; grid-template-columns: minmax(0, var(--reading)) minmax(0, 22rem); justify-content: space-between; gap: var(--s6); align-items: start; }
+  .text { margin-top: var(--s5); }
+  .actions { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+  .about { background: var(--soft); padding: var(--s4); display: grid; gap: var(--s3); justify-items: start; }
+  .about h2 { font-size: 1.5rem; line-height: 1.25; }
+  .about p { font-size: 1.125rem; line-height: 1.5; }
+  .more { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 var(--s5); border-top: 1px solid var(--line); }
+  .more a { display: flex; flex-direction: column; gap: var(--s1); min-height: 3.5rem; padding-block: var(--s3); border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 1.125rem; line-height: 1.35; }
+  .more a:hover { color: var(--violet); }
+  .more a:hover span:first-child { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+  .city { color: var(--body); font-size: 1rem; }
+  @media (max-width: 920.98px) { .agrid { grid-template-columns: 1fr; gap: var(--s5); } .logo-panel { width: 14rem; height: 7rem; } }
+</style>

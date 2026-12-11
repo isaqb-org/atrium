@@ -1,0 +1,20 @@
+---
+// Newsletter band (guide chapter 07): gradient surface, all text Ink, a visible label, teal button.
+// The live site's sign-up form sits on the newsletter page; this band leads there.
+import { L } from '../lib';
+---
+<section class="newsletter" aria-labelledby="nl-title">
+  <div class="wrap nl-inner">
+    <div class="nl-text">
+      <h2 id="nl-title">Stay informed</h2>
+      <p>The iSAQB newsletter: the latest updates and information from iSAQB and about software architecture.</p>
+    </div>
+    <form class="nl-form" action={L('/service/newsletter/')} method="get">
+      <label for="nl-email">Email address</label>
+      <div class="nl-row">
+        <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" />
+        <button class="btn btn-teal" type="submit">Subscribe</button>
+      </div>
+    </form>
+  </div>
+</section>

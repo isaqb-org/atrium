@@ -1,0 +1,112 @@
+---
+// The training finder, clause 3.1. Filtering runs in the browser (lib/finder-client.ts): the root
+// carries data-finder, each filter data-filter=level|module|format|language|month (level and format
+// as radio groups, the rest as selects), each row data-training and its data-* values.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import TrainingTable from './TrainingTable.astro';
+import { getTrainings, getFacets, getPage, link, DEDICATED } from '../../lib/site';
+import { clauseOf } from './clauses';
+import { shortDate, courseName, placeOf } from './format';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+const page = await getPage(DEDICATED.finder);
+const clause = await clauseOf(path);
+const providersCl = await clauseOf(DEDICATED.providers);
+const nProviders = new Set(trainings.map((t) => t.provider.slug)).size;
+const first = trainings[0];
+---
+<Layout title="Find a CPSA Training" description={page?.data.description} path={path}>
+  <TitleBand
+    clause={clause}
+    noNext
+    title="Find a CPSA training"
+    lead="All upcoming dates of the accredited training providers, for the Foundation Level and the Advanced Level modules. Book directly with the provider."
+    rows={[
+      { label: 'Dates', value: `${trainings.length} upcoming, from ${nProviders} providers` },
+      ...(first ? [{ label: 'Next date', value: `${shortDate(first.start)}: ${courseName(first)}, ${placeOf(first)}` }] : []),
+      ...(providersCl ? [{ label: 'Providers', refs: [{ num: providersCl.num, text: providersCl.label, href: providersCl.href }] }] : []),
+    ]}
+  />
+
+  <div class="wrap" data-finder>
+    <form class="ff" onsubmit="return false" aria-label="Filter the training dates">
+      <fieldset class="ff-level">
+        <legend class="fld-label">Level</legend>
+        <div class="seg">
+          <label><input type="radio" name="level" value="" data-filter="level" checked /><span>All</span></label>
+          {f.levels.map((l) => <label><input type="radio" name="level" value={l} data-filter="level" /><span>{l}</span></label>)}
+        </div>
+      </fieldset>
+      <fieldset class="ff-format">
+        <legend class="fld-label">Format</legend>
+        <div class="seg">
+          <label><input type="radio" name="format" value="" data-filter="format" checked /><span>All</span></label>
+          {f.formats.map((o) => <label><input type="radio" name="format" value={o.value} data-filter="format" /><span>{o.label}</span></label>)}
+        </div>
+      </fieldset>
+      <label class="fld ff-lang">
+        <span>Language</span>
+        <select data-filter="language"><option value="">All languages</option>{f.languages.map((l) => <option>{l}</option>)}</select>
+      </label>
+      <label class="fld ff-module">
+        <span>Advanced Level module</span>
+        <select data-filter="module"><option value="">All modules</option>{f.modules.map((m) => <option value={m.code}>{m.code}: {m.name}</option>)}</select>
+      </label>
+      <label class="fld ff-month">
+        <span>Month</span>
+        <select data-filter="month"><option value="">All months</option>{f.months.map((m) => <option value={m.value}>{m.label}</option>)}</select>
+      </label>
+    </form>
+
+    <div class="ff-result">
+      <p aria-live="polite"><b data-count>{trainings.length}</b> matching dates</p>
+      <button class="btn btn-2" type="button" data-reset>Reset all filters</button>
+    </div>
+
+    <div class="empty" data-empty hidden>
+      <h2 class="h3">No dates match</h2>
+      <p>Choose another month or language, or reset the filters. Providers publish new dates throughout the year.</p>
+    </div>
+
+    <TrainingTable trainings={trainings} finder group caption="Upcoming CPSA training dates" />
+  </div>
+
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    const root = document.querySelector<HTMLElement>('[data-finder]')!;
+    // keep level and module consistent: a module implies the Advanced Level
+    const moduleSel = root.querySelector<HTMLSelectElement>('[data-filter="module"]')!;
+    const levelRadio = (v: string) => root.querySelector<HTMLInputElement>(`[data-filter="level"][value="${v}"]`)!;
+    moduleSel.addEventListener('change', () => {
+      if (moduleSel.value && !levelRadio('Advanced').checked) {
+        levelRadio('Advanced').checked = true;
+        levelRadio('Advanced').dispatchEvent(new Event('change'));
+      }
+    });
+    root.querySelectorAll<HTMLInputElement>('[data-filter="level"]').forEach((r) =>
+      r.addEventListener('change', () => {
+        if (r.checked && r.value === 'Foundation' && moduleSel.value) {
+          moduleSel.value = '';
+          moduleSel.dispatchEvent(new Event('change'));
+        }
+      }),
+    );
+    // month groups: hide a month without matches, and show its count
+    root.addEventListener('finder:change', () => {
+      root.querySelectorAll<HTMLElement>('tbody[data-group]').forEach((g) => {
+        const n = g.querySelectorAll('tr[data-training]:not([hidden])').length;
+        g.hidden = n === 0;
+        const c = g.querySelector('[data-group-count]');
+        if (c) c.textContent = String(n);
+        const u = g.querySelector('[data-group-unit]');
+        if (u) u.textContent = n === 1 ? 'date' : 'dates';
+      });
+    });
+    initFinder();
+  </script>
+</Layout>

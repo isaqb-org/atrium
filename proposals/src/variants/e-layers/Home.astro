@@ -1,0 +1,278 @@
+---
+// Home page of proposal E "Layers". The first screen is the level stack in building order: Advanced on top,
+// Foundation at the base and open (Orange). The open layer holds the next step: a short date search.
+import Layout from './Layout.astro';
+import LogoMarquee from '../../components/LogoMarquee.astro';
+import {
+  getPage, getTrainings, getTrainingSample, getAdvancedModules, getFacets, getFeaturedProviders, getProviders, getCertBodies,
+  providerRoute, DEDICATED, BRAND,
+} from '../../lib/site';
+import { meta } from './meta';
+import { L, finderLink, shortDate, where, countsByModule, moduleName } from './lib';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const page = await getPage('/');
+const all = getTrainings();
+const facets = getFacets(all);
+const modules = getAdvancedModules();
+const counts = countsByModule();
+const next = getTrainingSample(30).slice(0, 8);
+const featured = await getFeaturedProviders();
+const providerCount = (await getProviders()).length;
+const bodyCount = (await getCertBodies()).length;
+const providerNames = new Set(all.map((t) => t.provider.slug)).size;
+
+// compact data for the live count in the open layer
+const data = all.map((t) => [t.level === 'Foundation' ? 'F' : 'A', t.module ?? '', t.format, t.language, t.start, where(t)]);
+const firstOf = (lv: string) => all.find((t) => t.level === lv);
+const nf = firstOf('Foundation');
+const na = firstOf('Advanced');
+const nFound = all.filter((t) => t.level === 'Foundation').length;
+const nAdv = all.length - nFound;
+
+// news and blog teasers from the home page Markdown (titles, links and excerpts of the live site)
+function teasers(section: string) {
+  const body = page?.body ?? '';
+  const part = body.split(/^## /m).find((s) => s.startsWith(section)) ?? '';
+  const out: { title: string; href: string; text: string }[] = [];
+  const re = /^#### \[(.+?)\]\((\S+)(?: "[^"]*")?\)\s*\n\n([^\n[!]+)/gm;
+  let m;
+  while ((m = re.exec(part))) out.push({ title: m[1], href: m[2], text: m[3].trim() });
+  const all = part.match(/\[(View all [^\]]+)\]\((\S+)\)/);
+  return { items: out.slice(0, 3), more: all ? { label: all[1], href: all[2] } : undefined };
+}
+const news = teasers('News');
+const blog = teasers('Blog');
+
+const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
+const accredited = (p: (typeof featured)[number]) => {
+  const a = p.data.details?.accredited ?? [];
+  if (!a.length) return '';
+  const shown = a.slice(0, 6).map((x) => (x === 'Foundation' ? 'Foundation Level' : x));
+  return `Accredited for ${shown.join(', ')}${a.length > 6 ? ` and ${a.length - 6} more` : ''}`;
+};
+const upcoming = (slug: string) => all.filter((t) => t.provider.slug === slug).length;
+---
+<Layout title="Homepage" description={page?.data.description} path={path}>
+  <h1 class="sr">iSAQB: Certified Professional for Software Architecture (CPSA)</h1>
+
+  <div class="levels" data-levels>
+    <section class="lv lv-a" data-lv="A" aria-labelledby="lv-a-h">
+      <h2 id="lv-a-h">
+        <button type="button" class="lv-h" aria-expanded="false" aria-controls="lv-a-b">
+          <b>Advanced Level</b>
+          <span class="sub">CPSA-A · 70 credit points · {modules.length} modules</span>
+          <svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </h2>
+      <div class="lv-b" id="lv-a-b">
+        <div>
+          <div class="lv-in">
+            <div class="lv-main">
+              <p><b>Go deeper.</b> Choose modules from three areas of competence and collect at least 70 credit points, one module at a time.</p>
+              <form class="find" action={L(DEDICATED.finder)} method="get" data-find>
+                <input type="hidden" name="level" value="Advanced" />
+                <label class="fd"><span>Module</span>
+                  <select name="module" data-k="1"><option value="">Any module</option>{facets.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}</select>
+                </label>
+                <label class="fd"><span>Format</span>
+                  <select name="format" data-k="2"><option value="">Any</option>{facets.formats.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+                </label>
+                <label class="fd"><span>Language</span>
+                  <select name="language" data-k="3"><option value="">Any</option>{facets.languages.map((l) => <option>{l}</option>)}</select>
+                </label>
+                <a class="btn" href={finderLink({ level: 'Advanced' })} data-go><span data-label>Show {nAdv} dates</span> <Fragment set:html={arrow} /></a>
+              </form>
+              {na && <p class="nx" data-next>Next date <b>{shortDate(na.start)}</b> <span>{na.module}, {where(na)}, in {na.language}</span></p>}
+            </div>
+            <div class="lv-mark"><img src={BRAND.cpsaAdvanced} alt="CPSA Advanced Level" width="360" height="75" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lv lv-f open" data-lv="F" aria-labelledby="lv-f-h">
+      <h2 id="lv-f-h">
+        <button type="button" class="lv-h" aria-expanded="true" aria-controls="lv-f-b">
+          <b>Foundation Level</b>
+          <span class="sub">CPSA-F · the first certificate</span>
+          <svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+        </button>
+      </h2>
+      <div class="lv-b" id="lv-f-b">
+        <div>
+          <div class="lv-in">
+            <div class="lv-main">
+              <p><b>Start here.</b> A training of three to four days with an accredited provider, then the exam with an independent certification body.</p>
+              <form class="find" action={L(DEDICATED.finder)} method="get" data-find>
+                <input type="hidden" name="level" value="Foundation" />
+                <label class="fd"><span>Format</span>
+                  <select name="format" data-k="2"><option value="">Any</option>{facets.formats.map((o) => <option value={o.value}>{o.label}</option>)}</select>
+                </label>
+                <label class="fd"><span>Language</span>
+                  <select name="language" data-k="3"><option value="">Any</option>{facets.languages.map((l) => <option>{l}</option>)}</select>
+                </label>
+                <a class="btn" href={finderLink({ level: 'Foundation' })} data-go><span data-label>Show {nFound} dates</span> <Fragment set:html={arrow} /></a>
+              </form>
+              {nf && <p class="nx" data-next>Next date <b>{shortDate(nf.start)}</b> <span>{where(nf)}, in {nf.language}</span></p>}
+            </div>
+            <div class="lv-mark"><img src={BRAND.cpsaFoundation} alt="CPSA Foundation Level" width="360" height="75" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script is:inline type="application/json" id="lv-data" set:html={JSON.stringify(data)} />
+
+  <section class="band l-white" aria-labelledby="sep-h">
+    <div class="split">
+      <div>
+        <h2 id="sep-h">Curriculum, training and exam are in separate hands</h2>
+        <p class="lead">iSAQB writes the curricula. Accredited providers train. Independent certification bodies examine.</p>
+        <p>The International Software Architecture Qualification Board is a non-profit association of software architecture experts. It owns the CPSA certification scheme, but delivers no trainings and holds no exams itself.</p>
+      </div>
+      <a class="lnk" href={L('/certifications/cpsa-certifications/')}>Compare the CPSA levels <Fragment set:html={arrow} /></a>
+    </div>
+    <ul class="figs">
+      <li><b>{modules.length}</b><span>Advanced Level modules</span></li>
+      <li><b>{providerCount}</b><span>accredited training providers</span></li>
+      <li><b>{bodyCount}</b><span>certification bodies</span></li>
+      <li><b>{all.length}</b><span>upcoming training dates</span></li>
+    </ul>
+  </section>
+
+  <section class="band l-navy dk" aria-labelledby="next-h">
+    <div class="band-head row">
+      <div><h2 id="next-h">Next trainings</h2></div>
+      <a class="lnk" href={finderLink()}>All {all.length} dates from {providerNames} providers <Fragment set:html={arrow} /></a>
+    </div>
+    <ul class="next-list">
+      {next.map((t) => (
+        <li>
+          <i>{shortDate(t.start)}</i>
+          <span class="t">{t.level === 'Foundation' ? 'Foundation Level' : `${t.module} · ${moduleName(t.module)}`}</span>
+          <span class="m">{where(t)} · {t.language} · {t.provider.route ? <a href={L(t.provider.route)}>{t.provider.name}</a> : t.provider.name}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band l-mist" aria-labelledby="mod-h">
+    <div class="band-head row">
+      <div>
+        <h2 id="mod-h">{modules.length} modules for the Advanced Level</h2>
+        <p class="lead">Each module has its own curriculum. Pick the ones that matter for your work.</p>
+      </div>
+      <a class="lnk" href={L('/certifications/cpsa-certifications/advanced-level/')}>How the Advanced Level works <Fragment set:html={arrow} /></a>
+    </div>
+    <ul class="mods">
+      {modules.map((m) => (
+        <li>
+          <a href={m.route ? L(m.route) : finderLink({ level: 'Advanced', module: m.code })}>
+            <b>{m.code}</b>
+            <span>{m.name}</span>
+            <small>{counts[m.code] ? `${counts[m.code]} upcoming ${counts[m.code] === 1 ? 'date' : 'dates'}` : 'No dates yet'}</small>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="band l-white" aria-labelledby="prov-h">
+    <div class="band-head row">
+      <div>
+        <h2 id="prov-h">Accredited training providers</h2>
+        <p class="lead">{providerCount} providers teach the CPSA curricula, online and in classrooms. Four of them:</p>
+      </div>
+      <a class="lnk" href={L(DEDICATED.providers)}>All {providerCount} training providers <Fragment set:html={arrow} /></a>
+    </div>
+    <ul class="stack">
+      {featured.map((p) => (
+        <li>
+          <a href={L(providerRoute(p.id))}>
+            <span class="logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+            <span class="tx"><b>{p.data.title}</b><span>{accredited(p)}{upcoming(p.id) ? ` · ${upcoming(p.id)} upcoming dates` : ''}</span></span>
+            <span class="go">See the provider</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {(news.items.length > 0 || blog.items.length > 0) && (
+    <section class="band l-mist" aria-labelledby="news-h">
+      <h2 id="news-h" class="sr">News and blog</h2>
+      <div class="teasers">
+        {[{ h: 'News', d: news }, { h: 'Blog', d: blog }].filter((x) => x.d.items.length).map((x) => (
+          <div>
+            <h3>{x.h}</h3>
+            <ul>
+              {x.d.items.map((n) => (
+                <li><a href={n.href} rel="noopener">{n.title}</a><p>{n.text}</p></li>
+              ))}
+            </ul>
+            {x.d.more && <a class="lnk" href={x.d.more.href} rel="noopener">{x.d.more.label.replace('View all', 'All')} <Fragment set:html={arrow} /></a>}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section slot="logos" class="band l-white logos-band" aria-labelledby="logos-h">
+    <div class="band-head row" style="margin-bottom:0">
+      <div><h2 id="logos-h">Trained by accredited providers</h2></div>
+      <a class="lnk" href={L(DEDICATED.providers)}>All training providers <Fragment set:html={arrow} /></a>
+    </div>
+    <div class="mq-rows">
+      <LogoMarquee variantId={meta.id} label="Logos of the accredited training providers" />
+      <div class="row2" inert aria-hidden="true"><LogoMarquee variantId={meta.id} label="Logos of the accredited training providers, second row" /></div>
+    </div>
+  </section>
+
+  <script>
+    // The open layer moves to the level that was picked (guide chapter 09), and its short search counts live.
+    type Row = [string, string, string, string, string, string];
+    const rows: Row[] = JSON.parse(document.getElementById('lv-data')!.textContent || '[]');
+    const stack = document.querySelector<HTMLElement>('[data-levels]')!;
+    const layers = [...stack.querySelectorAll<HTMLElement>('.lv')];
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = (iso: string) => { const d = new Date(`${iso}T00:00:00Z`); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+
+    layers.forEach((l) => {
+      const btn = l.querySelector<HTMLButtonElement>('.lv-h')!;
+      btn.addEventListener('click', () => {
+        if (l.classList.contains('open')) return;
+        layers.forEach((o) => {
+          const on = o === l;
+          o.classList.toggle('open', on);
+          o.querySelector('.lv-h')!.setAttribute('aria-expanded', String(on));
+        });
+      });
+
+      const form = l.querySelector<HTMLFormElement>('[data-find]')!;
+      const go = form.querySelector<HTMLAnchorElement>('[data-go]')!;
+      const label = go.querySelector('[data-label]')!;
+      const nx = l.querySelector<HTMLElement>('[data-next]');
+      const lv = l.dataset.lv!;
+      const update = () => {
+        const sel = [...form.querySelectorAll<HTMLSelectElement>('select')];
+        const want = sel.map((s) => [Number(s.dataset.k), s.value] as const).filter(([, v]) => v);
+        const hits = rows.filter((r) => r[0] === lv && want.every(([k, v]) => r[k] === v));
+        label.textContent = hits.length === 1 ? 'Show 1 date' : hits.length ? `Show ${hits.length} dates` : 'No dates, show all';
+        const q = new URLSearchParams({ level: lv === 'F' ? 'Foundation' : 'Advanced' });
+        if (hits.length) sel.forEach((s) => s.value && q.set(s.name, s.value));
+        go.href = `${form.action}?${q}`;
+        if (nx) {
+          const h = hits[0];
+          nx.innerHTML = h
+            ? `Next date <b>${fmt(h[4])}</b> <span>${lv === 'A' ? `${h[1]}, ` : ''}${h[5]}, in ${h[3]}</span>`
+            : 'No dates for this choice yet.';
+        }
+      };
+      form.addEventListener('change', update);
+      form.addEventListener('submit', (e) => { e.preventDefault(); location.href = go.href; });
+      update();
+    });
+  </script>
+</Layout>

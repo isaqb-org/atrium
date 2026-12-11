@@ -1,0 +1,59 @@
+---
+// One academic partner: logo on a white panel, place, website, and the other partners in the same country.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import Icon from './parts/Icon.astro';
+import { getAcademicPartners, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
+import { L, crumbs } from './lib';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: AcademicPartner };
+const { path, entry } = Astro.props;
+const d = entry.data.details ?? {};
+const trail = await crumbs(path, entry.data.title);
+const others = (await getAcademicPartners()).filter((p) => p.id !== entry.id && d.country && p.data.details?.country === d.country);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const place = [d.city, d.country].filter(Boolean).join(', ');
+const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
+---
+<Layout title={entry.data.title} path={path}>
+  <TitleBand eyebrow="Academic partner" title={entry.data.title} crumbs={trail} />
+
+  <section class="sec first">
+    <div class="wrap detail">
+      <div class="detail-main">
+        <div class="logo-panel">
+          {entry.data.logo ? <img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /> : <span class="tile big"><span class="initials">{initials(entry.data.title)}</span></span>}
+        </div>
+        <p class="lead reading">{entry.data.title} is an academic partner of iSAQB{place && <> in {place}</>}. Students at iSAQB partner universities can take the optional CPSA-Foundation Level exam in addition to their regular university exams.</p>
+      </div>
+      <aside class="aside-card" aria-label={`About ${entry.data.title}`}>
+        <dl>
+          {place && <div><dt>Location</dt><dd><span style="display:inline-flex;gap:8px;align-items:center"><Icon name="pin" size={18} />{place}</span></dd></div>}
+          <div><dt>Partnership</dt><dd>Academic partner of iSAQB</dd></div>
+        </dl>
+        {d.website && <a class="btn btn-teal" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" size={18} /></a>}
+        <a class="btn btn-line" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+      </aside>
+    </div>
+  </section>
+
+  {others.length > 0 && (
+    <section class="sec mist" aria-labelledby="others-title">
+      <div class="wrap">
+        <div class="center-head"><h2 id="others-title">More academic partners in {d.country}</h2></div>
+        <ul class="prov-grid">
+          {others.map((p) => (
+            <li>
+              <a class="prov-card" href={L(partnerRoute(p.id))}>
+                <span class="tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials">{initials(p.data.title)}</span>}</span>
+                <span class="name">{p.data.title}</span>
+                {p.data.details?.city && <span class="meta">{p.data.details.city}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="center-act"><a class="btn btn-line" href={L(DEDICATED.partners)}>All academic partners</a></div>
+      </div>
+    </section>
+  )}
+</Layout>

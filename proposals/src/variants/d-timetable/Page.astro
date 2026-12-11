@@ -1,0 +1,105 @@
+---
+// Every other page (About, Certifications, module pages, FAQ, …) and the certification bodies:
+// title band, then the ruling. The label column carries the section's pages and the page's own
+// headings; the main column the Markdown in a 720px reading column.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { render } from 'astro:content';
+import { link, type Page, type CertBody, type NavItem } from '../../lib/site';
+import { meta } from './meta';
+import { crumbs as crumbsOf, sectionOf, latestPosts, longDate } from './util';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: Page | CertBody };
+const { path, entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const isBody = entry.collection === 'certBodies';
+const data = entry.data as Record<string, any>;
+const d = (data.details ?? {}) as Record<string, any>;
+const crumbs = isBody
+  ? [{ label: 'Certifications', route: '/certifications/' }, { label: 'Certification bodies', route: '/certifications/certification-bodies/' }]
+  : await crumbsOf(path);
+const desc = typeof data.description === 'string' ? data.description.trim() : '';
+const lead = !isBody && /[.!?]$/.test(desc) && desc.length < 260 ? desc : undefined;
+const toc = headings.filter((h) => h.depth <= 2 && h.slug);
+const section = isBody ? sectionOf('/certifications/certification-bodies/') : sectionOf(path);
+const here = isBody ? '/certifications/certification-bodies/' : path;
+const cur = (i: NavItem) => (i.route?.split('#')[0] === here ? 'page' : undefined);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const posts = path === '/blog/' ? latestPosts('blog') : [];
+const empty = !entry.body?.trim();
+const title = String(data.title).replace(/\s*\|\s*/g, ' · ');
+---
+<Layout title={title} description={desc || undefined} path={path}>
+  <TitleBand title={title} crumbs={crumbs} lead={lead}>
+    {isBody && data.logo && <span class="logo-plate"><img src={data.logo} alt={data.logo_alt ?? `${data.title} logo`} /></span>}
+  </TitleBand>
+
+  <div class="band">
+    <div class="wrap sheet">
+      <aside class="side" aria-label="In this section">
+        <div class="side-scroll">
+          {!!section?.children?.length && (
+            <nav class="toc" aria-label={section.label}>
+              <span class="eyebrow">{section.label}</span>
+              <ul>
+                <li><a href={section.href} aria-current={cur(section)}>Overview</a></li>
+                {section.children.map((c) => (
+                  <li>
+                    <a href={c.href} aria-current={cur(c)}>{c.label}</a>
+                    {c.children?.length && <ul>{c.children.map((g) => <li><a href={g.href} aria-current={cur(g)}>{g.label}</a></li>)}</ul>}
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          )}
+          {toc.length >= 3 && (
+            <nav class="toc toc-wrap" aria-label="On this page">
+              <span class="eyebrow">On this page</span>
+              <ul>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/[®]/g, '')}</a></li>)}</ul>
+            </nav>
+          )}
+          {posts.length > 0 && <><p class="count"><b>{posts.length}</b> articles</p><p class="meta">Newest first. The articles open on isaqb.org.</p></>}
+          {!section?.children?.length && toc.length < 3 && posts.length === 0 && <p class="meta"><a class="tl" href={link(meta.id, '/')}>Back to the home page</a></p>}
+        </div>
+      </aside>
+      <div class="main">
+        {!empty && (
+          <article class="prose">
+            <Content />
+          </article>
+        )}
+        {posts.length > 0 && (
+          <section aria-label="Articles">
+            <ul class="notes notes--posts" role="list">
+              {posts.map((n) => (
+                <li>
+                  <time datetime={n.date}>{longDate(n.date)}</time>
+                  <span>
+                    <a href={n.url} rel="noopener">{n.title}</a>
+                    <span class="meta">{[n.author, n.topics.map((c) => (/\s/.test(c) && c === c.toUpperCase() ? c.charAt(0) + c.slice(1).toLowerCase().replace(/ (\w)/g, (_m, x) => ' ' + x.toUpperCase()) : c)).join(', ')].filter(Boolean).join(' · ')}</span>
+                  </span>
+                  <span class="where">isaqb.org</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {empty && posts.length === 0 && (
+          <div class="prose">
+            <p>This page has no text of its own in the content snapshot. Its content is on the live site.</p>
+            {data.source_url && <p><a class="tl" href={data.source_url} rel="noopener">Open it on isaqb.org</a></p>}
+          </div>
+        )}
+        {isBody && (
+          <dl class="facts">
+            {Array.isArray(data.isaqbexamtypes) && data.isaqbexamtypes.length > 0 && <><dt>Exam formats</dt><dd>{data.isaqbexamtypes.join(' · ')}</dd></>}
+            {Array.isArray(d.address) && d.address.length > 0 && <><dt>Address</dt><dd>{d.address.map((l: string, i: number) => <>{i > 0 && <br />}{l}</>)}</dd></>}
+            {d.phone && <><dt>Phone</dt><dd><a href={`tel:${String(d.phone).replace(/\s/g, '')}`}>{d.phone}</a></dd></>}
+            {d.email && <><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></>}
+            {d.website && <><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></>}
+          </dl>
+        )}
+      </div>
+    </div>
+  </div>
+</Layout>

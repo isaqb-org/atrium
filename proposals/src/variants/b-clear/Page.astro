@@ -1,0 +1,94 @@
+---
+// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown, in the
+// guide's hub/article shape: title band, reading column of 720px, section menu beside it.
+// Also used for certification bodies (/partner/<slug>/).
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { render } from 'astro:content';
+import { getTrainings, DEDICATED, type Page, type CertBody } from '../../lib/site';
+import type { PageProps } from '../../lib/variant';
+import { L, crumbsFor, sectionOf, MODULES, FOUNDATION_ROUTE } from './lib';
+type Props = PageProps & { entry: Page | CertBody };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+const isBody = path.startsWith('/partner/');
+const data = entry.data as Record<string, any>;
+const d = (data.details ?? {}) as Record<string, any>;
+const title = String(entry.data.title).trim();
+const crumbs = isBody
+  ? crumbsFor(path, title, [{ route: '/certifications/' }, { route: '/certifications/certification-bodies/' }])
+  : crumbsFor(path, title);
+const section = isBody ? sectionOf('/certifications/certification-bodies/') : sectionOf(path);
+const here = isBody ? '/certifications/certification-bodies/' : path;
+const eyebrow = isBody ? 'Certification body' : section?.label;
+// level and module pages point to their dates in the finder
+const mod = MODULES.find((m) => m.route === path);
+const want = path === FOUNDATION_ROUTE ? { q: 'level=Foundation', label: 'Foundation Level', n: getTrainings().filter((t) => t.level === 'Foundation').length }
+  : mod ? { q: `level=Advanced&module=${mod.code}`, label: mod.code, n: getTrainings().filter((t) => t.module === mod.code).length }
+  : undefined;
+const tidy = (t: string) => t.replace(/\s+®/g, '®');
+const cur = (r?: string) => (r && r === here ? (isBody ? 'true' : 'page') : undefined);
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+---
+<Layout title={title} description={data.description as string | undefined} path={path}>
+  <TitleBand eyebrow={eyebrow} title={title} crumbs={crumbs}>
+    {isBody && data.logo && <div class="logo-panel"><img src={data.logo} alt={data.logo_alt ?? `${title} logo`} /></div>}
+  </TitleBand>
+  <div class="band band--canvas page-band">
+    <div class:list={['wrap', 'page-grid', { 'page-grid--solo': !section?.children }]}>
+      <article class="prose">
+        {isBody && (
+          <dl class="facts body-facts">
+            {d.address?.length ? <div><dt>Address</dt><dd>{d.address.map((l: string, i: number) => <>{i > 0 && <br />}{l}</>)}</dd></div> : null}
+            {data.isaqbexamtypes?.length ? <div><dt>Exams</dt><dd>{data.isaqbexamtypes.join(', ')}</dd></div> : null}
+            {d.phone && <div><dt>Phone</dt><dd><a href={`tel:${String(d.phone).replace(/[^+\d]/g, '')}`}>{d.phone}</a></dd></div>}
+            {d.email && <div><dt>Email</dt><dd><a href={`mailto:${d.email}`}>{d.email}</a></dd></div>}
+            {d.website && <div><dt>Website</dt><dd><a href={d.website} rel="noopener">{host(d.website)}</a></dd></div>}
+          </dl>
+        )}
+        <Content />
+      </article>
+      {section?.children && (
+        <div class="side">
+        {want && (
+          <aside class="dates" aria-label="Training dates">
+            <span class="eyebrow">Trainings</span>
+            <p><b>{want.n}</b> upcoming {want.n === 1 ? 'date' : 'dates'} for {want.label}</p>
+            <a class="btn" href={`${L(DEDICATED.finder)}?${want.q}`}>{want.n > 0 ? `Find a ${want.label} training` : 'Open the training finder'}</a>
+          </aside>
+        )}
+        <nav class="side-nav" aria-label={`${section.label}: pages`}>
+          <h2><a href={section.href} aria-current={cur(section.route)}>{section.label}</a></h2>
+          <ul>
+            {section.children.map((c) => (
+              <li>
+                <a href={c.href} class:list={{ ext: c.external }} aria-current={cur(c.route)}>{tidy(c.label)}</a>
+                {c.children && (
+                  <ul>{c.children.map((g) => <li><a href={g.href} class:list={{ ext: g.external }} aria-current={cur(g.route)}>{tidy(g.label)}</a></li>)}</ul>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+        </div>
+      )}
+    </div>
+  </div>
+</Layout>
+
+<style>
+  .page-band { padding-block: var(--s6) var(--s7); }
+  .logo-panel { background: var(--white); border: 1px solid var(--line); padding: var(--s4); display: flex; align-items: center; justify-content: center; width: 16rem; max-width: 100%; height: 8rem; }
+  .logo-panel img { max-width: 100%; max-height: 100%; width: auto; object-fit: contain; }
+  .body-facts { margin-bottom: var(--s5); }
+  .side { display: grid; gap: var(--s5); }
+  @media (min-width: 921px) and (min-height: 820px) { .side { position: sticky; top: calc(var(--header-h) + var(--s4)); } }
+  .side :global(.side-nav) { position: static; }
+  .dates { background: var(--white); border: 1px solid var(--line); padding: var(--s4); display: grid; gap: var(--s3); }
+  .dates .eyebrow { margin: 0; }
+  .dates p { font-size: 1.125rem; line-height: 1.4; color: var(--ink); }
+  .dates b { font-size: 2.5rem; display: block; line-height: 1; margin-bottom: var(--s1); }
+  @media (max-width: 920.98px) { .side { position: static; } }
+  .side-nav h2 a { color: var(--violet); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; font-size: 1.125rem; }
+  .side-nav h2 a:hover { text-decoration: underline; }
+</style>

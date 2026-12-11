@@ -1,0 +1,199 @@
+---
+// Page shell of proposal G "Norm": a white bar with numbered entries (clause numbers), the
+// newsletter band, and the Navy footer. Every page component wraps its content in this Layout.
+// variable Archivo with weight and width axes: the guide sets navigation at 88% and clause numbers at 75% width
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import './styles.css';
+import ProposalSwitcher from '../../components/ProposalSwitcher.astro';
+import { getNavigation, link, BRAND } from '../../lib/site';
+import { clauseIndex, clauseOf, topClauses, ancestorsOf } from './clauses';
+import { meta } from './meta';
+
+interface Props { title: string; description?: string; path: string; newsletter?: boolean }
+const { title, description, path, newsletter = true } = Astro.props;
+const nav = getNavigation(meta.id);
+const home = link(meta.id, '/');
+const tops = await topClauses();
+const index = await clauseIndex();
+const here = await clauseOf(path);
+const currentTop = here ? (ancestorsOf(here)[0] ?? here) : undefined;
+const byHref = new Map<string, string>();
+const walk = (cs: typeof tops) => cs.forEach((c) => { if (!byHref.has(c.href)) byHref.set(c.href, c.num); walk(c.children.filter((k) => k.inNav)); });
+walk(tops);
+const numFor = (l: { route?: string; href: string }) => (l.route ? index.get(l.route)?.num : undefined) ?? byHref.get(l.href);
+const newsletterRoute = '/service/newsletter/';
+---
+<!doctype html>
+<html lang="en" data-proposal={meta.id}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{title === 'Homepage' ? 'iSAQB' : `${title} · iSAQB`} · Proposal {meta.letter}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hdr" data-hdr>
+      <div class="hdr-bar wrap">
+        <a class="brand" href={home}><img src={BRAND.logo} alt="iSAQB home" width="120" height="56" /></a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu-toggle>
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.75" /></svg>
+          <span>Menu</span>
+        </button>
+        <nav class="nav" id="main-nav" aria-label="Main">
+          <ul class="menu">
+            {tops.map((c) => {
+              const on = currentTop === c;
+              const subs = c.children.filter((k) => k.inNav);
+              return (
+                <li class:list={['mi', { on }]}>
+                  {subs.length ? (
+                    <>
+                      <button class="mi-top" type="button" aria-expanded="false" aria-controls={`sub-${c.num}`} data-sub-toggle>
+                        <span class="n">{c.num}</span><span class="l">{c.label}</span>
+                        <svg class="chev" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.75" /></svg>
+                      </button>
+                      <div class="sub" id={`sub-${c.num}`} hidden>
+                        <div class="sub-in wrap">
+                          <a class="sub-head" href={c.href} aria-current={here === c ? 'page' : undefined}>
+                            <span class="tab">{c.num}</span>
+                            <span><b>{c.label}</b><small>Overview</small></span>
+                          </a>
+                          <ul class="sub-grid">
+                            {subs.map((k) => (
+                              <li>
+                                <a href={k.href} rel={k.external ? 'noopener' : undefined} aria-current={here === k ? 'page' : undefined}><span class="n">{k.num}</span><span>{k.label}</span></a>
+                                {k.children.filter((g) => g.inNav).length > 0 && (
+                                  <ul>
+                                    {k.children.filter((g) => g.inNav).map((g) => (
+                                      <li><a href={g.href} rel={g.external ? 'noopener' : undefined} aria-current={here === g ? 'page' : undefined}><span class="n">{g.num}</span><span>{g.label}</span></a></li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <a class="mi-top" href={c.href} aria-current={here === c ? 'page' : undefined}><span class="n">{c.num}</span><span class="l">{c.label}</span></a>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <p class="lang"><a href="https://www.isaqb.org/de/" hreflang="de" lang="de" title="Deutsch">DE</a><span aria-hidden="true">·</span><span class="lang-on" title="English, this page">EN</span></p>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    {newsletter && path !== newsletterRoute && (
+      <section class="sec nl-sec" aria-labelledby="nl-h">
+        <div class="wrap">
+          <div class="nl">
+            <div>
+              <h2 id="nl-h" class="h3">Stay informed</h2>
+              <p>The iSAQB newsletter: updates and information from iSAQB and about software architecture.</p>
+            </div>
+            <a class="btn" href={link(meta.id, newsletterRoute)}>Subscribe to the newsletter</a>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <footer class="ftr">
+      <div class="wrap ftr-grid">
+        <section class="ftr-org" aria-label="Organisation">
+          <p class="ftr-name">International Software Architecture Qualification Board e.&nbsp;V.</p>
+          <p><a class="mail" href="mailto:info@isaqb.org">info@isaqb.org</a></p>
+        </section>
+        {nav.footerColumns.map((col) => (
+          <section>
+            <h2>{col.title}</h2>
+            <ul>
+              {col.links.map((l) => (
+                <li><a href={l.href} rel={l.external ? 'noopener' : undefined}>{numFor(l) && <span class="n">{numFor(l)}</span>}<span>{l.label}</span></a></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <div class="wrap ftr-base">
+        <ul class="ftr-legal">
+          {nav.legal.map((l) => <li><a href={l.href}>{numFor(l) && <span class="n">{numFor(l)}</span>}<span>{l.label}</span></a></li>)}
+        </ul>
+        <ul class="ftr-social" aria-label="iSAQB elsewhere">
+          {nav.social.map((l) => <li><a href={l.href} rel="noopener">{l.label.replace(/^(Follow|Watch) us on /, '')}</a></li>)}
+        </ul>
+        <p class="ftr-copy">{nav.copyright.replace(/^Copyright\s*/, '© ')}</p>
+      </div>
+    </footer>
+
+    <script>
+      // Disclosure navigation: buttons open the sub-menus (mouse hover too, on wide screens),
+      // Escape closes and returns focus; below 921px the Menu button opens the whole list.
+      const hdr = document.querySelector<HTMLElement>('[data-hdr]')!;
+      const wide = window.matchMedia('(min-width: 921px)');
+      const toggles = [...hdr.querySelectorAll<HTMLButtonElement>('[data-sub-toggle]')];
+      const menuBtn = hdr.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+      const panel = (b: HTMLButtonElement) => document.getElementById(b.getAttribute('aria-controls')!)!;
+      const set = (b: HTMLButtonElement, open: boolean) => {
+        b.setAttribute('aria-expanded', String(open));
+        panel(b).hidden = !open;
+        b.closest('.mi')!.classList.toggle('open', open);
+      };
+      const closeAll = (except?: HTMLButtonElement) => toggles.forEach((b) => b !== except && set(b, false));
+      const setMenu = (open: boolean) => {
+        menuBtn.setAttribute('aria-expanded', String(open));
+        hdr.classList.toggle('menu-open', open);
+      };
+      toggles.forEach((b) => {
+        b.addEventListener('click', () => {
+          const open = b.getAttribute('aria-expanded') !== 'true';
+          if (wide.matches) closeAll(b);
+          set(b, open);
+        });
+        const li = b.closest<HTMLElement>('.mi')!;
+        let t: number | undefined;
+        li.addEventListener('pointerenter', (e) => {
+          if (!wide.matches || e.pointerType !== 'mouse') return;
+          clearTimeout(t);
+          closeAll(b);
+          set(b, true);
+        });
+        li.addEventListener('pointerleave', (e) => {
+          if (!wide.matches || e.pointerType !== 'mouse') return;
+          t = window.setTimeout(() => set(b, false), 160);
+        });
+        li.addEventListener('focusout', (e) => {
+          if (wide.matches && !li.contains(e.relatedTarget as Node)) set(b, false);
+        });
+      });
+      menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        const open = toggles.find((b) => b.getAttribute('aria-expanded') === 'true');
+        if (open && (wide.matches || open.closest('.mi')!.contains(document.activeElement))) {
+          set(open, false);
+          open.focus();
+        } else if (menuBtn.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          menuBtn.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (wide.matches && !hdr.contains(e.target as Node)) closeAll();
+      });
+      wide.addEventListener('change', () => {
+        closeAll();
+        setMenu(false);
+      });
+    </script>
+    <ProposalSwitcher current={meta.id} path={path} />
+  </body>
+</html>

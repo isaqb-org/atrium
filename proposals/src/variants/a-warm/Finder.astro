@@ -1,0 +1,128 @@
+---
+// The training finder: all upcoming dates as row cards, grouped by month.
+// Filtering runs in the browser (lib/finder-client.ts): the root carries data-finder, every filter
+// data-filter="level|module|format|language|month" (chips are radios, the rest selects), every row
+// data-training and data-level/-module/-format/-language/-month, plus [data-count], [data-empty], [data-reset].
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import TrainingRow from './parts/TrainingRow.astro';
+import Icon from './parts/Icon.astro';
+import { getTrainings, getFacets, getPage, DEDICATED } from '../../lib/site';
+import { L, crumbs, monthLabel } from './lib';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+const page = await getPage(path);
+const trail = await crumbs(path, 'Find a CPSA training');
+const months = [...new Set(trainings.map((t) => t.start.slice(0, 7)))].sort();
+const byMonth = months.map((m) => ({ m, items: trainings.filter((t) => t.start.slice(0, 7) === m) }));
+---
+<Layout title="Find a CPSA Training" description={page?.data.description as string | undefined} path={path} logos>
+  <TitleBand eyebrow="Trainings" title="Find a CPSA training" crumbs={trail}
+    lead="All upcoming CPSA trainings of the accredited training providers, online and in the classroom." />
+
+  <section class="sec first" data-finder aria-label="Training finder">
+    <div class="wrap">
+      <div class="finder-intro">
+        <p class="reading">Trainings are run by accredited providers, not by iSAQB. Book directly with the provider.</p>
+        <a class="text-link" href={L(DEDICATED.providers)}>All training providers<Icon name="arrow" size={18} /></a>
+      </div>
+
+      <form class="filters" onsubmit="return false" aria-label="Filter the trainings" data-filters>
+        <button class="btn btn-line filter-toggle" type="button" aria-expanded="false" aria-controls="filter-grid" data-filter-toggle>
+          <Icon name="search" size={18} /><span data-filter-label>Show filters</span>
+        </button>
+        <div class="filter-grid" id="filter-grid">
+          <fieldset>
+            <legend>Level</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="level" value="" data-filter="level" checked /><span>All levels</span></label>
+              {f.levels.map((l) => (
+                <label class="chip"><input type="radio" name="level" value={l} data-filter="level" /><span>{l}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Format</legend>
+            <div class="chip-row">
+              <label class="chip"><input type="radio" name="format" value="" data-filter="format" checked /><span>Any format</span></label>
+              {f.formats.map((o) => (
+                <label class="chip"><input type="radio" name="format" value={o.value} data-filter="format" /><span>{o.label}</span></label>
+              ))}
+            </div>
+          </fieldset>
+          <div class="selects">
+            <label class="field"><span>Advanced module</span>
+              <select data-filter="module">
+                <option value="">All modules</option>
+                {f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
+              </select>
+            </label>
+            <label class="field"><span>Language</span>
+              <select data-filter="language">
+                <option value="">All languages</option>
+                {f.languages.map((l) => <option>{l}</option>)}
+              </select>
+            </label>
+            <label class="field"><span>Month</span>
+              <select data-filter="month">
+                <option value="">All months</option>
+                {f.months.map((m) => <option value={m.value}>{m.label}</option>)}
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="filter-foot">
+          <p class="count" aria-live="polite" aria-atomic="true">Matching trainings: <b data-count>{trainings.length}</b></p>
+          <button class="reset" type="button" data-reset><Icon name="close" size={18} />Clear all filters</button>
+        </div>
+      </form>
+
+      {byMonth.map(({ m, items }) => (
+        <section class="month" data-month-group aria-labelledby={`m-${m}`}>
+          <div class="month-head"><h2 id={`m-${m}`}>{monthLabel(m)}</h2><span data-month-count>{items.length} {items.length === 1 ? 'training' : 'trainings'}</span></div>
+          <ul class="t-list">{items.map((t) => <TrainingRow t={t} filterable />)}</ul>
+        </section>
+      ))}
+
+      <div class="empty" data-empty hidden>
+        <p><strong>No training matches all of these filters.</strong> Try another month or format, or clear the filters.</p>
+        <button class="btn btn-line" type="button" data-reset>Clear all filters</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    // keep the month headings in step with the rows the finder shows
+    document.querySelectorAll<HTMLElement>('[data-finder]').forEach((finder) => {
+      finder.addEventListener('finder:change', () => {
+        finder.querySelectorAll<HTMLElement>('[data-month-group]').forEach((g) => {
+          const n = g.querySelectorAll('[data-training]:not([hidden])').length;
+          g.hidden = n === 0;
+          const c = g.querySelector('[data-month-count]');
+          if (c) c.textContent = `${n} ${n === 1 ? 'training' : 'trainings'}`;
+        });
+      });
+    });
+    // phones: the filters fold behind one button; it names how many are set
+    document.querySelectorAll<HTMLElement>('[data-filters]').forEach((form) => {
+      const btn = form.querySelector<HTMLButtonElement>('[data-filter-toggle]')!;
+      const label = form.querySelector('[data-filter-label]')!;
+      let active = 0;
+      const show = () => {
+        const open = form.classList.contains('open');
+        btn.setAttribute('aria-expanded', String(open));
+        label.textContent = `${open ? 'Hide' : 'Show'} filters${active ? ` (${active} set)` : ''}`;
+      };
+      btn.addEventListener('click', () => { form.classList.toggle('open'); show(); });
+      form.closest('[data-finder]')!.addEventListener('finder:change', (e) => {
+        active = Object.keys((e as CustomEvent).detail.filters).length;
+        show();
+      });
+    });
+    initFinder();
+  </script>
+</Layout>

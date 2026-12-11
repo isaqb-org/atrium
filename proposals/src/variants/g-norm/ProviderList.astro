@@ -1,0 +1,108 @@
+---
+// Accredited training providers, clause 3.2: four providers in the cells of one frame, then every
+// provider as a numbered cell (3.2.1 …), in alphabetical order, filterable by accreditation.
+import Layout from './Layout.astro';
+import TitleBand from './TitleBand.astro';
+import { getProviders, getFeaturedProviders, getPage, trainingsOf, getAdvancedModules, link, providerRoute, DEDICATED } from '../../lib/site';
+import { clauseOf } from './clauses';
+import { accreditations, excerpt, shortDate } from './format';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const providers = await getProviders();
+const featured = await getFeaturedProviders();
+const page = await getPage(DEDICATED.providers);
+const clause = await clauseOf(path);
+const finder = await clauseOf(DEDICATED.finder);
+const become = await clauseOf('/partners/become-a-training-provider/');
+const numOf = async (id: string) => (await clauseOf(providerRoute(id)))?.num ?? '';
+const nums = Object.fromEntries(await Promise.all(providers.map(async (p) => [p.id, await numOf(p.id)])));
+const accOf = (p: (typeof providers)[number]) => (p.data.details?.accredited ?? []).map((a) => (/^foundation/i.test(a) ? 'Foundation' : a));
+const nFoundation = providers.filter((p) => accOf(p).includes('Foundation')).length;
+const usedModules = getAdvancedModules().filter((m) => providers.some((p) => accOf(p).includes(m.code)));
+---
+<Layout title="Accredited Training Providers" description={page?.data.description} path={path}>
+  <TitleBand
+    clause={clause}
+    title="Accredited training providers"
+    lead="These providers and their trainers passed the iSAQB review and assessment. They deliver CPSA trainings in line with the curricula; the exams are held by independent certification bodies."
+    rows={[
+      { label: 'Providers', value: `${providers.length}, of them ${nFoundation} for the Foundation Level` },
+      ...(finder ? [{ label: 'Dates', refs: [{ num: finder.num, text: finder.label, href: finder.href }] }] : []),
+      ...(become ? [{ label: 'Apply', refs: [{ num: become.num, text: become.label, href: become.href }] }] : []),
+    ]}
+  />
+
+  <section class="page-sec" aria-labelledby="h-feat">
+    <div class="wrap">
+      <div class="sec-head"><h2 id="h-feat">Featured providers</h2></div>
+      <ul class="provs">
+        {featured.map((p) => {
+          const acc = accreditations(p.data.details?.accredited);
+          const up = trainingsOf(p.id);
+          return (
+            <li>
+              <a href={link(meta.id, providerRoute(p.id))}>
+                <span class="p-num meta"><b>{nums[p.id]}</b></span>
+                <span class="prov-logo">{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}</span>
+                <span class="prov-name">{p.data.title}</span>
+                <span class="meta">{(p.data.isaqblocations ?? []).join(', ')}</span>
+                <span class="lead-text">{excerpt(p.data.description, 120)}</span>
+                <span class="meta">{up.length} upcoming {up.length === 1 ? 'date' : 'dates'}{up[0] && <>, next {shortDate(up[0].start)}</>}</span>
+                <ul class="chips" aria-label="Accredited for">{acc.map((a) => <li>{a.code}</li>)}</ul>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="page-sec" aria-labelledby="h-all" data-pfilter>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-all">All {providers.length} providers, A to Z</h2>
+        <label class="fld" style="min-width: min(100%, 22rem)">
+          <span>Accredited for</span>
+          <select data-pf>
+            <option value="">Any level or module</option>
+            <option value="Foundation">Foundation Level</option>
+            {usedModules.map((m) => <option value={m.code}>{m.code}: {m.name}</option>)}
+          </select>
+        </label>
+      </div>
+      <p class="sec-intro" aria-live="polite"><span data-pf-count>{providers.length}</span> providers shown.</p>
+      <ul class="pgrid">
+        {providers.map((p) => {
+          const up = trainingsOf(p.id).length;
+          return (
+            <li data-acc={` ${accOf(p).join(' ')} `}>
+              <a href={link(meta.id, providerRoute(p.id))}>
+                <span class="p-num">{nums[p.id]}</span>
+                <span class:list={['p-logo', { empty: !p.data.logo }]}>{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : p.data.title.slice(0, 2)}</span>
+                <span class="p-name">{p.data.title}</span>
+                <span class="meta">{[(p.data.isaqblocations ?? [])[0], up ? `${up} ${up === 1 ? 'date' : 'dates'}` : ''].filter(Boolean).join(' · ')}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-pfilter]')!;
+    const sel = root.querySelector<HTMLSelectElement>('[data-pf]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('[data-acc]')];
+    const count = root.querySelector('[data-pf-count]')!;
+    sel.addEventListener('change', () => {
+      let n = 0;
+      for (const li of items) {
+        const ok = !sel.value || li.dataset.acc!.includes(` ${sel.value} `);
+        li.hidden = !ok;
+        if (ok) n++;
+      }
+      count.textContent = String(n);
+    });
+  </script>
+</Layout>
