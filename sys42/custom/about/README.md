@@ -111,7 +111,8 @@ PNGs rendered with Chrome.
 
 ## Use in this vault
 
-The dashboard reads the marks from [`sys42/custom/brand/`](../brand/)
+The dashboard reads the marks from
+[`sys42/custom/brand/`](https://github.com/isaqb-org/atrium/tree/main/sys42/custom/brand)
 (`brand:` in `sys42/sys42.yaml`): `mark-dark.svg` (= `atrium-mark-navy-dark.svg`) on the
 dark theme, `mark-light.svg` (= `atrium-mark-navy.svg`) on the light theme,
 plus `favicon.svg`. Mark only: the hero and top-bar slots are narrower than
