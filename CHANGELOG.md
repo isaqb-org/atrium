@@ -11,6 +11,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- Synced to the method at
+  [Systems42 6993274](https://github.com/systems42-org/systems42/commit/6993274c74b310055bc7e66671744fa4ffb63d2b).
+  Metamodel version 0.8 and dashboard 0.26.0 stay, both are the newest.
+  New in the method: Capture takes a source from outside the inbox, such as
+  a GitHub issue, a pull request, a URL, pasted text or a conversation. It
+  shows the raw file in the chat and creates it only after approval,
+  committed as `Source: <title>`.
 - Moved into the Systems42 `sys42/` layout and synced to the method at
   Systems42 98327af, metamodel version 0.8, with dashboard 0.26.0
   ([atrium#24](https://github.com/isaqb-org/atrium/issues/24)):
