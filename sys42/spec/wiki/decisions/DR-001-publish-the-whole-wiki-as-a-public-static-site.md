@@ -47,7 +47,7 @@ Chosen option: **1, the whole wiki**, because it shows the way of working, draft
 
 - Good: the site always matches `main`; no second, filtered view to maintain.
 - Good: readers see open issues and drafts, so the site shows the method, not only results.
-- Bad: needs an exception to the AGENTS.md rule that exports filter on `status`.
+- Bad: needs an exception to the rule in `sys42/method/AGENTS.md` that exports filter on `status`.
 - Bad: atrium depends on the dashboard release that ships the static export, and must update `dashboard_version:` to it.
 - Rule: atrium customizes the public site only through configuration, brand and about page, never through templates or pages of its own. The about page tells the showcase story. This keeps dashboard updates painless.
 - Neutral: how the export is built is the dashboard's decision, recorded there, not here.
@@ -59,4 +59,4 @@ The published site lists the same pages as `sys42/spec/index.md`, each with its 
 ## More Information
 
 - Whether tagline, about page and brand are enough for the showcase: yes, settled in [[ISS-012-does-the-showcase-need-pages-of-its-own|ISS-012]].
-- Follow-up PR, once the dashboard release with the export exists: a `site:` block in `sys42/sys42.yaml` (base path, optional domain, imprint link), the AGENTS.md exception, and the dashboard update.
+- Follow-up PR, once the dashboard release with the export exists: a `site:` block in `sys42/sys42.yaml` (base path, optional domain, imprint link), the exception in `sys42/custom/conventions.md`, and the dashboard update.
