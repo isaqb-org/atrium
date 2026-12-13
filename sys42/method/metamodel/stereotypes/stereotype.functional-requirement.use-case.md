@@ -32,7 +32,6 @@ template replaces the whole body.
   extension after its main-flow step.
 - At sea and fish level, Agile features and stories may also refine this use
   case. The dashboard lists them under "Realized by".
-- History is optional and always last.
 
 ## Derive use cases during Capture
 
@@ -69,7 +68,7 @@ After drafting the supported flow, ask the human about unresolved behavior of
 that draft in the Capture closing round. Record confirmed answers with their
 provenance and link any questions left open from the affected draft as Issues.
 
-During [implementation or verification](../../../.agents/skills/sys42-implement/SKILL.md), derive
+During [implementation or verification](../../../../.agents/skills/sys42-implement/SKILL.md), derive
 acceptance tests from the main flow, extensions and guarantees. Set up each
 test using the applicable preconditions and the conditions of the path it
 exercises. Check the observable outcomes and the guarantees for that exit.
