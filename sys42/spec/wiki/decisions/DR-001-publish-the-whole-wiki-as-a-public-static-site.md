@@ -4,7 +4,7 @@ type: decision-record
 title: "Publish the whole wiki as a public static site"
 status: accepted
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-13
 sources: ["[[SRC-020-public-static-site-for-the-atrium-dashboard]]"]
 related: ["[[GOAL-007-openness-of-code-and-architecture]]", "[[STK-012-product-owner]]", "[[STK-013-technical-owner]]", "[[STK-011-executive-board]]", "[[STK-003-member]]", "[[ISS-012-does-the-showcase-need-pages-of-its-own]]"]
 tags: [decision-record, wiki-site]
@@ -54,9 +54,9 @@ Chosen option: **1, the whole wiki**, because it shows the way of working, draft
 
 ### Confirmation
 
-The published site lists the same pages as `_system/index.md`, each with its status visible.
+The published site lists the same pages as `sys42/spec/index.md`, each with its status visible.
 
 ## More Information
 
 - Whether tagline, about page and brand are enough for the showcase: yes, settled in [[ISS-012-does-the-showcase-need-pages-of-its-own|ISS-012]].
-- Follow-up PR, once the dashboard release with the export exists: a `site:` block in `_system/wiki.yaml` (base path, optional domain, imprint link), the AGENTS.md exception, and the dashboard update.
+- Follow-up PR, once the dashboard release with the export exists: a `site:` block in `sys42/sys42.yaml` (base path, optional domain, imprint link), the AGENTS.md exception, and the dashboard update.

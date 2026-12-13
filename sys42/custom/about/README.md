@@ -3,7 +3,8 @@
 Name and mark of the iSAQB online platform, as of 2026-10-12.
 
 > These are *meta* requirements — on the project's identity and presentation,
-> not on the atrium system itself — so they live in `docs/`, not in `wiki/`.
+> not on the atrium system itself — so they live in `sys42/custom/`, not in
+> `sys42/spec/wiki/`.
 
 ![atrium, main lockup in grey](previews/atrium-lockup-grey.png)
 
@@ -110,13 +111,13 @@ PNGs rendered with Chrome.
 
 ## Use in this vault
 
-The dashboard reads the marks from [`brand/`](../../brand/) (`brand:` in
-`_system/wiki.yaml`): `mark-dark.svg` (= `atrium-mark-navy-dark.svg`) on the
+The dashboard reads the marks from [`sys42/custom/brand/`](../brand/)
+(`brand:` in `sys42/sys42.yaml`): `mark-dark.svg` (= `atrium-mark-navy-dark.svg`) on the
 dark theme, `mark-light.svg` (= `atrium-mark-navy.svg`) on the light theme,
 plus `favicon.svg`. Mark only: the hero and top-bar slots are narrower than
 120 px, and the system name already appears as live text next to it.
-`brand/intro.html` is the start animation: the lockup's pieces spiral in,
+`intro.html` in that folder is the start animation: the lockup's pieces spiral in,
 settle into the logo, hold and fade, about 2 s in all.
 
 This guide is also the dashboard's **About** page (`/about`): `about:` in
-`_system/wiki.yaml` points at this file.
+`sys42/sys42.yaml` points at this file.
