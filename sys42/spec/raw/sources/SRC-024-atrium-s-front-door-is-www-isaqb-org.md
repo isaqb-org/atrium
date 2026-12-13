@@ -2,7 +2,7 @@
 id: SRC-024
 type: source
 title: "atrium's front door is www.isaqb.org"
-status: ingested
+status: captured
 created: 2026-12-08
 updated: 2026-12-08
 tags: [source]
@@ -10,7 +10,7 @@ source-type: interview
 origin: "Conversation between the human and the agent, 2026-12-08 (no file)"
 captured: 2026-12-08
 sha256:
-ingested-pages: ["[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DT-038-home-page]]", "[[GOAL-001-atrium-vision]]", "[[DT-027-atrium]]", "[[DT-037-partner-logo-marquee]]", "[[DT-034-content-tag]]", "[[FR-010-show-the-partner-logo-marquee]]"]
+captured-pages: ["[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DT-038-home-page]]", "[[GOAL-001-atrium-vision]]", "[[DT-027-atrium]]", "[[DT-037-partner-logo-marquee]]", "[[DT-034-content-tag]]", "[[FR-010-show-the-partner-logo-marquee]]"]
 ---
 
 # atrium's front door is www.isaqb.org

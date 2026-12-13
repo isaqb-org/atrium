@@ -2,15 +2,15 @@
 id: SRC-023
 type: source
 title: "Requirement: every core task by keyboard alone"
-status: ingested
+status: captured
 created: 2026-12-07
 updated: 2026-12-07
 tags: [source]
 source-type: document
-origin: raw/ingested/accessibility/keyboard-only.md
+origin: raw/captured/accessibility/keyboard-only.md
 captured: 2026-12-07
 sha256: fc6b3b0c9408ae71948df5a5adaca772917401ad827c423194c4335ba6355344
-ingested-pages: ["[[QR-003-every-core-task-by-keyboard-alone]]"]
+captured-pages: ["[[QR-003-every-core-task-by-keyboard-alone]]"]
 ---
 
 # Requirement: every core task by keyboard alone

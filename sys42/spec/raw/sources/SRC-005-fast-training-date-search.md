@@ -2,15 +2,15 @@
 id: SRC-005
 type: source
 title: "Objective: find a fitting training date fast"
-status: ingested
+status: captured
 created: 2026-11-25
 updated: 2026-11-25
 tags: [source]
 source-type: document
-origin: raw/ingested/vision-and-goals/03-fast-training-date-search.md
+origin: raw/captured/vision-and-goals/03-fast-training-date-search.md
 captured: 2026-11-25
 sha256: 9397fbc52035737fc63d043752963d6aaaf6019d6d1a99798a133e3ac48b2494
-ingested-pages: ["[[GOAL-003-fast-training-date-search]]"]
+captured-pages: ["[[GOAL-003-fast-training-date-search]]"]
 ---
 
 # Objective: find a fitting training date fast
