@@ -3,13 +3,34 @@
 What changed in iSAQB atrium. One entry per user-visible change, newest first.
 Day-to-day work on this wiki's content is in the git history. Changes to
 the method itself are in the
-[Systems42 changelog](https://github.com/systems42-org/meta/blob/main/CHANGELOG.md).
+[Systems42 changelog](https://github.com/systems42-org/systems42/blob/main/sys42/method/CHANGELOG.md).
+This wiki's copy of it is [`sys42/method/CHANGELOG.md`](sys42/method/CHANGELOG.md).
 
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
 ### Changed
+- Moved into the Systems42 `sys42/` layout and synced to the method at
+  Systems42 98327af, metamodel version 0.8, with dashboard 0.26.0
+  ([atrium#24](https://github.com/isaqb-org/atrium/issues/24)):
+  - Everything the method adds sits in `sys42/`: the method in
+    `sys42/method/`, the wiki in `sys42/spec/wiki/`, the sources in
+    `sys42/spec/raw/`, the index in `sys42/spec/index.md`, and the config
+    in `sys42/sys42.yaml` (was `_system/wiki.yaml`).
+  - atrium's own rules, brand and About page are in `sys42/custom/` (were
+    `custom/`, `brand/` and `docs/atrium-brand/`).
+  - The root `AGENTS.md` holds a Systems42 block that points to the schema,
+    `sys42/method/AGENTS.md`.
+  - Source records carry `status: captured` and `captured-pages:` (were
+    `ingested` and `ingested-pages:`). Captured originals are in
+    `sys42/spec/raw/captured/` (was `raw/ingested/`).
+  - The dashboard starts with `./sys42/dashboard.sh`, and the Obsidian
+    vault is the folder `sys42/`. The root `Makefile` is gone.
+  - `_system/dashboard.yaml` is gone. No dashboard reads it.
+  - On the public site, the images of the About page moved from
+    `/demo/about/files/atrium-brand/` to `/demo/about/files/about/`. No
+    page address changed.
 - Dashboard 0.24.0, the first release for metamodel version 0.7, to which
   [atrium#19](https://github.com/isaqb-org/atrium/pull/19) brought this
   wiki. It shows roadmap entries and resources (req42 sections R5 and R4).
