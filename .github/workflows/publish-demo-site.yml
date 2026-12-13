@@ -2,6 +2,7 @@
 # on https://isaqb-atrium.netlify.app/demo/.
 #
 # Pull requests only build. Pushes to main build and deploy.
+# The build stops when the dashboard reports a version mismatch.
 # Needs two repository secrets: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
 name: Publish demo site
 
@@ -56,6 +57,25 @@ jobs:
           CONTENT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
           SITE_TITLE: iSAQB atrium
         run: atrium/.github/scripts/assemble-demo-site.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/site" atrium
+
+      # A dashboard release that does not support this wiki's metamodel version,
+      # or is not the release sys42.yaml names, still builds every page. It only
+      # says so in a notice in the footer. The public site must not carry that
+      # notice, so the build stops here. The usual cause: a method sync raised
+      # the metamodel version and dashboard_version did not follow (README,
+      # "Updating the method").
+      - name: Stop when the dashboard reports a version mismatch
+        run: |
+          pages=$(grep -rlE 'class="(metamodel|version)-mismatch"' --include='*.html' "$RUNNER_TEMP/site" || true)
+          if [ -n "$pages" ]; then
+            count=$(printf '%s\n' "$pages" | wc -l | tr -d ' ')
+            notice=$(grep -rhoE 'class="(metamodel|version)-mismatch">.*' --include='*.html' "$RUNNER_TEMP/site" | head -n 1 \
+              | sed -e 's/<\/div>.*//' -e 's/^[^>]*>//' -e 's/<a [^>]*>[^<]*<\/a>//g' -e 's/<[^>]*>//g' -e 's/[[:space:]]*$//')
+            echo "::error::$count pages carry a version notice of the dashboard: $notice"
+            echo "Make the method and dashboard_version in sys42/sys42.yaml fit each other (README, \"Updating the method\")."
+            exit 1
+          fi
+          echo "No version notice in the built pages."
 
       - name: Deploy to Netlify
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

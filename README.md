@@ -55,11 +55,11 @@ over a newer version:
    `sys42/sys42.yaml` to a release that supports it, and run the sync again.
    The second run fetches that release's launcher, `sys42/dashboard.sh`.
 4. Start `./sys42/dashboard.sh` and read the footer. A release that does not
-   support the wiki's metamodel version says so there, on every page. The
-   site build does not fail on it, so check before the merge.
+   support the wiki's metamodel version says so there, on every page.
 5. Commit as `Sync: method from Systems42 <commit>`, add a `CHANGELOG.md`
    entry, and open a pull request. Its build job builds the public site with
-   the release atrium names, and does not deploy.
+   the release atrium names, and does not deploy. It fails when a built page
+   carries that notice.
 
 Three rules keep this simple:
 
