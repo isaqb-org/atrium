@@ -1,0 +1,155 @@
+# Index
+
+Content catalog, one line per page, grouped by type. The agent updates this on
+every capture (the `sys42-capture` skill, step 7).
+
+## Domain terms
+
+- [[DT-001-isaqb]]: iSAQB
+- [[DT-002-isaqb-association]]: iSAQB association
+- [[DT-003-isaqb-gmbh]]: iSAQB GmbH
+- [[DT-004-member]]: member
+- [[DT-005-general-meeting]]: general meeting
+- [[DT-006-reviewer]]: reviewer
+- [[DT-007-cpsa]]: CPSA
+- [[DT-008-foundation-level]]: Foundation Level
+- [[DT-009-advanced-level]]: Advanced Level
+- [[DT-010-expert-level]]: Expert Level
+- [[DT-011-advanced-level-module]]: Advanced Level module
+- [[DT-012-curriculum]]: curriculum
+- [[DT-013-accreditation]]: accreditation
+- [[DT-014-certification-body]]: certification body
+- [[DT-015-certificate-of-attendance]]: certificate of attendance
+- [[DT-016-training-provider]]: training provider
+- [[DT-017-trainer]]: trainer
+- [[DT-018-alumni]]: alumni
+- [[DT-019-training]]: training
+- [[DT-020-training-date]]: training date
+- [[DT-021-training-format]]: training format
+- [[DT-022-classroom-training]]: classroom training
+- [[DT-023-online-training]]: online training
+- [[DT-024-elearning]]: eLearning
+- [[DT-025-hybrid-training]]: hybrid training
+- [[DT-026-diwan]]: DIWAN
+- [[DT-027-atrium]]: atrium
+- [[DT-028-training-finder]]: training finder
+- [[DT-029-admin-app]]: admin app
+- [[DT-030-provider-page]]: provider page
+- [[DT-031-public-glossary]]: public glossary
+- [[DT-032-module-page]]: module page
+- [[DT-033-content-contributor]]: content contributor
+- [[DT-034-content-tag]]: content tag
+- [[DT-035-curriculum-page]]: curriculum page
+- [[DT-036-site-search]]: site search
+- [[DT-037-partner-logo-marquee]]: partner logo marquee
+- [[DT-038-home-page]]: home page
+
+## Goals
+
+- [[GOAL-001-atrium-vision]]: atrium vision
+- [[GOAL-002-excellent-usability]]: Excellent usability for every audience
+- [[GOAL-003-fast-training-date-search]]: Find a fitting training date fast
+- [[GOAL-004-clear-path-to-certification]]: Clear path to certification
+- [[GOAL-005-multilingual-platform]]: Multilingual platform
+- [[GOAL-006-technical-excellence-of-the-running-site]]: Technical excellence of the running site
+- [[GOAL-007-openness-of-code-and-architecture]]: Openness of code and architecture
+- [[GOAL-008-low-cost-of-ownership]]: Low cost of ownership
+- [[GOAL-009-fairness-towards-providers-and-trainers]]: Fairness towards providers and trainers
+
+## Stakeholders
+
+- [[STK-001-training-provider]]: training provider
+- [[STK-002-trainer]]: trainer
+- [[STK-003-member]]: member
+- [[STK-004-certification-prospect]]: certification prospect
+- [[STK-005-employer]]: employer
+- [[STK-006-alumni]]: alumni
+- [[STK-007-editorial-team]]: editorial team
+- [[STK-008-operator]]: operator
+- [[STK-009-is-wg]]: iSAQB Infrastructure Working Group
+- [[STK-010-external-it-support]]: external IT support
+- [[STK-011-executive-board]]: executive board
+- [[STK-012-product-owner]]: product owner
+- [[STK-013-technical-owner]]: technical owner
+- [[STK-014-academic-partner]]: academic partner
+
+## Context
+
+## External interfaces
+
+## Diagrams
+
+## Functional requirements
+
+- [[FR-001-site-search]]: Site search
+- [[FR-002-show-results-while-typing]]: Show results while typing
+- [[FR-003-show-all-results-on-a-results-page]]: Show all results on a results page
+- [[FR-004-rank-and-group-results]]: Rank and group results
+- [[FR-005-tolerate-typos-and-spellings]]: Tolerate typos and spellings
+- [[FR-006-find-a-term-by-synonym]]: Find a term by synonym
+- [[FR-007-search-all-public-content]]: Search all public content
+- [[FR-008-operate-the-search-by-keyboard]]: Operate the search by keyboard
+- [[FR-009-offer-a-page-per-curriculum-version]]: Offer a page per curriculum version
+- [[FR-010-show-the-partner-logo-marquee]]: Show the partner logo marquee
+- [[FR-011-provider-profile-maintenance]]: Provider profile maintenance
+- [[FR-012-edit-the-own-provider-profile]]: Edit the own provider profile
+- [[FR-013-review-a-profile-change-before-publication]]: Review a profile change before publication
+- [[FR-014-manage-provider-accounts]]: Manage provider accounts
+
+## Quality requirements
+
+- [[QR-001-search-popup-keeps-up-with-typing]]: Search popup keeps up with typing
+- [[QR-002-every-javascript-feature-has-a-fallback]]: Every JavaScript feature has a fallback
+- [[QR-003-every-core-task-by-keyboard-alone]]: Every core task by keyboard alone
+
+## Constraints
+
+- [[CON-001-atrium-lives-under-the-isaqb-org-domain]]: atrium lives under the isaqb.org domain
+
+## Building blocks
+
+## Decisions
+
+- [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
+
+## Issues
+
+- [[ISS-001-what-does-diwan-stand-for]]: What does the name DIWAN stand for?
+- [[ISS-002-training-format-and-diwan]]: Does DIWAN use the concept "training format", and under which name?
+- [[ISS-003-german-names-of-training-formats]]: Do iSAQB's training format names get German translations?
+- [[ISS-004-provider-profiles-in-atrium-or-diwan]]: Do provider profiles stay in atrium or move to DIWAN?
+- [[ISS-005-licensed-or-accredited-certification-bodies]]: Are certification bodies "licensed" or "accredited"?
+- [[ISS-006-credit-point-has-no-domain-term]]: Credit point needs a domain term
+- [[ISS-007-english-labels-of-member-types]]: Which English labels of the member types are authoritative?
+- [[ISS-008-core-tasks-for-alumni-members-and-employers]]: Which core tasks do alumni, members and employers have?
+- [[ISS-009-keep-clear-path-to-certification-as-objective]]: Does the clear path to certification stay an objective, and who defines the correct next step?
+- [[ISS-010-quality-requirements-missing-for-five-qualities]]: Quality requirements missing for security, modularity, extensibility, flexibility and maintainability by volunteers
+- [[ISS-011-how-providers-with-several-companies-count]]: Does a provider with several companies count once or once per company?
+- [[ISS-012-does-the-showcase-need-pages-of-its-own]]: Does the public wiki site need pages of its own, beyond tagline, about page and brand?
+
+## Sources
+
+- [[SRC-001-domain-terms]]: Domain terms
+- [[SRC-002-stakeholder-names]]: Stakeholder names
+- [[SRC-003-vision]]: Vision
+- [[SRC-004-excellent-usability]]: Objective: excellent usability
+- [[SRC-005-fast-training-date-search]]: Objective: find a fitting training date fast
+- [[SRC-006-clear-path-to-certification]]: Objective: clear path to certification
+- [[SRC-007-multilingual-platform]]: Objective: multilingual platform
+- [[SRC-008-technical-excellence]]: Objective: technical excellence as a role model
+- [[SRC-009-low-cost-of-ownership]]: Objective: low cost of ownership
+- [[SRC-010-fairness-towards-providers-and-trainers]]: Objective: fairness towards providers and trainers
+- [[SRC-011-site-search]]: Epic: site search
+- [[SRC-012-results-while-typing]]: Story: results while typing, in a popup
+- [[SRC-013-complete-results-page]]: Story: complete results on a results page of its own
+- [[SRC-014-categorised-results]]: Story: ranked and categorised results
+- [[SRC-015-tolerate-typos]]: Story: tolerate typos and spellings
+- [[SRC-016-find-by-synonym]]: Story: find by synonym
+- [[SRC-017-search-all-public-content]]: Story: search all public content
+- [[SRC-018-search-by-keyboard]]: Story: use the search by keyboard
+- [[SRC-019-curriculum-pages]]: Requirement: curriculum pages
+- [[SRC-020-public-static-site-for-the-atrium-dashboard]]: Public static site for the atrium dashboard
+- [[SRC-021-partner-logo-marquee]]: Requirements: partner logo marquee
+- [[SRC-022-provider-profile]]: Draft: training providers maintain their profile
+- [[SRC-023-requirement-every-core-task-by-keyboard-alone]]: Requirement: every core task by keyboard alone
+- [[SRC-024-atrium-s-front-door-is-www-isaqb-org]]: atrium's front door is www.isaqb.org

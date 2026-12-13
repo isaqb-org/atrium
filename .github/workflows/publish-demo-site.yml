@@ -29,13 +29,13 @@ jobs:
           path: atrium
 
       # The demo site uses the dashboard release this wiki names, so it shows
-      # what ./dashboard.sh shows locally, and a change on the dashboard's
+      # what ./sys42/dashboard.sh shows locally, and a change on the dashboard's
       # main branch cannot break the deploy unseen (DR-001, atrium#6).
       - name: Read the pinned dashboard release
         id: dashboard
         run: |
-          version=$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' atrium/_system/wiki.yaml | head -n 1)
-          [ -n "$version" ] || { echo "::error::_system/wiki.yaml names no dashboard_version"; exit 1; }
+          version=$(sed -n 's/^dashboard_version:[[:space:]]*"\{0,1\}\([^"#[:space:]]*\).*/\1/p' atrium/sys42/sys42.yaml | head -n 1)
+          [ -n "$version" ] || { echo "::error::sys42/sys42.yaml names no dashboard_version"; exit 1; }
           echo "ref=v$version" >> "$GITHUB_OUTPUT"
 
       - name: Check out the dashboard's static exporter
