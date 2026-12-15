@@ -4,9 +4,9 @@ type: domain-term
 title: "content contributor"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-15
 sources: ["[[SRC-001-domain-terms]]"]
-related: ["[[DT-003-isaqb-gmbh]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-016-training-provider]]", "[[STK-007-editorial-team]]", "[[STK-013-technical-owner]]"]
+related: ["[[DT-003-isaqb-gmbh]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-016-training-provider]]", "[[STK-007-editorial-team]]", "[[STK-013-technical-owner]]", "[[DT-039-site-repository]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["content provider", "author"]
 translations: {}

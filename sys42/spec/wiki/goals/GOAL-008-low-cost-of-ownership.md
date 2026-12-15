@@ -4,9 +4,9 @@ type: goal
 title: "Low cost of ownership"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-15
 sources: ["[[SRC-009-low-cost-of-ownership]]"]
-related: ["[[GOAL-006-technical-excellence-of-the-running-site]]", "[[ISS-010-quality-requirements-missing-for-five-qualities]]"]
+related: ["[[GOAL-006-technical-excellence-of-the-running-site]]", "[[ISS-010-quality-requirements-missing-for-five-qualities]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]

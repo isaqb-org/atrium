@@ -4,9 +4,9 @@ type: goal
 title: "Openness of code and architecture"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
-sources: ["[[SRC-008-technical-excellence]]"]
-related: ["[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]"]
+updated: 2026-12-15
+sources: ["[[SRC-008-technical-excellence]]", "[[SRC-025-site-repository-on-forgejo]]"]
+related: ["[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]
@@ -25,6 +25,8 @@ short-title: "openness"
 - **Purpose.** Others can see how atrium is built, so it serves as a role model architects can learn from.
 - **Advantage.** Architects and the iSAQB community learn from a real system, and iSAQB avoids licence costs and vendor lock-in.
 - **Metric.** Public source code, arc42 documentation and decision records, see `metric:`, `target:`, `horizon:`.
+
+Exception: the [[DT-039-site-repository|site repository]] is not public. It is readable within iSAQB only ([[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo|CON-002]], [[SRC-025-site-repository-on-forgejo#Closing round|SRC-025, Q1]]). The atrium wiki, with its requirements, architecture and decisions, stays public.
 
 Measured quality of the running site is the first half of being a role model: [[GOAL-006-technical-excellence-of-the-running-site]].
 

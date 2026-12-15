@@ -43,6 +43,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-036-site-search]]: site search
 - [[DT-037-partner-logo-marquee]]: partner logo marquee
 - [[DT-038-home-page]]: home page
+- [[DT-039-site-repository]]: site repository
 
 ## Goals
 
@@ -105,12 +106,14 @@ every capture (the `sys42-capture` skill, step 7).
 ## Constraints
 
 - [[CON-001-atrium-lives-under-the-isaqb-org-domain]]: atrium lives under the isaqb.org domain
+- [[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]: The site repository is hosted on iSAQB's Forgejo
 
 ## Building blocks
 
 ## Decisions
 
 - [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
+- [[DR-002-build-the-isaqb-org-site-with-astro]]: Build the isaqb.org site with Astro
 
 ## Issues
 
@@ -153,3 +156,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-022-provider-profile]]: Draft: training providers maintain their profile
 - [[SRC-023-requirement-every-core-task-by-keyboard-alone]]: Requirement: every core task by keyboard alone
 - [[SRC-024-atrium-s-front-door-is-www-isaqb-org]]: atrium's front door is www.isaqb.org
+- [[SRC-025-site-repository-on-forgejo]]: Site repository on Forgejo
