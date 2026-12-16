@@ -136,6 +136,13 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]: How does atrium get the training data from DIWAN?
 - [[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]: Who enters a provider's accredited CPSA trainings?
 - [[ISS-015-does-english-get-the-address-prefix-en]]: Does English get the address prefix /en/?
+- [[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat]]: Are the addresses of translated pages in English or translated?
+- [[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]: Which redirects does the relaunch need, and which requirement demands them?
+- [[ISS-018-what-happens-to-content-that-exists-only-in-german]]: What happens to content that exists only in German?
+- [[ISS-019-when-does-a-page-count-as-not-translated]]: When does a page count as not translated?
+- [[ISS-020-how-do-editors-notice-outdated-translations]]: How do editors notice outdated translations?
+- [[ISS-021-simplified-or-traditional-chinese]]: Simplified or Traditional Chinese?
+- [[ISS-022-who-hosts-the-isaqb-org-site]]: Who hosts the isaqb.org site?
 
 ## Sources
 

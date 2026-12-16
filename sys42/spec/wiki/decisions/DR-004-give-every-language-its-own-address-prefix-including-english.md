@@ -56,5 +56,5 @@ Chosen option: **2, a prefix for every language**, because all languages then fo
 ## More Information
 
 - Settles [[ISS-015-does-english-get-the-address-prefix-en|ISS-015]].
-- Whether the rest of an address is translated (`/de/ueber-uns/` or `/de/about/`) is not part of this decision.
-- The redirects are collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).
+- Whether the rest of an address is translated (`/de/ueber-uns/` or `/de/about/`) is not part of this decision, see [[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat|ISS-016]].
+- The redirects: [[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement|ISS-017]], collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).
