@@ -1,0 +1,32 @@
+---
+id: ISS-018
+type: issue
+title: What happens to content that exists only in German?
+status: open
+created: 2026-12-16
+updated: 2026-12-16
+sources: []
+related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]"]
+tags: [issue]
+severity: minor
+kind: question
+category: requirements
+raised-by: agent
+owner: "[[STK-012-product-owner]]"
+resolved: null
+---
+
+# What happens to content that exists only in German?
+
+**What's unresolved.** A missing translation falls back to English. Nothing says what happens when the English version itself is missing.
+
+**Affects.** [[GOAL-005-multilingual-platform|multilingual platform]], the fallback for every language, and the work of the [[STK-007-editorial-team|editorial team]]
+
+**Context / evidence.** Among today's pages, blog posts and news, one news item exists only in German (2026-12-16). Research: [[astro-i18n-summary]] in the inbox, not captured yet.
+
+**Options.**
+1. Every page needs an English version (recommended by the agent). The fallback stays simple, but German-only news needs a translation first.
+2. German-only content is allowed and shown only under `/de/`. The language switcher then has no target for the other languages.
+3. German-only content is allowed and shown in German, with a note, in every other language.
+
+**Resolution.** —
