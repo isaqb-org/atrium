@@ -6,7 +6,7 @@ status: open
 created: 2026-12-16
 updated: 2026-12-16
 sources: ["[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]"]
-related: ["[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[STK-009-is-wg]]", "[[STK-008-operator]]", "[[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat]]", "[[ISS-022-who-hosts-the-isaqb-org-site]]"]
+related: ["[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[STK-009-is-wg]]", "[[STK-008-operator]]", "[[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat]]", "[[ISS-022-who-hosts-the-isaqb-org-site]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]"]
 tags: [issue]
 severity: major
 kind: gap
@@ -20,7 +20,7 @@ resolved: null
 
 **What's unresolved.** The addresses of today's isaqb.org must keep working or redirect. The human agreed to this and wanted a requirement in a capture of its own, which does not exist yet. The table of old and new addresses is missing too.
 
-**Affects.** [[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]], every address of today's site, and the host, which must answer with permanent redirects (301)
+**Affects.** [[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]], every address of today's site, and the host, which must answer with permanent redirects (301). The host is iSAQB's own web server ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]])
 
 **Context / evidence.** Agreed in [[SRC-024-atrium-s-front-door-is-www-isaqb-org#Closing round|SRC-024, Q3]]. All 425 English addresses in the sitemaps change through DR-004. How many of the 350 German ones change depends on [[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat|ISS-016]]. Also missing: the existing rules of the WordPress Redirection plugin, and a decision on PDF addresses. GitHub: [isaqb-org/atrium issue](https://github.com/isaqb-org/atrium/issues/16).
 
