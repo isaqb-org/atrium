@@ -46,6 +46,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-039-site-repository]]: site repository
 - [[DT-040-certification-body-page]]: certification body page
 - [[DT-041-exam-type]]: exam type
+- [[DT-042-curriculum-repository]]: curriculum repository
 
 ## Goals
 
@@ -80,6 +81,8 @@ every capture (the `sys42-capture` skill, step 7).
 
 ## External interfaces
 
+- [[EIF-001-public-isaqb-org]]: public.isaqb.org
+
 ## Diagrams
 
 ## Functional requirements
@@ -104,6 +107,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-018-show-the-public-certification-body-page]]: Show the public certification body page
 - [[FR-019-maintain-the-certification-body-profiles]]: Maintain the certification body profiles
 - [[FR-020-show-the-list-of-certification-bodies]]: Show the list of certification bodies
+- [[FR-021-offer-a-downloads-page-for-documents]]: Offer a downloads page for documents
+- [[FR-022-keep-today-s-download-links-working]]: Keep today's download links working
 
 ## Quality requirements
 
@@ -184,3 +189,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-028-contact-page]]: Contact page
 - [[SRC-029-certification-body-profiles]]: Certification body profiles
 - [[SRC-030-list-of-certification-bodies]]: List of certification bodies
+- [[SRC-031-curriculum-downloads]]: Curriculum downloads

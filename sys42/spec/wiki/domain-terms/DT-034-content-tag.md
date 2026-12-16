@@ -5,8 +5,8 @@ title: "content tag"
 status: draft
 created: 2026-11-25
 updated: 2026-12-16
-sources: ["[[SRC-014-categorised-results]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]"]
-related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-public-glossary]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]", "[[DT-038-home-page]]", "[[DT-040-certification-body-page]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-020-show-the-list-of-certification-bodies]]"]
+sources: ["[[SRC-014-categorised-results]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]", "[[SRC-031-curriculum-downloads]]"]
+related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-public-glossary]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]", "[[DT-038-home-page]]", "[[DT-040-certification-body-page]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-020-show-the-list-of-certification-bodies]]", "[[FR-021-offer-a-downloads-page-for-documents]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
 translations: {de: "Inhalts-Tag"}
@@ -34,6 +34,6 @@ stereotype:
 | Conference | Conferences and events |
 | Organisation | The [[DT-002-isaqb-association|association]]: board, working groups, statutes. No list of [[DT-004-member|members]] |
 
-Pages that fit no other tag get one of these as their main tag: the [[DT-038-home-page|home page]] and the legal pages (legal notice, privacy policy, contact) get Organisation, and the [[DT-028-training-finder|training finder]] page itself gets Training date.
+Pages that fit no other tag get one of these as their main tag: the [[DT-038-home-page|home page]], the legal pages (legal notice, privacy policy, contact) and the [[FR-021-offer-a-downloads-page-for-documents|downloads page]] get Organisation, and the [[DT-028-training-finder|training finder]] page itself gets Training date. The downloads page also carries Module and Curriculum as further tags.
 
 **Distinguish from.** Topic tags of blog articles: finer topics within "News and articles". Member types: kinds of membership, not kinds of page. Never say bare "tag" or "category".
