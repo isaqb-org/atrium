@@ -44,6 +44,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-037-partner-logo-marquee]]: partner logo marquee
 - [[DT-038-home-page]]: home page
 - [[DT-039-site-repository]]: site repository
+- [[DT-040-certification-body-page]]: certification body page
+- [[DT-041-exam-type]]: exam type
 
 ## Goals
 
@@ -98,6 +100,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-014-manage-provider-accounts]]: Manage provider accounts
 - [[FR-015-show-the-public-provider-page]]: Show the public provider page
 - [[FR-016-find-the-right-contact-for-a-concern]]: Find the right contact for a concern
+- [[FR-017-certification-body-profiles]]: Certification body profiles
+- [[FR-018-show-the-public-certification-body-page]]: Show the public certification body page
+- [[FR-019-maintain-the-certification-body-profiles]]: Maintain the certification body profiles
 
 ## Quality requirements
 
@@ -176,3 +181,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-026-diwan-and-atrium-content-repository]]: DIWAN and atrium, content repository
 - [[SRC-027-provider-profile-pages]]: Provider-profile pages
 - [[SRC-028-contact-page]]: Contact page
+- [[SRC-029-certification-body-profiles]]: Certification body profiles
