@@ -47,6 +47,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-040-certification-body-page]]: certification body page
 - [[DT-041-exam-type]]: exam type
 - [[DT-042-curriculum-repository]]: curriculum repository
+- [[DT-043-faq-entry]]: FAQ entry
 
 ## Goals
 
@@ -109,6 +110,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-020-show-the-list-of-certification-bodies]]: Show the list of certification bodies
 - [[FR-021-offer-a-downloads-page-for-documents]]: Offer a downloads page for documents
 - [[FR-022-keep-today-s-download-links-working]]: Keep today's download links working
+- [[FR-023-answer-frequent-questions-on-pages-of-their-own]]: Answer frequent questions on pages of their own
 
 ## Quality requirements
 
@@ -156,6 +158,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-020-how-do-editors-notice-outdated-translations]]: How do editors notice outdated translations?
 - [[ISS-021-simplified-or-traditional-chinese]]: Simplified or Traditional Chinese?
 - [[ISS-022-who-hosts-the-isaqb-org-site]]: Who hosts the isaqb.org site?
+- [[ISS-023-which-language-version-does-a-link-point-to]]: Which language version does a link point to?
 
 ## Sources
 
@@ -190,3 +193,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-029-certification-body-profiles]]: Certification body profiles
 - [[SRC-030-list-of-certification-bodies]]: List of certification bodies
 - [[SRC-031-curriculum-downloads]]: Curriculum downloads
+- [[SRC-032-faq-page]]: FAQ page

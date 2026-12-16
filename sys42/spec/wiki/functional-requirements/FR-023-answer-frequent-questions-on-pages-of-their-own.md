@@ -1,0 +1,43 @@
+---
+id: FR-023
+type: functional-requirement
+title: Answer frequent questions on pages of their own
+status: draft
+created: 2026-12-16
+updated: 2026-12-16
+sources: ["[[SRC-032-faq-page]]"]
+related: ["[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[FR-004-rank-and-group-results]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-023-which-language-version-does-a-link-point-to]]"]
+tags: [functional-requirement, faq]
+stereotype: agile
+level: story
+parent: []
+building-blocks: []
+priority: Must
+lane: display
+order: 7
+goal: ["[[GOAL-004-clear-path-to-certification]]"]
+delivery:
+delivery-checked:
+---
+
+# Answer frequent questions on pages of their own
+
+## Story
+
+As a **visitor** I want **each frequent question answered at an address of its own**, so that **the search finds the answer and I can send someone a link to it**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** an [[DT-043-faq-entry|FAQ entry]] **then** it is a page of its own with its own address, for example `/en/faq/exam-fees`.
+- **Given** an FAQ entry **then** it carries the main [[DT-034-content-tag|content tag]] "FAQ" and its topic's content tags as further tags, so the [[DT-036-site-search|site search]] shows it in the FAQ group and narrowing to a topic's tag still finds it.
+- **Given** the FAQ overview page **then** it lists every entry under the heading of its FAQ topic, with jump links to the headings at the top. It has no filters and works without JavaScript ([[QR-002-every-javascript-feature-has-a-fallback|QR-002]]).
+- **Given** the FAQ topics **then** they start with today's six: Foundation Level, Foundation Level exam, Advanced Level, Advanced Level exam, Association, Members. The topics are a fixed list. Further topics, such as Organisation or Partners, are added by a developer when the [[STK-007-editorial-team|editorial team]] asks ([[SRC-032-faq-page#Closing round|SRC-032, Q1]]).
+- **Given** an answer that needs a fact with a home elsewhere, such as the exam fees or the credit point rules **then** the answer links that home and does not repeat the fact ([[SRC-032-faq-page#Decisions in the opening round|SRC-032]]).
+
+## Hierarchy
+
+- **Parent:** none.
+- **Children:** none.
+
+> [!note] Open points
+> - Which language version a link in an answer points to: [[ISS-023-which-language-version-does-a-link-point-to|ISS-023]].
