@@ -96,6 +96,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-012-edit-the-own-provider-profile]]: Edit the own provider profile
 - [[FR-013-review-a-profile-change-before-publication]]: Review a profile change before publication
 - [[FR-014-manage-provider-accounts]]: Manage provider accounts
+- [[FR-015-show-the-public-provider-page]]: Show the public provider page
 
 ## Quality requirements
 
@@ -107,6 +108,7 @@ every capture (the `sys42-capture` skill, step 7).
 
 - [[CON-001-atrium-lives-under-the-isaqb-org-domain]]: atrium lives under the isaqb.org domain
 - [[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]: The site repository is hosted on iSAQB's Forgejo
+- [[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]: Every atrium login goes through iSAQB's Keycloak with LDAP
 
 ## Building blocks
 
@@ -131,6 +133,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-011-how-providers-with-several-companies-count]]: Does a provider with several companies count once or once per company?
 - [[ISS-012-does-the-showcase-need-pages-of-its-own]]: Does the public wiki site need pages of its own, beyond tagline, about page and brand?
 - [[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]: How does atrium get the training data from DIWAN?
+- [[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]: Who enters a provider's accredited CPSA trainings?
 
 ## Sources
 
@@ -160,3 +163,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-024-atrium-s-front-door-is-www-isaqb-org]]: atrium's front door is www.isaqb.org
 - [[SRC-025-site-repository-on-forgejo]]: Site repository on Forgejo
 - [[SRC-026-diwan-and-atrium-content-repository]]: DIWAN and atrium, content repository
+- [[SRC-027-provider-profile-pages]]: Provider-profile pages

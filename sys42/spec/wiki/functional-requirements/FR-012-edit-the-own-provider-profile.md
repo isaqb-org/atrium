@@ -5,8 +5,8 @@ title: "Edit the own provider profile"
 status: draft
 created: 2026-11-26
 updated: 2026-12-16
-sources: ["[[SRC-022-provider-profile]]"]
-related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
+sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]"]
+related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-015-show-the-public-provider-page]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: story
@@ -29,8 +29,10 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
 - **Given** I am logged in to the [[DT-029-admin-app|admin app]] **then** I can create and update my own profile, and no other.
-- **Given** the profile **then** it holds name, website link, contact email, address, a description and one logo.
-- **Given** the profile **then** it also holds phone, social media links, training formats (classroom, online/remote, eLearning), locations (country and city) and an alternative text for the logo ([attributes in atrium issue 21](https://github.com/isaqb-org/atrium/issues/21#issuecomment-7565883601)).
+- **Given** a change to a profile after launch **then** it is published only with name, logo, description, postal address, website link, contact email and at least one training format (classroom, online/remote, eLearning).
+- **Given** a profile **then** phone and social media links are optional ([attributes in atrium issue 21](https://github.com/isaqb-org/atrium/issues/21#issuecomment-7565883601)).
+- **Given** no alternative text for the logo **then** the provider's name is used.
+- **Given** the postal address **then** country and city are taken from it, and I do not enter them again.
 - **Given** the accredited CPSA trainings of my profile **then** iSAQB sets them after accreditation, and I cannot change them.
 - **Given** the description **then** it is required in German and English; Spanish, French and later languages are optional and fall back to English ([[GOAL-005-multilingual-platform|GOAL-005]]).
 - **Given** a description of more than 230 words in one language **when** I save **then** the admin app refuses it and shows the word count.
@@ -43,7 +45,7 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 - **Children:** none.
 
 > [!note] Open points
-> None.
+> - Who enters the accredited CPSA trainings: [[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings|ISS-014]].
 
 ## History
 
