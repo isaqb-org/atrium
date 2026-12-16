@@ -4,9 +4,9 @@ type: quality-requirement
 title: "Every core task by keyboard alone"
 status: draft
 created: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-16
 sources: ["[[SRC-023-requirement-every-core-task-by-keyboard-alone]]"]
-related: ["[[GOAL-002-excellent-usability]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[FR-008-operate-the-search-by-keyboard]]", "[[DT-029-admin-app]]", "[[DT-028-training-finder]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]"]
+related: ["[[GOAL-002-excellent-usability]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[FR-008-operate-the-search-by-keyboard]]", "[[DT-029-admin-app]]", "[[DT-028-training-finder]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [quality-requirement, accessibility]
 dimensions: [usable]
 priority: must
@@ -29,6 +29,6 @@ testable: true
 **Tensions.** —
 
 > [!note] Notes
-> - The [[DT-029-admin-app|admin app]] is in scope, but it has no core tasks yet: maintaining the provider profile is no core task while [[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]] is open. Core tasks added later, also from [[ISS-008-core-tasks-for-alumni-members-and-employers|ISS-008]], fall under this requirement. Set by the human, 2026-12-07.
+> - The [[DT-029-admin-app|admin app]] is in scope, but it has no core tasks yet: maintaining the provider profile is no core task. The admin app may have lower accessibility requirements than the public site. Core tasks added later, also from [[ISS-008-core-tasks-for-alumni-members-and-employers|ISS-008]], fall under this requirement. Set by the human, 2026-12-07.
 > - The visible-focus check in the measure and the priority Must were set by the human, 2026-12-07.
 > - Overlaps with the iSAQB's aim of WCAG 2.2 AA (2.1.1 Keyboard, 2.4.7 Focus Visible), which is not captured yet. This requirement adds a test per core task.

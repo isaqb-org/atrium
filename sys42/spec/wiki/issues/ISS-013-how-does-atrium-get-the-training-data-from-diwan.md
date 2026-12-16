@@ -1,0 +1,31 @@
+---
+id: ISS-013
+type: issue
+title: How does atrium get the training data from DIWAN?
+status: open
+created: 2026-12-16
+updated: 2026-12-16
+sources: ["[[SRC-026-diwan-and-atrium-content-repository]]"]
+related: ["[[DT-026-diwan]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]"]
+tags: [issue]
+severity: major
+kind: question
+category: requirements
+raised-by: agent
+owner: "[[STK-012-product-owner]]"
+resolved: null
+---
+
+# How does atrium get the training data from DIWAN?
+
+**What's unresolved.** atrium shows the [[DT-020-training-date|training dates]] that providers maintain in [[DT-026-diwan|DIWAN]]. The interface that brings them to atrium is not defined.
+
+**Affects.** [[DT-028-training-finder|training finder]], [[DT-030-provider-page|provider page]], [[DT-026-diwan|DIWAN]]
+
+**Context / evidence.** [[SRC-026-diwan-and-atrium-content-repository|SRC-026]] names a possible consequence for DIWAN: push its training data to a Forgejo repository after every change. Only the DIWAN team can answer this. To be clarified later. GitHub: [isaqb-org/atrium issue](https://github.com/isaqb-org/atrium/issues/28).
+
+**Options.**
+1. DIWAN pushes the training data to a Forgejo repository after every change. atrium's build pipeline can react to it.
+2. Another interface, to be proposed with the DIWAN team.
+
+**Resolution.** —

@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Show the partner logo marquee"
 status: draft
 created: 2026-11-26
-updated: 2026-12-08
+updated: 2026-12-16
 sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]"]
-related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]", "[[DT-038-home-page]]"]
+related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]", "[[DT-038-home-page]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [functional-requirement, fairness]
 stereotype: agile
 level: story
@@ -49,7 +49,7 @@ Out of scope: paid placements, featured partners, personalisation. Where the ran
 - **Children:** none.
 
 > [!note] Open points
-> - Provider profiles may move to [[DT-026-diwan|DIWAN]] ([[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]); the logo still links to the provider page in atrium.
+> None.
 
 ## History
 

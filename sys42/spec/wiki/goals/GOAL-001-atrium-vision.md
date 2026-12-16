@@ -4,9 +4,9 @@ type: goal
 title: "atrium vision"
 status: draft
 created: 2026-11-25
-updated: 2026-12-08
+updated: 2026-12-16
 sources: ["[[SRC-003-vision]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]"]
-related: ["[[DT-027-atrium]]", "[[DT-026-diwan]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]"]
+related: ["[[DT-027-atrium]]", "[[DT-026-diwan]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [goal]
 stereotype: vision
 beneficiary: ["[[STK-004-certification-prospect]]", "[[STK-005-employer]]", "[[STK-006-alumni]]", "[[STK-003-member]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]"]
@@ -29,4 +29,4 @@ Purpose and scope only. The qualities are objectives of their own.
 - **Served by:** projected from the FR backlinks.
 
 > [!note] Open points
-> Provider profiles may move to [[DT-026-diwan|DIWAN]] ([[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]). If so, the list of access points loses them.
+> None.

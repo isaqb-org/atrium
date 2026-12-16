@@ -6,7 +6,7 @@ status: draft
 created: 2026-11-26
 updated: 2026-12-16
 sources: ["[[SRC-022-provider-profile]]"]
-related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-013-review-a-profile-change-before-publication]]"]
+related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: story
@@ -43,7 +43,7 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 - **Children:** none.
 
 > [!note] Open points
-> - Whether profiles stay in atrium or move to [[DT-026-diwan|DIWAN]]: [[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]. If they move, these requirements apply to DIWAN, and atrium only shows the profile.
+> None.
 
 ## History
 

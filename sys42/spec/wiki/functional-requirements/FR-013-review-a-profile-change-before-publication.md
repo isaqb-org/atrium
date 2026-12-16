@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Review a profile change before publication"
 status: draft
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-16
 sources: ["[[SRC-022-provider-profile]]"]
-related: ["[[DT-006-reviewer]]", "[[DT-030-provider-page]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]"]
+related: ["[[DT-006-reviewer]]", "[[DT-030-provider-page]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: story
@@ -41,7 +41,7 @@ How reviews and notifications work (for example a pull request per change) is an
 - **Children:** none.
 
 > [!note] Open points
-> - Whether profiles stay in atrium or move to [[DT-026-diwan|DIWAN]]: [[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]. If they move, these requirements apply to DIWAN, and atrium only shows the profile.
+> None.
 
 ## History
 

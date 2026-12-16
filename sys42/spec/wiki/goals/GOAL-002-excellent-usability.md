@@ -4,9 +4,9 @@ type: goal
 title: "Excellent usability for every audience"
 status: draft
 created: 2026-11-25
-updated: 2026-12-07
+updated: 2026-12-16
 sources: ["[[SRC-004-excellent-usability]]", "[[SRC-011-site-search]]"]
-related: ["[[DT-031-public-glossary]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[QR-003-every-core-task-by-keyboard-alone]]"]
+related: ["[[DT-031-public-glossary]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]
@@ -47,4 +47,3 @@ short-title: "excellent usability"
 
 > [!note] Open points
 > - [[STK-006-alumni|Alumni]], [[STK-003-member|members]] and [[STK-005-employer|employers]] have no core task yet ([[ISS-008-core-tasks-for-alumni-members-and-employers|ISS-008]]).
-> - Maintaining the provider profile is no core task for now: [[DT-026-diwan|DIWAN]] may take it over ([[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]).

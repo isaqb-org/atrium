@@ -114,6 +114,7 @@ every capture (the `sys42-capture` skill, step 7).
 
 - [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
 - [[DR-002-build-the-isaqb-org-site-with-astro]]: Build the isaqb.org site with Astro
+- [[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]: Keep provider and academic-partner profiles in atrium
 
 ## Issues
 
@@ -129,6 +130,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-010-quality-requirements-missing-for-five-qualities]]: Quality requirements missing for security, modularity, extensibility, flexibility and maintainability by volunteers
 - [[ISS-011-how-providers-with-several-companies-count]]: Does a provider with several companies count once or once per company?
 - [[ISS-012-does-the-showcase-need-pages-of-its-own]]: Does the public wiki site need pages of its own, beyond tagline, about page and brand?
+- [[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]: How does atrium get the training data from DIWAN?
 
 ## Sources
 
@@ -157,3 +159,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-023-requirement-every-core-task-by-keyboard-alone]]: Requirement: every core task by keyboard alone
 - [[SRC-024-atrium-s-front-door-is-www-isaqb-org]]: atrium's front door is www.isaqb.org
 - [[SRC-025-site-repository-on-forgejo]]: Site repository on Forgejo
+- [[SRC-026-diwan-and-atrium-content-repository]]: DIWAN and atrium, content repository

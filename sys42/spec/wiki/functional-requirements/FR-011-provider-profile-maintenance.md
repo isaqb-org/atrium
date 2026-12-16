@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Provider profile maintenance"
 status: draft
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-16
 sources: ["[[SRC-022-provider-profile]]"]
-related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[FR-014-manage-provider-accounts]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]"]
+related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-013-review-a-profile-change-before-publication]]", "[[FR-014-manage-provider-accounts]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: feature
@@ -36,7 +36,7 @@ Every accredited provider has a [[DT-030-provider-page|provider page]] and a log
 
 **Scope.** in: login, editing the own profile, review before publication, hiding and deleting · out: [[DT-020-training-date|training dates]], maintained in [[DT-026-diwan|DIWAN]].
 
-**Launch.** Self-service may come after launch. Until then, the [[STK-007-editorial-team|editorial team]] or the [[STK-008-operator|operator]] enters the profiles (decided by the human, 2026-11-26).
+**Launch.** Self-service comes after launch. Until then, the [[STK-007-editorial-team|editorial team]] or the [[STK-008-operator|operator]] enters the profiles.
 
 ## Hierarchy
 
@@ -44,4 +44,4 @@ Every accredited provider has a [[DT-030-provider-page|provider page]] and a log
 - **Children:** projected from the `parent:` backlinks.
 
 > [!note] Open points
-> - Whether profiles stay in atrium or move to [[DT-026-diwan|DIWAN]]: [[ISS-004-provider-profiles-in-atrium-or-diwan|ISS-004]]. If they move, these requirements apply to DIWAN, and atrium only shows the profile.
+> None.
