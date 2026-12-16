@@ -117,6 +117,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
 - [[DR-002-build-the-isaqb-org-site-with-astro]]: Build the isaqb.org site with Astro
 - [[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]: Keep provider and academic-partner profiles in atrium
+- [[DR-004-give-every-language-its-own-address-prefix-including-english]]: Give every language its own address prefix, including English
 
 ## Issues
 
@@ -134,6 +135,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-012-does-the-showcase-need-pages-of-its-own]]: Does the public wiki site need pages of its own, beyond tagline, about page and brand?
 - [[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]: How does atrium get the training data from DIWAN?
 - [[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]: Who enters a provider's accredited CPSA trainings?
+- [[ISS-015-does-english-get-the-address-prefix-en]]: Does English get the address prefix /en/?
 
 ## Sources
 

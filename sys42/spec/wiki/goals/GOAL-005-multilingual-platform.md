@@ -4,9 +4,9 @@ type: goal
 title: "Multilingual platform"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
+updated: 2026-12-16
 sources: ["[[SRC-007-multilingual-platform]]"]
-related: ["[[DT-031-public-glossary]]", "[[DT-012-curriculum]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-001-site-search]]", "[[FR-012-edit-the-own-provider-profile]]"]
+related: ["[[DT-031-public-glossary]]", "[[DT-012-curriculum]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-001-site-search]]", "[[FR-012-edit-the-own-provider-profile]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]
@@ -29,6 +29,8 @@ short-title: "multilingual"
 **Completely available** covers atrium's own text: navigation, UI, explanatory pages (certification path, FAQ, [[DT-031-public-glossary|glossary]]) and error messages. Content written by others ([[DT-012-curriculum|curricula]], provider data, articles) appears in the languages it exists in, with a visible note when it is missing in the page language.
 
 **Limits.** Left-to-right scripts only for now. Right-to-left scripts (Arabic, Hebrew) are out of scope. Ordering providers or trainers by page language is ruled out by [[GOAL-009-fairness-towards-providers-and-trainers]].
+
+**Addresses.** Every language has its own address prefix, including English (`/en/`). Regional variants, such as US and British English, are optional ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]).
 
 **Parent.** see `parent:`.
 
