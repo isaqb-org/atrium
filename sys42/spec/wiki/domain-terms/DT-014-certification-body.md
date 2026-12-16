@@ -6,7 +6,7 @@ status: draft
 created: 2026-11-25
 updated: 2026-12-16
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-029-certification-body-profiles]]"]
-related: ["[[DT-016-training-provider]]", "[[DT-007-cpsa]]", "[[DT-013-accreditation]]", "[[DT-015-certificate-of-attendance]]", "[[DT-008-foundation-level]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]", "[[GOAL-004-clear-path-to-certification]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[FR-017-certification-body-profiles]]", "[[DT-009-advanced-level]]", "[[STK-007-editorial-team]]"]
+related: ["[[DT-016-training-provider]]", "[[DT-007-cpsa]]", "[[DT-013-accreditation]]", "[[DT-015-certificate-of-attendance]]", "[[DT-008-foundation-level]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]", "[[GOAL-004-clear-path-to-certification]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[FR-017-certification-body-profiles]]", "[[DT-009-advanced-level]]", "[[STK-007-editorial-team]]", "[[FR-020-show-the-list-of-certification-bodies]]"]
 tags: ["domain-term", "certification"]
 aliases: ["licensed certification body", "exam provider"]
 translations: {de: "Zertifizierungsstelle"}

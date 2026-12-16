@@ -5,7 +5,7 @@ title: Certification body profiles
 status: draft
 created: 2026-12-16
 updated: 2026-12-16
-sources: ["[[SRC-029-certification-body-profiles]]"]
+sources: ["[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]"]
 related: ["[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[STK-007-editorial-team]]", "[[STK-004-certification-prospect]]", "[[DT-034-content-tag]]", "[[FR-011-provider-profile-maintenance]]", "[[DT-037-partner-logo-marquee]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]"]
 tags: [functional-requirement, certification-body]
 stereotype: agile
@@ -33,6 +33,7 @@ Every licensed [[DT-014-certification-body|certification body]] has a profile an
 **Requirements in short.**
 
 - Every licensed certification body has a public page ([[FR-018-show-the-public-certification-body-page|FR-018]]).
+- One table lists all licensed bodies in alphabetical order. Filters narrow it when JavaScript is on ([[FR-020-show-the-list-of-certification-bodies|FR-020]]).
 - A profile has name, website link, contact email, postal address, a description in German and English, a logo, the countries the body holds exams in, its exam languages, the CPSA levels it examines and its [[DT-041-exam-type|exam types]].
 - No prices: iSAQB sets the exam fees, the same at every body, and atrium shows them once on the certification path page.
 - The editorial team enters and updates the profiles. Bodies have no login, and there is no review step. A body that loses its licence loses its page ([[FR-019-maintain-the-certification-body-profiles|FR-019]]).

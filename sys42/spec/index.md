@@ -103,6 +103,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-017-certification-body-profiles]]: Certification body profiles
 - [[FR-018-show-the-public-certification-body-page]]: Show the public certification body page
 - [[FR-019-maintain-the-certification-body-profiles]]: Maintain the certification body profiles
+- [[FR-020-show-the-list-of-certification-bodies]]: Show the list of certification bodies
 
 ## Quality requirements
 
@@ -182,3 +183,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-027-provider-profile-pages]]: Provider-profile pages
 - [[SRC-028-contact-page]]: Contact page
 - [[SRC-029-certification-body-profiles]]: Certification body profiles
+- [[SRC-030-list-of-certification-bodies]]: List of certification bodies

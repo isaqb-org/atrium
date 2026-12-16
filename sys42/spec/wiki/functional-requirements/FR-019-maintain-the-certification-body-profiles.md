@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-16
 updated: 2026-12-16
 sources: ["[[SRC-029-certification-body-profiles]]"]
-related: ["[[STK-007-editorial-team]]", "[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-018-show-the-public-certification-body-page]]"]
+related: ["[[STK-007-editorial-team]]", "[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-020-show-the-list-of-certification-bodies]]"]
 tags: [functional-requirement, certification-body]
 stereotype: agile
 level: story
@@ -35,7 +35,7 @@ As the [[STK-007-editorial-team|editorial team]] I want **to enter and update th
 - **Given** the logo **then** the logo rules for training providers apply ([[FR-012-edit-the-own-provider-profile|FR-012]]).
 - **Given** the CPSA levels **then** only [[DT-008-foundation-level|Foundation Level]] and [[DT-009-advanced-level|Advanced Level]] can be chosen.
 - **Given** the exam types **then** only online and on site can be chosen.
-- **Given** a body loses its licence **when** the editorial team removes its profile **then** its page disappears, and its address redirects to the list of certification bodies ([[SRC-029-certification-body-profiles#Closing round|SRC-029, Q2]]).
+- **Given** a body loses its licence **when** the editorial team removes its profile **then** its page disappears, and its address redirects to the [[FR-020-show-the-list-of-certification-bodies|list of certification bodies]] ([[SRC-029-certification-body-profiles#Closing round|SRC-029, Q2]]).
 
 How the editorial team edits a profile (for example in the [[DT-029-admin-app|admin app]] or as a content file in the [[DT-039-site-repository|site repository]]) is an architecture decision.
 
