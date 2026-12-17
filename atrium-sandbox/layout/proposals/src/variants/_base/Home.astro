@@ -1,0 +1,38 @@
+---
+import Layout from './Layout.astro';
+import LogoMarquee from '../../components/LogoMarquee.astro';
+import { getPage, getTrainingSample, getAdvancedModules, getFeaturedProviders, link, providerRoute, DEDICATED, BRAND } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const page = await getPage('/');
+const trainings = getTrainingSample(8);
+const modules = getAdvancedModules();
+const providers = await getFeaturedProviders();
+const L = (r: string) => link(meta.id, r);
+---
+<Layout title="Homepage" description={page?.data.description} path={path}>
+  <section class="hero">
+    <h1>Certified Professional for Software Architecture</h1>
+    <p>iSAQB defines the CPSA certification scheme and accredits training providers and independent certification bodies.</p>
+    <a class="btn" href={L(DEDICATED.finder)}>Find a training</a>
+  </section>
+  <section>
+    <h2>Certification levels</h2>
+    <ul class="levels">
+      <li><img src={BRAND.cpsaFoundation} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/cpsa-foundation-level/')}>Foundation Level</a></li>
+      <li><img src={BRAND.cpsaAdvanced} alt="" width="64" height="64" /> <a href={L('/certifications/cpsa-certifications/advanced-level/')}>Advanced Level</a> ({modules.length} modules)</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Next trainings</h2>
+    <ul>{trainings.map((t) => <li>{t.dateText} · {t.level}{t.module && ` ${t.module}`} · {t.format} · {t.location} · {t.provider.name}</li>)}</ul>
+    <a href={L(DEDICATED.finder)}>All trainings</a>
+  </section>
+  <section>
+    <h2>Training providers</h2>
+    <ul>{providers.map((p) => <li><a href={L(providerRoute(p.id))}>{p.data.title}</a></li>)}</ul>
+  </section>
+  <LogoMarquee variantId={meta.id} label="Accredited training providers" />
+</Layout>

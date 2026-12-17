@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+# copied from the private snapshot by scripts/sync-assets.mjs
+public/assets/

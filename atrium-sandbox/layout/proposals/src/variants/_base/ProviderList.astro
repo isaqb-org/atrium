@@ -1,0 +1,16 @@
+---
+import Layout from './Layout.astro';
+import { getProviders, link, providerRoute } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+const { path } = Astro.props as PageProps;
+const providers = await getProviders();
+---
+<Layout title="Accredited Training Providers" path={path}>
+  <h1>Accredited training providers</h1>
+  <ul class="logo-grid">
+    {providers.map((p) => (
+      <li><a href={link(meta.id, providerRoute(p.id))}>{p.data.logo && <img src={p.data.logo} alt="" loading="lazy" />}<span>{p.data.title}</span></a></li>
+    ))}
+  </ul>
+</Layout>

@@ -1,0 +1,110 @@
+---
+// A small bar on every proposal page: which proposal this is, a jump to the same page in the other
+// version, and the choices under review in round 2 (variants/a-warm/options.ts). Neutral on purpose;
+// it is not part of any design.
+import { variants } from '../variants/registry';
+import { CHOICES } from '../variants/a-warm/options';
+interface Props { current: string; path: string }
+const { current, path } = Astro.props;
+const i = variants.findIndex((v) => v.id === current);
+const prev = variants[(i - 1 + variants.length) % variants.length];
+const next = variants[(i + 1) % variants.length];
+---
+<nav class="ps" aria-label="Layout proposals" data-proposal-switcher>
+  <a class="ps-home" href="/" title="All proposals">▦ <span>All proposals</span></a>
+  <a class="ps-step" href={`/${prev.id}${path}`} title={`Same page in ${prev.letter} · ${prev.name}`} aria-label={`Previous proposal: ${prev.letter}, ${prev.name}`}>‹</a>
+  <label class="ps-cur">
+    <span class="ps-sr">Proposal</span>
+    <select onchange="location.href='/'+this.value+this.dataset.path" data-path={path}>
+      {variants.map((o) => <option value={o.id} selected={o.id === current}>{o.letter} · {o.name}</option>)}
+    </select>
+  </label>
+  <a class="ps-step" href={`/${next.id}${path}`} title={`Same page in ${next.letter} · ${next.name}`} aria-label={`Next proposal: ${next.letter}, ${next.name}`}>›</a>
+  <button class="ps-opt" type="button" aria-expanded="false" aria-controls="ps-panel" data-ps-opt>Options <span class="ps-n" data-ps-n></span></button>
+  <button class="ps-hide" type="button" aria-label="Hide this bar" title="Hide (press p to show again)" onclick="this.closest('[data-proposal-switcher]').hidden=true">×</button>
+  <div class="ps-panel" id="ps-panel" hidden data-ps-panel>
+    <p class="ps-h">Choices under review</p>
+    {CHOICES.map((c) => (
+      <label class="ps-row">
+        <span>{c.label}</span>
+        <select data-ps-key={c.key}>{c.values.map((v) => <option value={v.id}>{v.label}</option>)}</select>
+      </label>
+    ))}
+    <p class="ps-note">Kept while you click around. <a href="/#choices">What each one means</a></p>
+  </div>
+</nav>
+<script is:inline>
+  // inside the dashboard previews and the compare view the bar would only be in the way
+  if (window.self !== window.top) document.querySelector('[data-proposal-switcher]').hidden = true;
+  (() => {
+    const root = document.documentElement;
+    const opt = document.querySelector('[data-ps-opt]');
+    const panel = document.querySelector('[data-ps-panel]');
+    const n = document.querySelector('[data-ps-n]');
+    const selects = [...panel.querySelectorAll('select')];
+    const count = () => {
+      const changed = selects.filter((s) => s.selectedIndex > 0).length;
+      n.textContent = changed ? `· ${changed} changed` : '';
+    };
+    selects.forEach((s) => {
+      const key = s.dataset.psKey;
+      s.value = root.dataset[key] || s.options[0].value;
+      s.addEventListener('change', () => {
+        root.dataset[key] = s.value;
+        try { localStorage.setItem(key, s.value); } catch {}
+        const u = new URL(location.href);
+        if (u.searchParams.has(key)) { u.searchParams.set(key, s.value); history.replaceState(null, '', u); }
+        count();
+      });
+    });
+    count();
+    const set = (open) => { panel.hidden = !open; opt.setAttribute('aria-expanded', String(open)); };
+    opt.addEventListener('click', () => set(panel.hidden));
+    document.addEventListener('click', (e) => { if (!e.target.closest('[data-proposal-switcher]')) set(false); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !panel.hidden) { set(false); opt.focus(); return; }
+      if (e.target.closest('input,select,textarea')) return;
+      const bar = document.querySelector('[data-proposal-switcher]');
+      if (e.key === 'p') bar.hidden = !bar.hidden;
+      if (e.key === '[') bar.querySelectorAll('.ps-step')[0].click();
+      if (e.key === ']') bar.querySelectorAll('.ps-step')[1].click();
+    });
+  })();
+</script>
+<style>
+  .ps {
+    all: initial;
+    position: fixed; z-index: 2147483000; inset-inline-end: 12px; inset-block-end: 12px;
+    display: flex; align-items: center; gap: 2px; padding: 4px;
+    font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
+    background: rgba(17, 17, 17, .9); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
+    backdrop-filter: blur(6px);
+  }
+  .ps[hidden] { display: none; }
+  .ps a, .ps button, .ps select {
+    all: unset; box-sizing: border-box; cursor: pointer; color: #fff; font: inherit;
+    min-height: 36px; min-width: 36px; padding: 0 10px; border-radius: 7px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .ps select { padding-inline: 10px 6px; font-weight: 700; }
+  .ps select option { color: #111; }
+  .ps a:hover, .ps button:hover, .ps select:hover { background: rgba(255,255,255,.14); }
+  .ps :focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+  .ps-step { font-size: 20px; }
+  .ps .ps-opt { border-inline-start: 1px solid rgba(255,255,255,.2); border-radius: 0 7px 7px 0; margin-inline-start: 4px; font-weight: 700; }
+  .ps .ps-opt[aria-expanded="true"] { background: rgba(255,255,255,.18); }
+  .ps-n { font-weight: 400; opacity: .8; }
+  .ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ps-panel {
+    position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 8px); width: min(22rem, calc(100vw - 24px));
+    display: grid; gap: 6px; padding: 12px; background: rgba(17, 17, 17, .96); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3);
+  }
+  .ps-panel[hidden] { display: none; }
+  .ps-h { margin: 0 0 2px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+  .ps-row { display: grid; gap: 2px; font-size: 13px; }
+  .ps .ps-row select { justify-content: flex-start; font-weight: 600; background: rgba(255,255,255,.1); min-height: 34px; }
+  .ps-note { margin: 4px 0 0; font-size: 12px; opacity: .85; }
+  .ps .ps-note a { display: inline; min-height: 0; min-width: 0; padding: 0; text-decoration: underline; }
+  @media (max-width: 560px) { .ps-home span { display: none; } .ps-cur select { max-width: 9rem; } }
+  @media print { .ps { display: none; } }
+</style>

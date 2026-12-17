@@ -1,0 +1,45 @@
+---
+// The training finder. Filtering runs in the browser (see lib/finder-client.ts): mark the root
+// with data-finder, each filter <select> with data-filter="level|module|format|language|month",
+// each row with data-training and data-level/-module/-format/-language/-month, and a [data-count].
+import Layout from './Layout.astro';
+import { getTrainings, getFacets, link } from '../../lib/site';
+import { meta } from './meta';
+import type { PageProps } from '../../lib/variant';
+
+const { path } = Astro.props as PageProps;
+const trainings = getTrainings();
+const f = getFacets(trainings);
+---
+<Layout title="Find a CPSA Training" path={path}>
+  <h1>Find a CPSA training</h1>
+  <div data-finder>
+    <form class="filters" onsubmit="return false">
+      <label>Level <select data-filter="level"><option value="">All</option>{f.levels.map((l) => <option>{l}</option>)}</select></label>
+      <label>Module <select data-filter="module"><option value="">All</option>{f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}</select></label>
+      <label>Format <select data-filter="format"><option value="">All</option>{f.formats.map((o) => <option value={o.value}>{o.label}</option>)}</select></label>
+      <label>Language <select data-filter="language"><option value="">All</option>{f.languages.map((l) => <option>{l}</option>)}</select></label>
+      <label>Month <select data-filter="month"><option value="">All</option>{f.months.map((m) => <option value={m.value}>{m.label}</option>)}</select></label>
+    </form>
+    <p aria-live="polite"><span data-count>{trainings.length}</span> trainings</p>
+    <table>
+      <thead><tr><th>Date</th><th>Level</th><th>Format</th><th>Location</th><th>Language</th><th>Provider</th></tr></thead>
+      <tbody>
+        {trainings.map((t) => (
+          <tr data-training data-level={t.level} data-module={t.module ?? ''} data-format={t.format} data-language={t.language} data-month={t.start.slice(0, 7)}>
+            <td>{t.dateText}</td>
+            <td>{t.level}{t.module && ` · ${t.module}`}</td>
+            <td>{t.format}</td>
+            <td>{t.location}</td>
+            <td>{t.language}</td>
+            <td>{t.provider.route ? <a href={link(meta.id, t.provider.route)}>{t.provider.name}</a> : t.provider.name} · <a href={t.url} rel="noopener">Book</a></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <script>
+    import { initFinder } from '../../lib/finder-client';
+    initFinder();
+  </script>
+</Layout>
