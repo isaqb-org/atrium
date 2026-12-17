@@ -76,6 +76,11 @@ day-to-day work is in the git history.
 
 ## Systems42
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="sys42/method/brand/mark-dark.svg">
+  <img src="sys42/method/brand/mark-light.svg" alt="Systems42 logo" width="72" align="right">
+</picture>
+
 atrium's specification is a [Systems42](https://github.com/systems42-org/systems42)
 wiki: an AI agent turns raw sources into a typed, interlinked requirements
 wiki, and humans review it. The method lives in `sys42/method/`; start with
