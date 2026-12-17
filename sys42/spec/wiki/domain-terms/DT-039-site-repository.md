@@ -5,8 +5,8 @@ title: site repository
 status: draft
 created: 2026-12-15
 updated: 2026-12-17
-sources: ["[[SRC-025-site-repository-on-forgejo]]", "[[SRC-033-content-on-forgejo]]"]
-related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]"]
+sources: ["[[SRC-025-site-repository-on-forgejo]]", "[[SRC-033-content-on-forgejo]]", "[[SRC-035-context-systems]]"]
+related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[EIF-007-forgejo]]"]
 tags: [domain-term, atrium]
 aliases: ["content repository"]
 translations: {}

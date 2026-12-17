@@ -48,6 +48,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-041-exam-type]]: exam type
 - [[DT-042-curriculum-repository]]: curriculum repository
 - [[DT-043-faq-entry]]: FAQ entry
+- [[DT-044-profile-repository]]: profile repository
 
 ## Goals
 
@@ -79,10 +80,19 @@ every capture (the `sys42-capture` skill, step 7).
 - [[STK-014-academic-partner]]: academic partner
 
 ## Context
+- [[CTX-001-atrium-context]]: atrium context
 
 ## External interfaces
 
 - [[EIF-001-public-isaqb-org]]: public.isaqb.org
+- [[EIF-002-isaqb-ldap-directory]]: iSAQB LDAP directory
+- [[EIF-003-diwan]]: DIWAN
+- [[EIF-004-mail-server]]: Mail server
+- [[EIF-005-map-provider]]: Map provider
+- [[EIF-006-visitor-statistics-service]]: Visitor statistics service
+- [[EIF-007-forgejo]]: Forgejo
+- [[EIF-008-keycloak]]: Keycloak
+- [[EIF-009-curriculum-repositories]]: Curriculum repositories
 
 ## Diagrams
 
@@ -100,7 +110,6 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-010-show-the-partner-logo-marquee]]: Show the partner logo marquee
 - [[FR-011-provider-profile-maintenance]]: Provider profile maintenance
 - [[FR-012-edit-the-own-provider-profile]]: Edit the own provider profile
-- [[FR-013-review-a-profile-change-before-publication]]: Review a profile change before publication
 - [[FR-014-manage-provider-accounts]]: Manage provider accounts
 - [[FR-015-show-the-public-provider-page]]: Show the public provider page
 - [[FR-016-find-the-right-contact-for-a-concern]]: Find the right contact for a concern
@@ -111,12 +120,23 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-021-offer-a-downloads-page-for-documents]]: Offer a downloads page for documents
 - [[FR-022-keep-today-s-download-links-working]]: Keep today's download links working
 - [[FR-023-answer-frequent-questions-on-pages-of-their-own]]: Answer frequent questions on pages of their own
+- [[FR-024-academic-partner-profile-maintenance]]: Academic-partner profile maintenance
+- [[FR-025-edit-the-own-academic-partner-profile]]: Edit the own academic-partner profile
+- [[FR-026-copy-ldap-data-into-the-profiles]]: Copy LDAP data into the profiles
+- [[FR-027-sign-up-for-the-newsletter]]: Sign up for the newsletter
+- [[FR-028-tell-a-provider-when-its-accredited-curricula-change]]: Tell a provider when its accredited curricula change
 
 ## Quality requirements
 
 - [[QR-001-search-popup-keeps-up-with-typing]]: Search popup keeps up with typing
 - [[QR-002-every-javascript-feature-has-a-fallback]]: Every JavaScript feature has a fallback
 - [[QR-003-every-core-task-by-keyboard-alone]]: Every core task by keyboard alone
+- [[QR-004-every-account-reaches-only-its-own-profile]]: Every account reaches only its own profile
+- [[QR-005-the-public-site-works-without-the-admin-app]]: The public site works without the admin app
+- [[QR-006-a-profile-change-is-public-within-one-hour]]: A profile change is public within one hour
+- [[QR-007-a-first-time-user-completes-a-profile-unaided]]: A first-time user completes a profile unaided
+- [[QR-008-profile-data-never-breaks-the-site-build]]: Profile data never breaks the site build
+- [[QR-009-every-profile-change-is-traceable]]: Every profile change is traceable
 
 ## Constraints
 
@@ -133,6 +153,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-002-build-the-isaqb-org-site-with-astro]]: Build the isaqb.org site with Astro
 - [[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]: Keep provider and academic-partner profiles in atrium
 - [[DR-004-give-every-language-its-own-address-prefix-including-english]]: Give every language its own address prefix, including English
+- [[DR-005-split-profile-data-between-ldap-and-atrium]]: Split profile data between LDAP and atrium
+- [[DR-006-publish-profile-changes-without-review]]: Publish profile changes without review
+- [[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]: Store profiles as files in a profile repository of their own
 
 ## Issues
 
@@ -159,6 +182,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-021-simplified-or-traditional-chinese]]: Simplified or Traditional Chinese?
 - [[ISS-022-who-hosts-the-isaqb-org-site]]: Who hosts the isaqb.org site?
 - [[ISS-023-which-language-version-does-a-link-point-to]]: Which language version does a link point to?
+- [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]: How does LDAP hold descriptions in several languages?
+- [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]: Which newsletter tool holds the subscribers and sends the newsletter?
 
 ## Sources
 
@@ -195,3 +220,5 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-031-curriculum-downloads]]: Curriculum downloads
 - [[SRC-032-faq-page]]: FAQ page
 - [[SRC-033-content-on-forgejo]]: Content on Forgejo
+- [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
+- [[SRC-035-context-systems]]: Context systems
