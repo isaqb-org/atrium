@@ -4,7 +4,7 @@ type: issue
 title: When does a page count as not translated?
 status: open
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 sources: []
 related: ["[[GOAL-005-multilingual-platform]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-001-site-search]]"]
 tags: [issue]
@@ -22,7 +22,7 @@ resolved: null
 
 **Affects.** [[FR-015-show-the-public-provider-page|FR-015]], the visible note on fallback text, and how search engines see the page: an untranslated page points to the English one and is left out of the sitemap
 
-**Context / evidence.** Search engines treat language versions as duplicates when the main content is not translated. Research: [[astro-i18n-summary]] in the inbox, not captured yet.
+**Context / evidence.** Search engines treat language versions as duplicates when the main content is not translated. Research: [Astro i18n summary](https://github.com/isaqb-org/atrium/blob/cf8472589798774373c48545f0b597d3d5a7ee36/atrium-sandbox/astro-framework/astro-i18n-summary.md), under team discussion in the sandbox, not captured yet.
 
 **Options.**
 1. Name one main field per page type. If it falls back, the page counts as not translated (recommended by the agent). Simple to check automatically.

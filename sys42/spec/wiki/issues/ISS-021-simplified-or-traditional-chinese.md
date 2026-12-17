@@ -4,7 +4,7 @@ type: issue
 title: Simplified or Traditional Chinese?
 status: open
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 sources: []
 related: ["[[GOAL-005-multilingual-platform]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]"]
 tags: [issue]
@@ -22,7 +22,7 @@ resolved: null
 
 **Affects.** [[GOAL-005-multilingual-platform|multilingual platform]], the language code and the address prefix for Chinese
 
-**Context / evidence.** The script decides the language code (`zh-Hans` or `zh-Hant`), the prefix and the fonts. The question can wait until Chinese gets a date. Research: [[astro-i18n-summary]] in the inbox, not captured yet.
+**Context / evidence.** The script decides the language code (`zh-Hans` or `zh-Hant`), the prefix and the fonts. The question can wait until Chinese gets a date. Research: [Astro i18n summary](https://github.com/isaqb-org/atrium/blob/cf8472589798774373c48545f0b597d3d5a7ee36/atrium-sandbox/astro-framework/astro-i18n-summary.md), under team discussion in the sandbox, not captured yet.
 
 **Options.**
 1. Simplified (`/zh-hans/`), mainly for mainland China and Singapore.
