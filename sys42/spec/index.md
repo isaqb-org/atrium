@@ -194,3 +194,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-030-list-of-certification-bodies]]: List of certification bodies
 - [[SRC-031-curriculum-downloads]]: Curriculum downloads
 - [[SRC-032-faq-page]]: FAQ page
+- [[SRC-033-content-on-forgejo]]: Content on Forgejo
