@@ -44,6 +44,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-037-partner-logo-marquee]]: partner logo marquee
 - [[DT-038-home-page]]: home page
 - [[DT-039-site-repository]]: site repository
+- [[DT-040-certification-body-page]]: certification body page
+- [[DT-041-exam-type]]: exam type
+- [[DT-042-curriculum-repository]]: curriculum repository
+- [[DT-043-faq-entry]]: FAQ entry
 
 ## Goals
 
@@ -78,6 +82,8 @@ every capture (the `sys42-capture` skill, step 7).
 
 ## External interfaces
 
+- [[EIF-001-public-isaqb-org]]: public.isaqb.org
+
 ## Diagrams
 
 ## Functional requirements
@@ -98,6 +104,13 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-014-manage-provider-accounts]]: Manage provider accounts
 - [[FR-015-show-the-public-provider-page]]: Show the public provider page
 - [[FR-016-find-the-right-contact-for-a-concern]]: Find the right contact for a concern
+- [[FR-017-certification-body-profiles]]: Certification body profiles
+- [[FR-018-show-the-public-certification-body-page]]: Show the public certification body page
+- [[FR-019-maintain-the-certification-body-profiles]]: Maintain the certification body profiles
+- [[FR-020-show-the-list-of-certification-bodies]]: Show the list of certification bodies
+- [[FR-021-offer-a-downloads-page-for-documents]]: Offer a downloads page for documents
+- [[FR-022-keep-today-s-download-links-working]]: Keep today's download links working
+- [[FR-023-answer-frequent-questions-on-pages-of-their-own]]: Answer frequent questions on pages of their own
 
 ## Quality requirements
 
@@ -145,6 +158,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-020-how-do-editors-notice-outdated-translations]]: How do editors notice outdated translations?
 - [[ISS-021-simplified-or-traditional-chinese]]: Simplified or Traditional Chinese?
 - [[ISS-022-who-hosts-the-isaqb-org-site]]: Who hosts the isaqb.org site?
+- [[ISS-023-which-language-version-does-a-link-point-to]]: Which language version does a link point to?
 
 ## Sources
 
@@ -176,3 +190,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-026-diwan-and-atrium-content-repository]]: DIWAN and atrium, content repository
 - [[SRC-027-provider-profile-pages]]: Provider-profile pages
 - [[SRC-028-contact-page]]: Contact page
+- [[SRC-029-certification-body-profiles]]: Certification body profiles
+- [[SRC-030-list-of-certification-bodies]]: List of certification bodies
+- [[SRC-031-curriculum-downloads]]: Curriculum downloads
+- [[SRC-032-faq-page]]: FAQ page

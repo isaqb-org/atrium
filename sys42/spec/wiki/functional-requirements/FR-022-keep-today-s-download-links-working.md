@@ -1,0 +1,43 @@
+---
+id: FR-022
+type: functional-requirement
+title: Keep today's download links working
+status: draft
+created: 2026-12-16
+updated: 2026-12-16
+sources: ["[[SRC-031-curriculum-downloads]]"]
+related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[EIF-001-public-isaqb-org]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]"]
+tags: [functional-requirement, downloads]
+stereotype: agile
+level: story
+parent: []
+building-blocks: []
+priority: Must
+lane: platform
+order: 6
+goal: ["[[GOAL-002-excellent-usability]]"]
+delivery:
+delivery-checked:
+---
+
+# Keep today's download links working
+
+## Story
+
+As a [[STK-002-trainer|trainer]] with links to isaqb.org documents in my material I want **every old download link to still deliver its document**, so that **my material does not break with the relaunch**.
+
+**Acceptance criteria.** > follows [[acceptance-criteria]]
+
+- **Given** the address of a curriculum PDF on today's isaqb.org **when** a visitor opens it **then** it redirects permanently (301) to the matching file on [[EIF-001-public-isaqb-org|public.isaqb.org]].
+- **Given** the address of another document on today's isaqb.org **when** a visitor opens it **then** it redirects permanently to that document's file, on atrium or on public.isaqb.org.
+- **Given** the address of a file that no longer exists **when** a visitor opens it **then** it redirects permanently to the [[FR-021-offer-a-downloads-page-for-documents|downloads page]].
+
+These redirects are the part of the relaunch's redirects that covers files ([[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement|ISS-017]]). They are configured on iSAQB's web server ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]]).
+
+## Hierarchy
+
+- **Parent:** none.
+- **Children:** none.
+
+> [!note] Open points
+> None.

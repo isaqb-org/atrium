@@ -4,9 +4,9 @@ type: goal
 title: "Clear path to certification"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-16
 sources: ["[[SRC-006-clear-path-to-certification]]"]
-related: ["[[DT-007-cpsa]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-012-curriculum]]", "[[DT-014-certification-body]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]"]
+related: ["[[DT-007-cpsa]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-012-curriculum]]", "[[DT-014-certification-body]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-017-certification-body-profiles]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-002-excellent-usability]]"]
