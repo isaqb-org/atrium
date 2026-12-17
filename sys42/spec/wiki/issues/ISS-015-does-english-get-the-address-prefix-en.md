@@ -4,7 +4,7 @@ type: issue
 title: Does English get the address prefix /en/?
 status: resolved
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-17
 sources: []
 related: ["[[GOAL-005-multilingual-platform]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DT-038-home-page]]", "[[GOAL-008-low-cost-of-ownership]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[STK-009-is-wg]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]"]
 tags: [issue]
@@ -22,7 +22,7 @@ resolved: 2026-12-16
 
 **Affects.** [[GOAL-005-multilingual-platform|multilingual platform]], [[DT-038-home-page|home page]], every English address of www.isaqb.org, and the redirects the host must provide.
 
-**Context / evidence.** Today English is at the root and German under `/de/`. Adding a language takes the same work in both options, and the content folders are the same. Changing the scheme after the relaunch would need a second round of redirects. Research and recommendation: [[astro-i18n-summary]] in the inbox, not captured yet. Claude, Codex and agy recommend option 1, Perplexity option 2.
+**Context / evidence.** Today English is at the root and German under `/de/`. Adding a language takes the same work in both options, and the content folders are the same. Changing the scheme after the relaunch would need a second round of redirects. Research and recommendation: [Astro i18n summary](https://github.com/isaqb-org/atrium/blob/cf8472589798774373c48545f0b597d3d5a7ee36/atrium-sandbox/astro-framework/astro-i18n-summary.md), under team discussion in the sandbox, not captured yet. Claude, Codex and agy recommend option 1, Perplexity option 2.
 
 **Options.**
 1. No prefix for English (recommended by the agent): all 425 English addresses in today's sitemaps can stay, and `/` stays the home page. English remains a special case: one Astro setting, and a check that no top-level English slug equals a language prefix.

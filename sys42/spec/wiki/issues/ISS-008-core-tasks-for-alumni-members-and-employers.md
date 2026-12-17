@@ -4,7 +4,7 @@ type: issue
 title: "Which core tasks do alumni, members and employers have?"
 status: open
 created: 2026-11-25
-updated: 2026-12-07
+updated: 2026-12-17
 sources: ["[[SRC-004-excellent-usability]]"]
 related: ["[[GOAL-002-excellent-usability]]", "[[STK-006-alumni]]", "[[STK-003-member]]", "[[STK-005-employer]]", "[[QR-003-every-core-task-by-keyboard-alone]]"]
 tags: [issue]
@@ -22,10 +22,10 @@ resolved: null
 
 **Affects.** [[GOAL-002-excellent-usability]], [[STK-006-alumni]], [[STK-003-member]], [[STK-005-employer]]
 
-**Context / evidence.** The human chose on 2026-11-25 to leave this open rather than guess. Proposals, not agreed, are in `raw/core-task-proposals.md`. Whether atrium can or may let employers check certificates is unclear.
+**Context / evidence.** The human chose on 2026-11-25 to leave this open rather than guess. Proposals, not agreed, were in [core-task proposals](https://github.com/isaqb-org/atrium/blob/d869940ead9ef74e4aa3257049959b9a63350360/sys42/spec/raw/core-task-proposals.md), removed from the inbox on 2026-12-17. Whether atrium can or may let employers check certificates is unclear.
 
 **Options.**
 1. Ask each group for its core task and add the agreed ones to the list.
-2. Take the proposals in `raw/core-task-proposals.md` after checking them with the groups.
+2. Take those proposals after checking them with the groups.
 
 **Resolution.** —
