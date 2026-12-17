@@ -4,9 +4,9 @@ type: stakeholder
 title: "editorial team"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
-sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-029-certification-body-profiles]]"]
-related: ["[[DT-033-content-contributor]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-003-isaqb-gmbh]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-001-site-search]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[DT-040-certification-body-page]]"]
+updated: 2026-12-17
+sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
+related: ["[[DT-033-content-contributor]]", "[[DT-006-reviewer]]", "[[DT-031-public-glossary]]", "[[DT-003-isaqb-gmbh]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-001-site-search]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[DT-040-certification-body-page]]", "[[DR-006-publish-profile-changes-without-review]]"]
 tags: [stakeholder]
 aliases: ["editors", "content team"]
 translations: {de: "Redaktion"}
@@ -21,7 +21,7 @@ context-role:
 
 # editorial team
 
-**Snapshot.** Maintains texts and news, and commissions and checks translations. A [[DT-033-content-contributor|content contributor]] and a possible [[DT-006-reviewer|reviewer]] of provider profiles. Maintains the [[DT-031-public-glossary|public glossary]] and the profiles of the [[DT-014-certification-body|certification bodies]] ([[FR-019-maintain-the-certification-body-profiles|FR-019]]). Currently the [[DT-003-isaqb-gmbh|iSAQB GmbH]].
+**Snapshot.** Maintains texts and news, and commissions and checks translations. A [[DT-033-content-contributor|content contributor]]. Maintains the [[DT-031-public-glossary|public glossary]] and the profiles of the [[DT-014-certification-body|certification bodies]] ([[FR-019-maintain-the-certification-body-profiles|FR-019]]). Currently the [[DT-003-isaqb-gmbh|iSAQB GmbH]].
 
 **Goals.**
 
