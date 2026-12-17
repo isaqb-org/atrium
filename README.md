@@ -74,6 +74,46 @@ day-to-day work is in the git history.
   started in the repository root. It finds its instructions through
   `AGENTS.md`.
 
+## Taking over updates from Systems42
+
+atrium runs on two things from Systems42 that are released separately:
+
+- the **dashboard**, which shows the wiki, locally and on the public site. Its
+  release is `dashboard_version:` in [`sys42/sys42.yaml`](sys42/sys42.yaml).
+- the **method** in `sys42/method/`, including the metamodel. Its version is in
+  [`sys42/method/metamodel/metamodel-version.md`](sys42/method/metamodel/metamodel-version.md).
+
+### A new dashboard release
+
+1. Run `./sys42/dashboard.sh update`. It writes the newest release into
+   `sys42/sys42.yaml`.
+2. Run `./sys42/dashboard.sh down`, then `./sys42/dashboard.sh`, and read the
+   footer: it names the release, and warns on every page when that release
+   does not support atrium's metamodel version.
+3. Commit `sys42/sys42.yaml` as `Dashboard <version>` and push. The push to
+   `main` rebuilds the [public site](https://isaqb-atrium.netlify.app/demo/)
+   with that release, in about three minutes. Its footer then names the new
+   release. Reload the page if it still shows the old one.
+
+### A new method or metamodel version
+
+1. Commit open changes in atrium and switch to a branch `method/<what>`.
+2. In a checkout of
+   [systems42-org/systems42](https://github.com/systems42-org/systems42), run
+   `sys42/method/scripts/new-project.sh sync <path to atrium>`.
+3. If the sync raised the metamodel version, set `dashboard_version:` in
+   `sys42/sys42.yaml` to a dashboard release that supports it (step 1 above
+   finds the newest), and run the sync again. That run fetches the matching
+   launcher, `sys42/dashboard.sh`.
+4. Start `./sys42/dashboard.sh` and check that the footer shows no version
+   warning.
+5. Commit as `Sync: method from Systems42 <commit>`, add a `CHANGELOG.md`
+   entry, and open a pull request. Its build fails when a page carries a
+   version warning.
+
+[`CONTRIBUTING.md`](CONTRIBUTING.md#updating-the-method) has the details and
+the files the sync replaces, which atrium never edits by hand.
+
 ## Systems42
 
 <picture>
