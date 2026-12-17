@@ -97,6 +97,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-013-review-a-profile-change-before-publication]]: Review a profile change before publication
 - [[FR-014-manage-provider-accounts]]: Manage provider accounts
 - [[FR-015-show-the-public-provider-page]]: Show the public provider page
+- [[FR-016-find-the-right-contact-for-a-concern]]: Find the right contact for a concern
 
 ## Quality requirements
 
@@ -109,6 +110,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[CON-001-atrium-lives-under-the-isaqb-org-domain]]: atrium lives under the isaqb.org domain
 - [[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]: The site repository is hosted on iSAQB's Forgejo
 - [[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]: Every atrium login goes through iSAQB's Keycloak with LDAP
+- [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]: atrium runs on iSAQB's infrastructure at Hetzner
 
 ## Building blocks
 
@@ -173,3 +175,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-025-site-repository-on-forgejo]]: Site repository on Forgejo
 - [[SRC-026-diwan-and-atrium-content-repository]]: DIWAN and atrium, content repository
 - [[SRC-027-provider-profile-pages]]: Provider-profile pages
+- [[SRC-028-contact-page]]: Contact page

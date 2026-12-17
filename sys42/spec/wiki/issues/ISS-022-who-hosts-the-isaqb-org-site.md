@@ -2,18 +2,18 @@
 id: ISS-022
 type: issue
 title: Who hosts the isaqb.org site?
-status: open
+status: resolved
 created: 2026-12-16
 updated: 2026-12-16
-sources: []
-related: ["[[GOAL-008-low-cost-of-ownership]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]"]
+sources: ["[[SRC-028-contact-page]]"]
+related: ["[[GOAL-008-low-cost-of-ownership]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]"]
 tags: [issue]
 severity: major
 kind: question
 category: architecture
 raised-by: agent
 owner: "[[STK-013-technical-owner]]"
-resolved: null
+resolved: 2026-12-16
 ---
 
 # Who hosts the isaqb.org site?
@@ -28,4 +28,4 @@ resolved: null
 1. iSAQB's own infrastructure, run by the [[STK-009-is-wg|Infrastructure Working Group]]. Full control over redirects, more operational work.
 2. A hosting service for static sites. Less operational work, but one more external provider and possibly a fee.
 
-**Resolution.** —
+**Resolution.** Option 1: iSAQB's own infrastructure at Hetzner provides the web server, routing, backup, monitoring and updates ([[SRC-028-contact-page#Decisions in the opening round|SRC-028]]). See [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]].

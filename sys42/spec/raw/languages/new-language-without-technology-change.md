@@ -9,6 +9,9 @@ of technical work (translating itself excluded). The new language appears
 in UI texts, content, the language switcher and addresses (`/es/…`). A
 missing translation falls back to English, with a note.
 
+Exception to the 1 person-day limit (2026-12-16): Chinese (ZH), right-to-left
+(RTL) and other non-Latin scripts.
+
 - Languages after German and English: Spanish and French first, then
   Italian, Dutch and Chinese (no date yet). Chinese must pass the same test
   (characters, font, line breaks) without code change.

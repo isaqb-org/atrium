@@ -4,9 +4,9 @@ type: stakeholder
 title: "external IT support"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
-sources: ["[[SRC-002-stakeholder-names]]"]
-related: ["[[STK-008-operator]]", "[[STK-013-technical-owner]]", "[[FR-014-manage-provider-accounts]]"]
+updated: 2026-12-16
+sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-028-contact-page]]"]
+related: ["[[STK-008-operator]]", "[[STK-013-technical-owner]]", "[[FR-014-manage-provider-accounts]]", "[[STK-009-is-wg]]"]
 tags: [stakeholder]
 aliases: ["IT service provider"]
 translations: {de: "externer IT-Support"}
@@ -21,7 +21,7 @@ context-role:
 
 # external IT support
 
-**Snapshot.** A possible holder of the [[STK-008-operator|operator]] role. Named by its role only.
+**Snapshot.** Supports the [[STK-009-is-wg|iSAQB Infrastructure Working Group]], which holds the [[STK-008-operator|operator]] role, in operating atrium, under contract ([[SRC-028-contact-page#Closing round|SRC-028, Q6]]). Named by its role only.
 
 **Goals.**
 - Simple, reliable operations of atrium.

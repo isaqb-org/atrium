@@ -5,7 +5,7 @@ title: "Manage provider accounts"
 status: draft
 created: 2026-11-26
 updated: 2026-12-16
-sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]"]
+sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-028-contact-page]]"]
 related: ["[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[STK-010-external-it-support]]", "[[DT-002-isaqb-association]]", "[[DT-003-isaqb-gmbh]]", "[[DT-030-provider-page]]", "[[DT-037-partner-logo-marquee]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
@@ -32,7 +32,7 @@ As the [[STK-008-operator|operator]] I want **to issue logins and to hide or del
 - **Given** a provider is suspended or departs **when** the operator hides its profile by hand **then** there is no provider page, no logo in the [[DT-037-partner-logo-marquee|marquee]] and no login; the profile stays stored and can be shown again.
 - **Given** a profile **then** only the operator can delete it.
 
-The operator role is held by the [[STK-009-is-wg|Infrastructure Working Group]] and [[STK-010-external-it-support|external IT support]] ("infrastructure" and "support" in the source), for now.
+The operator role is held by the [[STK-009-is-wg|Infrastructure Working Group]]. [[STK-010-external-it-support|External IT support]] works for it under contract ([[SRC-028-contact-page#Closing round|SRC-028, Q6]]).
 
 ## Hierarchy
 
