@@ -10,7 +10,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- `CONTRIBUTING.md`: how to propose ideas and ask questions as GitHub
+  issues, what happens to them, and how atrium updates the method (moved
+  from the README).
+- A `question` issue template next to `feature request`.
+- `atrium-sandbox/` for material the team still has to discuss, such as
+  emails and chat messages, with rules for a public repository.
+- Two conventions in `sys42/custom/conventions.md`: GitHub issues are
+  captured as sources and mirrored from wiki Issues; agents never capture
+  from `atrium-sandbox/`.
+
 ### Changed
+- The README is about atrium now, not about Systems42: what atrium is, what
+  the repository holds, and how input reaches the specification.
+  Systems42 gets a short section at the end.
 - Synced to the method at
   [Systems42 6993274](https://github.com/systems42-org/systems42/commit/6993274c74b310055bc7e66671744fa4ffb63d2b).
   Metamodel version 0.8 and dashboard 0.26.0 stay, both are the newest.

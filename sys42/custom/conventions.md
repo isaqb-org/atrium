@@ -15,3 +15,15 @@ contradicts the schema, it says so and names the decision record behind it.
   `status`. The demo site at https://isaqb-atrium.netlify.app/demo/ publishes
   every page with its status visible
   ([DR-001](../spec/wiki/decisions/DR-001-publish-the-whole-wiki-as-a-public-static-site.md)).
+- **GitHub issues are an input channel.** An issue on
+  [isaqb-org/atrium](https://github.com/isaqb-org/atrium/issues) is captured
+  like any other source: the raw file names the issue with its full URL,
+  and every page created from it links to the issue. A wiki Issue that the
+  team should discuss in public is mirrored as a GitHub issue labelled
+  `question`; its **Context / evidence** ends with
+  `GitHub: [isaqb-org/atrium issue](<full URL>)`. When the wiki Issue is
+  resolved, note the decision on the GitHub issue before it is closed.
+- **`atrium-sandbox/` is not an inbox.** It holds material the team still
+  has to discuss, such as emails and chat messages. Never capture from it,
+  and never move a file from it to `sys42/spec/raw/` yourself: a human does
+  that. Its rules are in `atrium-sandbox/README.md`.

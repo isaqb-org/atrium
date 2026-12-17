@@ -4,78 +4,81 @@
 
 <p align="center"><em>The iSAQB online platform</em></p>
 
-# atrium: requirements wiki
+# atrium
 
-You bring the raw material; the AI agent files it.
+atrium is the planned online platform of the
+[iSAQB](https://www.isaqb.org), with www.isaqb.org as its front door. It
+gives everyone who wants to reach iSAQB online one clear way in to
+certification, the training market and the association's work.
 
-## The pattern
+This repository holds atrium's requirements and architecture, worked out in
+the open. It contains no production code yet.
 
-This wiki follows the Karpathy three-layer LLM-wiki pattern, and everything it
-adds to this repository sits in one folder, `sys42/`. `sys42/spec/raw/` holds
-your immutable sources (interview notes, transcripts, specs), which you drop
-in and never edit. `sys42/spec/wiki/` holds the structured, interlinked
-requirements knowledge (domain terms, stakeholders, use cases, stories, and
-more) that the AI agent reads sources into and keeps current. The method in
-`sys42/method/` (the schema `AGENTS.md`, templates, anchors, metamodel)
-defines the content types and conventions both layers share. It comes from
-[Systems42](https://github.com/systems42-org/systems42). atrium's own
-additions to it are in `sys42/custom/`.
+**Read the specification:** https://isaqb-atrium.netlify.app/demo/
 
-"Obsidian is the IDE; the LLM is the programmer; the wiki is the codebase"
-([Karpathy, *LLM Wiki*](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)). The agent writes the wiki; you read, navigate
-and graph it in Obsidian. Obsidian is recommended, not required: the wiki stays
-plain Markdown, and `./sys42/dashboard.sh` shows it to readers without Obsidian.
+## What atrium covers
 
-## Quick start
+An atrium is the open courtyard at the centre of a building, with rooms
+around it. The courtyard is iSAQB: the association, its curricula and its
+certification. The four rooms are the ways in:
 
-1. Run `./sys42/dashboard.sh` to start the live dashboard (Docker) at
-   `http://localhost:8080`. It runs the release that `dashboard_version:` in
-   `sys42/sys42.yaml` names. `./sys42/dashboard.sh update` names the newest.
-2. Open the `sys42/` folder in Obsidian (**Open folder as vault**) to navigate
-   and graph-view the wiki directly.
-3. Point your agentic harness at the repository root. It reads `AGENTS.md`,
-   whose Systems42 block leads to `sys42/method/AGENTS.md`, and finds the
-   bundled skills in `.agents/skills/` (OpenCode, Codex, Copilot). Claude Code
-   reads them through `CLAUDE.md` and the links in `.claude/skills/`.
+| Room | Access point | For whom |
+| --- | --- | --- |
+| 1 | Public website | Interested parties, members, companies |
+| 2 | Provider app | Training providers, with login and review |
+| 3 | Contact and newsletter | Questions and news |
+| 4 | Data repository and feeds | Machines: dates, providers, modules as JSON and ICS |
 
-## Updating the method
+The [vision](sys42/spec/wiki/goals/GOAL-001-atrium-vision.md) and the
+[goals](sys42/spec/wiki/goals/) say what atrium must achieve; the
+[brand guide](sys42/custom/about/README.md) explains name and mark.
 
-The method comes from
-[systems42-org/systems42](https://github.com/systems42-org/systems42). To take
-over a newer version:
+## What is in this repository
 
-1. Commit open changes in atrium and switch to a branch `method/<what>`. The
-   sync stops when it would overwrite an uncommitted file.
-2. In a checkout of systems42-org/systems42, run
-   `sys42/method/scripts/new-project.sh sync <atrium>`. The sync needs
-   `python3` with PyYAML, and `rsync`. With `curl` it also fetches the
-   launcher of the dashboard release that atrium names.
-3. If the sync raised the version in
-   `sys42/method/metamodel/metamodel-version.md`, set `dashboard_version:` in
-   `sys42/sys42.yaml` to a release that supports it, and run the sync again.
-   The second run fetches that release's launcher, `sys42/dashboard.sh`.
-4. Start `./sys42/dashboard.sh` and read the footer. A release that does not
-   support the wiki's metamodel version says so there, on every page.
-5. Commit as `Sync: method from Systems42 <commit>`, add a `CHANGELOG.md`
-   entry, and open a pull request. Its build job builds the public site with
-   the release atrium names, and does not deploy. It fails when a built page
-   carries that notice.
+| Folder | Content |
+| --- | --- |
+| [`sys42/spec/wiki/`](sys42/spec/wiki/) | The specification: goals, stakeholders, domain terms, requirements, constraints, decisions, open issues and more, as interlinked Markdown pages |
+| [`sys42/spec/index.md`](sys42/spec/index.md) | The index of all wiki pages |
+| [`sys42/spec/raw/`](sys42/spec/raw/) | Sources the specification is built from: notes, interviews, research. Captured ones move to `raw/captured/` |
+| [`atrium-sandbox/`](atrium-sandbox/) | Material the team still has to discuss before it becomes a source, such as emails and chat messages |
+| [`sys42/custom/`](sys42/custom/) | atrium's own conventions, brand and About page |
 
-Three rules keep this simple:
+Changes that matter to readers are in [`CHANGELOG.md`](CHANGELOG.md); the
+day-to-day work is in the git history.
 
-- Never edit what the sync replaces: `sys42/method/`, the `sys42-` skills and
-  their links in `.claude/skills/`, `sys42/dashboard.sh`, `CLAUDE.md`, the
-  `README.md` in `sys42/custom/stereotypes/` and in `sys42/custom/templates/`,
-  and the Obsidian settings that Systems42 ships in `sys42/.obsidian/`. The
-  sync also deletes extra files in `sys42/method/`.
-- atrium's own files live in `sys42/custom/` (rules, brand, About page,
-  stereotypes, templates), `sys42/sys42.yaml`, `sys42/spec/`, the root
-  `README.md` and `CHANGELOG.md`, and the root `AGENTS.md` outside its
-  Systems42 block.
-- A change to the method that atrium needs goes to systems42-org/systems42
-  first and comes back with a sync.
+## How input reaches the specification
 
-What changed recently: [`CHANGELOG.md`](CHANGELOG.md).
+1. **GitHub issues.** Anyone can propose an idea or ask a question in the
+   [atrium issues](https://github.com/isaqb-org/atrium/issues). The product
+   owners review, label and prioritise them. An accepted issue is captured
+   into the wiki as a source, and the pages it creates link back to it.
+   Open questions from the wiki are mirrored as issues, so they can be
+   discussed there. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+2. **The sandbox.** Emails, chat messages and other loose material go to
+   [`atrium-sandbox/`](atrium-sandbox/) first. The team discusses them, and
+   whatever should shape atrium is moved to `sys42/spec/raw/` by hand. This
+   repository is public: read the
+   [sandbox rules](atrium-sandbox/README.md) before you add anything.
+3. **Sources.** Interview notes, workshop results, research and the like go
+   straight to `sys42/spec/raw/`. An AI agent captures them into wiki pages,
+   which a human reviews.
 
-For a full walkthrough, see
-[`sys42/method/docs/GETTING-STARTED.md`](sys42/method/docs/GETTING-STARTED.md).
+## Working with the specification
+
+- **Read it** on the [public site](https://isaqb-atrium.netlify.app/demo/),
+  which every push to `main` rebuilds, or locally with
+  `./sys42/dashboard.sh` (needs Docker) at `http://localhost:8080`.
+- **Navigate it** in [Obsidian](https://obsidian.md): open the folder
+  `sys42/` as a vault. Obsidian is optional; the pages are plain Markdown.
+- **Change it** with an AI agent (Claude Code, Codex, OpenCode, Copilot)
+  started in the repository root. It finds its instructions through
+  `AGENTS.md`.
+
+## Systems42
+
+atrium's specification is a [Systems42](https://github.com/systems42-org/systems42)
+wiki: an AI agent turns raw sources into a typed, interlinked requirements
+wiki, and humans review it. The method lives in `sys42/method/`; start with
+its [getting-started guide](sys42/method/docs/GETTING-STARTED.md), and see
+[`CONTRIBUTING.md`](CONTRIBUTING.md#updating-the-method) for how atrium takes
+over a newer version.
