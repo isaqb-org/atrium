@@ -1,0 +1,31 @@
+---
+// The signature of direction A, in its two versions (guide chapter 05).
+// Wave: one curve closes the hero or a title band, and one opens the footer.
+// Chevron: the band is cut at 24°, the angle of the lower arm of the logo's chevron, with one bar along the cut.
+// `fill` is the colour of the ground the band runs into.
+import { use } from '../lib';
+interface Props { kind?: 'hero' | 'title' | 'footer'; fill?: string }
+const { kind = 'hero', fill = 'var(--page)' } = Astro.props;
+const { sig } = use(Astro);
+---
+{sig === 'wave' && kind !== 'footer' && (
+  <svg class:list={['wave', `wave-${kind}`]} viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 30C260 70 470 0 760 22c200 15 320 42 440 14v24H0z" fill={fill} />
+  </svg>
+)}
+{sig === 'wave' && kind === 'footer' && (
+  <svg class="wave wave-footer" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path d="M0 30C260 70 470 0 760 22c200 15 320 42 440 14v24H0z" fill="var(--navy)" />
+  </svg>
+)}
+{sig === 'chevron' && kind !== 'footer' && (
+  <svg class:list={['cut', `cut-${kind}`]} viewBox="0 0 380 170" aria-hidden="true" focusable="false">
+    <path d="M0 170 380 0V170z" fill={fill} />
+    <path d="M0 170 330 22.4 352.6 38.2 58.1 170z" fill="var(--teal)" />
+  </svg>
+)}
+{sig === 'chevron' && kind === 'footer' && (
+  <svg class="cut cut-footer" viewBox="0 0 300 134" aria-hidden="true" focusable="false">
+    <path d="M0 112 225 11.5 244.2 24.9 0 134z" fill="var(--orange)" />
+  </svg>
+)}

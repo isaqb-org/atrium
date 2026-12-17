@@ -1,0 +1,170 @@
+---
+// Site search in the header (rule 07.6, atrium FR-001 to FR-008). The key / or Ctrl+K puts the focus
+// in the field. From the second character a list opens below it, grouped by kind of page, with a link
+// to all results. Without JavaScript the form sends the query to the results page, and the round
+// button that stands in for the field on a narrow bar is a plain link to that page.
+import Icon from './Icon.astro';
+import { use } from '../lib';
+const { L } = use(Astro);
+---
+<form class="search" role="search" action={L('/search/')} method="get" data-search data-index={L('/search.json')} data-base={L('')}>
+  <a class="search-open" href={L('/search/')} aria-label="Search" data-search-open>
+    <Icon name="search" size={20} />
+  </a>
+  <div class="search-panel" id="search-panel">
+    <div class="search-box">
+      <Icon name="search" size={18} />
+      <label class="sr" for="site-q">Search the site</label>
+      <input id="site-q" name="q" type="search" placeholder="Search" autocomplete="off" spellcheck="false"
+        role="combobox" aria-expanded="false" aria-controls="search-options" aria-autocomplete="list" />
+      <kbd class="search-key slash" aria-hidden="true">/</kbd>
+      <kbd class="search-key esc" aria-hidden="true">Esc</kbd>
+    </div>
+    <div class="search-list" hidden data-search-list>
+      <div id="search-options" role="listbox" aria-label="Search results" data-search-options></div>
+      <p class="sl-none" data-search-none hidden></p>
+      <p class="sl-all" data-search-all hidden><a href={L('/search/')}></a></p>
+    </div>
+    <p class="sr" role="status" data-search-status></p>
+  </div>
+</form>
+<script>
+  import { loadIndex, find, groups, marked, kindOf } from '../search-client';
+
+  const form = document.querySelector<HTMLFormElement>('[data-search]');
+  if (form) {
+    const input = form.querySelector<HTMLInputElement>('input')!;
+    const list = form.querySelector<HTMLElement>('[data-search-list]')!;
+    const options = form.querySelector<HTMLElement>('[data-search-options]')!;
+    const none = form.querySelector<HTMLElement>('[data-search-none]')!;
+    const all = form.querySelector<HTMLElement>('[data-search-all]')!;
+    const status = form.querySelector<HTMLElement>('[data-search-status]')!;
+    const opener = form.querySelector<HTMLAnchorElement>('[data-search-open]')!;
+    const header = form.closest<HTMLElement>('[data-header]');
+    const base = form.dataset.base!;
+    let selected = -1;
+
+    // with scripts the link is a button that opens the field below the bar
+    opener.setAttribute('role', 'button');
+    opener.setAttribute('aria-expanded', 'false');
+    opener.setAttribute('aria-controls', 'search-panel');
+
+    const items = () => [...options.querySelectorAll<HTMLAnchorElement>('[role=option]')];
+    /** Select option i, or none with -1. */
+    const select = (i: number) => {
+      const o = items();
+      selected = i >= 0 && i < o.length ? i : -1;
+      o.forEach((el, n) => el.setAttribute('aria-selected', String(n === selected)));
+      if (selected >= 0) {
+        input.setAttribute('aria-activedescendant', o[selected].id);
+        o[selected].scrollIntoView({ block: 'nearest' });
+      } else input.removeAttribute('aria-activedescendant');
+    };
+    const showList = (on: boolean) => {
+      list.hidden = !on;
+      form.classList.toggle('has-list', on);
+      input.setAttribute('aria-expanded', String(on));
+      if (!on) { select(-1); status.textContent = ''; }
+    };
+    const setPanel = (open: boolean) => {
+      form.classList.toggle('open', open);
+      opener.setAttribute('aria-expanded', String(open));
+      if (!open) showList(false);
+    };
+
+    async function render() {
+      const q = input.value.trim();
+      if (q.length < 2) return showList(false);
+      const hits = find(await loadIndex(form!.dataset.index!), q);
+      if (input.value.trim() !== q) return; // the reader typed on while the index loaded
+      options.replaceChildren();
+      let n = 0;
+      for (const [kind, of] of groups(hits)) {
+        const shown = of.slice(0, Math.max(0, Math.min(3, 8 - n)));
+        if (!shown.length) continue;
+        const group = document.createElement('div');
+        group.className = 'sl-items';
+        group.setAttribute('role', 'group');
+        const head = document.createElement('p');
+        head.className = 'sl-group';
+        head.id = `sl-g-${n}`;
+        head.setAttribute('role', 'presentation');
+        head.append(kind, Object.assign(document.createElement('span'), { textContent: String(of.length) }));
+        group.setAttribute('aria-labelledby', head.id);
+        group.append(head);
+        for (const h of shown) {
+          const a = document.createElement('a');
+          a.className = 'sl-item';
+          a.href = base + h.r;
+          a.id = `sl-o-${n++}`;
+          a.setAttribute('role', 'option');
+          a.setAttribute('aria-selected', 'false');
+          a.tabIndex = -1;
+          const title = document.createElement('span');
+          title.append(...marked(h.t, q));
+          a.append(title, Object.assign(document.createElement('small'), { textContent: kindOf(kind) }));
+          group.append(a);
+        }
+        options.append(group);
+      }
+      none.hidden = hits.length > 0;
+      none.textContent = hits.length ? '' : `No page title contains "${q}". Try a shorter word.`;
+      const link = all.querySelector('a')!;
+      link.href = `${form!.action}?q=${encodeURIComponent(q)}`;
+      link.textContent = hits.length === 1 ? 'Show the result' : `Show all ${hits.length} results`;
+      all.hidden = hits.length === 0;
+      showList(true);
+      select(-1);
+      status.textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'result' : 'results'}` : none.textContent;
+    }
+
+    const toggle = () => {
+      const open = !form.classList.contains('open');
+      if (open && header?.classList.contains('nav-open')) header.querySelector<HTMLButtonElement>('[data-menu-toggle]')?.click();
+      setPanel(open);
+      if (open) input.focus();
+    };
+
+    input.addEventListener('input', render);
+    input.addEventListener('focus', () => { loadIndex(form.dataset.index!); if (input.value.trim().length > 1) render(); });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        const n = items().length;
+        if (list.hidden || !n) return;
+        e.preventDefault();
+        select(e.key === 'ArrowDown' ? (selected + 1) % n : selected <= 0 ? n - 1 : selected - 1);
+      } else if (e.key === 'Enter' && selected >= 0 && !list.hidden) {
+        e.preventDefault();
+        location.href = items()[selected].href;
+      } else if (e.key === 'Escape') {
+        // Escape closes the list and keeps the query: without this a search field empties itself
+        e.preventDefault();
+        e.stopPropagation();
+        if (!list.hidden) showList(false);
+        else if (form.classList.contains('open')) { setPanel(false); opener.focus(); }
+      }
+    });
+    form.addEventListener('submit', (e) => { if (!input.value.trim()) e.preventDefault(); });
+    opener.addEventListener('click', (e) => { e.preventDefault(); toggle(); });
+    opener.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); toggle(); } });
+    // a click in the list must not take the focus from the field, or the list closes before the click lands
+    list.addEventListener('mousedown', (e) => e.preventDefault());
+    document.addEventListener('click', (e) => { if (!form.contains(e.target as Node)) setPanel(false); });
+    form.addEventListener('focusout', (e) => {
+      const to = e.relatedTarget as Node | null;
+      if (to && form.contains(to)) return;
+      showList(false);
+      if (to) setPanel(false); // Tab left the search: the field below the bar closes too
+    });
+    document.addEventListener('keydown', (e) => {
+      const el = e.target as HTMLElement;
+      const typing = el.closest('input, textarea, select, [contenteditable]');
+      if ((e.key === '/' && !typing && !e.ctrlKey && !e.metaKey) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        if (opener.offsetParent) setPanel(true);
+        input.focus();
+        input.select();
+      }
+    });
+  }
+</script>

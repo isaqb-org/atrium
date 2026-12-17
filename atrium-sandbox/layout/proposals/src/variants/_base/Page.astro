@@ -1,0 +1,18 @@
+---
+// Any other page of the snapshot (About, Certifications, FAQ, …), rendered from its Markdown.
+// Also used for certification bodies.
+import Layout from './Layout.astro';
+import { render } from 'astro:content';
+import type { Page, CertBody } from '../../lib/site';
+import type { PageProps } from '../../lib/variant';
+type Props = PageProps & { entry: Page | CertBody };
+const { path, entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Layout title={entry.data.title} description={entry.data.description as string | undefined} path={path}>
+  <article class="prose">
+    <h1>{entry.data.title}</h1>
+    {'logo' in entry.data && entry.data.logo && <img src={entry.data.logo as string} alt="" width="240" />}
+    <Content />
+  </article>
+</Layout>

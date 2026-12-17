@@ -1,0 +1,53 @@
+---
+// Two proposals side by side, on the same page: /compare/?l=d-timetable&r=e-layers&p=/
+import { variants } from '../variants/registry';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Compare layout proposals</title>
+  </head>
+  <body>
+    <header>
+      <a href="/">‹ All proposals</a>
+      {['l', 'r'].map((side) => (
+        <select data-side={side} aria-label={side === 'l' ? 'Left proposal' : 'Right proposal'}>
+          {variants.map((v) => <option value={v.id}>{v.letter} · {v.name}</option>)}
+        </select>
+      ))}
+      <span class="hint">Navigate in either pane; the address of each pane stays its own.</span>
+    </header>
+    <main>
+      <iframe data-pane="l" title="Left proposal"></iframe>
+      <iframe data-pane="r" title="Right proposal"></iframe>
+    </main>
+    <script is:inline define:vars={{ ids: variants.map((v) => v.id) }}>
+      const q = new URLSearchParams(location.search);
+      const state = { l: q.get('l') || ids[0], r: q.get('r') || ids[1], p: q.get('p') || '/' };
+      const load = () => {
+        for (const side of ['l', 'r']) {
+          document.querySelector(`select[data-side=${side}]`).value = state[side];
+          const f = document.querySelector(`iframe[data-pane=${side}]`);
+          const src = `/${state[side]}${state.p}`;
+          if (f.getAttribute('src') !== src) f.setAttribute('src', src);
+        }
+        history.replaceState(null, '', `?l=${state.l}&r=${state.r}&p=${encodeURIComponent(state.p)}`);
+      };
+      document.querySelectorAll('select[data-side]').forEach((s) =>
+        s.addEventListener('change', () => { state[s.dataset.side] = s.value; load(); }));
+      load();
+    </script>
+    <style>
+      body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; font: 15px/1.4 system-ui, sans-serif; }
+      header { display: flex; gap: 1rem; align-items: center; padding: .5rem 1rem; background: #111; color: #fff; }
+      header a { color: #fff; }
+      select { font: inherit; min-height: 34px; }
+      .hint { opacity: .7; font-size: .85rem; }
+      main { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #111; min-height: 0; }
+      iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    </style>
+  </body>
+</html>
