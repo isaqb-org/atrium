@@ -5,8 +5,8 @@ title: Who enters a provider's accredited CPSA trainings?
 status: open
 created: 2026-12-16
 updated: 2026-12-17
-sources: ["[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[FR-012-edit-the-own-provider-profile]]", "[[FR-015-show-the-public-provider-page]]", "[[STK-008-operator]]", "[[DT-013-accreditation]]", "[[EIF-002-isaqb-ldap-directory]]", "[[FR-026-copy-ldap-data-into-the-profiles]]"]
+sources: ["[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-035-context-systems]]"]
+related: ["[[FR-012-edit-the-own-provider-profile]]", "[[FR-015-show-the-public-provider-page]]", "[[STK-008-operator]]", "[[DT-013-accreditation]]", "[[EIF-002-isaqb-ldap-directory]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[FR-028-tell-a-provider-when-its-accredited-curricula-change]]"]
 tags: [issue]
 severity: major
 kind: question

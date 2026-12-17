@@ -5,8 +5,8 @@ title: Edit the own academic-partner profile
 status: draft
 created: 2026-12-17
 updated: 2026-12-17
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[DT-012-curriculum]]"]
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-035-context-systems]]"]
+related: ["[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[DT-012-curriculum]]", "[[EIF-005-map-provider]]"]
 tags: [functional-requirement, academic-partner-profile]
 stereotype: agile
 level: story

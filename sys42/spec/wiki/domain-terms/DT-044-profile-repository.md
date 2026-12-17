@@ -5,8 +5,8 @@ title: profile repository
 status: draft
 created: 2026-12-17
 updated: 2026-12-17
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[DT-039-site-repository]]", "[[DT-029-admin-app]]", "[[EIF-002-isaqb-ldap-directory]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[FR-026-copy-ldap-data-into-the-profiles]]"]
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-035-context-systems]]"]
+related: ["[[DT-039-site-repository]]", "[[DT-029-admin-app]]", "[[EIF-002-isaqb-ldap-directory]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[EIF-007-forgejo]]"]
 tags: [domain-term, atrium]
 aliases: []
 translations: {}

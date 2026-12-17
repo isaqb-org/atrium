@@ -4,9 +4,9 @@ type: domain-term
 title: curriculum repository
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-031-curriculum-downloads]]"]
-related: ["[[DT-012-curriculum]]", "[[DT-039-site-repository]]", "[[DT-035-curriculum-page]]", "[[EIF-001-public-isaqb-org]]", "[[FR-009-offer-a-page-per-curriculum-version]]"]
+updated: 2026-12-17
+sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-035-context-systems]]"]
+related: ["[[DT-012-curriculum]]", "[[DT-039-site-repository]]", "[[DT-035-curriculum-page]]", "[[EIF-001-public-isaqb-org]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[EIF-009-curriculum-repositories]]"]
 tags: ["domain-term", "certification"]
 aliases: []
 translations: {}

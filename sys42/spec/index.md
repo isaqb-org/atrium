@@ -80,11 +80,19 @@ every capture (the `sys42-capture` skill, step 7).
 - [[STK-014-academic-partner]]: academic partner
 
 ## Context
+- [[CTX-001-atrium-context]]: atrium context
 
 ## External interfaces
 
 - [[EIF-001-public-isaqb-org]]: public.isaqb.org
 - [[EIF-002-isaqb-ldap-directory]]: iSAQB LDAP directory
+- [[EIF-003-diwan]]: DIWAN
+- [[EIF-004-mail-server]]: Mail server
+- [[EIF-005-map-provider]]: Map provider
+- [[EIF-006-visitor-statistics-service]]: Visitor statistics service
+- [[EIF-007-forgejo]]: Forgejo
+- [[EIF-008-keycloak]]: Keycloak
+- [[EIF-009-curriculum-repositories]]: Curriculum repositories
 
 ## Diagrams
 
@@ -115,6 +123,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-024-academic-partner-profile-maintenance]]: Academic-partner profile maintenance
 - [[FR-025-edit-the-own-academic-partner-profile]]: Edit the own academic-partner profile
 - [[FR-026-copy-ldap-data-into-the-profiles]]: Copy LDAP data into the profiles
+- [[FR-027-sign-up-for-the-newsletter]]: Sign up for the newsletter
+- [[FR-028-tell-a-provider-when-its-accredited-curricula-change]]: Tell a provider when its accredited curricula change
 
 ## Quality requirements
 
@@ -173,6 +183,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-022-who-hosts-the-isaqb-org-site]]: Who hosts the isaqb.org site?
 - [[ISS-023-which-language-version-does-a-link-point-to]]: Which language version does a link point to?
 - [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]: How does LDAP hold descriptions in several languages?
+- [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]: Which newsletter tool holds the subscribers and sends the newsletter?
 
 ## Sources
 
@@ -210,3 +221,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-032-faq-page]]: FAQ page
 - [[SRC-033-content-on-forgejo]]: Content on Forgejo
 - [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
+- [[SRC-035-context-systems]]: Context systems

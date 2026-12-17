@@ -4,9 +4,9 @@ type: issue
 title: How does atrium get the training data from DIWAN?
 status: open
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-026-diwan-and-atrium-content-repository]]"]
-related: ["[[DT-026-diwan]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]"]
+updated: 2026-12-17
+sources: ["[[SRC-026-diwan-and-atrium-content-repository]]", "[[SRC-035-context-systems]]"]
+related: ["[[DT-026-diwan]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[EIF-003-diwan]]"]
 tags: [issue]
 severity: major
 kind: question
