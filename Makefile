@@ -2,7 +2,7 @@
 # They only call the launcher, sys42/dashboard.sh. This file belongs to atrium;
 # Systems42 ships none, and a method sync does not touch it.
 #
-# With Podman instead of Docker: DASH_ENGINE=podman make dashboard
+# Needs Docker or Podman; the launcher finds the one that runs.
 
 .DEFAULT_GOAL := help
 .PHONY: help dashboard down update
