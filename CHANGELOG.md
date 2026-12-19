@@ -11,6 +11,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Added
+- A `Makefile` with `make dashboard`, `make down` and `make update`, short for
+  the commands of `sys42/dashboard.sh`.
 - `CONTRIBUTING.md`: how to propose ideas and ask questions as GitHub
   issues, what happens to them, and how atrium updates the method (moved
   from the README).
@@ -22,6 +24,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   from `atrium-sandbox/`.
 
 ### Changed
+- Dashboard 0.27.2: links are readable in dark mode.
 - The README is about atrium now, not about Systems42: what atrium is, what
   the repository holds, and how input reaches the specification.
   Systems42 gets a short section at the end.

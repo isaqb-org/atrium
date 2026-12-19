@@ -67,7 +67,8 @@ day-to-day work is in the git history.
 
 - **Read it** on the [public site](https://isaqb-atrium.netlify.app/demo/),
   which every push to `main` rebuilds, or locally with
-  `./sys42/dashboard.sh` (needs Docker) at `http://localhost:8080`.
+  `make dashboard` at `http://localhost:8080`. It needs Docker, or Podman with
+  `DASH_ENGINE=podman make dashboard`. `make` lists the other commands.
 - **Navigate it** in [Obsidian](https://obsidian.md): open the folder
   `sys42/` as a vault. Obsidian is optional; the pages are plain Markdown.
 - **Change it** with an AI agent (Claude Code, Codex, OpenCode, Copilot)
