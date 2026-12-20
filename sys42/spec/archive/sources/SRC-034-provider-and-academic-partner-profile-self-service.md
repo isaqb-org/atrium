@@ -7,7 +7,7 @@ created: 2026-12-17
 updated: 2026-12-17
 tags: [source]
 source-type: ticket
-origin: "sys42/spec/raw/captured/profile-self-service.md"
+origin: "sys42/spec/archive/captured/profile-self-service.md"
 captured: 2026-12-17
 sha256: 4fa69540b7d8c40422eebff59335f43c860b2dec9d18c020b2d06755dd3ab1b0
 captured-pages: ["[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[DT-044-profile-repository]]", "[[EIF-002-isaqb-ldap-directory]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-005-the-public-site-works-without-the-admin-app]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[QR-008-profile-data-never-breaks-the-site-build]]", "[[QR-009-every-profile-change-is-traceable]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[DT-006-reviewer]]", "[[DT-029-admin-app]]", "[[DT-030-provider-page]]", "[[STK-007-editorial-team]]", "[[STK-014-academic-partner]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]"]

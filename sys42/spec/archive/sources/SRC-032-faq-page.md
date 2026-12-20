@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/isaqb-org-pages/faq.md"
+origin: "sys42/spec/archive/captured/isaqb-org-pages/faq.md"
 captured: 2026-12-16
 sha256: 9dccf290f0db795c4a237807e3f62a62a43eb6b7ed098c688d959a3648b53660
 captured-pages: ["[[FR-023-answer-frequent-questions-on-pages-of-their-own]]", "[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[ISS-023-which-language-version-does-a-link-point-to]]"]

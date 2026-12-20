@@ -7,7 +7,7 @@ created: 2026-12-17
 updated: 2026-12-17
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/content-on-forgejo.md"
+origin: "sys42/spec/archive/captured/content-on-forgejo.md"
 captured: 2026-12-17
 sha256: 2996cba420cd56d13613e3cc26de157bc7be0c1a26e372513c071c6337dff5b1
 captured-pages: ["[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]"]

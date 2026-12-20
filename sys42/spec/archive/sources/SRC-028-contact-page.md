@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/isaqb-org-pages/contact.md"
+origin: "sys42/spec/archive/captured/isaqb-org-pages/contact.md"
 captured: 2026-12-16
 sha256: ed39ab9bbc40e894fdf4ec3454569ad006e23b02f69125f975de8655d5f8d27c
 captured-pages: ["[[FR-016-find-the-right-contact-for-a-concern]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[ISS-022-who-hosts-the-isaqb-org-site]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[STK-010-external-it-support]]", "[[FR-014-manage-provider-accounts]]", "[[DT-002-isaqb-association]]", "[[DT-003-isaqb-gmbh]]"]

@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/isaqb-org-pages/curriculum-downloads.md"
+origin: "sys42/spec/archive/captured/isaqb-org-pages/curriculum-downloads.md"
 captured: 2026-12-16
 sha256: c43201c3e695e35dbd0872221d5bb61046465240652cc5ca648cc07e540dc160
 captured-pages: ["[[EIF-001-public-isaqb-org]]", "[[DT-042-curriculum-repository]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[FR-022-keep-today-s-download-links-working]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-035-curriculum-page]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]"]

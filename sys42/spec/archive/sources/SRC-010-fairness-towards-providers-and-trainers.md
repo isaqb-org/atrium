@@ -7,7 +7,7 @@ created: 2026-11-25
 updated: 2026-11-25
 tags: [source]
 source-type: document
-origin: raw/captured/vision-and-goals/08-fairness-towards-providers-and-trainers.md
+origin: archive/captured/vision-and-goals/08-fairness-towards-providers-and-trainers.md
 captured: 2026-11-25
 sha256: e2370fba17515e395c4a9dfa8081aa8feaeff177c0d18679227becac1e168c16
 captured-pages: ["[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-011-how-providers-with-several-companies-count]]"]

@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/provider-profile-pages.md"
+origin: "sys42/spec/archive/captured/provider-profile-pages.md"
 captured: 2026-12-16
 sha256: 9421f61d84f18db9cd82122d7c3538d116972340da1e0fcb6c3d31dd28d581f3
 captured-pages: ["[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[DT-029-admin-app]]", "[[DT-030-provider-page]]", "[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]"]

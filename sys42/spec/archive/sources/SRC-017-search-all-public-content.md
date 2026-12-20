@@ -7,7 +7,7 @@ created: 2026-11-25
 updated: 2026-11-25
 tags: [source]
 source-type: document
-origin: raw/captured/site-search/07-search-all-public-content.md
+origin: archive/captured/site-search/07-search-all-public-content.md
 captured: 2026-11-25
 sha256: 15add8743e9d1f4a6f5976b2c9f1cdb511866c589547ce77029776e9723d5c9e
 captured-pages: ["[[FR-007-search-all-public-content]]"]

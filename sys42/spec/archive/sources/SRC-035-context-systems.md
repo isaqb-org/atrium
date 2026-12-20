@@ -7,7 +7,7 @@ created: 2026-12-17
 updated: 2026-12-17
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/constraints/context-systems.md"
+origin: "sys42/spec/archive/captured/constraints/context-systems.md"
 captured: 2026-12-17
 sha256: 364955ffe927bc9218e511fc4385bb3b8a5f7c352b8d6683773b99b36f28fd42
 captured-pages: ["[[CTX-001-atrium-context]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]", "[[FR-027-sign-up-for-the-newsletter]]", "[[FR-028-tell-a-provider-when-its-accredited-curricula-change]]", "[[FR-014-manage-provider-accounts]]", "[[FR-016-find-the-right-contact-for-a-concern]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[DT-026-diwan]]", "[[DT-027-atrium]]", "[[DT-039-site-repository]]", "[[DT-042-curriculum-repository]]", "[[DT-044-profile-repository]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]"]

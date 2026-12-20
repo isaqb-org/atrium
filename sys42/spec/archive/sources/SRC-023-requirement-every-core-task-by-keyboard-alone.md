@@ -7,7 +7,7 @@ created: 2026-12-07
 updated: 2026-12-07
 tags: [source]
 source-type: document
-origin: raw/captured/accessibility/keyboard-only.md
+origin: archive/captured/accessibility/keyboard-only.md
 captured: 2026-12-07
 sha256: fc6b3b0c9408ae71948df5a5adaca772917401ad827c423194c4335ba6355344
 captured-pages: ["[[QR-003-every-core-task-by-keyboard-alone]]"]

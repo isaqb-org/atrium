@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/certification-path/certification-body-profiles.md"
+origin: "sys42/spec/archive/captured/certification-path/certification-body-profiles.md"
 captured: 2026-12-16
 sha256: b0b16ccf94871b5acb2ca096842db72383b2f10e9e4f096772d9aba2f959aaa3
 captured-pages: ["[[FR-017-certification-body-profiles]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[DT-014-certification-body]]", "[[DT-016-training-provider]]", "[[DT-013-accreditation]]", "[[DT-010-expert-level]]", "[[DT-034-content-tag]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[STK-007-editorial-team]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]"]

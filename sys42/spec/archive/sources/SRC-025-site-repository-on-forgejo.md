@@ -7,7 +7,7 @@ created: 2026-12-15
 updated: 2026-12-15
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/content-repository-on-forgejo.md"
+origin: "sys42/spec/archive/captured/content-repository-on-forgejo.md"
 captured: 2026-12-15
 sha256: 3fec18b139d0e5b8a5d56b5b1158c2c5af0613b60da2af9474ab64abd7979d23
 captured-pages: ["[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[GOAL-007-openness-of-code-and-architecture]]", "[[GOAL-008-low-cost-of-ownership]]", "[[DT-033-content-contributor]]", "[[STK-009-is-wg]]", "[[STK-012-product-owner]]"]

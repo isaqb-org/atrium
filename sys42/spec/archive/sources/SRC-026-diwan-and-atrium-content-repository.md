@@ -7,7 +7,7 @@ created: 2026-12-16
 updated: 2026-12-16
 tags: [source]
 source-type: document
-origin: "sys42/spec/raw/captured/diwan-atrium-split-email.md"
+origin: "sys42/spec/archive/captured/diwan-atrium-split-email.md"
 captured: 2026-12-16
 sha256: c12b3c99906437dc5d827028d9c4a801a9af68e4d6b0eba888c510d1f1674227
 captured-pages: ["[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[GOAL-002-excellent-usability]]", "[[FR-011-provider-profile-maintenance]]"]
