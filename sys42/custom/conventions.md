@@ -25,17 +25,17 @@ contradicts the schema, it says so and names the decision record behind it.
   resolved, note the decision on the GitHub issue before it is closed.
 - **`atrium-sandbox/` is not an inbox.** It holds material the team still
   has to discuss, such as emails and chat messages. Never capture from it,
-  and never move a file from it to `sys42/spec/raw/` yourself: a human does
+  and never move a file from it to `sys42/spec/inbox/` yourself: a human does
   that. Its rules are in `atrium-sandbox/README.md`.
 - **Cite only what cannot move.** A wiki page cites a source record
   (`SRC-NNN`), another wiki page, or a full URL, such as a GitHub issue.
-  Never a file in the inbox (`sys42/spec/raw/` top level) or in
+  Never a file in the inbox (`sys42/spec/inbox/`) or in
   `atrium-sandbox/`, neither as a wikilink nor as a path: those files get
   moved, renamed and deleted. If uncaptured material matters to a page,
   capture it first, or link a GitHub permalink pinned to a commit
   (`https://github.com/isaqb-org/atrium/blob/<full commit SHA>/<path>`),
   which keeps working after the file moves.
 - **Search before a file leaves the inbox.** Before you move, rename or
-  delete a file in `sys42/spec/raw/` or `atrium-sandbox/`, search the wiki
+  delete a file in `sys42/spec/inbox/` or `atrium-sandbox/`, search the wiki
   for its name (`grep -rn '<file name without .md>' sys42/spec/wiki`) and
   repoint every hit in the same commit.

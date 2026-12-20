@@ -68,8 +68,8 @@ and skip the checks below.
   adding it; for an open point on an `accepted` page, propose an Issue or
   `review`.
 - **Source drift** — recompute sha256 for each `SRC-NNN` against the file at its
-  `origin:` path (archived sources live in `sys42/spec/raw/captured/`); mismatch means
-  the raw file changed after capture → re-capture. A missing file at `origin:` is itself
+  `origin:` path (archived sources live in `sys42/spec/archive/captured/`); mismatch means
+  the captured original changed after capture → re-capture. A missing file at `origin:` is itself
   an Issue.
 - **Requirement delivery drift** — run `python3 sys42/method/scripts/delivery.py`.
   For pages with `delivery: implemented` or `partial`, compare the current FR
@@ -111,8 +111,9 @@ and skip the checks below.
   diagram check
   ([systems42-dashboard#250](https://github.com/systems42-org/systems42-dashboard/issues/250))
   for syntax errors. A stale diagram is a finding, never a silent redraw.
-- **Relationship / graph edges** — reciprocal `related:`, concept-identity links across
-  types (e.g. domain term ⇄ building block of the same slug), entity ⇄ import-format. This
+- **Relationship / graph edges** — concept-identity links across types (e.g. domain
+  term ⇄ building block of the same slug), entity ⇄ import-format. Any other
+  one-sided `related:` link is valid, not a finding. This
   is a structural check over the edge graph; run the dedicated [relations.md](relations.md) (the
   graph linter) for it rather than inlining it here.
 

@@ -8,4 +8,4 @@ about: custom/about/README.md  # optional: a page in sys42/custom/ shown at /abo
 about_label: "About atrium"  # optional: link text and page title; empty → "About <system_name>"
 # default_stereotypes: {functional-requirement: agile}  # optional: the stereotype new pages get, per type (FR-004)
 brand: custom/brand/  # optional: a folder in sys42/custom/ with this wiki's marks, favicon and intro; empty → systems42
-dashboard_version: "0.28.0"  # the dashboard release this wiki uses, quoted
+dashboard_version: "0.29.0"  # the dashboard release this wiki uses, quoted

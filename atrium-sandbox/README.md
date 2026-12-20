@@ -5,10 +5,10 @@ emails, chat messages, call notes, links, half-formed ideas.
 
 Nothing here is captured into the wiki. When the team agrees that something
 should shape atrium, a human moves it, or a cleaned-up note on it, to
-`sys42/spec/raw/` for Capture. Delete what turned out not to matter.
+`sys42/spec/inbox/` for Capture. Delete what turned out not to matter.
 
 Wiki pages must not link to files here, because they move. Before you move,
-rename or delete a file here or in `sys42/spec/raw/`, search the wiki for
+rename or delete a file here or in `sys42/spec/inbox/`, search the wiki for
 its name and fix what you find:
 
 ```sh
