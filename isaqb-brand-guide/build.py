@@ -396,12 +396,12 @@ CUT = ('<svg class="cut" viewBox="0 0 380 170" aria-hidden="true"><path class="c
        '<path class="cut-b" d="M0 170 330 22.4 352.6 38.2 58.1 170z"/></svg>')
 WAVE = ('<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">'
         '<path d="M0 30C260 70 470 0 760 22c200 15 320 42 440 14v24H0z" fill="var(--surface)"/></svg>')
-CARD_ITEMS = [("cert", "Certification", "The three CPSA levels and how they build on each other.", "See the levels"),
+CARD_ITEMS = [("cert", "Certification", "The CPSA levels and how they build on each other.", "See the levels"),
               ("exam", "Exams", "How the Foundation and Advanced exams work.", "About the exams"),
               ("body", '<span lang="de" style="hyphens:manual">Zertifi&shy;zierungs&shy;stellen</span>', "Independent bodies that examine and certify.", "Find a body"),
               ("book", "Curricula", "What each training teaches, free to read.", "Read the curricula")]
 
-WIRE = [("Home", "entwurf_1, entwurf_2. Reordered: the levels and the training dates stand before news.",
+WIRE = [("Home", "",
          [("hd", "Header"), ("he", "Tall hero, one action"), ("tl", "The two levels"), ("tx", "Find a training"), ("tl", "News and blog teasers"), ("", "Figures"),
           ("bd", "Newsletter"), ("", "Provider logos"), ("ft", "Footer")]),
         ("Hub", "Zertifizierungen, Trainings, Partner, Über uns, News & Events. Partners has two partner cards and a comparison",
@@ -500,8 +500,8 @@ def typescale():
 def build_table(k):
     t = {r[0]: r for r in TYPE[k]}
     base, h1, h2 = t["Reading text"], t["Page headline"], t["Section heading"]
-    rows = [("Generator", "Astro builds static pages from Markdown. No WordPress and no page builder."),
-            ("Tokens", "One stylesheet with the custom properties below. Templates use tokens, never hex values."),
+    rows = [("Generator", "Astro builds static pages from Markdown."),
+            ("Tokens", f"The file <code>isaqb-brand-tokens-{VERSION}.css</code>. Templates use tokens, never hex values."),
             ("Typography, base", f'{FONTS[k]["body"][0]}, {base[3]}, {base[1]}'),
             ("Typography, headings H1 / H2", f'{FONTS[k]["head"][0]}, {h1[3]}: {h1[1]} · {h2[1]}'),
             ("Buttons", f'Radius {SHAPE[k]["button"]}, minimum height 48px, padding 8px 28px, sentence case'),
@@ -510,7 +510,7 @@ def build_table(k):
             ("Container", f"Width 1240px, reading width {READ[k]}px, 12 columns with 24px between them"),
             ("Header", "Logo, four main entries, the More button, search, the language button. Stays visible while scrolling. Below 921px the More button is labelled Menu and holds every entry."),
             ("Breakpoints", "921px and 544px"),
-            ("Fonts", "WOFF2 files served from isaqb.org, no font service. The latin files are in <code>atrium-sandbox/layout/brand-guide-v4/assets/fonts/</code>."),
+            ("Fonts", "WOFF2 files served from isaqb.org, no font service. The files are in <code>isaqb-brand-guide/assets/fonts/</code> of the atrium repository."),
             ("Without JavaScript", "Every page shows its content. The search sends its form to the results page, and the logo marquee is a static row."),
             ("Own CSS", ("The gradient, the cut with its bar, the level path, the mark and the photo with the half-round end"
                          if k == "warm" and SIG == "chevron" else OWN_CSS[k].capitalize()) + ".")]
@@ -540,7 +540,7 @@ def css_lines(k):
                       "  --isaqb-chevron-rise: 24deg;  /* the lower arm, and every cut and bar */",
                       "  --isaqb-cut-width: 300px;  /* below a hero. 200px below a title band, 220px at the footer */",
                       "  /* a cut is never wider than 42% of its band */",
-                      "  /* the cut, in a viewBox of 380 by 170. Ground: M0 170 380 0V170z */",
+                      "  /* the cut, in a viewBox of 380 by 170. Ground: M0 170 380 0V176H0z, its foot 6 units below the band edge */",
                       "  /*   its bar: M0 170 330 22.4 352.6 38.2 58.1 170z */",
                       "  /* the footer cut, in a viewBox of 300 by 134. Ground: M0 0H300L0 134z */",
                       "  /*   its bar: M0 112 225 11.5 244.2 24.9 0 134z */",
@@ -600,9 +600,9 @@ def hero():
     steps = ('<li{0}><b>CPSA-F</b><span>Foundation Level</span></li><li{0}><b>CPSA-A</b><span>Advanced Level</span></li>'
              )  # the Expert Level has no training: no step, no button on the home page
     # version A2: in direction A the three levels are a path below the buttons, and the column on the right stays free for the cut
-    path = '<div class="lvp only w"><ol class="path" aria-label="The levels with trainings">' + steps.format("") + '</ol></div>' if chev else ""
+    path = '<div class="lvp only w"><ol class="path" aria-label="The CPSA levels">' + steps.format("") + '</ol></div>' if chev else ""
     levels = ('<span class="only c b">Each of the three levels on the right is a link to its page.</span>'
-              '<span class="only w">The two levels with trainings are a path of two links, from Foundation to Advanced. The Expert Level has no training and no step here. The cut and its bar close the band at the lower right.</span>'
+              '<span class="only w">The levels are a path of two links. The cut and its bar close the band at the lower right.</span>'
               if chev else
               'Each of the three levels on the right is a link to its page.<span class="only w"> They have 14px corners, as cards do, so nobody takes them for buttons.</span>')
     return ('<div class="only w c b"><div class="hero"><div class="hero-copy"><span class="sig"></span>'
@@ -626,7 +626,7 @@ def cards():
 def wireframes():
     out = ""
     for name, pages, blocks in WIRE:
-        out += f'<div class="wf"><h4>{name}</h4>' + "".join(f'<i class="{c}">{t}</i>' for c, t in blocks) + f'<p>Covers: {html.escape(pages)}</p></div>'
+        out += f'<div class="wf"><h4>{name}</h4>' + "".join(f'<i class="{c}">{t}</i>' for c, t in blocks) + '</div>'
     return out
 
 

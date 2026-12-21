@@ -21,7 +21,7 @@
   --isaqb-chevron-rise: 24deg;  /* the lower arm, and every cut and bar */
   --isaqb-cut-width: 300px;  /* below a hero. 200px below a title band, 220px at the footer */
   /* a cut is never wider than 42% of its band */
-  /* the cut, in a viewBox of 380 by 170. Ground: M0 170 380 0V170z */
+  /* the cut, in a viewBox of 380 by 170. Ground: M0 170 380 0V176H0z, its foot 6 units below the band edge */
   /*   its bar: M0 170 330 22.4 352.6 38.2 58.1 170z */
   /* the footer cut, in a viewBox of 300 by 134. Ground: M0 0H300L0 134z */
   /*   its bar: M0 112 225 11.5 244.2 24.9 0 134z */
