@@ -26,7 +26,7 @@ h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink);font-weight:var(--w-head)
 #guide main p,#guide main li,#guide main td{text-wrap:pretty}
 .cover{padding-block:56px 40px;scroll-margin-top:var(--bar-h,64px)}
 .by{font:var(--w-label) 15px/1.3 var(--f-head);color:var(--body);margin:18px 0 0}
-.cover h1{font-size:clamp(34px,6vw,var(--h1));line-height:var(--lh-h1);max-width:18ch}
+.cover h1,.cover-t{font-size:clamp(34px,6vw,var(--h1));line-height:var(--lh-h1);max-width:18ch}
 .cover .lead{font-size:var(--lead);line-height:var(--lh-lead);max-width:54ch;margin:18px 0 0}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 24px;margin-top:32px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card)}
 .meta div{min-width:0}.meta b{display:block;font:var(--w-label) 15px/1.3 var(--f-head);color:var(--ink);margin-bottom:4px}
@@ -678,6 +678,27 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 .wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px}.wk figure{margin:0;break-inside:avoid}.wk img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-card)}.wk figcaption{margin-top:8px;font-size:14px;color:var(--ink)}
 @media print{#a1{break-before:page}}
 @media (max-width:543px){.wk{grid-template-columns:minmax(0,1fr)}}
+/* title page: the hero of the home page, without buttons, photo or level path */
+.tp{margin-top:24px}
+.tp-band{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--r-card) var(--r-card) 0 0;padding:40px 40px calc(min(380px,46%)*.4474 + 56px)}
+.tp-logo{display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:12px 24px}
+.tp-logo img{display:block;width:132px;height:auto}
+.tp-eyebrow{margin:72px 0 0;font:600 16px/1.3 var(--f-head);color:var(--ink)}
+.tp h1{margin:12px 0 0;font:700 clamp(40px,7vw,68px)/1.04 var(--f-head);color:var(--ink);max-width:12ch}
+.tp-sub{margin:16px 0 0;font:400 var(--lead)/1.4 var(--f-body);color:var(--ink)}
+.tp-cut{position:absolute;inset-inline-end:-1px;bottom:0;width:min(380px,46%);height:auto;overflow:visible}
+.tp-cut .g{fill:var(--canvas)}.tp-cut .b{fill:var(--band)}
+.tp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:24px 0 8px;color:var(--ink)}
+.tp-foot p{margin:0;max-width:44ch}.tp-foot b{font-weight:700}
+@page :first{margin:0}
+@media print{
+ .tp{margin:0 -16px;height:296mm;display:flex;flex-direction:column;break-after:page}
+ .tp-band{border-radius:0;flex:0 0 190mm;padding:22mm 22mm 0}
+ .tp-eyebrow{margin-top:42mm}
+ .tp h1{font-size:64px}
+ .tp-cut{width:46%}
+ .tp-foot{padding:16mm 22mm 0;font-size:16px}
+}
 /* large specimens are shown reduced */
 .ftw{zoom:.62}.pcs{zoom:.8}
 /* PDF: no blurred shadows (some viewers draw them as boxes), and no specimen split across two pages */
@@ -756,10 +777,19 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 </div></nav>
 
 <main class="wrap">
+<section class="tp" aria-labelledby="tp-t">
+  <div class="tp-band">
+    <span class="tp-logo"><img src="{{LOGO}}" alt="iSAQB" width="132"></span>
+    <p class="tp-eyebrow">Brand and web design guide</p>
+    <h1 id="tp-t">iSAQB brand guide</h1>
+    <p class="tp-sub">Warm, with the chevron of the logo.</p>
+    <svg class="tp-cut" viewBox="0 0 380 170" aria-hidden="true"><path class="g" d="M0 170 380 0V176H0z"/><path class="b" d="M0 170 330 22.4 352.6 38.2 58.1 170z"/></svg>
+  </div>
+  <div class="tp-foot"><p><b>Version {{VERSION}}</b> · {{DATE}}</p><p>For people and agents who build isaqb.org, its templates, or sites like it.</p></div>
+</section>
 <header class="cover" id="top">
-  <h1>iSAQB brand guide: Warm with chevron</h1>
+  <h2 class="cover-t">About this guide</h2>
   <p class="lead">Orange gradient, pill buttons, a navy footer, and the chevron of the logo as the one shape.</p>
-  <p class="by">iSAQB brand and web design guide · version {{VERSION}} · {{DATE}}</p>
   <div class="meta">
     <div><b>What this is</b><span>The brand and web design guide of iSAQB. A reference for people and agents who build isaqb.org, its templates, or sites like it.</span></div>
     <div><b>Where to start</b><span>To build: chapters <a href="#c03">03</a> to <a href="#c05">05</a>, <a href="#c07">07</a> to <a href="#c10">10</a> and <a href="#c13">13</a>. To write and edit pages: <a href="#c06">06</a>, <a href="#c11">11</a> and <a href="#c12">12</a>. Still open: <a href="#c14">14</a>.</span></div>
