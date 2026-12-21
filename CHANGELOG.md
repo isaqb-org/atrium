@@ -20,6 +20,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 - **iSAQB brand guide 1.0** in `isaqb-brand-guide/`: direction A Warm with
   the chevron, as decided in issue #45, built with `make brand-guide`. It
+  records the decisions of 21 December 2026: language switch A, plain menu
+  entries, guided overview pages, no module named on the home page, warm
+  surfaces (new colour Page). It
   also builds the tokens file the isaqb.org site imports. The drafts stay in
   `atrium-sandbox/layout/`.
 - `site-guides/`: a copy of the site's guide to working with Astro, made with

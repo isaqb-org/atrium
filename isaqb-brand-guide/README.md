@@ -3,6 +3,8 @@
 The brand and web design guide of iSAQB for the relaunch of isaqb.org, version 1.0 of
 21 December 2026: direction A Warm with the chevron of the logo, as the product owners decided
 in [issue #45](https://github.com/isaqb-org/atrium/issues/45).
+It also records the choices decided on 21 December 2026: language switch A, plain menu entries,
+guided overview pages, no module named on the home page, and warm surfaces.
 
 **Read it:** [`dist/isaqb-brand-guide-1.0.html`](dist/isaqb-brand-guide-1.0.html) (one file, fonts included)
 or [`dist/isaqb-brand-guide-1.0.pdf`](dist/isaqb-brand-guide-1.0.pdf).

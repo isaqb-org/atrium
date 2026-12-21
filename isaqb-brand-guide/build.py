@@ -35,8 +35,9 @@ LETTER = {"warm": "A", "clear": "B", "bridge": "C", "timetable": "D", "layers": 
 # name, hex, job
 PALETTE = {
     "warm": [
-        ("White", "#FFFFFF", "Page background"),
-        ("Mist", "#F0F4F8", "Alternating sections"),
+        ("Page", "#FBF8F3", "Page background, a warm off-white"),
+        ("White", "#FFFFFF", "Cards, header, form fields"),
+        ("Mist", "#F4EEE5", "Alternating sections, a warm sand"),
         ("Ink", "#091C24", "Headings, all text on the gradient"),
         ("Body", "#2B3A42", "Reading text"),
         ("Teal", "#0E3C4C", "Card bands, links, outlines, current page"),
@@ -45,7 +46,7 @@ PALETTE = {
         ("Orange", "#FD9800", "Gradient middle, highlight on navy"),
         ("Sun", "#FDB619", "Gradient end"),
         ("Control", "#6B7C87", "Input and chip borders"),
-        ("Line", "#D5DEE6", "Dividers"),
+        ("Line", "#E3DACD", "Dividers"),
         ("Success", "#1F6B45", "State, with text and symbol"),
         ("Error", "#B3261E", "State, with text and symbol"),
     ],
@@ -144,7 +145,8 @@ PALETTE = {
 
 # foreground, background, use
 PAIRS = {
-    "warm": [("Ink", "White", "Headings"), ("Body", "White", "Reading text"), ("Body", "Mist", "Reading text"),
+    "warm": [("Ink", "Page", "Headings"), ("Body", "Page", "Reading text"), ("Body", "White", "Reading text on cards"), ("Body", "Mist", "Reading text"),
+             ("Teal", "Page", "Links on the page"),
              ("Teal", "White", "Links, outlines"), ("White", "Teal", "Card titles, second button"), ("White", "Navy", "Footer text"),
              ("Orange", "Navy", "Footer highlight"), ("Ink", "Flame", "Hero text, button label"), ("Ink", "Sun", "Hero text, button label"),
              ("White", "Flame", "Not used"), ("White", "Orange", "Not used"), ("White", "Sun", "Not used"),
@@ -237,7 +239,7 @@ GRAD = "linear-gradient(90deg, #F36321 0%, #FD9800 55%, #FDB619 100%)"
 HERO_GRAD = "linear-gradient(90deg, #F36321 0%, #F36321 45%, #FD9800 80%, #FDB619 100%)"
 # everything the specimens need that is not a palette value
 LOOK = {
-    "warm": {"canvas": "White", "paper": "White", "surface": "Mist", "ink": "Ink", "body": "Body", "primary": "Teal", "band": "Teal",
+    "warm": {"canvas": "Page", "paper": "White", "surface": "Mist", "ink": "Ink", "body": "Body", "primary": "Teal", "band": "Teal",
              "deep": "Navy", "accent": "Orange", "link": "Teal", "line": "Line", "control": "Control", "ok": "Success", "err": "Error", "focus": "Teal",
              "cta-bg": GRAD, "cta-hover": "linear-gradient(90deg, #F36321 0%, #F36321 30%, #FD9800 100%)", "cta-ink": "#091C24",
              "cta-shadow": "0 8px 16px rgba(243, 99, 33, .28)", "alt-bg": "#fff", "alt-ink": "#091C24", "alt-border": "#0E3C4C",
