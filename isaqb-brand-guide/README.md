@@ -1,0 +1,40 @@
+# iSAQB brand guide
+
+The brand and web design guide of iSAQB for the relaunch of isaqb.org, version 1.0 of
+21 December 2026: direction A Warm with the chevron of the logo, as the product owners decided
+in [issue #45](https://github.com/isaqb-org/atrium/issues/45).
+
+**Read it:** [`dist/isaqb-brand-guide-1.0.html`](dist/isaqb-brand-guide-1.0.html) (one file, fonts included)
+or [`dist/isaqb-brand-guide-1.0.pdf`](dist/isaqb-brand-guide-1.0.pdf).
+Chapter 14 lists the questions version 1.0 still leaves open.
+
+This folder is the master. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout/`](../atrium-sandbox/layout/).
+
+| File | What |
+|---|---|
+| `template.html` | The text and the styles of the guide |
+| `build.py` | Palettes, type scale and tokens; builds `dist/` from the template |
+| `assets/` | Logo, CPSA marks and the typefaces (SIL Open Font License) |
+| `dist/isaqb-brand-guide-1.0.html`, `.pdf` | The guide |
+| `dist/isaqb-brand-tokens-1.0.css` | The tokens of chapter 13 as CSS custom properties, for the site |
+
+## Change it
+
+```sh
+make brand-guide          # from the repository root: python3 isaqb-brand-guide/build.py --pdf
+```
+
+The PDF needs Google Chrome. A new release gets a new `VERSION` and `DATE` in `build.py`, an
+entry in chapter 15, and a new pair of files in `dist/`; delete the files of the version before.
+
+## Copy to the site
+
+The isaqb.org site repository holds a copy of the release: the guide in `docs/brand-guide/`, the
+tokens in `src/styles/isaqb-brand-tokens.css`. Nobody edits the copies. After a release, in the
+site repository, with atrium checked out next to it:
+
+```sh
+make brand-guide BRAND=1.0
+```
+
+then commit there. The site README says the same.
