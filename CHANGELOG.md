@@ -24,7 +24,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   from `atrium-sandbox/`.
 
 ### Changed
-- Dashboard 0.27.2: links are readable in dark mode.
+- Dashboard 0.28.0, with its launcher `sys42/dashboard.sh`: it starts with
+  Docker or Podman, without any setting. Links are readable in dark mode.
 - The README is about atrium now, not about Systems42: what atrium is, what
   the repository holds, and how input reaches the specification.
   Systems42 gets a short section at the end.
