@@ -58,3 +58,18 @@ edits:
 
 The rule is that the master lives where the document changes. Each copy names
 the commit it came from.
+
+## Decided while finishing the brand guide
+
+- **Two levels on the home page:** the home page shows Foundation and
+  Advanced, the two levels with trainings, as the steps of the level path. The
+  Expert Level has no training, so it has no step, card or button on the home
+  page. Its page is reached from the overview of the certifications.
+- **Partner cards without logos:** the partner cards on the Partners page show
+  no logos. A few logos on a card would feature those partners over all
+  others, against the fairness goal. Still open: how the cards show who the
+  partners are instead.
+- **Credit for the 2025 design:** the brand guide credits Benjamin Wolf,
+  Wolkenhart and the iSAQB board for the 2025 design it builds on, in its
+  appendix A "Wolkenhart and iSAQB-Board 2025 Design". The stock photos in its
+  screenshots are blurred, because their licence may not cover the guide.
