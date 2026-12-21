@@ -4,9 +4,9 @@ type: stakeholder
 title: "executive board"
 status: draft
 created: 2026-11-25
-updated: 2026-11-26
-sources: ["[[SRC-002-stakeholder-names]]"]
-related: ["[[DT-002-isaqb-association]]", "[[DT-005-general-meeting]]", "[[DT-004-member]]", "[[STK-012-product-owner]]", "[[ISS-007-english-labels-of-member-types]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]"]
+updated: 2026-12-21
+sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
+related: ["[[DT-002-isaqb-association]]", "[[DT-005-general-meeting]]", "[[DT-004-member]]", "[[STK-012-product-owner]]", "[[ISS-007-english-labels-of-member-types]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]"]
 tags: [stakeholder]
 aliases: ["iSAQB board", "board"]
 translations: {de: "Vorstand"}
@@ -21,7 +21,7 @@ context-role: none
 
 # executive board
 
-**Snapshot.** Represents the [[DT-002-isaqb-association|iSAQB association]] and is elected by the [[DT-005-general-meeting|general meeting]]. Sets goals for atrium and decides their open points. Not the same as the English website's "Active Board Members", who are active personal [[DT-004-member|members]].
+**Snapshot.** Represents the [[DT-002-isaqb-association|iSAQB association]] and is elected by the [[DT-005-general-meeting|general meeting]]. Sets goals for atrium and decides their open points. Decides which social networks iSAQB uses ([[FR-029-link-isaqb-s-social-media-accounts-in-the-footer|FR-029]]). Not the same as the English website's "Active Board Members", who are active personal [[DT-004-member|members]].
 
 **Goals.**
 - The association visibly stays neutral towards providers and trainers.

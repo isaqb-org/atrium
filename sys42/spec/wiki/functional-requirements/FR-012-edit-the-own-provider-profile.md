@@ -4,8 +4,8 @@ type: functional-requirement
 title: "Edit the own provider profile"
 status: draft
 created: 2026-11-26
-updated: 2026-12-17
-sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
+updated: 2026-12-21
+sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
 related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-015-show-the-public-provider-page]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
@@ -33,6 +33,7 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 - **Given** my profile **then** I edit the logo and its alternative text, the website link, the public contact email, phone, social media links and training formats. Name, postal address and descriptions come from LDAP and I cannot change them; the operator does ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
 - **Given** a change to a profile after launch **then** it is published only with name, logo, description, postal address, website link, contact email and at least one training format (classroom, online/remote, eLearning).
 - **Given** a profile **then** phone and social media links are optional ([attributes in atrium issue 21](https://github.com/isaqb-org/atrium/issues/21#issuecomment-7565883601)).
+- **Given** the social media links **then** I enter at most five and choose the networks myself; atrium excludes no network ([[SRC-036-social-media-links-on-isaqb-org#Decisions in the opening round|SRC-036]]).
 - **Given** no alternative text for the logo **then** the provider's name is used.
 - **Given** the postal address **then** country and city are taken from it, and I do not enter them again.
 - **Given** the accredited CPSA trainings of my profile **then** iSAQB sets them after accreditation, and I cannot change them.

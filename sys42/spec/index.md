@@ -125,6 +125,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-026-copy-ldap-data-into-the-profiles]]: Copy LDAP data into the profiles
 - [[FR-027-sign-up-for-the-newsletter]]: Sign up for the newsletter
 - [[FR-028-tell-a-provider-when-its-accredited-curricula-change]]: Tell a provider when its accredited curricula change
+- [[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]: Link iSAQB's social media accounts in the footer
+- [[FR-030-share-an-article-on-a-social-network]]: Share an article on a social network
 
 ## Quality requirements
 
@@ -184,6 +186,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-023-which-language-version-does-a-link-point-to]]: Which language version does a link point to?
 - [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]: How does LDAP hold descriptions in several languages?
 - [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]: Which newsletter tool holds the subscribers and sends the newsletter?
+- [[ISS-026-who-edits-the-certification-body-profiles]]: Who edits the certification body profiles?
 
 ## Sources
 
@@ -222,3 +225,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-033-content-on-forgejo]]: Content on Forgejo
 - [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
 - [[SRC-035-context-systems]]: Context systems
+- [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org

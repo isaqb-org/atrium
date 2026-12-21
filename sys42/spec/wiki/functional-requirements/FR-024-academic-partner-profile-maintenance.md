@@ -4,8 +4,8 @@ type: functional-requirement
 title: Academic-partner profile maintenance
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
+updated: 2026-12-21
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
 related: ["[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-014-manage-provider-accounts]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]"]
 tags: [functional-requirement, academic-partner-profile]
 stereotype: agile
@@ -32,7 +32,7 @@ Academic partners appear on atrium separately from training providers. Today an 
 
 **Requirements in short.**
 - Name and postal address come from LDAP, read-only ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
-- The partner edits logo, website, geo-coordinates, the CPSA curricula taught and a short description ([[FR-025-edit-the-own-academic-partner-profile|FR-025]]).
+- The partner edits logo, website, geo-coordinates, the CPSA curricula taught, social media links and a short description ([[FR-025-edit-the-own-academic-partner-profile|FR-025]]).
 - Changes are published without review ([[DR-006-publish-profile-changes-without-review|DR-006]]).
 - The operator issues logins, is notified of changes and deletes profiles, as for training providers ([[FR-014-manage-provider-accounts|FR-014]]).
 - Login uses Keycloak with LDAP ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]).
