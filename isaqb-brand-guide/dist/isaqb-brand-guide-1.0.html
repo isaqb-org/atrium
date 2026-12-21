@@ -233,7 +233,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 .lsw ul{list-style:none;margin:0;padding:6px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:var(--r-input)}
 .lsw li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px;color:var(--ink);font:var(--nav-w) 15px/1.2 var(--f-ui)}
 .lsw li.on{background:var(--surface)}
-/* draft 0.4: the More panel, the four options for the language switch, the suggestion band, the language row */
+/* draft 0.4: the More panel, the language switch and the language row */
 .pnls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:start}
 .pnl{display:grid;gap:8px}
 .pnl-b{background:#fff;border:1px solid var(--line);border-radius:var(--r-input);padding:6px;box-shadow:var(--hdr-sh)}
@@ -1342,33 +1342,18 @@ lang: en
   <div lang="fr"><span class="cap">Français</span><span class="btn">Trouver une formation</span><b>Organismes de certification</b></div>
 </div>
 <p class="cap">Translations are samples. Each needs a check by a native speaker before it goes live.</p></div>
-<h3 class="lbl" id="c11-switch">Language switch: four options for six languages, A chosen</h3>
-<p class="cap" style="max-width:60ch">Draft 0.3 set the two codes DE and EN in the header and promised a menu for three or more languages. Six languages are planned, so the guide compares four ways to switch. The rules above hold for each of them.</p>
+<h3 class="lbl" id="c11-switch">Language switch</h3>
+<p class="cap" style="max-width:60ch">Drafts 0.4 and 0.5 compared four ways to switch among six languages. On 21 December 2026 the product owners chose the button in the header, with the row in the footer. The rules above hold for both.</p>
 <div class="spec"><div class="opts">
-  <div class="opt rec"><h4>A · One button, one list<em>recommended</em></h4>
+  <div class="opt"><h4>In the header: one button, one list</h4>
     <div class="opt-s"><div class="lsw"><span class="lsw-b" role="img" aria-label="Language: English"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.6 5.6 3.6 9s-1.2 6.4-3.6 9c-2.4-2.6-3.6-5.6-3.6-9S9.6 5.6 12 3z"/></svg>EN<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span>
     <ul><li lang="de">Deutsch</li><li class="on">English<svg viewBox="0 0 24 24" role="img" aria-label="current language"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li lang="es">Español</li><li lang="fr">Français</li><li lang="it">Italiano<small>home page</small></li><li lang="nl">Nederlands</li></ul></div></div>
     <p>A globe icon, the current code and a down chevron. The button opens a list of all languages by their own names, the current one with a check mark, not only a tint.</p>
-    <p><b>For:</b> the same width for two languages or twenty, always in the same place.</p>
-    <p><b>Against:</b> switching between German and English, today's two languages, takes one click more.</p></div>
-  <div class="opt"><h4>B · Two codes and a list</h4>
-    <div class="opt-s"><div class="lsw-two"><a href="#c11-switch" lang="de" hreflang="de">DE</a><span aria-current="true">EN</span><span class="lsw-b">Other languages<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div></div>
-    <p>DE and EN stay visible as codes, as in draft 0.3. A third control, "Other languages", opens the rest.</p>
-    <p><b>For:</b> German to English stays one click.</p>
-    <p><b>Against:</b> it favours two languages for good. It needs about twice the width. The codes and the list are two places for one job.</p></div>
-  <div class="opt"><h4>C · In the More menu</h4>
-    <div class="opt-s"><div class="pnl-b g5"><div class="pnl-l" role="group" aria-label="Languages"><span lang="de">Deutsch</span><span aria-current="true">English</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span></div><b>Help and documents</b><ul><li>FAQ</li><li>Contact</li><li>and five more</li></ul></div></div>
-    <p>No switch in the bar. The panel of More, or of Menu on small screens, starts with a row of all languages.</p>
-    <p><b>For:</b> the cleanest bar.</p>
-    <p><b>Against:</b> a reader who does not read the current language has to guess that "More" holds the languages. That is the one place a language switch must not hide.</p></div>
-  <div class="opt"><h4>D · Footer and a suggestion</h4>
-    <div class="opt-s"><div class="sug" lang="de"><span>Diese Seite gibt es auch auf Deutsch.</span><a class="lnk" href="#c11-switch" hreflang="de">Auf Deutsch lesen</a><span class="sug-x" role="img" aria-label="Schließen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></span></div>
-    <div class="ftr-b"><span class="ftr-l" role="group" aria-label="Languages"><span lang="de">Deutsch</span><span aria-current="true">English</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span></span></div></div>
-    <p>The footer holds the row of languages. On the first visit, when the browser asks for another live language, a one-line band below the header offers it, in that language.</p>
-    <p><b>For:</b> no control in the bar at all, and the suggestion speaks the reader's language.</p>
-    <p><b>Against:</b> without the suggestion, the switch is at the very end of the page. It works best as an addition to A, not alone.</p></div>
+    <p><b>Why:</b> the same width for two languages or twenty, always in the same place. Switching between German and English takes one click more than with two codes.</p></div>
+  <div class="opt"><h4>In the footer: the row of languages</h4>
+    <div class="opt-s"><div class="ftr-b"><span class="ftr-l" role="group" aria-label="Languages"><span lang="de">Deutsch</span><span aria-current="true">English</span><span lang="es">Español</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span></span></div></div>
+    <p>The footer bar starts with every live language by its own name, as <a href="#c07">chapter 07</a> says. Many people look for languages there.</p></div>
 </div>
-<div class="note"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span><b>Decided: option A</b>The product owners chose option A, one button and one list, on 21 December 2026. The row of languages in the footer bar stays, as <a href="#c07">chapter 07</a> says. Whether the suggestion band of option D joins it is still open, see <a href="#c14">chapter 14</a>. The band appears once, in the language it offers. It closes with its button and does not return after the visitor has chosen or closed it. The footer row costs little, and many people look for languages there.</span></div>
 <p class="cap">Translations are samples. The note "home page" marks a language in which this page does not exist yet.</p></div>
 <h3 class="lbl">Go / No-go</h3>
 <div class="gng">
@@ -1495,7 +1480,6 @@ lang: en
 <section class="ch" id="c14"><header class="ch-h"><span class="ch-n">14</span><h2>Open decisions</h2>
 <p>What the product owners still need to settle. Version 1.0 leaves these questions open, and a later version 1.x answers each of them. Where the guide can recommend, it does. Settled are the direction, A Warm, chosen by the reviewers of draft 0.3, and on 21 December 2026 the chevron, the language switch, plain menu entries, guided overview pages, the home page without module names and the warm surfaces. <a href="#c15">Chapter 15</a> lists them.</p></header>
 <ol class="dec">
-  <li><span><b>Does the suggestion band join the language switch?</b> The switch is option A of <a href="#c11-switch">chapter 11</a>, one button and one list. The band of option D would offer a visitor's own language once, on the first visit. Recommendation: yes.</span></li>
   <li><span><b>Does the header fit at 921px?</b> <a href="#c07-header">Chapter 07</a> asks for one row at 921px with German labels. Measured in this guide, the bar with the search field needs about 950px with English labels and about 1,050px with German ones. Showing the search as an icon from 921px saves about 95px and is still not enough for German. Proposal: the menu button takes over below 1,080px instead of 921px, for the header only.</span></li>
   <li class="only d"><span><b>Is there a feed of training dates?</b> D puts real dates from the providers on the first screen. Without current dates the board is empty, and D falls back to a headline with a search.</span></li>
   <li class="only e"><span><b>Is the building order right?</b> The level stack shows Expert on top and Foundation at the base. A visitor reads from the top, so the level they start with comes last. The large Orange layer is meant to outweigh that. Test it with five prospects before deciding.</span></li>
@@ -1526,8 +1510,8 @@ lang: en
 <ul class="rules plain">
   <li><b>The chevron is settled.</b> The product owners chose direction A with the chevron of the logo (atrium issue #45). The wave is no longer built, and the bar of the guide no longer links to a second version.</li>
   <li><b>One file of tokens.</b> The CSS custom properties of <a href="#c13">chapter 13</a> are also built as a file of their own, <code>isaqb-brand-tokens-1.0.css</code>. The isaqb.org site imports a copy of it.</li>
-  <li><b>Open decisions.</b> "Wave or chevron?" and "Which language switch?" are settled. iSAQB owns the trademarks, and its product owners chose the chevron, so the shape taken from the logo needs no further consent. Still open are the suggestion band and every other question of <a href="#c14">chapter 14</a>.</li>
-  <li><b>Language switch.</b> Option A, one button and one list, is decided. See <a href="#c11-switch">chapter 11</a>.</li>
+  <li><b>Open decisions.</b> "Wave or chevron?" and "Which language switch?" are settled. iSAQB owns the trademarks, and its product owners chose the chevron, so the shape taken from the logo needs no further consent. Still open is every other question of <a href="#c14">chapter 14</a>.</li>
+  <li><b>Language switch.</b> One button and one list in the header, option A of the comparison, plus the row in the footer. Chapter 11 shows only these two now. See <a href="#c11-switch">chapter 11</a>.</li>
   <li><b>Menu entries.</b> Certifications, Trainings and Partners lose their drop-downs and become plain links to their overview pages, like Events. See <a href="#c07-header">chapter 07</a>.</li>
   <li><b>Overview pages.</b> They guide: an introduction, a few facts and one line per entry, with no repeated links. See <a href="#c08">chapter 08</a>.</li>
   <li><b>Home page.</b> It names no module and shows the three areas of competence instead. See <a href="#c08">chapter 08</a>.</li>
@@ -1549,7 +1533,7 @@ lang: en
   <li><b>Only direction A continues.</b> Reviewers of the seven directions preferred A Warm. B to G are no longer built. A keeps its two versions, A with the wave and A2 with the chevron, and the bar of the guide links one to the other.</li>
   <li><b>Header.</b> About us, Blog and Resources leave the bar. It holds four entries: Certifications, Trainings, Partners and Events. A More button opens the Resources group. Below 921px the same button says "Menu" and holds everything. See <a href="#c07-header">chapter 07</a>.</li>
   <li><b>Footer.</b> The column "Association" holds Contact, About us, the certification page, Examinations and Trademarks. The bar starts with a row of languages.</li>
-  <li><b>Language switch.</b> Four options, with a recommendation: one button with a globe and the current code, a suggestion band on the first visit, and the row in the footer. Rules for endonyms, a fixed order, missing pages and no redirect. See <a href="#c11-switch">chapter 11</a>.</li>
+  <li><b>Language switch.</b> Four options, with a recommendation: one button with a globe and the current code, and the row in the footer. Rules for endonyms, a fixed order, missing pages and no redirect. See <a href="#c11-switch">chapter 11</a>.</li>
   <li><b>Open decisions.</b> "Which direction?" is settled. "Which language switch?" is new.</li>
 </ul>
 <h3 class="lbl only w">Draft 0.4, version A2: the chevron in place of the wave</h3>
