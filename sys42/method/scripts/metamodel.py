@@ -77,7 +77,7 @@ _OLD = {
                          "raised-by", "realizes", "related", "relationships",
                          "scope-building-block", "shaped-by", "shows", "sources", "steps",
                          "superseded-by", "uses"]),
-    "rule": ("rule", ["fr-traces-to-goal", "one-term-per-meaning", "related-reciprocal",
+    "rule": ("rule", ["fr-traces-to-goal", "one-term-per-meaning",
                       "runtime-matches-uses", "same-slug-same-concept",
                       "structure-needs-stereotype"]),
     "type": ("type", ["building-block", "constraint", "context", "crosscutting-concept",
@@ -220,9 +220,9 @@ class Metamodel:
 
     def rel(self, path: Path) -> str:
         try:
-            return str(Path(path).relative_to(self.root))
+            return Path(path).relative_to(self.root).as_posix()
         except ValueError:
-            return str(path)
+            return Path(path).as_posix()
 
     # --- questions -------------------------------------------------------
     @property

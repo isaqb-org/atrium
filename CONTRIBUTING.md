@@ -21,7 +21,7 @@ other personal data, and nothing confidential.
 
 1. The atrium product owners review it, label it and prioritise it.
 2. An issue that should shape atrium is captured into the wiki: it becomes a
-   source in `sys42/spec/raw/`, and the requirements, decisions or open
+   source in `sys42/spec/inbox/`, and the requirements, decisions or open
    issues it leads to link back to the GitHub issue.
 3. Questions that come up while the wiki is written are mirrored the other
    way: the wiki Issue (`ISS-NNN`) is opened as a GitHub issue labelled

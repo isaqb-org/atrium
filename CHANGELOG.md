@@ -10,6 +10,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- **The inbox and the archive replace `sys42/spec/raw/`** (metamodel 0.9,
+  synced from Systems42 `1a4c968`). Sources that wait to be captured are in
+  `sys42/spec/inbox/`, captured originals in `sys42/spec/archive/captured/`,
+  source records in `sys42/spec/archive/sources/`. The dashboard release is
+  0.29.0, which reads this layout.
+
 ### Added
 - A `Makefile` with `make dashboard`, `make down` and `make update`, short for
   the commands of `sys42/dashboard.sh`.

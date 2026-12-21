@@ -39,7 +39,8 @@ The [vision](sys42/spec/wiki/goals/GOAL-001-atrium-vision.md) and the
 | --- | --- |
 | [`sys42/spec/wiki/`](sys42/spec/wiki/) | The specification: goals, stakeholders, domain terms, requirements, constraints, decisions, open issues and more, as interlinked Markdown pages |
 | [`sys42/spec/index.md`](sys42/spec/index.md) | The index of all wiki pages |
-| [`sys42/spec/raw/`](sys42/spec/raw/) | Sources the specification is built from: notes, interviews, research. Captured ones move to `raw/captured/` |
+| [`sys42/spec/inbox/`](sys42/spec/inbox/) | Sources that wait to be captured: notes, interviews, research |
+| [`sys42/spec/archive/`](sys42/spec/archive/) | Captured sources: the originals in `captured/`, their source records in `sources/` |
 | [`atrium-sandbox/`](atrium-sandbox/) | Material the team still has to discuss before it becomes a source, such as emails and chat messages |
 | [`sys42/custom/`](sys42/custom/) | atrium's own conventions, brand and About page |
 
@@ -56,11 +57,11 @@ day-to-day work is in the git history.
    discussed there. See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 2. **The sandbox.** Emails, chat messages and other loose material go to
    [`atrium-sandbox/`](atrium-sandbox/) first. The team discusses them, and
-   whatever should shape atrium is moved to `sys42/spec/raw/` by hand. This
+   whatever should shape atrium is moved to `sys42/spec/inbox/` by hand. This
    repository is public: read the
    [sandbox rules](atrium-sandbox/README.md) before you add anything.
 3. **Sources.** Interview notes, workshop results, research and the like go
-   straight to `sys42/spec/raw/`. An AI agent captures them into wiki pages,
+   straight to `sys42/spec/inbox/`. An AI agent captures them into wiki pages,
    which a human reviews.
 
 ## Working with the specification
