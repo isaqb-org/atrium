@@ -392,7 +392,7 @@ UI_ICONS = {
 # "chevron" since version 1.0. "wave" builds the signature of the drafts. render() sets it.
 SIG = "chevron"
 # the cut of version A2: a line at 24 degrees, and one bar along it. Ground and bar take their colours from the stylesheet.
-CUT = ('<svg class="cut" viewBox="0 0 380 170" aria-hidden="true"><path class="cut-g" d="M0 170 380 0V170z"/>'
+CUT = ('<svg class="cut" viewBox="0 0 380 170" aria-hidden="true"><path class="cut-g" d="M0 170 380 0V176H0z"/>'
        '<path class="cut-b" d="M0 170 330 22.4 352.6 38.2 58.1 170z"/></svg>')
 WAVE = ('<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">'
         '<path d="M0 30C260 70 470 0 760 22c200 15 320 42 440 14v24H0z" fill="var(--surface)"/></svg>')
@@ -402,7 +402,7 @@ CARD_ITEMS = [("cert", "Certification", "The three CPSA levels and how they buil
               ("book", "Curricula", "What each training teaches, free to read.", "Read the curricula")]
 
 WIRE = [("Home", "entwurf_1, entwurf_2. Reordered: the levels and the training dates stand before news.",
-         [("hd", "Header"), ("he", "Tall hero, one action"), ("tl", "The three levels"), ("tx", "Find a training"), ("tl", "News and blog teasers"), ("", "Figures"),
+         [("hd", "Header"), ("he", "Tall hero, one action"), ("tl", "The two levels"), ("tx", "Find a training"), ("tl", "News and blog teasers"), ("", "Figures"),
           ("bd", "Newsletter"), ("", "Provider logos"), ("ft", "Footer")]),
         ("Hub", "Zertifizierungen, Trainings, Partner, Über uns, News & Events. Partners has two partner cards and a comparison",
          [("hd", "Header"), ("he sm", "Title band"), ("tx", "Intro"), ("tl", "Up to four entry cards"), ("tx", "Text"), ("bd", "Newsletter"), ("", "Provider logos"), ("ft", "Footer")]),
@@ -591,18 +591,18 @@ def cssblock():
     out = []
     for k in KEYS:
         lines = css_lines(k)
-        out.append(only(k, f'<pre tabindex="0" role="region" aria-label="CSS tokens of this direction">{html.escape(chr(10).join(lines))}</pre>'))
+        out.append(only(k, f'<pre tabindex="0" role="region" aria-label="CSS tokens">{html.escape(chr(10).join(lines))}</pre>'))
     return "".join(out)
 
 
 def hero():
     chev = SIG == "chevron"
     steps = ('<li{0}><b>CPSA-F</b><span>Foundation Level</span></li><li{0}><b>CPSA-A</b><span>Advanced Level</span></li>'
-             '<li{0}><b>CPSA-E</b><span>Expert Level</span></li>')
+             )  # the Expert Level has no training: no step, no button on the home page
     # version A2: in direction A the three levels are a path below the buttons, and the column on the right stays free for the cut
-    path = '<div class="lvp only w"><ol class="path" aria-label="The three certification levels">' + steps.format("") + '</ol></div>' if chev else ""
+    path = '<div class="lvp only w"><ol class="path" aria-label="The levels with trainings">' + steps.format("") + '</ol></div>' if chev else ""
     levels = ('<span class="only c b">Each of the three levels on the right is a link to its page.</span>'
-              '<span class="only w">The three levels are a path of three links, from Foundation to Expert. The cut and its bar close the band at the lower right.</span>'
+              '<span class="only w">The two levels with trainings are a path of two links, from Foundation to Advanced. The Expert Level has no training and no step here. The cut and its bar close the band at the lower right.</span>'
               if chev else
               'Each of the three levels on the right is a link to its page.<span class="only w"> They have 14px corners, as cards do, so nobody takes them for buttons.</span>')
     return ('<div class="only w c b"><div class="hero"><div class="hero-copy"><span class="sig"></span>'
@@ -643,7 +643,8 @@ def fonts():
 
 
 def datauri(path):
-    return "data:image/png;base64," + base64.b64encode((HERE / "assets" / path).read_bytes()).decode()
+    kind = "jpeg" if path.endswith(".jpg") else "png"
+    return f"data:image/{kind};base64," + base64.b64encode((HERE / "assets" / path).read_bytes()).decode()
 
 
 def render(sig="wave"):
@@ -655,6 +656,8 @@ def render(sig="wave"):
             "WAVE": CUT if sig == "chevron" else WAVE,
             "CSSBLOCK": cssblock(), "HERO": hero(), "CARDS": cards(), "WIREFRAMES": wireframes(),
             "LOGO": datauri("isaqb-logo.png"), "CPSA_F": datauri("cpsa-f.png"), "CPSA_A": datauri("cpsa-a.png"),
+            "WK_HOME": datauri("wolkenhart/home.jpg"), "WK_HUB": datauri("wolkenhart/hub.jpg"),
+            "WK_ARTICLE": datauri("wolkenhart/article.jpg"), "WK_CONTACT": datauri("wolkenhart/contact.jpg"),
             "DATE": DATE, "VERSION": VERSION,
             "WHITE_ON_SUN": f'{ratio("#FFFFFF", pw["Sun"]):.2f}', "WHITE_ON_FLAME": f'{ratio("#FFFFFF", pw["Flame"]):.2f}'}
     for name, d in UI_ICONS.items():

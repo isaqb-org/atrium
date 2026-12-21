@@ -16,7 +16,7 @@ This folder is the master. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout
 |---|---|
 | `template.html` | The text and the styles of the guide |
 | `build.py` | Palettes, type scale and tokens; builds `dist/` from the template |
-| `assets/` | Logo, CPSA marks and the typefaces (SIL Open Font License) |
+| `assets/` | Logo, CPSA marks and the typefaces (SIL Open Font License); in `assets/wolkenhart/` four first screens of the 2025 Wolkenhart design, for appendix A |
 | `dist/isaqb-brand-guide-1.0.html`, `.pdf` | The guide |
 | `dist/isaqb-brand-tokens-1.0.css` | The tokens of chapter 13 as CSS custom properties, for the site |
 

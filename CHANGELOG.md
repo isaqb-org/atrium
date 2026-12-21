@@ -22,8 +22,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   the chevron, as decided in issue #45, built with `make brand-guide`. It
   records the decisions of 21 December 2026: language switch A, plain menu
   entries, guided overview pages, no module named on the home page, warm
-  surfaces (new colour Page). It
-  also builds the tokens file the isaqb.org site imports. The drafts stay in
+  surfaces (new colour Page). The home page shows two levels, Foundation
+  and Advanced: the Expert Level has no training. Appendix A credits
+  Wolkenhart, whose 2025 page designs the guide builds on, and shows four of
+  them. It also builds the tokens file the isaqb.org site imports. The drafts stay in
   `atrium-sandbox/layout/`.
 - `site-guides/`: a copy of the site's guide to working with Astro, made with
   `make site-guides`. The README says which repository holds the master of
