@@ -158,6 +158,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-005-split-profile-data-between-ldap-and-atrium]]: Split profile data between LDAP and atrium
 - [[DR-006-publish-profile-changes-without-review]]: Publish profile changes without review
 - [[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]: Store profiles as files in a profile repository of their own
+- [[DR-008-keep-addresses-in-english-in-every-language]]: Keep addresses in English in every language
 
 ## Issues
 
