@@ -1,0 +1,297 @@
+---
+// The 404 page. It leaves the signature of the guide on purpose: a warning area between hazard tapes, with a lamp
+// that attracts bugs. Bugs, lamp and light switch are HTML and CSS only. JavaScript only picks the language:
+// one 404.html answers every address, so it holds both texts, and without JavaScript it shows both.
+import Layout from './Layout.astro';
+import { DEDICATED } from '../../lib/site';
+import { use } from './lib';
+const { L } = use(Astro);
+
+const TEXT = {
+  en: {
+    doc: 'Page not found', warn: 'Warning', h1: 'Bug found. Page not found.',
+    joke: 'This site only comes in light mode. And light attracts bugs, as you can see.',
+    help: 'The address may be old or mistyped. These ways are free of bugs, as far as we know:',
+    search: 'Search the site', finder: 'Find a training', home: 'Home page',
+    light: 'Light', off: 'Bugs hidden, not fixed. The page is still missing.',
+  },
+  de: {
+    doc: 'Seite nicht gefunden', warn: 'Achtung', h1: 'Bug gefunden. Seite nicht.',
+    joke: 'Diese Website gibt es nur im Light Mode. Und Licht zieht Käfer an, wie man sieht.',
+    help: 'Vielleicht ist die Adresse veraltet oder vertippt. Diese Wege sind käferfrei, soweit wir wissen:',
+    search: 'Website durchsuchen', finder: 'Training finden', home: 'Startseite',
+    light: 'Licht', off: 'Bugs versteckt, nicht behoben. Die Seite fehlt immer noch.',
+  },
+};
+const langs = Object.entries(TEXT);
+
+// Flight paths: closed curves around the bulb at (260, 250) in a stage of 520 by 520. A big circle plus a small one
+// turning at another speed (`k`) gives the loops of an insect at a lamp; `dir` -1 flies the other way round.
+const flight = (R: number, r: number, k: number, phase: number, dir = 1, squash = 1) => {
+  const N = 72;
+  const at = (i: number) => {
+    const t = (dir * i * 2 * Math.PI) / N;
+    return [260 + R * Math.cos(t + phase) + r * Math.cos(k * t), 250 + squash * (R * Math.sin(t + phase) + r * Math.sin(k * t))];
+  };
+  const mid = (i: number) => { const [a, b] = at(i); const [c, d] = at(i + 1); return `${((a + c) / 2).toFixed(1)} ${((b + d) / 2).toFixed(1)}`; };
+  let d = `M${mid(0)}`;
+  for (let i = 1; i <= N; i++) { const [x, y] = at(i); d += `Q${x.toFixed(1)} ${y.toFixed(1)} ${mid(i)}`; }
+  return `${d}Z`;
+};
+// kind, path, seconds per round, start on the path in %, size, in front of the bulb?, where it flees to
+const BUGS = [
+  { kind: 'moth', d: flight(125, 48, 4, 0.4), s: 13, at: 8, size: 72, front: true, to: [-420, -160] },
+  { kind: 'beetle', d: flight(150, 40, -3, 2.1, -1), s: 15, at: 80, size: 58, front: true, to: [380, 260] },
+  { kind: 'fly', d: flight(95, 55, 5, 1.2), s: 9, at: 55, size: 38, front: true, to: [340, -300] },
+  { kind: 'moth', d: flight(170, 36, -4, 3.6, -1, 0.9), s: 18, at: 70, size: 54, front: false, to: [-360, 300] },
+  { kind: 'lady', d: flight(140, 58, 3, 5.1), s: 14, at: 88, size: 50, front: true, to: [460, 40] },
+  { kind: 'fly', d: flight(120, 70, -5, 0.9, -1), s: 11, at: 50, size: 32, front: false, to: [-300, -360] },
+  { kind: 'fly', d: flight(80, 62, 4, 4.2), s: 7.5, at: 42, size: 30, front: true, to: [80, 420] },
+  { kind: 'beetle', d: flight(185, 28, 5, 1.7, 1, 0.92), s: 20, at: 20, size: 44, front: false, to: [-460, 60] },
+];
+// eyes in the dark: x, y, size, delay of the blink
+const EYES = [[90, 120, 1, 0.2], [400, 90, 0.7, 0.9], [440, 330, 1.1, 0.5], [130, 390, 0.8, 1.3], [300, 440, 0.6, 0.7]];
+---
+<Layout title={`${TEXT.en.doc} (404)`} path="/404/" switcherPath="/" newsletter={false}>
+  <section class="nf" aria-labelledby="nf-en nf-de" data-nf data-titles={JSON.stringify({ en: TEXT.en.doc, de: TEXT.de.doc })}>
+    <script is:inline>
+      // The language, before the first paint: ?lang=, the prefix of the address (/de/…, atrium DR-004), what the
+      // language switch was last set to, else English like the rest of the site.
+      {
+        const ok = (l) => (l === 'de' || l === 'en' ? l : undefined);
+        let kept;
+        try { kept = localStorage.getItem('site-lang'); } catch {}
+        document.documentElement.dataset.lang =
+          ok(new URLSearchParams(location.search).get('lang')) ?? ok(location.pathname.split('/')[1]) ?? ok(kept) ?? 'en';
+      }
+    </script>
+    <div class="tape" aria-hidden="true"></div>
+    <div class="wrap nf-grid">
+      <div class="nf-text">
+        <p class="nf-404" aria-hidden="true">404</p>
+        {langs.map(([code, t]) => (
+          <div lang={code} data-nl={code}>
+            <p class="nf-warn">
+              <svg viewBox="0 0 48 44" width="40" height="37" aria-hidden="true"><path d="M24 3 45 41H3z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" /><path d="M24 16v11" stroke="currentColor" stroke-width="5" stroke-linecap="round" /><circle cx="24" cy="34" r="2.8" fill="currentColor" /></svg>
+              {t.warn}
+            </p>
+            <h1 id={`nf-${code}`}>{t.h1}</h1>
+            <p class="lead nf-joke">{t.joke}</p>
+            <p class="lead nf-off">{t.off}</p>
+            <p class="nf-help">{t.help}</p>
+            <div class="nf-acts">
+              <a class="btn nf-main" href={L('/search/')}>{t.search}</a>
+              <a class="btn btn-white" href={L(DEDICATED.finder)}>{t.finder}</a>
+              <a class="btn btn-white" href={L('/')}>{t.home}</a>
+            </div>
+          </div>
+        ))}
+        <label class="nf-switch">
+          <input type="checkbox" role="switch" id="nf-light" checked autocomplete="off" />
+          <span class="nf-knob" aria-hidden="true"></span>
+          {langs.map(([code, t]) => <span lang={code} data-nl={code}>{t.light}</span>)}
+        </label>
+      </div>
+
+      <div class="nf-stage-box" aria-hidden="true">
+        <div class="nf-stage">
+          <div class="nf-glow"></div>
+          {/* the lamp is a second handle for the switch */}
+          <label class="nf-lamp" for="nf-light">
+            <svg viewBox="0 0 120 460" width="120" height="460">
+              <path d="M60-900V322" stroke="var(--ink)" stroke-width="5" />
+              <path d="M42 318h36v12H42zM39 333h42v10H39zM39 346h42v10H39z" fill="var(--ink)" />
+              <path class="nf-glass" d="M42 358h36c1 16 24 27 24 56a42 42 0 0 1-84 0c0-29 23-40 24-56z" stroke="var(--ink)" stroke-width="4" />
+              <path class="nf-wire" d="M50 358v32l-7 16 8 9 9-13 9 13 8-9-7-16v-32" fill="none" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M33 420a28 28 0 0 0 14 21" fill="none" stroke="var(--white)" stroke-width="5" stroke-linecap="round" />
+            </svg>
+          </label>
+          {BUGS.map((b) => (
+            <div class:list={['bug', { front: b.front }]} style={`--tx:${b.to[0]}px;--ty:${b.to[1]}px`}>
+              <div class="bug-path" style={`offset-path:path("${b.d}");--s:${b.s}s;--at:${b.at}%;width:${b.size}px;height:${b.size}px`}>
+                <svg viewBox="-32 -32 64 64" width={b.size} height={b.size}>
+                  {b.kind === 'moth' && (
+                    <>
+                      <g class="wing"><path d="M8-3C14-28-4-34-14-26c-8 7-2 18 10 23zM-4-3c-18-14-26-4-22 3 3 4 14 4 22 1z" fill="#6B4A2B" /><circle cx="1" cy="-17" r="4" fill="var(--sun)" /></g>
+                      <g class="wing low"><path d="M8 3C14 28-4 34-14 26c-8-7-2-18 10-23zM-4 3c-18 14-26 4-22-3 3-4 14-4 22-1z" fill="#6B4A2B" /><circle cx="1" cy="17" r="4" fill="var(--sun)" /></g>
+                      <ellipse cx="-2" rx="15" ry="4.5" fill="var(--ink)" />
+                      <path d="M12-2C18-4 21-8 24-13M12 2c6 2 9 6 12 11" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+                    </>
+                  )}
+                  {b.kind === 'fly' && (
+                    <>
+                      <g class="wing"><ellipse cx="-8" cy="-14" rx="16" ry="8" transform="rotate(28 -8 -14)" fill="var(--white)" fill-opacity=".85" stroke="var(--ink)" stroke-width="2" /></g>
+                      <g class="wing low"><ellipse cx="-8" cy="14" rx="16" ry="8" transform="rotate(-28 -8 14)" fill="var(--white)" fill-opacity=".85" stroke="var(--ink)" stroke-width="2" /></g>
+                      <ellipse cx="-3" rx="16" ry="8" fill="var(--ink)" /><circle cx="16" r="8" fill="var(--ink)" />
+                      <circle cx="19" cy="-5" r="3.5" fill="var(--error)" /><circle cx="19" cy="5" r="3.5" fill="var(--error)" />
+                    </>
+                  )}
+                  {(b.kind === 'beetle' || b.kind === 'lady') && (
+                    <>
+                      <g class="wing"><ellipse cx="-10" cy="-18" rx="18" ry="7" transform="rotate(38 -10 -18)" fill="var(--white)" fill-opacity=".8" stroke="var(--ink)" stroke-width="1.5" /></g>
+                      <g class="wing low"><ellipse cx="-10" cy="18" rx="18" ry="7" transform="rotate(-38 -10 18)" fill="var(--white)" fill-opacity=".8" stroke="var(--ink)" stroke-width="1.5" /></g>
+                      <path d="M10-9 17-19M0-12-2-22M10 9l7 10M0 12l-2 10M20-4l8-6M20 4l8 6" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
+                      <circle cx="16" r="9" fill="var(--ink)" />
+                      <ellipse cx="-4" rx="18" ry="14" fill={b.kind === 'lady' ? 'var(--error)' : 'var(--teal)'} stroke="var(--ink)" stroke-width="2" />
+                      <path d="M14 0H-22" stroke="var(--ink)" stroke-width="2.5" />
+                      {b.kind === 'lady' && <g fill="var(--ink)"><circle cx="4" cy="-7" r="3" /><circle cx="-9" cy="-7" r="3.4" /><circle cx="4" cy="7" r="3" /><circle cx="-9" cy="7" r="3.4" /></g>}
+                    </>
+                  )}
+                </svg>
+              </div>
+            </div>
+          ))}
+          {EYES.map(([x, y, s, d]) => <span class="nf-eyes" style={`left:${x}px;top:${y}px;scale:${s};--d:${d}s`}></span>)}
+        </div>
+      </div>
+    </div>
+    <div class="tape" aria-hidden="true"></div>
+  </section>
+</Layout>
+
+<script>
+  // The language switch works in place here: both texts are in the page. Layout.astro stores the choice.
+  type Code = 'de' | 'en';
+  const root = document.documentElement;
+  const titles: Record<Code, string> = JSON.parse(document.querySelector<HTMLElement>('[data-nf]')!.dataset.titles!);
+  const NAME = { de: { name: 'Deutsch', short: 'DE', sr: 'Aktuelle Sprache: ' }, en: { name: 'English', short: 'EN', sr: 'Current language: ' } };
+
+  // Each switcher holds the current language (a span) and the other one (a link). Showing German swaps the two.
+  const show = (to: Code) => {
+    const from: Code = to === 'de' ? 'en' : 'de';
+    root.dataset.lang = to;
+    document.title = `${titles[to]} (404) · iSAQB`;
+    document.querySelectorAll<HTMLElement>('.lsw, .lsw-row-wrap').forEach((sw) => {
+      const link = sw.querySelector<HTMLAnchorElement>(`a[hreflang="${to}"]`);
+      const cur = sw.querySelector<HTMLElement>(`.is-cur[lang="${from}"], .lang-on[lang="${from}"]`);
+      if (link && cur) {
+        const newLink = link.cloneNode(true) as HTMLAnchorElement;
+        const newCur = cur.cloneNode(true) as HTMLElement;
+        const rename = (el: HTMLElement, was: Code, is: Code) => {
+          el.lang = is;
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            const text = n.nodeValue!.trim();
+            if (text === NAME[was].name) n.nodeValue = NAME[is].name;
+            else if (text === NAME[was].short) n.nodeValue = NAME[is].short;
+            else if (n.parentElement!.matches('.lang-on .sr')) n.nodeValue = NAME[is].sr;
+          }
+          if (el.title) el.title = NAME[is].name;
+        };
+        rename(newLink, to, from);
+        newLink.hreflang = from;
+        rename(newCur, from, to);
+        link.replaceWith(newCur);
+        cur.replaceWith(newLink);
+      }
+      const code = sw.querySelector('.lsw-code');
+      if (code) { code.textContent = NAME[to].short; code.closest('button')!.setAttribute('aria-label', `Language: ${NAME[to].name}`); }
+    });
+  };
+  // on this page the switch leads to the same page, not to a home page
+  document.querySelectorAll('.lsw-item:is([lang="de"], [lang="en"]) small').forEach((s) => s.remove());
+  if (root.dataset.lang === 'de') show('de');
+  else document.title = `${titles.en} (404) · iSAQB`;
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[hreflang="de"], a[hreflang="en"]');
+    const sw = a?.closest<HTMLElement>('.lsw, .lsw-row-wrap, .lang-hint');
+    if (!a || !sw) return;
+    e.preventDefault();
+    const to = a.hreflang as Code;
+    // the address must not contradict the choice after a reload
+    const u = new URL(location.href);
+    u.searchParams.delete('lang');
+    u.pathname = u.pathname.replace(/^\/(de|en)(?=\/|$)/, `/${to}`);
+    history.replaceState(null, '', u);
+    if (sw.matches('.lang-hint')) sw.hidden = true;
+    show(to);
+    const btn = sw.querySelector<HTMLButtonElement>('.lsw-btn');
+    if (btn) { if (sw.classList.contains('open')) btn.click(); btn.focus(); }
+    else {
+      const h1 = document.getElementById(`nf-${to}`)!;
+      h1.tabIndex = -1;
+      h1.focus();
+    }
+  });
+</script>
+
+<style>
+  .nf { position: relative; overflow: clip; background: var(--sun); color: var(--ink); padding-top: calc(var(--hdr) + var(--sp-16)); transition: background-color 500ms, color 500ms; }
+  /* the global rule for the last section: the footer reaches into this one */
+  main > .nf:last-of-type { padding-bottom: calc(var(--foot-lap) + var(--sp-24)); }
+  .tape { height: 40px; border-block: 4px solid var(--ink); background: repeating-linear-gradient(-45deg, var(--ink) 0 28px, var(--sun) 28px 56px); }
+  .nf-grid { display: grid; grid-template-columns: minmax(0, 1fr) 520px; gap: var(--sp-24); align-items: center; padding-block: var(--sp-40); }
+  .nf-text { position: relative; z-index: 3; }
+  .nf-404 { margin: 0; font: 700 clamp(7rem, 17vw, 13rem)/.85 var(--font); letter-spacing: -.05em; }
+  .nf-warn { display: flex; align-items: center; gap: var(--sp-12); margin: var(--sp-24) 0 var(--sp-8); font-weight: 700; font-size: var(--t-h3); text-transform: uppercase; letter-spacing: .08em; }
+  .nf h1 { margin: 0 0 var(--sp-16); color: inherit; outline: none; }
+  .nf p { color: inherit; max-width: 34rem; }
+  .nf-help { margin-top: var(--sp-16); }
+  .nf-off { display: none; }
+  .nf-acts { display: flex; flex-wrap: wrap; gap: var(--sp-12); margin-block: var(--sp-24); }
+  .nf-main { background: var(--ink); color: var(--white); }
+  .nf :focus-visible { outline-color: var(--ink); }
+  html.js [data-nl] { display: none; }
+  html.js[data-lang="en"] [data-nl="en"], html.js[data-lang="de"] [data-nl="de"] { display: revert; }
+
+  .nf-switch { display: inline-flex; align-items: center; gap: var(--sp-12); min-height: 48px; font-weight: 700; cursor: pointer; }
+  .nf-switch input { position: absolute; opacity: 0; width: 60px; height: 32px; margin: 0; cursor: pointer; }
+  .nf-knob { width: 60px; height: 32px; border: 3px solid currentColor; border-radius: 99px; padding: 3px; }
+  .nf-knob::before { content: ""; display: block; width: 20px; height: 20px; border-radius: 50%; background: currentColor; transition: translate 200ms; }
+  .nf-switch input:checked + .nf-knob::before { translate: 28px 0; }
+  .nf-switch input:focus-visible + .nf-knob { outline: 3px solid currentColor; outline-offset: 3px; }
+
+  .nf-stage-box { width: 520px; height: 520px; justify-self: end; }
+  .nf-stage { position: relative; width: 520px; height: 520px; transform-origin: 0 0; }
+  .nf-glow { position: absolute; left: -90px; top: -100px; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(closest-side, #fff 0 14%, rgb(255 255 255 / .75) 30%, rgb(255 255 255 / 0)); transition: opacity 300ms; animation: hum 5s ease-in-out infinite; }
+  /* the cord hangs from above the stage; the glass is centred on (260, 250) */
+  .nf-lamp { position: absolute; z-index: 1; left: 200px; top: -160px; width: 120px; height: 460px; cursor: pointer; transform-origin: 50% 0; animation: sway 6s ease-in-out infinite alternate; }
+  .nf-lamp svg { display: block; overflow: visible; }
+  .nf-glass { fill: #FFF6D0; transition: fill 300ms; }
+  .nf-wire { stroke: var(--flame); transition: stroke 300ms; }
+
+  .bug { position: absolute; inset: 0; pointer-events: none; transition: translate 900ms ease-in, opacity 700ms 200ms; }
+  .bug.front { z-index: 2; }
+  .bug-path { position: absolute; left: 0; top: 0; offset-rotate: auto; offset-distance: var(--at); animation: fly var(--s) linear infinite; }
+  .bug-path svg { display: block; overflow: visible; }
+  .wing { transform-origin: 0 0; animation: flap 110ms ease-in-out infinite alternate; }
+  .bug:nth-child(odd) .wing { animation-duration: 150ms; }
+
+  .nf-eyes { position: absolute; width: 34px; height: 14px; opacity: 0; background: radial-gradient(circle at 7px 7px, var(--ink) 0 2.5px, var(--sun) 3px 6.5px, transparent 7px), radial-gradient(circle at 27px 7px, var(--ink) 0 2.5px, var(--sun) 3px 6.5px, transparent 7px); }
+
+  /* light off */
+  .nf:has(#nf-light:not(:checked)) {
+    background: var(--ink); color: var(--white);
+    & .nf-joke { display: none; }
+    & .nf-off { display: block; }
+    & .nf-main { background: var(--sun); color: var(--ink); }
+    & :focus-visible { outline-color: var(--sun); }
+    & .nf-glow { opacity: 0; animation: none; }
+    & .nf-glass { fill: #33464F; }
+    & .nf-wire { stroke: var(--control); }
+    & .nf-lamp path[stroke="var(--ink)"] { stroke: var(--control); }
+    & .nf-lamp path[fill="var(--ink)"] { fill: var(--control); }
+    & .bug { translate: var(--tx) var(--ty); opacity: 0; }
+    & .nf-eyes { opacity: 1; transition: opacity 400ms calc(900ms + var(--d)); animation: blink 1.6s calc(1.6s + var(--d)) 2; }
+  }
+
+  @keyframes fly { from { offset-distance: var(--at); } to { offset-distance: calc(var(--at) + 100%); } }
+  @keyframes flap { from { transform: scaleY(1); } to { transform: scaleY(.35); } }
+  @keyframes sway { from { rotate: -2deg; } to { rotate: 2deg; } }
+  @keyframes hum { 0%, 100% { scale: 1; } 50% { scale: 1.05; } }
+  @keyframes blink { 0%, 80%, 100% { transform: scaleY(1); } 90% { transform: scaleY(.05); } }
+
+  @media (max-width: 1100px) {
+    .nf-grid { grid-template-columns: minmax(0, 1fr); }
+    .nf-stage-box { width: 364px; height: 330px; justify-self: center; order: -1; }
+    .nf-stage { transform: scale(.7); }
+    .nf-404 { font-size: clamp(6rem, 26vw, 11rem); }
+  }
+  @media (max-width: 400px) { .nf-stage-box { width: 286px; height: 270px; } .nf-stage { transform: scale(.55); } }
+
+  /* the bugs sit still around the lamp */
+  @media (prefers-reduced-motion: reduce) {
+    .nf, .nf *, .nf *::before { animation: none !important; transition: none !important; }
+  }
+</style>

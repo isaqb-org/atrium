@@ -50,6 +50,7 @@ them out), and don't push the Docker image to a registry.
 | `/<proposal>/trainings/find-a-training/` | Training finder: all upcoming dates (580+), filter by level, module, format, language, month |
 | `/<proposal>/trainings/accredited-training-providers/` and `/<proposal>/isaqbproviders/<slug>/` | Training providers, e.g. socreatory, arc42, tecnovy, iTech Progress |
 | `/<proposal>/partners/academic-partners/` and `…/<slug>/` | Academic partners |
+| any address that does not exist, e.g. `/a-warm-chevron/nope/` | The 404 page, in German or English: `src/variants/a-warm/NotFound.astro` |
 | `/<proposal>/<any live path>/` | Every other page of the snapshot (About, Certifications, FAQ, …), so the navbar never dead-ends |
 
 Every proposal page has a small dark bar in the bottom corner: it switches to the same

@@ -24,6 +24,8 @@ export const chevron: VariantMeta = {
   guide: 'atrium-sandbox/layout/brand-guide-v4/dist/isaqb-brand-guide-0.4-A-warm-chevron.html',
 };
 
-/** The version a page belongs to: its id is a segment of the page's URL, also below a base path. */
-export const versionOf = (url: URL): VariantMeta => (url.pathname.split('/').includes(chevron.id) ? chevron : wave);
+/** The version a page belongs to: its id is a segment of the page's URL, also below a base path.
+ *  The one 404 page serves all addresses and belongs to the chevron version, chosen on 21 December 2026. */
+export const versionOf = (url: URL): VariantMeta =>
+  url.pathname.split('/').some((s) => s === chevron.id || s === '404' || s === '404.html') ? chevron : wave;
 export const signatureOf = (meta: VariantMeta): Signature => (meta === chevron ? 'chevron' : 'wave');

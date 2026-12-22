@@ -287,6 +287,12 @@ const here = (route?: string) => (route === path ? 'page' : undefined);
         if (!li.contains(e.relatedTarget as Node)) setSub(li, false);
       }));
 
+      // The last choice of German or English in any switcher. The 404 page reads it (NotFound.astro).
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLAnchorElement>('a[hreflang="de"], a[hreflang="en"]');
+        if (a?.closest('.lsw, .lsw-row-wrap, .lang-hint')) try { localStorage.setItem('site-lang', a.hreflang); } catch {}
+      }, true);
+
       // Prototype: only English pages exist. A planned language says so instead of leading nowhere.
       document.querySelectorAll<HTMLAnchorElement>('a[data-planned]').forEach((a) => a.addEventListener('click', (e) => {
         e.preventDefault();
