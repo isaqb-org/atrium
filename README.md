@@ -31,7 +31,8 @@ certification. The four rooms are the ways in:
 
 The [vision](sys42/spec/wiki/goals/GOAL-001-atrium-vision.md) and the
 [goals](sys42/spec/wiki/goals/) say what atrium must achieve; the
-[brand guide](sys42/custom/about/README.md) explains name and mark.
+[atrium brand guide](sys42/custom/about/README.md) explains atrium's own name and
+mark. The [iSAQB brand guide](isaqb-brand-guide/) sets the look of the new isaqb.org.
 
 ## What is in this repository
 
@@ -41,8 +42,24 @@ The [vision](sys42/spec/wiki/goals/GOAL-001-atrium-vision.md) and the
 | [`sys42/spec/index.md`](sys42/spec/index.md) | The index of all wiki pages |
 | [`sys42/spec/inbox/`](sys42/spec/inbox/) | Sources that wait to be captured: notes, interviews, research |
 | [`sys42/spec/archive/`](sys42/spec/archive/) | Captured sources: the originals in `captured/`, their source records in `sources/` |
+| [`isaqb-brand-guide/`](isaqb-brand-guide/) | The iSAQB brand and web design guide, version 1.0: its source, the built guide and the tokens the site imports |
+| [`site-guides/`](site-guides/) | Copies of how-to guides of the isaqb.org site, such as working with Astro |
 | [`atrium-sandbox/`](atrium-sandbox/) | Material the team still has to discuss before it becomes a source, such as emails and chat messages |
 | [`sys42/custom/`](sys42/custom/) | atrium's own conventions, brand and About page |
+
+## Copies between atrium and the site repository
+
+Each document has one master, and the other repository holds a copy that nobody edits.
+Both copies are made with `cp`, with the two repositories checked out side by side, and
+committed in the repository that receives them:
+
+| Document | Master | Copy | Copy it with |
+| --- | --- | --- | --- |
+| iSAQB brand guide and its tokens | atrium, `isaqb-brand-guide/` | site, `docs/brand-guide/` and `src/styles/isaqb-brand-tokens.css` | `make brand-guide` in the site repository |
+| Working with Astro | site, `docs/working-with-astro.md` | atrium, `site-guides/` | `make site-guides` here |
+
+The master is where the document changes: the brand guide with decisions of the product
+owners, the Astro guide with the code it describes.
 
 Changes that matter to readers are in [`CHANGELOG.md`](CHANGELOG.md); the
 day-to-day work is in the git history.

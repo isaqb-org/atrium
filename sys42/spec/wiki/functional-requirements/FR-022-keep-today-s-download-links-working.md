@@ -4,9 +4,9 @@ type: functional-requirement
 title: Keep today's download links working
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-22
 sources: ["[[SRC-031-curriculum-downloads]]"]
-related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[EIF-001-public-isaqb-org]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]"]
+related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[EIF-001-public-isaqb-org]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]"]
 tags: [functional-requirement, downloads]
 stereotype: agile
 level: story
@@ -32,7 +32,7 @@ As a [[STK-002-trainer|trainer]] with links to isaqb.org documents in my materia
 - **Given** the address of another document on today's isaqb.org **when** a visitor opens it **then** it redirects permanently to that document's file, on atrium or on public.isaqb.org.
 - **Given** the address of a file that no longer exists **when** a visitor opens it **then** it redirects permanently to the [[FR-021-offer-a-downloads-page-for-documents|downloads page]].
 
-These redirects are the part of the relaunch's redirects that covers files ([[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement|ISS-017]]). They are configured on iSAQB's web server ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]]).
+These redirects are the part of the relaunch's redirects that covers files; pages are covered by [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]]. They are configured on iSAQB's web server ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]]).
 
 ## Hierarchy
 

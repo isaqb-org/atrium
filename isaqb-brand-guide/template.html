@@ -1,0 +1,1461 @@
+<title>iSAQB Brand Guide {{VERSION}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+{{FONTS}}
+/* Layout: one reading column of numbered chapters. Each chapter starts with Rules. Specimen and Go / No-go follow where they show something a rule cannot.
+   The guide is set in the direction it describes: the switch swaps the token set below.
+   Single light look on purpose: a brand guide must show the exact colour values. */
+{{TOKENS}}
+body{background:#fff;color:#091C24}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:#fff}
+#guide{background:var(--canvas);color:var(--body);font:400 var(--p)/var(--lh-p) var(--f-body);min-height:100%;color-scheme:light}
+#guide *{box-sizing:border-box}
+#guide[data-v="warm"] .only:not(.w),#guide[data-v="clear"] .only:not(.c),#guide[data-v="bridge"] .only:not(.b),
+#guide[data-v="timetable"] .only:not(.d),#guide[data-v="layers"] .only:not(.e),#guide[data-v="planes"] .only:not(.f),#guide[data-v="norm"] .only:not(.g){display:none!important}
+.wrap{max-width:1040px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:11;background:#fff;color:var(--ink);padding:12px 16px;border:2px solid var(--ink)}
+.skip:focus{top:8px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:10px}
+.bar-t{font:var(--w-label) 15px/1.2 var(--f-head);color:var(--ink)}
+.bar-nav{display:flex;gap:8px;align-items:center;justify-content:flex-end;min-width:0;flex:1 1 auto}
+.jump{font:var(--w-label) 14px/1 var(--f-ui);min-height:44px;max-width:100%;min-width:0;flex:0 1 auto;padding:0 10px;border:1px solid var(--control);border-radius:var(--r-input);background:#fff;color:var(--ink)}
+.jump.dir{flex:none}
+#guide a:focus-visible,#guide button:focus-visible,#guide input:focus-visible,#guide select:focus-visible,#guide textarea:focus-visible,#guide pre:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--f-head);color:var(--ink);font-weight:var(--w-head);text-wrap:balance;margin:0}
+#guide main p,#guide main li,#guide main td{text-wrap:pretty}
+.cover{padding-block:56px 40px;scroll-margin-top:var(--bar-h,64px)}
+.by{font:var(--w-label) 15px/1.3 var(--f-head);color:var(--body);margin:18px 0 0}
+.cover h1,.cover-t{font-size:clamp(34px,6vw,var(--h1));line-height:var(--lh-h1);max-width:18ch}
+.cover .lead{font-size:var(--lead);line-height:var(--lh-lead);max-width:54ch;margin:18px 0 0}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px 24px;margin-top:32px;padding:20px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card)}
+.meta div{min-width:0}.meta b{display:block;font:var(--w-label) 15px/1.3 var(--f-head);color:var(--ink);margin-bottom:4px}
+.meta span{font-size:15px;line-height:1.45;display:block}.meta span span{display:inline}.meta a{color:var(--link);text-underline-offset:.2em}
+.toc{columns:2 280px;column-gap:32px;margin:32px 0 0;padding:0;list-style:none;font-size:16px}
+.toc li{break-inside:avoid;padding:0;border-bottom:1px solid var(--line)}
+.toc a{color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:12px;min-height:44px}.toc a:hover{text-decoration:underline}
+.toc i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--body);min-width:22px}
+main{counter-reset:ch}
+.ch{padding-block:56px;border-top:1px solid var(--line);scroll-margin-top:var(--bar-h,64px);counter-increment:ch;counter-reset:rule}
+.ch-n{font:var(--w-label) 14px/1 var(--f-head);color:var(--body);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.ch h2{font-size:clamp(28px,4.4vw,var(--h2));line-height:var(--lh-h2);margin-top:8px}
+.ch-h p{font-size:var(--lead);line-height:var(--lh-lead);margin:8px 0 0;max-width:54ch}
+.ch-h+.dec{margin-top:32px}
+.lbl{font:var(--w-head) calc(var(--p) + 3px)/1.3 var(--f-head);color:var(--ink);margin:40px 0 16px}
+/* rules are numbered per chapter, so a review can cite one. A hidden rule of another direction does not count. */
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:12px;max-width:calc(54ch + 56px)}
+.rules>li{padding-inline-start:56px;position:relative}
+.rules>li::before{content:counter(ch,decimal-leading-zero) "." counter(rule);counter-increment:rule;position:absolute;inset-inline-start:0;top:.16em;font:var(--w-label) 14px/1.5 var(--f-ui);font-variant-numeric:tabular-nums;color:var(--body)}
+.rules.plain{max-width:54ch}
+.rules.plain>li{padding-inline-start:18px}
+.rules.plain>li::before{content:"";counter-increment:none;top:.62em;width:6px;height:6px;background:var(--ink)}
+.rules b,.prose b{color:var(--ink);font-weight:700}
+.rules a,.cap a,.dec a{color:var(--link);text-underline-offset:.2em}
+.prose{max-width:60ch}.prose p{margin:0 0 12px}
+.spec{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:24px;display:grid;gap:24px;min-width:0}
+.spec>*{min-width:0}
+.spec.mist{background:var(--surface)}
+@media (max-width:544px){.spec{padding:16px}}
+.cap{font-size:14px;line-height:1.45;color:var(--body);margin:0;max-width:var(--cap);text-wrap:pretty}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.row>a.lnk{display:inline-flex;align-items:center;min-height:44px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.grid2>*,.grid3>*{min-width:0}
+.gng{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.gng>div{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-card);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
+.go,.nogo{font:700 14px/1.3 var(--f-head);margin:0}
+.go{color:var(--ok)}.nogo{color:var(--err)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.4}
+th,td{text-align:start;padding-block:9px;padding-inline:0 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:var(--w-label) 14px/1.3 var(--f-head);color:var(--ink)}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+code,pre{font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius:var(--r-input);overflow-x:auto;color:var(--ink)}
+.copy{justify-self:start;font:var(--w-label) 14px/1 var(--f-ui);min-height:44px;padding:0 16px;border:1.5px solid var(--control);border-radius:var(--r-input);background:#fff;color:var(--ink);cursor:pointer}
+.verdict{font-weight:700}.v-ok{color:var(--ok)}.v-lg{color:var(--ink)}.v-no{color:var(--err)}
+
+/* swatches */
+.sws{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.swt{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;min-width:0}
+.swt i{width:48px;height:48px;border:1px solid var(--line);border-radius:var(--r-input)}
+.swt b{display:block;color:var(--ink);font:var(--w-label) 16px/1.2 var(--f-head)}.swt code{display:block;font-size:14px}.swt span{font-size:14px;line-height:1.35;display:block}
+.pair{display:inline-block;padding:3px 10px;font:var(--w-label) 14px/1.4 var(--f-head);border:1px solid var(--line)}
+
+/* ---------- brand components (the specimens) ---------- */
+.sig{display:block;width:36px;height:4px;background:var(--accent);margin-bottom:18px}
+#guide[data-v="warm"] .sig{display:none}
+#guide[data-v="bridge"] .sig{width:30px;height:10px;transform:skewX(-24deg);margin-inline-start:3px}
+.eyebrow{font:var(--w-label) var(--eb-fs)/1.3 var(--f-head);letter-spacing:var(--eb-ls);text-transform:var(--eb-tt);color:var(--eb-ink);margin:0 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:8px 28px;border:0;border-radius:var(--r-btn);background:var(--cta-bg);color:var(--cta-ink);font:var(--btn-w) var(--btn-fs)/1.2 var(--f-ui);text-align:center;hyphens:auto;overflow-wrap:break-word;letter-spacing:var(--btn-ls);text-transform:var(--btn-tt);box-shadow:var(--cta-shadow);text-decoration:none;cursor:pointer;transition:background-color .18s ease-out}
+.btn:hover,.btn.is-hover{background:var(--cta-hover);color:var(--cta-hover-ink,var(--cta-ink));text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+.btn.is-focus{outline:3px solid var(--focus);outline-offset:3px}
+.btn.alt{background:var(--alt-bg);color:var(--alt-ink);box-shadow:inset 0 0 0 2px var(--alt-border)}
+.btn.bad-white{color:#fff}
+.btn.bad-pill{border-radius:999px}.btn.bad-square{border-radius:0;box-shadow:none}
+.lnk{color:var(--link);text-decoration:underline;text-decoration-thickness:var(--ul);text-decoration-color:var(--ul-c);text-underline-offset:.25em;font-weight:var(--w-label)}
+.lnk:hover,.lnk.is-hover{color:var(--ink);text-decoration-thickness:calc(var(--ul) + 1px)}
+.state{display:grid;gap:8px;justify-items:start;align-content:start}
+
+.hero{position:relative;overflow:hidden;border-radius:var(--r-card);background:var(--hero-bg);color:var(--hero-ink);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:center;padding:40px 32px}
+.hero h3{color:var(--hero-ink);font-size:clamp(32px,4.4vw,var(--h1));line-height:var(--lh-h1);font-weight:var(--w-head);margin-bottom:24px;max-width:20ch;hyphens:manual;overflow-wrap:break-word}
+.hero .eyebrow{color:var(--hero-ink)}
+.hero-lead{font-size:18px;line-height:1.5;margin:-8px 0 22px;max-width:44ch}
+.hero-copy,.hero-art{position:relative;z-index:1;min-width:0}
+.wave{display:none}
+#guide[data-v="warm"] .hero{padding-bottom:96px;border-end-start-radius:0;border-end-end-radius:0}
+#guide[data-v="warm"] .wave{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:60px}
+#guide[data-v="warm"] .hero .btn{background:#fff;color:var(--ink);box-shadow:none}
+#guide[data-v="warm"] .hero .btn.alt{background:var(--band);color:#fff}
+#guide[data-v="clear"] .hero{border:1px solid var(--line)}
+#guide[data-v="bridge"] .hero{background:var(--surface);padding:0;gap:0;align-items:stretch}
+#guide[data-v="bridge"] .hero-copy{background:var(--primary);padding:40px 72px 40px 32px;clip-path:polygon(0 0,100% 0,calc(100% - 56px) 100%,0 100%)}
+#guide[data-v="bridge"] .hero-art{padding:28px 24px;align-self:center}
+#guide[data-v="bridge"] .hero .btn{background:#fff;color:var(--ink)}
+#guide[data-v="bridge"] .hero .btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}
+.levels{display:flex;flex-direction:column-reverse;gap:8px;list-style:none;margin:0;padding:0}
+.lv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 16px;background:var(--lv-bg);color:var(--ink);border-radius:var(--r-card);border:var(--lv-bd);max-width:260px}
+.lv b{font:700 18px/1.2 var(--f-head)}.lv span{font-size:14px;line-height:1.3}
+.lv:nth-child(2){margin-inline-start:10%}.lv:nth-child(3){margin-inline-start:20%}
+@media (max-width:544px){.hero{grid-template-columns:1fr;padding-inline:16px}.lv:nth-child(n){margin-inline-start:0}
+ #guide[data-v="bridge"] .hero-copy{clip-path:polygon(0 0,100% 0,100% calc(100% - 22px),0 100%);padding:32px 20px 48px}}
+
+.hdr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff;padding:8px 16px;border-radius:var(--hdr-r);box-shadow:var(--hdr-sh);border:var(--hdr-bd)}
+.hdr img{width:120px;height:auto}
+.hdr a{font:var(--nav-w) 15px/1.2 var(--f-ui);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 2px}
+.hdr a.on{box-shadow:var(--nav-on)}
+#guide[data-v="warm"] .hdr a.on{padding:0 16px;border-radius:999px}
+.hdr .lang{display:inline-flex;align-items:center;gap:4px}
+.hdr .lang a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.hdr .menu,.lsw-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--control);border-radius:var(--r-btn);background:#fff;color:var(--ink);font:var(--nav-w) 15px/1 var(--f-ui)}
+.hdr .menu svg,.lsw svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+/* draft 0.4: More is the same button at every width. From 921px it says "More", below it says "Menu" */
+.hdr .menu{display:inline-flex}.hdr .menu .m-n{display:none}
+.hdr a .ic{width:16px;height:16px;margin-inline-start:2px}
+.hdr .menu{padding-inline:14px}#guide .hdr .srch-b{padding-inline:14px}
+.hdr .lang .lsw-b{gap:4px;padding:0 10px}.lsw-b .ic{width:18px;height:18px}
+.hdr.is-phone .menu{order:9}.hdr.is-phone .menu .m-w{display:none}.hdr.is-phone .menu .m-n{display:inline}
+.hdr.is-phone{max-width:360px;gap:8px;padding-inline:16px}.hdr.is-phone>a,.hdr.is-phone .lang{display:none}.hdr.is-phone .menu{display:inline-flex}.hdr.is-phone img{width:96px}
+/* the menu button takes over below 921px, as the rule in chapter 05 says */
+@media (max-width:920px){.hdr{gap:8px;padding-inline:16px}.hdr>a{display:none}.hdr .menu{display:inline-flex;order:9}.hdr .menu .m-w{display:none}.hdr .menu .m-n{display:inline}.phone-spec{display:none}.hdr img{width:96px}
+ #guide .hdr .srch-b{width:44px;padding:0;justify-content:center;font-size:0;color:var(--ink)}#guide .hdr .srch-b .kbd{display:none}}
+@media (max-width:544px){.bar-t{display:none}.hdr .lang{display:none}}
+/* the specimen box is narrower than a phone page: let the bar use the box's own padding */
+@media (max-width:360px){.spec .hdr{margin-inline:-12px;padding-inline:8px}#guide .hdr .menu{padding-inline:12px}#guide .hdr img{width:88px}}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.card{display:grid;grid-template-rows:auto 1fr auto;background:var(--card-bg);border:var(--card-bd);border-radius:var(--r-card);overflow:hidden;color:var(--body);text-decoration:none;min-width:0}
+.card-art{display:flex;align-items:center;justify-content:center;height:96px;background:var(--surface);color:var(--primary)}
+.card-art svg,.ico svg{width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.card-tx{padding:18px 18px 6px}.card-tx b{display:block;font:var(--w-head) var(--h3)/var(--lh-h3) var(--f-head);color:var(--ink);margin-bottom:6px;hyphens:auto;overflow-wrap:break-word}.card-tx>span{font-size:15px;line-height:1.45}
+.card-go{padding:8px 18px 18px;font:var(--w-label) 15px/1.2 var(--f-ui);color:var(--link);text-decoration:underline;text-decoration-color:var(--ul-c);text-underline-offset:.25em}
+.card-go em{font-style:normal}
+#guide[data-v="warm"] .card{grid-template-rows:auto auto}
+#guide[data-v="warm"] .card-tx{background:var(--band);padding:16px 16px 8px;grid-row:2}
+#guide[data-v="warm"] .card-tx b{color:#fff;margin:0}#guide[data-v="warm"] .card-tx>span{display:none}
+#guide[data-v="warm"] .card-go{background:var(--band);padding:0 16px 16px;grid-row:3;text-decoration:none}
+#guide[data-v="warm"] .card-go em{font-style:normal;display:inline-flex;align-items:center;min-height:36px;background:var(--cta-bg);color:var(--cta-ink);border-radius:999px;padding:8px 16px;font:700 14px/1.2 var(--f-head)}
+#guide[data-v="warm"] .card{grid-template-rows:auto 1fr auto;background:#fff}
+#guide[data-v="warm"] .card-art{background:#fff}
+#guide[data-v="clear"] .card-art{display:none}
+#guide[data-v="bridge"] .card-art{justify-content:flex-start;height:auto;background:none;padding:18px 18px 0}
+#guide[data-v="bridge"] .card-art svg{width:32px;height:32px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip .ic{width:18px;height:18px;margin-inline-end:6px}
+.chip{font:var(--w-label) var(--chip-fs)/1 var(--f-ui);letter-spacing:var(--btn-ls);text-transform:var(--btn-tt);min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:var(--r-chip);background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px var(--chip-bd)}
+.chip.on{background:var(--chip-on);color:var(--chip-on-ink);box-shadow:none}
+
+.fld{display:grid;gap:8px;max-width:340px;align-content:start}
+.fld label{font:var(--w-label) 15px/1.3 var(--f-ui);color:var(--ink)}
+.fld input{font:400 17px/1.3 var(--f-body);min-height:48px;padding:0 16px;border:1.5px solid var(--control);border-radius:var(--r-input);background:#fff;color:var(--ink);width:100%}
+.fld.bad input{border-color:var(--err)}.fld .msg{font-size:15px;color:var(--err);font-weight:var(--w-label);margin:0}
+.nl{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;background:var(--nl-bg);color:var(--nl-ink);padding:24px 32px;border-radius:var(--r-card)}
+.nl b{display:block;font:700 22px/1.2 var(--f-head)}.nl span{font-size:17px}
+.nl form{display:flex;flex-wrap:wrap;gap:8px}
+.nl label{flex-basis:100%;font:var(--w-label) 15px/1.3 var(--f-ui)}
+.nl small{flex-basis:100%;font-size:14px;line-height:1.4}.nl small span{font-size:inherit}
+.nl input{min-height:48px;padding:0 16px;border-radius:var(--r-btn);border:1.5px solid var(--ink);font:400 16px/1 var(--f-body);background:#fff;color:var(--ink);min-width:0;width:220px;max-width:100%}
+.nl .btn{background:var(--nl-btn);color:var(--nl-btn-ink);box-shadow:none}
+.provs{display:flex;flex-wrap:wrap;gap:16px;justify-content:var(--prov-j)}
+.prov{width:var(--prov-w);height:var(--prov-h);display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--prov-r);box-shadow:var(--prov-sh);border:var(--prov-bd);font:var(--w-label) 14px/1.2 var(--f-head);color:var(--body);text-align:center}
+.fig{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:center}
+.fig b{font:700 clamp(56px,10vw,88px)/1 var(--f-head);color:var(--fig-c);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig span{max-width:34ch}
+.ftr{background:var(--deep);color:#fff;border-radius:var(--r-card);padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;font-size:15px;line-height:1.5}
+.ftr b{display:block;font:var(--w-label) 16px/1.3 var(--f-head);margin-bottom:8px;color:#fff}.ftr span{display:block}.ftr .mail{color:var(--accent);font-weight:var(--w-label)}
+.ava{width:64px;height:64px;border-radius:var(--ava-r);background:var(--band);color:#fff;display:flex;align-items:center;justify-content:center;font:var(--w-label) 20px/1 var(--f-head);flex:none}
+.stock{height:150px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:repeating-linear-gradient(45deg,#e3e6ea 0 10px,#eef0f3 10px 20px);color:#3a4650;font-size:14px;border-radius:var(--r-card)}
+.photo-ph{aspect-ratio:3/2;max-width:100%;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;background:var(--surface);border:1px dashed var(--control);border-radius:var(--r-img);font-size:14px}
+.logo-box{display:flex;align-items:center;justify-content:center;padding:28px;min-height:130px;border-radius:var(--r-input)}
+.logo-box img{width:180px;height:auto}
+.radii{display:flex;flex-wrap:wrap;gap:20px}.radii div{display:grid;gap:8px;font-size:14px}.radii i{display:block;width:120px;height:64px;background:var(--surface);border:1.5px solid var(--control)}
+.space{display:grid;gap:8px;font-size:14px}.space div{display:flex;align-items:center;gap:12px}.space i{display:block;height:12px;background:var(--primary)}
+.ts{display:grid;gap:14px}.ts div{min-width:0}.ts small{display:block;font-size:14px;color:var(--body);margin-bottom:2px}.ts p{margin:0;color:var(--ink);font-family:var(--f-head);overflow-wrap:anywhere}
+.wfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:24px}
+.wf{display:grid;gap:4px;align-content:start;font-size:14px;line-height:1.25}
+.wf h4{font-size:calc(var(--p) + 1px);margin-bottom:8px}.wf p{margin:8px 0 0;font-size:14px;line-height:1.4}
+.wf i{display:flex;align-items:center;padding:3px 8px;font-style:normal;border-radius:2px;min-height:22px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+.wf i.hd{background:#fff}.wf i.he{background:var(--hero-bg);color:var(--hero-ink);min-height:54px}.wf i.sm{min-height:32px}
+.wf i.bd{background:var(--nl-bg);color:var(--nl-ink)}.wf i.ft{background:var(--deep);color:#fff;border-color:var(--deep);min-height:30px}.wf i.tx{background:#fff;min-height:34px}.wf i.tl{min-height:64px;background:#fff}
+#guide[data-v="clear"] .wf i.he{border-color:var(--control)}
+#guide[data-v="norm"] .wf i.he{border:2px solid var(--ink)}
+.dec{counter-reset:d;display:grid;gap:16px;padding:0;margin:0;list-style:none;max-width:60ch}
+.dec li{counter-increment:d;display:grid;grid-template-columns:34px 1fr;gap:6px}
+.dec li::before{content:counter(d);font:700 18px/1.4 var(--f-head);color:var(--ink)}
+.dec b{color:var(--ink)}
+/* languages */
+.xp{display:grid;gap:14px}
+.xp>div{display:grid;grid-template-columns:5.5em minmax(0,15em) minmax(0,1fr);gap:8px 20px;align-items:center}
+.xp .btn{justify-self:start}
+.xp b{font:var(--w-head) var(--h3)/1.3 var(--f-head);color:var(--ink);hyphens:auto;overflow-wrap:break-word;min-width:0}
+@media (max-width:544px){.xp>div{grid-template-columns:1fr;padding-bottom:14px;border-bottom:1px solid var(--line)}}
+.lsw{display:grid;gap:6px;justify-items:start}
+.lsw ul{list-style:none;margin:0;padding:6px;min-width:200px;background:#fff;border:1px solid var(--line);border-radius:var(--r-input)}
+.lsw li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px;color:var(--ink);font:var(--nav-w) 15px/1.2 var(--f-ui)}
+.lsw li.on{background:var(--surface)}
+/* draft 0.4: the More panel, the language switch and the language row */
+.pnls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;align-items:start}
+.pnl{display:grid;gap:8px}
+.pnl-b{background:#fff;border:1px solid var(--line);border-radius:var(--r-input);padding:6px;box-shadow:var(--hdr-sh)}
+.pnl-b>b{display:block;padding:10px 10px 2px;font:var(--w-label) 14px/1.3 var(--f-ui);color:var(--body)}
+.pnl-b ul{list-style:none;margin:0;padding:0}
+.pnl-b li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:0 10px;color:var(--ink);font:var(--nav-w) 15px/1.2 var(--f-ui)}
+.pnl-b li .ic{width:18px;height:18px}.pnl-b.drop{max-width:300px}
+.pnl-b small,.lsw small{font:400 14px/1.2 var(--f-body);color:var(--body)}
+.pnl-b ul+b,.pnl-l+b{border-top:1px solid var(--line);margin-top:4px;padding-top:12px}
+.pnl-b li.pl-lang{justify-content:flex-start;gap:8px}
+.pnl-l,.ftr-l,.lsw-two{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px}
+.pnl-l{padding:0 10px 4px}
+.pnl-l>span,.ftr-l>span,.lsw-two>a,.lsw-two>span:not(.lsw-b){display:inline-flex;align-items:center;justify-content:center;min-height:44px;font:var(--nav-w) 15px/1.2 var(--f-ui);color:var(--ink);text-decoration:none}
+.ftr-l>span{color:#fff;font:400 14px/1.3 var(--f-body)}
+.pnl-l [aria-current],.ftr-l [aria-current],.lsw-two [aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.ftr-b>.ftr-l{display:flex;flex-basis:100%;border-bottom:1px solid rgba(255,255,255,.2)}
+.pnl-l>span[aria-current],.ftr-l>span[aria-current],.lsw-two>span[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.opt-s .ftr-b>.ftr-l{border:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.opt{display:grid;gap:12px;align-content:start;padding:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r-card)}
+.opt.rec{border:2px solid var(--link)}
+.opt h4{margin:0;font:var(--w-head) 19px/1.3 var(--f-head);color:var(--ink)}
+.opt h4 em{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:var(--r-btn);background:var(--link);color:#fff;font:var(--w-label) 13px/1.4 var(--f-ui);font-style:normal;vertical-align:middle}
+.opt-s{display:grid;gap:12px;justify-items:start;padding:16px;background:var(--surface);border-radius:var(--r-input);min-height:120px;align-content:start}
+.opt-s .ftr-b{padding:4px 16px;border-radius:var(--r-input);justify-self:stretch}
+.opt p{margin:0;font-size:16px;line-height:1.5;color:var(--body)}
+.opt p b{color:var(--ink)}
+.sug{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;justify-self:stretch;padding:0 4px 0 16px;background:#fff;border:1px solid var(--line);border-inline-start:4px solid var(--link);border-radius:var(--r-input);font-size:15px;line-height:1.4;color:var(--ink)}
+.sug .lnk{display:inline-flex;align-items:center;min-height:44px}
+.sug-x{display:inline-grid;place-items:center;width:44px;height:44px;margin-inline-start:auto;color:var(--ink)}
+.bar-alt{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+@media print{.opt,.pnl{break-inside:avoid}.pnl-b{box-shadow:none}.pnl-b li,.lsw li{min-height:30px}.pnl-l>span,.ftr-l>span{min-height:32px}.opts{grid-template-columns:1fr 1fr}.opt-s{min-height:0}}
+.narrow{max-width:220px}
+.btn.bad-cut{display:block;max-width:220px;padding-block:0;line-height:48px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;hyphens:manual}
+/* ---------- directions D to G: shared parts of their specimens ---------- */
+#guide:is([data-v="timetable"],[data-v="layers"],[data-v="planes"],[data-v="norm"]) .sig{display:none}
+.arw,.chv{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.chv{width:18px;height:18px}
+.find{display:grid;gap:12px;align-items:end}
+.fd{display:grid;gap:8px;min-width:0}
+.fd small{font:var(--w-label) 15px/1.2 var(--f-ui)}
+.sel{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 14px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--r-input);font:400 17px/1.2 var(--f-body);min-width:0}
+.find .btn{gap:12px}
+.nx{margin:0;font-size:16px;line-height:1.4}
+.nx b{font:var(--w-head) 22px/1 var(--f-head);margin-inline:6px;white-space:nowrap}
+.sg{max-width:520px}.sg.g{max-width:760px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* D timetable: one ruling, hairlines, no cards */
+#guide[data-v="timetable"] .hdr{border-bottom:1px solid var(--ink)}
+#guide[data-v="timetable"] .hdr a{font-size:16px}
+#guide[data-v="timetable"] .hdr a.on{background:var(--ink);color:#fff;padding:0 12px}
+#guide[data-v="timetable"] .chips{gap:0}
+#guide[data-v="timetable"] .chip{box-shadow:none;border:1px solid var(--ink);margin:0 -1px -1px 0}
+#guide[data-v="timetable"] .cards{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--ink)}
+#guide[data-v="timetable"] .card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px 24px;padding:14px 0;border-bottom:1px solid var(--ink);background:none}
+#guide[data-v="timetable"] .card-art{display:none}
+#guide[data-v="timetable"] .card-tx,#guide[data-v="timetable"] .card-go{padding:0}
+#guide[data-v="timetable"] .card-tx b{margin-bottom:2px}
+#guide[data-v="timetable"] .provs{gap:0}
+#guide[data-v="timetable"] .prov{margin:0 -1px -1px 0}
+#guide[data-v="timetable"] .fig b{font-weight:800;letter-spacing:-.012em}
+.h-d{background:var(--accent);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.h-d-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:14px 32px;align-items:end;padding:28px 24px 22px}
+.h-d-top h3{font:800 clamp(34px,5.6vw,58px)/.96 var(--f-head);letter-spacing:-.012em}
+.h-d-top p{margin:0;font-size:17px;line-height:1.42;color:var(--ink)}
+.h-d-sheet{display:grid;grid-template-columns:264px minmax(0,1fr);border-top:1px solid var(--ink)}
+.h-d-side{display:grid;gap:8px;align-content:start;padding:16px 16px 22px 24px}
+.h-d-side>small{font:700 15px/1.2 var(--f-head);color:#3D2400}
+.h-d-side p{margin:12px 0 0;font:700 16px/1.3 var(--f-body);color:var(--ink)}
+.h-d-side p b{display:block;font:800 46px/.9 var(--f-head)}
+.h-d .chip:not(.on){background:none}
+.h-d .chip{padding:0 11px}
+.h-d-main{border-inline-start:1px solid var(--ink);min-width:0}
+.h-d table{font:500 18px/1.25 var(--f-head);color:var(--ink)}
+.h-d th,.h-d td{border-bottom:1px solid var(--ink);padding:9px 10px;vertical-align:middle}
+.h-d thead th{font:700 15px/1.2 var(--f-head);color:#3D2400;white-space:nowrap}
+.h-d th:first-child,.h-d td:first-child{padding-inline-start:20px}
+.h-d .mo th{font:800 17px/1 var(--f-head);background:#FDB619;color:var(--ink);padding-block:8px}
+.h-d .dt{white-space:nowrap;font:700 21px/1 var(--f-head)}
+.h-d .dt small{font:500 15px/1 var(--f-body);color:#3D2400;margin-inline-end:8px}
+.h-d .wh b{display:block;font:800 21px/1.1 var(--f-head)}
+.h-d .wh span{display:block;font:400 15px/1.3 var(--f-body);color:#3D2400}
+.h-d .go{width:44px;padding-inline:0 12px;text-align:end}
+.h-d .go svg{display:block;margin-inline-start:auto}
+.h-d tbody tr:last-child td{border-bottom:0}
+.lsq{display:inline-grid;place-items:center;width:32px;height:32px;background:var(--ink);color:#fff;font:800 18px/1 var(--f-head)}
+.sg-d{display:grid;grid-template-columns:132px minmax(0,1fr);border-block:1px solid var(--ink)}
+.sg-d>b{padding:14px 12px 14px 0;font:800 22px/1.05 var(--f-head);color:var(--ink)}
+.sg-d>span{display:flex;align-items:center;gap:12px;padding:14px 16px;border-inline-start:1px solid var(--ink);font:500 18px/1.25 var(--f-head);color:var(--ink)}
+@media (max-width:921px){.h-d-sheet{grid-template-columns:minmax(0,1fr)}.h-d-main{border-inline-start:0;border-top:1px solid var(--ink)}
+ .h-d-side p{margin-top:6px}.h-d-side p b{display:inline;font-size:28px;margin-inline-end:8px}}
+@media (max-width:720px){.h-d-top{grid-template-columns:minmax(0,1fr)}.h-d .xw{display:none}}
+@media (max-width:544px){.h-d-top{padding:22px 16px 18px}.h-d-side{padding-inline:16px}.h-d th:first-child,.h-d td:first-child{padding-inline-start:16px}
+ .h-d .dt small{display:block;margin:0 0 3px}#guide[data-v="timetable"] .card{grid-template-columns:minmax(0,1fr)}}
+
+/* E layers: full-width bands in building order, one open layer */
+#guide[data-v="layers"] .cards{grid-template-columns:minmax(0,1fr);gap:4px;background:#fff}
+#guide[data-v="layers"] .card{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px 24px;padding:18px 22px;color:#C9D6DE}
+#guide[data-v="layers"] .card:nth-child(even){background:var(--deep)}
+#guide[data-v="layers"] .card-art{display:none}
+#guide[data-v="layers"] .card-tx,#guide[data-v="layers"] .card-go{padding:0}
+#guide[data-v="layers"] .card-tx b{color:#fff;margin-bottom:2px}
+#guide[data-v="layers"] .card-go{color:#fff;text-decoration-color:var(--accent);text-decoration-thickness:2px}
+#guide[data-v="layers"] .card:hover{background:var(--ink)}
+#guide[data-v="layers"] .card:hover .card-go{text-decoration-color:#FDB619;text-decoration-thickness:3px}
+#guide[data-v="layers"] .nl input{border-radius:var(--r-input)}
+#guide[data-v="layers"] .fig b{font-weight:600;letter-spacing:-.01em}
+.h-e{display:grid;gap:4px;background:#fff}
+.ly{background:var(--deep);color:#fff;transition:background-color .3s ease-out,color .3s ease-out}
+.ly.l2{background:var(--band)}
+.ly.l1{background:var(--ink)}
+.ly-h{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 20px;align-items:center;width:100%;min-height:64px;padding:14px 24px;background:none;border:0;color:inherit;text-align:start;cursor:pointer}
+.ly-h b{font:600 clamp(24px,3.5vw,36px)/1.05 var(--f-head);letter-spacing:-.01em;transition:font-size .5s cubic-bezier(.16,1,.3,1)}
+.ly-h span{font:400 16px/1.3 var(--f-body);color:#C9D6DE}
+.ly-h:hover b{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:3px;text-underline-offset:.16em}
+.ly-h:focus-visible{outline:3px solid #FDB619!important;outline-offset:-6px!important}
+.ly-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.16,1,.3,1)}
+.ly-b>div{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .5s}
+.ly-in{display:grid;gap:20px;padding:4px 24px 26px}
+.ly-in>p:first-child{margin:0;font-size:19px;line-height:1.5;max-width:54ch;color:var(--ink)}
+.ly-in>p:first-child b{font-weight:700}
+.ly.open{background:var(--accent);color:var(--ink)}
+.ly.open .ly-h{cursor:default;padding-block:22px 10px}
+.ly.open .ly-h b{font-size:clamp(34px,8.4vw,80px);line-height:1;text-decoration:none}
+.ly.open .ly-h span{color:#3D2400}
+.ly.open .ly-h .chv{visibility:hidden}
+.ly.open .ly-h:focus-visible{outline-color:var(--ink)!important}
+.ly.open .ly-b{grid-template-rows:1fr}
+.ly.open .ly-b>div{visibility:visible;transition-delay:0s}
+.h-e .find{grid-template-columns:repeat(2,minmax(0,14rem)) auto;justify-content:start}
+.h-e .btn{background:var(--ink);color:#fff}
+.h-e .btn:hover{background:var(--band)}
+.h-e .nx{color:#3D2400}.h-e .nx b{color:var(--ink)}
+.lyr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:end;padding:26px 24px}
+.lyr b{grid-column:1/-1;font:600 24px/1.2 var(--f-head)}
+.lyr p{margin:0;font-size:17px;line-height:1.5;max-width:56ch}
+.lyr .lnk{display:inline-flex;align-items:center;min-height:44px}
+.lyr.lt{background:#fff;color:var(--body)}.lyr.lt b{color:var(--ink)}
+.lyr.dk{background:var(--deep);color:#C9D6DE}.lyr.dk b{color:#fff}
+.lyr.dk p{display:flex;flex-wrap:wrap;gap:4px 28px}.lyr.dk i{font:600 19px/1.2 var(--f-head);font-style:normal;color:#fff;margin-inline-end:6px}
+.lyr.dk .lnk{color:#fff;text-decoration-color:var(--accent)}
+.on-dk{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:20px;padding:20px;margin-top:20px;background:var(--band)}
+.on-dk .cap{color:#C9D6DE}
+.on-dk .btn{background:var(--accent);color:var(--ink)}
+.on-dk .btn.is-hover{background:#FDB619;color:var(--ink)}
+.on-dk .btn.is-focus{outline-color:#FDB619}
+.sg-e{display:grid;gap:4px}
+.sg-e i{font:600 18px/1.2 var(--f-head);font-style:normal;padding:11px 16px;background:var(--deep);color:#fff}
+.sg-e i:nth-child(2){background:var(--band)}
+.sg-e i:last-child{background:var(--accent);color:var(--ink);padding-block:20px;font-size:26px}
+@media (max-width:720px){.lyr{grid-template-columns:minmax(0,1fr)}.h-e .find{grid-template-columns:repeat(2,minmax(0,1fr))}.h-e .find .btn{grid-column:1/-1;justify-content:space-between}
+ .ly-h{grid-template-columns:minmax(0,1fr) auto;padding-inline:16px}.ly-h span{grid-column:1;grid-row:2}.ly-h .chv{grid-column:2;grid-row:1/3}.ly-in{padding-inline:16px}.lyr{padding-inline:16px}}
+@media (max-width:544px){#guide[data-v="layers"] .card{grid-template-columns:minmax(0,1fr)}.h-e .find{grid-template-columns:minmax(0,1fr)}}
+
+/* F planes: unequal planes, rails on the joints */
+#guide[data-v="planes"] .spec.mist{background:#fff}
+#guide[data-v="planes"] .hdr a{font-size:17px}
+#guide[data-v="planes"] .hdr a:not(.on):hover{box-shadow:inset 0 -4px 0 #FDB619}
+#guide[data-v="planes"] .cards{grid-template-columns:repeat(12,minmax(0,1fr));gap:0}
+#guide[data-v="planes"] .card{grid-template-rows:1fr auto;color:var(--ink)}
+#guide[data-v="planes"] .card-art{display:none}
+#guide[data-v="planes"] .card-tx{padding:24px 24px 6px}
+#guide[data-v="planes"] .card-go{padding:8px 24px 24px;color:inherit}
+#guide[data-v="planes"] .card:nth-child(1){grid-column:1/8;background:var(--accent)}
+#guide[data-v="planes"] .card:nth-child(1) .card-tx{padding-top:56px}
+#guide[data-v="planes"] .card:nth-child(2){grid-column:8/13;margin-top:36px;background:var(--deep);color:#D3DEE5}
+#guide[data-v="planes"] .card:nth-child(3){grid-column:2/7;margin-bottom:32px}
+#guide[data-v="planes"] .card:nth-child(4){grid-column:7/13;background:var(--link);color:#D3DEE5}
+#guide[data-v="planes"] .card:is(:nth-child(2),:nth-child(4)) :is(b,.card-go){color:#fff}
+#guide[data-v="planes"] .provs{background:var(--surface);padding:16px 20px;gap:8px 12px}
+#guide[data-v="planes"] .prov{background:none}
+#guide[data-v="planes"] .fig b{font-weight:500;letter-spacing:-.04em}
+.h-f{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:36px minmax(210px,auto) 76px auto;padding:10px 0 6px}
+.h-f .po{grid-column:1/8;grid-row:1/3;background:var(--accent);display:grid;align-content:end;padding:28px 28px 24px}
+.h-f .po h3{font:500 clamp(28px,4.3vw,46px)/1.02 var(--f-head);letter-spacing:-.025em}
+.h-f .pn{grid-column:8/13;grid-row:2/4;background:var(--deep);color:#fff;padding:24px 24px 22px 28px;display:grid;gap:14px;align-content:start}
+.h-f .pn>b{font:500 26px/1.1 var(--f-head)}
+.h-f .pn>span{margin-top:-8px;font-size:16px;color:#D3DEE5}
+.h-f .find{grid-template-columns:repeat(2,minmax(0,1fr))}
+.h-f .find .wide,.h-f .find .btn{grid-column:1/-1}
+.h-f .sel{border-color:#fff}
+.h-f .find .btn{justify-content:space-between;background:var(--accent);color:var(--ink)}
+.h-f .find .btn:hover{background:#fff}
+.h-f .nx{padding-top:12px;border-top:1px solid #4A6070;color:#D3DEE5}
+.h-f .nx b{color:#fff;font-size:26px;margin-inline-start:0}
+.h-f .pg{grid-column:2/8;grid-row:3/5;background:var(--surface);padding:24px 28px 20px 24px}
+.h-f .pg .lnk{display:inline-flex;align-items:center;min-height:44px}
+.h-f .pg p{margin:0;font-size:18px;line-height:1.45;color:var(--ink);max-width:44ch}
+.rail{display:block;position:relative;z-index:2;background:var(--ink);pointer-events:none}
+.rail::before,.rail::after{content:"";position:absolute;background:#FDB619}
+.rail.h{height:6px}.rail.h::before,.rail.h::after{top:0;bottom:0;width:16px}.rail.h::before{inset-inline-start:0}.rail.h::after{inset-inline-end:0}
+.rail.v{width:6px}.rail.v::before,.rail.v::after{left:0;right:0;height:16px}.rail.v::before{top:0}.rail.v::after{bottom:0}
+.h-f .r1{grid-column:8;grid-row:1/5;justify-self:start;margin:-10px 0 14px -3px}
+.h-f .r2{grid-column:1/8;grid-row:3;align-self:start;margin:-3px -18px 0}
+.sg-f{display:grid;grid-template-columns:3fr 2fr;grid-template-rows:20px 64px 20px}
+.sg-f i:nth-child(1){grid-column:1;grid-row:1/3;background:var(--accent)}
+.sg-f i:nth-child(2){grid-column:2;grid-row:2/4;background:var(--deep)}
+.sg-f .rail{grid-column:2;grid-row:1/4;justify-self:start;margin:-8px 0 -8px -3px}
+@media (max-width:720px){.h-f{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.h-f>*{grid-column:1!important;grid-row:auto!important}
+ .h-f .po{padding:72px 20px 22px}.h-f .pn,.h-f .pg{padding-inline:20px}.h-f .r1{display:none}.h-f .r2{order:0;margin:-3px -10px}
+ #guide[data-v="planes"] .cards{grid-template-columns:minmax(0,1fr)}#guide[data-v="planes"] .card{grid-column:1!important;margin-block:0!important}}
+
+/* G norm: an ink frame, shared borders, orange clause tabs */
+#guide[data-v="norm"] :is(.btn,.chip,.hdr a,.hdr .menu,.lsw-b,.lsw li,.fld label,.card-go,.jump,.sw button,.copy,.fd small,th,.ch-n,.toc i,.kicker,.bar-t){font-stretch:88%}
+#guide[data-v="norm"] :is(h1,h2){letter-spacing:-.02em}
+#guide[data-v="norm"] .btn{box-shadow:inset 0 0 0 2px var(--ink)}
+#guide[data-v="norm"] .hdr{border-bottom:2px solid var(--ink);counter-reset:cl;column-gap:8px;padding-inline:16px}
+#guide[data-v="norm"] .hdr .srch-b{padding-inline:12px}
+#guide[data-v="norm"] .hdr a{font-size:16px}
+#guide[data-v="norm"] .hdr>a{gap:7px}
+#guide[data-v="norm"] .hdr>a::before{counter-increment:cl;content:counter(cl);display:inline-grid;place-items:center;min-width:24px;height:24px;font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+#guide[data-v="norm"] .hdr a.on{box-shadow:inset 0 -3px 0 var(--ink)}
+#guide[data-v="norm"] .hdr a.on::before{background:var(--accent)}
+#guide[data-v="norm"] .cards{grid-template-columns:minmax(0,1fr);gap:0;background:#fff;border:2px solid var(--ink)}
+#guide[data-v="norm"] .card{grid-template-columns:60px minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;gap:6px 20px;padding:14px 24px;border-bottom:1px solid var(--line)}
+#guide[data-v="norm"] .card:last-child{border-bottom:0}
+#guide[data-v="norm"] .card:hover{background:var(--surface)}
+#guide[data-v="norm"] .card-art{justify-content:flex-start;height:auto;background:none;padding:0}
+#guide[data-v="norm"] .card-art svg{display:none}
+#guide[data-v="norm"] .card-tx,#guide[data-v="norm"] .card-go{padding:0}
+#guide[data-v="norm"] .card-tx b{margin-bottom:2px}
+#guide[data-v="norm"] .card:nth-child(1) .card-art::before{content:"2"}
+#guide[data-v="norm"] .card:nth-child(2) .card-art::before{content:"2.4"}
+#guide[data-v="norm"] .card:nth-child(3) .card-art::before{content:"2.5"}
+#guide[data-v="norm"] .card:nth-child(4) .card-art::before{content:"3.2"}
+#guide[data-v="norm"] .ftr .mail{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+.tab,#guide[data-v="norm"] .card-art::before{display:inline-grid;place-items:center;min-width:40px;height:40px;padding:0 8px;background:var(--accent);color:var(--ink);font:700 20px/1 var(--f-head);font-stretch:75%;font-variant-numeric:tabular-nums;flex:none}
+#guide[data-v="norm"] .nl{border:2px solid var(--ink)}
+#guide[data-v="norm"] .provs{gap:2px;background:var(--ink);border:2px solid var(--ink);justify-content:stretch}
+#guide[data-v="norm"] .prov{flex:1 1 140px;width:auto}
+#guide[data-v="norm"] .fig b{letter-spacing:-.03em}
+.h-g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.h-g-t{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:start;padding:32px 24px 36px}
+.h-g-t p{grid-column:1}
+.h-g-id{grid-row:1/3;grid-column:2;font:700 clamp(48px,8vw,96px)/.82 var(--f-head);font-stretch:75%;letter-spacing:-.01em;color:var(--ink)}
+.h-g-t h3{font:700 clamp(30px,4.8vw,52px)/1.04 var(--f-head);letter-spacing:-.022em;max-width:22ch}
+.h-g-t p{margin:16px 0 0;font-size:19px;line-height:1.45;max-width:46ch;color:var(--body)}
+.h-g-f{display:grid;gap:14px;align-content:start;padding:20px 24px 22px;border-top:2px solid var(--ink)}
+.h-g-f>b{display:flex;align-items:center;gap:12px;font:700 22px/1.2 var(--f-head)}
+.h-g .find{grid-template-columns:repeat(3,minmax(0,1fr))}
+.h-g .find .btn{grid-column:1/-1;justify-self:start}
+.h-g-tb{display:grid;margin:0;border-top:2px solid var(--ink);border-inline-start:2px solid var(--ink)}
+.h-g-tb div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:11px 24px;border-bottom:1px solid var(--line)}
+.h-g-tb div:last-child{border-bottom:0}
+.h-g-tb dt{font:600 15px/1.3 var(--f-head);font-stretch:88%;color:var(--ink)}
+.h-g-tb dd{margin:0;font-size:16px;line-height:1.4}
+.h-g-tb dd b{color:var(--ink);font-weight:700;font-stretch:75%;font-variant-numeric:tabular-nums}
+.h-g.sm{max-width:760px}.h-g.sm .h-g-f,.h-g.sm .h-g-tb{border-top:0}.h-g.sm .h-g-f p{margin:0;font-size:17px;line-height:1.5;color:var(--body)}
+@media (max-width:720px){.h-g{grid-template-columns:minmax(0,1fr)}.h-g-t{padding:26px 18px 28px;grid-template-columns:minmax(0,1fr)}.h-g-id{grid-row:auto;grid-column:1;order:-1;font-size:30px;margin-bottom:10px}.h-g-f{padding-inline:18px}.h-g-tb{border-inline-start:0}.h-g-tb div{padding-inline:18px}.h-g.sm .h-g-tb{border-top:2px solid var(--ink)}}
+@media (max-width:544px){.h-g .find{grid-template-columns:minmax(0,1fr)}#guide[data-v="norm"] .card{grid-template-columns:60px minmax(0,1fr)}#guide[data-v="norm"] .card-go{grid-column:2}.h-g-tb div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media (prefers-reduced-motion:reduce){.ly,.ly-b,.ly-b>div,.ly-h b{transition:none}}
+/* ---------- added in draft 0.3 ---------- */
+#guide ::selection{background:var(--accent);color:var(--ink)}
+#guide input,#guide select,#guide textarea{accent-color:var(--primary);caret-color:var(--primary)}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.inch{display:flex;flex-wrap:wrap;gap:0 16px;margin:20px 0 0;padding:0;list-style:none;font-size:16px;max-width:76ch}
+.inch a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--link);text-underline-offset:.2em}
+.lbl{scroll-margin-top:var(--bar-h,64px)}
+.kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid var(--control);border-radius:4px;font:600 14px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#fff}
+
+/* search: field in the header, popup below it */
+.srch{display:grid;gap:8px;max-width:480px}
+.srch-f{display:flex;align-items:center;gap:8px;min-height:48px;padding:0 8px 0 16px;background:#fff;color:var(--ink);border:1.5px solid var(--control);border-radius:var(--r-btn);font:400 17px/1.2 var(--f-body)}
+.srch-q{flex:1;min-width:0}
+.srch-f.is-focus{outline:3px solid var(--focus);outline-offset:3px}
+.srch-pop{display:grid;gap:4px;padding:8px;background:#fff;border:1.5px solid var(--control);border-radius:var(--r-card);box-shadow:var(--hdr-sh)}
+.srch-t{display:flex;justify-content:space-between;gap:12px;padding:8px 12px 0;font:var(--w-label) 14px/1.3 var(--f-ui);color:var(--body)}
+.srch-t i{font-style:normal;font-variant-numeric:tabular-nums}
+.srch-r{display:grid;gap:0;min-height:44px;align-content:center;padding:8px 12px;border-radius:var(--r-input);color:var(--ink);font-size:16px;line-height:1.3}
+.srch-r small{font-size:14px;color:var(--body)}
+.srch-r.on{background:var(--surface);box-shadow:inset 0 0 0 2px var(--focus)}
+.srch-all{display:flex;align-items:center;min-height:44px;padding:0 12px;border-top:1px solid var(--line);margin-top:4px}
+.hdr .srch-b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1.5px solid var(--control);border-radius:var(--r-btn);background:#fff;color:var(--body);font:400 15px/1 var(--f-ui)}
+.hdr .srch-b.bare{padding:0;width:44px;justify-content:center;color:var(--ink)}
+.hdr .srch-b{margin-inline-start:auto}
+.hdr.is-phone .srch-b{margin-inline-start:auto}
+
+/* title band and breadcrumb */
+.tband{position:relative;overflow:hidden;border-radius:var(--r-card);background:var(--hero-bg);color:var(--hero-ink);padding:24px 32px 16px}
+.tband h4{color:inherit;font-size:clamp(26px,4vw,40px);line-height:var(--lh-h2);font-weight:var(--w-head);max-width:22ch;hyphens:auto;overflow-wrap:break-word}
+.tband .eyebrow{color:inherit}
+.crumbs ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 8px;font-size:15px;line-height:1.3}
+.crumbs li{display:flex;align-items:center;gap:8px;min-height:44px}
+.crumbs li+li::before{content:"/"}
+.crumbs [aria-current]{font-weight:var(--w-label)}
+#guide[data-v="warm"] .tband{padding-bottom:64px;border-end-start-radius:0;border-end-end-radius:0}
+#guide[data-v="warm"] .tband .wave{height:46px}
+#guide[data-v="clear"] .tband{border:1px solid var(--line)}
+#guide[data-v="timetable"] .tband{background:#fff;color:var(--ink);border-bottom:1px solid var(--ink);padding-inline:0}
+#guide[data-v="norm"] .tband{border:2px solid var(--ink);display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:start}
+#guide[data-v="norm"] .tband>:not(.tab){grid-column:2}
+
+/* section heading group */
+.sech{display:grid;gap:8px;justify-items:start;max-width:60ch}
+.sech .eyebrow{margin:0}
+.sech h4{font-size:clamp(24px,3.6vw,var(--h2));line-height:var(--lh-h2)}
+.sech p{margin:0}
+.sech .btn{margin-top:16px}
+#guide[data-v="warm"] .sech{justify-items:center;text-align:center;margin-inline:auto}
+
+/* article teaser, pagination */
+.tzs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.tz{display:grid;gap:8px;align-content:start;color:var(--body);min-width:0}
+.tz .photo-ph{margin-bottom:6px;width:100%}
+.tz-t{font:var(--w-label) 14px/1.3 var(--f-ui);color:var(--ink)}
+.tz b{font:var(--w-head) var(--h3)/var(--lh-h3) var(--f-head);color:var(--ink);hyphens:auto;overflow-wrap:break-word}
+.tz-m{font-size:15px;line-height:1.45}
+.tz-x{font-size:16px;line-height:1.5}
+.tz.is-hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
+.pgn{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip.sq{min-width:44px;justify-content:center;padding:0 12px;font-variant-numeric:tabular-nums}
+
+/* notices */
+.note{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;padding:16px;border:1.5px solid var(--control);border-radius:var(--r-input);background:#fff;color:var(--ink);font-size:16px;line-height:1.45;max-width:60ch}
+.note .ic{margin-top:2px}
+.note b{display:block}
+.note.ok{border-color:var(--ok)}.note.ok .ic{color:var(--ok)}
+.note.bad{border-color:var(--err)}.note.bad .ic{color:var(--err)}
+.note ul{margin:8px 0 0;padding-inline-start:16px}
+.notes{display:grid;gap:16px}
+
+/* complete form */
+.frm{display:grid;gap:24px;max-width:560px}
+.frm .fld{max-width:none}
+.fld select,.fld textarea{font:400 17px/1.4 var(--f-body);min-height:48px;padding:12px 16px;border:1.5px solid var(--control);border-radius:var(--r-input);background:#fff;color:var(--ink);width:100%}
+.fld textarea{min-height:112px;resize:vertical}
+.fld .hint{font-size:15px;line-height:1.4;margin:0}
+.fld .msg{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.fld .msg .ic{width:18px;height:18px;margin-top:1px}
+.chk{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;min-height:44px;font-size:16px;line-height:1.5;color:var(--ink)}
+.chk input{width:24px;height:24px;margin:0}
+.chk a{color:var(--link);text-underline-offset:.2em}
+.frm .btn{justify-self:start}
+
+/* figures, author box, addresses, share row */
+/* ---------- added in draft 0.5: menu groups, filter switched off, partner cards, FAQ, steps, planner ---------- */
+.pnl-b.g5>b{margin:6px -6px 2px;padding:8px 16px;background:var(--surface);border:0;font:400 14px/1.3 var(--f-ui);color:var(--body)}
+.pnl-b.g5>b:first-child{margin-top:-6px;border-radius:var(--r-input) var(--r-input) 0 0}
+.pnl-b.g5 li{font-weight:700;font-size:16px}
+.pnl-b.g5 li .ic:first-child{flex:none;color:var(--primary)}
+.pnl-b.g5 li:has(.ic:first-child){justify-content:flex-start}
+.spec+.spec{margin-top:16px}
+.fd.is-off small{font-weight:400;color:var(--body)}
+.fd.is-off .sel{background:var(--surface);border-style:dashed;color:var(--body)}
+.pcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.pc{display:grid;grid-template-rows:1fr auto;background:#fff;border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.pc-t,.pc-b{display:grid;gap:12px;align-content:start;justify-items:start;padding:24px}
+.pc-t{grid-template-rows:auto auto 1fr auto auto}
+.pc p{margin:0}.pc h4{display:flex;align-items:center;gap:10px;font-size:var(--h3)}.pc h4 .ic{width:28px;height:28px;color:var(--primary)}
+.pc-n b{font:700 40px/1 var(--f-head);color:var(--fig-c)}
+.pc .prov{width:72px;height:72px}
+.pc-b{background:var(--band);color:#fff}.pc-b>b{font:700 18px/1.3 var(--f-head);color:#fff}
+.qa{border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden}
+.qa details+details{border-top:1px solid var(--line)}
+.qa summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:12px 20px;cursor:pointer;list-style:none;font:var(--w-label) 17px/1.4 var(--f-head);color:var(--ink)}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+.qa summary .ic{flex:none;width:22px;height:22px}.qa details[open] summary .ic{transform:rotate(180deg)}
+.qa details>div{padding:0 20px 20px;max-width:var(--read)}.qa details p{margin:0 0 12px}
+.stp{list-style:none;counter-reset:s;margin:0;padding:0;max-width:60ch}
+.stp li{counter-increment:s;position:relative;padding:4px 0 32px 64px}
+.stp li::before{content:counter(s);position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--primary);color:#fff;font:700 18px/1 var(--f-head)}
+.stp li:not(:last-child)::after{content:"";position:absolute;left:20px;top:52px;bottom:8px;width:4px;background:var(--accent)}
+.stp li>b{display:block;font:700 18px/1.4 var(--f-head);color:var(--ink)}.stp p{margin:4px 0 12px}
+.stp .goal{padding-bottom:0;min-height:32px}.stp .goal::before{content:"";width:20px;height:20px;left:12px;top:6px;background:var(--accent)}
+.pln{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:start}
+.pln-l{border:1px solid var(--line);border-radius:var(--r-card)}.pln-l .chk{margin:0;padding:12px 16px}.pln-l .chk+.chk{border-top:1px solid var(--line)}
+.pln-l small{display:block;font-size:14px;color:var(--body)}
+.pln-s{display:grid;gap:8px;padding:20px;border:1px solid var(--line);border-radius:var(--r-card);color:var(--ink)}
+.pln-s p{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.pln-s p span{margin-inline-start:auto}
+.pln-s .big{font:700 40px/1 var(--f-head)}
+.mtr{display:block;height:10px;border:1px solid var(--control);border-radius:5px;background:var(--surface);overflow:hidden}.mtr i{display:block;height:100%;background:var(--accent)}.mtr.ok i{background:var(--ok)}
+@media (max-width:640px){.pln{grid-template-columns:1fr}}
+@media print{.pc,.stp li,.pln{break-inside:avoid}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px}
+.figs>div{display:grid;gap:4px;align-content:start;min-width:0}
+.figs b{font:700 clamp(40px,6vw,56px)/1 var(--f-head);color:var(--fig-c);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.figs span{font-size:16px;line-height:1.4}
+#guide[data-v="timetable"] .figs b{font-weight:800}#guide[data-v="layers"] .figs b{font-weight:600}#guide[data-v="planes"] .figs b{font-weight:500}
+.abox{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 24px;align-items:center;background:var(--deep);color:#fff;border-radius:var(--r-card);padding:24px;max-width:var(--read)}
+.abox .ava{background:#fff;color:var(--ink)}
+.abox b{display:block;font:var(--w-label) 18px/1.3 var(--f-head);color:#fff}
+.abox small{display:block;font-size:15px;line-height:1.45}
+.abox p{grid-column:1/-1;margin:8px 0 0;font-size:16px;line-height:1.55;max-width:60ch}
+.addrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.addr{font-style:normal;display:grid;gap:4px;font-size:16px;line-height:1.5;min-width:0}
+.addr b{font:var(--w-head) 18px/1.3 var(--f-head);color:var(--ink);margin-bottom:4px}
+.addr .lnk,.shr .lnk{display:inline-flex;align-items:center;min-height:44px}
+.shr{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;font-size:16px;color:var(--ink)}
+
+/* footer with legal bar */
+.ftw{border-radius:var(--r-card);overflow:hidden}
+.ftw .ftr{border-radius:0}
+.ftr ul{list-style:none;margin:0;padding:0}
+.ftr li{display:flex;align-items:center;min-height:44px}
+.ftr-b{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;background:var(--ink);color:#fff;padding:8px 32px;font-size:14px;line-height:1.3}
+.ftr-b>span{display:inline-flex;align-items:center;min-height:44px}
+.ftr-s{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin-inline-start:auto}
+.ftr-s span{display:inline-flex;align-items:center;min-height:44px}
+
+/* photo shapes of direction A */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;margin-inline-end:-24px}
+.split p{margin:0;max-width:44ch}
+.split .photo-ph{aspect-ratio:auto;min-height:170px;border-start-start-radius:999px;border-end-start-radius:999px;border-start-end-radius:0;border-end-end-radius:0;padding-inline-start:48px}
+@media (max-width:544px){.split{grid-template-columns:minmax(0,1fr);margin-inline-end:0}.split .photo-ph{border-radius:var(--r-img);padding-inline-start:12px}}
+
+/* article text, as Markdown produces it */
+.md{max-width:var(--read);color:var(--body);font-size:var(--p);line-height:var(--lh-p)}
+.md>*{margin:0}.md>*+*{margin-top:16px}
+.md-h2{font:var(--w-head) clamp(24px,3.4vw,var(--h2))/var(--lh-h2) var(--f-head);color:var(--ink)}
+.md>.md-h3{font:var(--w-head) var(--h3)/var(--lh-h3) var(--f-head);color:var(--ink);margin-top:40px}
+.md ul,.md ol{padding-inline-start:1.3em;display:grid;gap:6px}
+.md li::marker{color:var(--ink);font-weight:var(--w-label)}
+.md blockquote{margin-inline:0;padding-inline-start:24px;font-size:var(--lead);line-height:1.5;color:var(--ink)}
+.md blockquote footer{font-size:15px;line-height:1.45;color:var(--body);margin-top:8px}
+.md code{font:.88em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);color:var(--ink);padding:2px 6px;border-radius:var(--r-input)}
+.md pre code{background:none;padding:0;font-size:14px}
+.md figure{margin-inline:0}
+.md figcaption{font-size:14px;line-height:1.45;margin-top:8px}
+.md>.btn{margin-top:24px}
+.dia{display:block;max-width:none}
+.dia rect{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+.dia rect.hi{fill:var(--accent)}
+.dia path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.dia text{font:var(--w-label) 15px/1 var(--f-ui);fill:var(--ink)}
+.dia text.s{font-weight:400;font-size:14px}
+.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+
+/* buttons on the gradient, the wave on its own, training dates */
+.on-grad{display:flex;flex-wrap:wrap;gap:16px 24px;padding:24px;border-radius:var(--r-card);background:var(--hero-bg)}
+.on-grad .cap{color:var(--ink)}
+#guide[data-v="warm"] .on-grad .btn{background:#fff;color:var(--ink);box-shadow:none}
+#guide[data-v="warm"] .on-grad .btn.alt{background:var(--band);color:#fff}
+.wvs{position:relative;height:120px;overflow:hidden;background:var(--hero-bg)}
+.wvs .wave path{fill:var(--paper)}
+.tdf{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.tdf .sel{border-color:var(--control)}
+.tdl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tdl li{display:grid;grid-template-columns:11em minmax(0,1.3fr) minmax(0,1fr) auto;gap:4px 24px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);min-height:64px}
+.tdl b{display:block;color:var(--ink);font:var(--w-label) var(--p)/1.3 var(--f-head)}
+.tdl small{display:block;font-size:15px;line-height:1.4}
+.tdl .td-p{font-size:15px;line-height:1.4}
+.tdl li:hover .lnk{color:var(--ink);text-decoration-thickness:calc(var(--ul) + 1px)}
+@media (max-width:720px){.tdl li{grid-template-columns:minmax(0,1fr)}}
+
+/* states */
+.card.is-hover .card-go{text-decoration-thickness:2px;color:var(--ink)}
+#guide[data-v="warm"] .card:hover .card-go em,#guide[data-v="warm"] .card.is-hover .card-go em{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+#guide:is([data-v="clear"],[data-v="bridge"]) .card:hover .card-go{text-decoration-thickness:2px;color:var(--ink)}
+#guide[data-v="clear"] .card:hover{border-color:var(--primary)}
+.card.is-focus{outline:3px solid var(--focus);outline-offset:3px}
+.btn.is-pressed{background:var(--cta-hover);color:var(--cta-hover-ink,var(--cta-ink));box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+.chip.is-hover{box-shadow:inset 0 0 0 2px var(--ink)}
+.fld.is-focus input{outline:3px solid var(--focus);outline-offset:3px}
+.stt td:first-child{font-weight:var(--w-label);color:var(--ink);white-space:nowrap}
+.mq{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
+.end{padding-block:32px 56px;font-size:14px;border-top:1px solid var(--line)}
+.wk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px}.wk figure{margin:0;break-inside:avoid}.wk img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:var(--r-card)}.wk figcaption{margin-top:8px;font-size:14px;color:var(--ink)}
+@media print{#a1{break-before:page}}
+@media (max-width:543px){.wk{grid-template-columns:minmax(0,1fr)}}
+/* title page: the hero of the home page, without buttons, photo or level path */
+.tp{margin-top:24px}
+.tp-band{position:relative;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);border-radius:var(--r-card) var(--r-card) 0 0;padding:40px 40px calc(min(380px,46%)*.4474 + 56px)}
+.tp-logo{display:inline-flex;align-items:center;background:#fff;border-radius:999px;padding:12px 24px}
+.tp-logo img{display:block;width:132px;height:auto}
+.tp-eyebrow{margin:72px 0 0;font:600 16px/1.3 var(--f-head);color:var(--ink)}
+.tp h1{margin:12px 0 0;font:700 clamp(40px,7vw,68px)/1.04 var(--f-head);color:var(--ink);max-width:12ch}
+.tp-sub{margin:16px 0 0;font:400 var(--lead)/1.4 var(--f-body);color:var(--ink)}
+.tp-cut{position:absolute;inset-inline-end:-1px;bottom:0;width:min(380px,46%);height:auto;overflow:visible}
+.tp-cut .g{fill:var(--canvas)}.tp-cut .b{fill:var(--band)}
+.tp-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding:24px 0 8px;color:var(--ink)}
+.tp-foot p{margin:0;max-width:44ch}.tp-foot b{font-weight:700}
+@page :first{margin:0}
+@media print{
+ .tp{margin:0 -16px;height:296mm;display:flex;flex-direction:column;break-after:page}
+ .tp-band{border-radius:0;flex:0 0 190mm;padding:22mm 22mm 0}
+ .tp-eyebrow{margin-top:42mm}
+ .tp h1{font-size:64px}
+ .tp-cut{width:46%}
+ .tp-foot{padding:16mm 22mm 0;font-size:16px}
+}
+/* large specimens are shown reduced */
+.ftw{zoom:.62}.pcs{zoom:.8}
+/* PDF: no blurred shadows (some viewers draw them as boxes), and no specimen split across two pages */
+@media print{
+ #guide *{box-shadow:none!important}
+ .nl,form,.state,.opt,.pc,.tz,.wf,.abox,.addr,.ftw,.fig,.figs,.xp>div,.swt,figure,.gng>div,.gng,.hero,.spec>.md,.lsw,.sgc-s,.chips,.pgn,.dec li,.rules li,tr,.ch-h,h3.lbl{break-inside:avoid}
+ h3.lbl{break-after:avoid}
+}
+/* version A2: the chevron of the logo in place of the wave. Angles measured on the logo file: 35 and 24 degrees */
+#guide{--mk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 14'%3E%3Cpath d='M2 2.2 10.2 7.9 2 11.6' fill='none' stroke='%23000' stroke-width='2.2'/%3E%3C/svg%3E")}
+.cut{display:none}
+.cut-g{fill:var(--surface)}.cut-b{fill:var(--band)}.cut-p{fill:var(--paper)}.cut-a{fill:var(--accent)}
+#guide[data-v="warm"] .cut{display:block;position:absolute;inset-inline-end:-1px;bottom:0;overflow:visible;width:min(300px,42%);height:auto}
+#guide[data-v="warm"] .tband .cut{width:min(200px,32%)}
+#guide[data-v="warm"] .ftr .cut{inset-inline:-1px auto;top:-1px;bottom:auto;width:min(220px,38%)}
+#guide[data-v="warm"][data-sig="chevron"] .hero{container-type:inline-size;grid-template-columns:minmax(0,1fr);padding-bottom:40px}
+#guide[data-v="warm"][data-sig="chevron"] .tband{padding-bottom:32px}
+#guide[data-v="warm"][data-sig="chevron"] .ftw{border-start-start-radius:0}
+#guide[data-v="warm"][data-sig="chevron"] .ftw .ftr{position:relative;overflow:hidden;padding-top:calc(min(220px,38%)*.4467 + 16px)}
+.lvp{margin-block:32px calc(min(300px,42cqw + 27px)*.4474 - 32px)}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:320px}
+.path li{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 64px 8px 24px;background:#fff;color:var(--ink);border-start-start-radius:var(--r-card);border-end-start-radius:var(--r-card);clip-path:polygon(0 0,calc(100% - 49px) 0,100% 61%,calc(100% - 49px) 100%,0 100%)}
+.path b{font:700 18px/1.2 var(--f-head)}.path span{font-size:14px;line-height:1.3}
+.path li.is-hover{background:var(--primary);color:#fff}
+.path li.is-hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.22em}
+/* from 540px of band width the steps stand in a row, above the cut. From 860px the row ends before the cut and needs no room below */
+@container (min-width:540px){
+ .path{display:flex;gap:0;max-width:none}
+ .path li{flex:1 1 0;min-width:0;margin-inline-start:-43px;padding-inline-end:40px}
+ .path li:first-child{margin-inline-start:0}
+ .path li+li{border-radius:0;padding-inline-start:64px;clip-path:polygon(0 0,calc(100% - 49px) 0,100% 61%,calc(100% - 49px) 100%,0 100%,49px 61%)}
+}
+@container (min-width:860px){
+ .lvp{margin-block-end:0}
+ .path{max-width:calc(100% - 200px)}
+}
+#guide[data-v="warm"][data-sig="chevron"] .crumbs li+li::before{content:"";width:11px;height:13px;background:currentColor;-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat}
+#guide[data-v="warm"][data-sig="chevron"] :is(.row>.lnk,.tdl .lnk,.srch-all .lnk,.mkd)::after{content:"";display:inline-block;flex:none;width:.62em;height:.74em;margin-inline-start:.5em;background:currentColor;-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat}
+#guide[data-v="warm"][data-sig="chevron"] .md ul{list-style:none;padding-inline-start:0}
+#guide[data-v="warm"][data-sig="chevron"] .md ul>li{position:relative;padding-inline-start:1.5em}
+#guide[data-v="warm"][data-sig="chevron"] .md ul>li::before{content:"";position:absolute;inset-inline-start:.2em;top:.5em;width:.62em;height:.74em;background:var(--primary);-webkit-mask:var(--mk) center/contain no-repeat;mask:var(--mk) center/contain no-repeat}
+.sgc{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px 40px;align-items:center}
+.sgc-d{width:100%;max-width:260px;height:auto;display:block}
+.sgc-d text{font:600 14px var(--f-ui);fill:var(--ink)}
+.sgc-d path{fill:none;stroke:var(--ink);stroke-width:3}.sgc-d .a{stroke:var(--control);stroke-width:1.5;stroke-dasharray:4 5}.sgc-d .c{stroke:var(--accent);stroke-width:10}.sgc-d .d{stroke-width:1.5}
+.sgc-f{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:var(--cap)}
+.sgc-f b{color:var(--ink);font-weight:var(--w-head);margin-inline-end:8px}
+.wvs.sgc-s{height:auto;min-height:216px;padding:32px;container-type:inline-size;border-radius:var(--r-card) var(--r-card) 0 0;margin-block:24px 8px}
+.wvs .cut-g{fill:var(--paper)}
+.sgc-s .lvp{margin-block-start:0;position:relative;z-index:1}
+.sgc-m{gap:8px 40px}.sgc-m .crumbs ol{margin:0}.sgc-m .lnk{display:inline-flex;align-items:center;min-height:44px}
+@media print{#guide[data-sig="chevron"] .ch-h{break-inside:avoid}}
+@media (max-width:920px){#guide[data-v="warm"][data-sig="chevron"] .tband{padding-bottom:calc(min(200px,32%)*.4474 + 16px)}}
+@media (max-width:544px){.sgc{grid-template-columns:minmax(0,1fr)}.wvs.sgc-s{padding:24px 16px}}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+@page{size:A4;margin:13mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,.copy{display:none}#guide{font-size:14.5px}.ch{padding-block:24px 8px;border:0}.ch-h{break-after:avoid}pre{white-space:pre-wrap;overflow-wrap:anywhere}.cover{padding-top:0}.spec,.gng>div,.swt,tr,.wf,.dec li,.note,.abox,.tz,.addr,.srch,.tband,.figs>div{break-inside:avoid}.inch{display:none}.lbl{break-after:avoid;margin-top:22px}.wrap{max-width:none;padding:0}.gng{grid-template-columns:repeat(3,1fr)}
+ .ly:not(.open) .ly-b{display:none}
+ .hdr{gap:6px 5px;padding-inline:12px}.hdr>a{display:inline-flex}.hdr a{font-size:13px;min-width:0}.hdr .menu{order:0;font-size:13px;padding-inline:10px}.hdr .menu .m-w{display:inline}.hdr .menu .m-n{display:none}.hdr.is-phone .menu{order:9}.hdr.is-phone .menu .m-w{display:none}.hdr.is-phone .menu .m-n{display:inline}.hdr .lang .lsw-b{font-size:13px;padding-inline:8px;gap:2px}.hdr .menu{gap:4px;padding-inline:8px}#guide[data-v="warm"] .hdr a.on{padding:0 8px}.hdr a .ic{margin-inline-start:0}.hdr img{width:56px}.phone-spec{display:block}
+ .lbl:has(+.spec-long){break-before:page;margin-top:0}.spec.spec-long{padding-block:12px}.spec-long .wfs{gap:16px}
+ #guide .hdr .srch-b{width:40px;padding:0;justify-content:center;font-size:0}#guide .hdr .srch-b .kbd{display:none}.hdr .lang a{min-width:28px}
+ .hdr.is-phone>a{display:none}.hdr.is-phone .menu{display:inline-flex}
+ #guide[data-v="norm"] .hdr{gap:6px 8px}#guide[data-v="norm"] .hdr>a{gap:4px}#guide[data-v="norm"] .hdr a{font-size:13px}
+ #guide[data-v="norm"] .hdr>a::before{min-width:18px;height:20px}
+ .sel{font-size:14px;padding:0 9px;gap:4px;min-height:40px}.find{gap:8px}}
+</style>
+<!--BODY-->
+<div id="guide" data-v="warm">
+<a class="skip" href="#top">Skip to content</a>
+<nav class="bar" aria-label="This guide"><div class="wrap">
+  <span class="bar-t">iSAQB brand guide · version {{VERSION}}</span>
+  <div class="bar-nav">
+  <select class="jump" id="jump" aria-label="Go to chapter" hidden></select>
+  
+  </div>
+</div></nav>
+
+<main class="wrap">
+<section class="tp" aria-labelledby="tp-t">
+  <div class="tp-band">
+    <span class="tp-logo"><img src="{{LOGO}}" alt="iSAQB" width="132"></span>
+    <p class="tp-eyebrow">Brand and web design guide</p>
+    <h1 id="tp-t">iSAQB brand guide</h1>
+    <p class="tp-sub">Warm, with the chevron of the logo.</p>
+    <svg class="tp-cut" viewBox="0 0 380 170" aria-hidden="true"><path class="g" d="M0 170 380 0V176H0z"/><path class="b" d="M0 170 330 22.4 352.6 38.2 58.1 170z"/></svg>
+  </div>
+  <div class="tp-foot"><p><b>Version {{VERSION}}</b> · {{DATE}}</p><p>For people and agents who build isaqb.org, its templates, or related sites and apps.</p></div>
+</section>
+<header class="cover" id="top">
+  <h2 class="cover-t">About this guide</h2>
+  <p class="lead">Orange gradient, pill buttons, a navy footer, and the chevron of the logo as the one shape.</p>
+  <div class="meta">
+    <div><b>What this is</b><span>The brand and web design guide of iSAQB. A reference for people and agents who build isaqb.org, its templates, or related sites and apps.</span></div>
+    <div><b>Where to start</b><span>To build: chapters <a href="#c03">03</a> to <a href="#c05">05</a>, <a href="#c07">07</a> to <a href="#c10">10</a> and <a href="#c13">13</a>. To write and edit pages: <a href="#c06">06</a>, <a href="#c11">11</a> and <a href="#c12">12</a>. Still open: <a href="#c14">14</a>.</span></div>
+    <div><b>Fixed</b><span>No stock photos. Original logo artwork. Free typefaces only. WCAG 2.2 AA contrast. A static site built from Markdown.</span></div>
+    
+    <div><b>Credits</b><span>The design builds on the 2025 design of Wolkenhart and the iSAQB board, see <a href="#a1">appendix A</a>.</span></div>
+    <div><b>Example content</b><span>Headlines, figures and provider tiles are placeholders. Check every figure before it goes live.</span></div>
+  </div>
+  <ol class="toc">
+    <li><a href="#c01"><i>01</i>Foundation</a></li><li><a href="#c02"><i>02</i>Logo, marks and names</a></li>
+    <li><a href="#c03"><i>03</i>Colour</a></li><li><a href="#c04"><i>04</i>Typography</a></li>
+    <li><a href="#c05"><i>05</i>Shape and space</a></li><li><a href="#c06"><i>06</i>Imagery without stock photos</a></li>
+    <li><a href="#c07"><i>07</i>Components</a></li><li><a href="#c08"><i>08</i>Page patterns</a></li>
+    <li><a href="#c09"><i>09</i>Motion and states</a></li><li><a href="#c10"><i>10</i>Accessibility</a></li>
+    <li><a href="#c11"><i>11</i>Languages</a></li><li><a href="#c12"><i>12</i>Voice and wording</a></li>
+    <li><a href="#c13"><i>13</i>Building it</a></li><li><a href="#c14"><i>14</i>Open decisions</a></li>
+    <li><a href="#a1"><i>A</i>Wolkenhart and iSAQB-Board 2025 Design</a></li>
+  </ol>
+</header>
+
+<section class="ch" id="c01"><header class="ch-h"><span class="ch-n">01</span><h2>Foundation</h2>
+<p>Who the site is for and what it should feel like.</p></header>
+<h3 class="lbl">Principles</h3>
+<ul class="rules">
+  <li><b>Brand statement.</b> iSAQB makes software architecture expertise understandable, dependable and accessible through clear standards and an international expert community. Every design choice serves it.</li>
+  <li><b>The prospect comes first.</b> The first reader is a working developer or architect who wants a CPSA certificate. They come to understand the levels and to find a training date. The levels and the next step stand before news.</li>
+  <li><b>Evidence before decoration.</b> Show real curricula, real people, real figures, or show nothing. An empty space is better than a generic picture.</li>
+  <li><b>Every rule can be checked.</b> A rule in this guide names a value, a place or a count, so an agency or an editor can tell whether a page follows it. Rules are numbered: 05.3 is the third rule of chapter 05.</li>
+</ul>
+<h3 class="lbl">Specimen: the first screen</h3>
+<div class="spec mist">
+  <div><div class="hdr"><img src="{{LOGO}}" alt="iSAQB logo"><a class="on" href="#c01">Certifications</a><a href="#c01">Trainings</a><a href="#c01">Partners</a><a href="#c01">Events</a><span class="menu">{{I_MENU}}<span class="m-w">More</span><span class="m-n">Menu</span></span><span class="srch-b">{{I_SEARCH}}Search<span class="kbd">/</span></span><span class="lang"><span class="lsw-b" role="img" aria-label="Language: English">{{I_GLOBE}}EN{{I_DOWN}}</span></span></div></div>
+  
+  {{HERO}}
+  
+  
+  
+  
+</div>
+</section>
+
+<section class="ch" id="c02"><header class="ch-h"><span class="ch-n">02</span><h2>Logo, marks and names</h2>
+<p>The logo is the one element nobody redesigns. The names have one spelling.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Original artwork only.</b> Full colour, no opacity, tint, outline, stretch or recolouring. Use the SVG from the brand assets, not a screenshot.</li>
+  <li><b>Light ground only.</b> The grey half of the logo disappears on navy and on orange. On a coloured area the logo sits on a white panel.</li>
+  <li><b>Room and size.</b> Keep free space of at least the height of the letter S on all sides. Minimum width 96px on screen. In the header the logo is 120px wide, and 96px below 921px.</li>
+  <li><b>CPSA marks.</b> Show the CPSA-F and CPSA-A marks complete, on white or the light surface colour, never cropped into a decorative fragment.</li>
+  <li><b>Provider and partner logos.</b> Original colours, equal visual size. They state an accreditation, not an endorsement. Partner cards show no logos: a few logos on a card would feature those partners over all others.</li>
+  <li><b>Spelling.</b> "iSAQB" starts with a small i, also at the start of a sentence or a heading. The certificates are "CPSA-F" and "CPSA-A", with a hyphen. The first mention on a page spells out "Certified Professional for Software Architecture (CPSA)".</li>
+  <li><b>The ® mark.</b> Proposal: once per page, at the first mention in the page title or the first paragraph. Never in navigation, buttons, breadcrumbs or addresses. The footer links to the trademark page. The owner of the trademarks decides, see <a href="#c14">chapter 14</a>.</li>
+  <li><b>Favicon and share image.</b> Proposal: the favicon is the chevron of the logo without the letters, as artwork from the owner of the logo, not redrawn. The picture a shared link shows is 1200 by 630px: the logo on White and the page title in the heading typeface, with a photo only where the page has a real one.</li>
+</ul>
+<h3 class="lbl">Specimen</h3>
+<div class="spec"><div class="grid2">
+  <div class="logo-box" style="background:#fff;border:1px solid var(--line)"><img src="{{LOGO}}" alt="iSAQB logo on white"></div>
+  <div class="logo-box" style="background:var(--surface)"><img src="{{LOGO}}" alt="iSAQB logo on the light surface colour"></div>
+</div>
+<div class="row"><img src="{{CPSA_F}}" alt="CPSA-F mark, Foundation Level" width="230"><img src="{{CPSA_A}}" alt="CPSA-A mark, Advanced Level" width="230"></div>
+<p class="cap">The marks above are low-resolution copies. Production uses the vector originals.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · white panel on colour</p><div class="logo-box" style="background:var(--deep)"><span style="background:#fff;padding:14px 20px;border-radius:var(--r-input);display:flex"><img src="{{LOGO}}" alt="iSAQB logo on a white panel" style="width:130px"></span></div></div>
+  <div><p class="nogo">NO-GO · logo straight on navy</p><div class="logo-box" style="background:var(--deep)"><img src="{{LOGO}}" alt="iSAQB logo on navy, grey letters hard to read" style="width:150px"></div></div>
+  <div><p class="nogo">NO-GO · logo straight on orange</p><div class="logo-box" style="background:var(--accent)"><img src="{{LOGO}}" alt="iSAQB logo on orange, orange letters vanish" style="width:150px"></div></div>
+</div>
+</section>
+
+<section class="ch" id="c03"><header class="ch-h"><span class="ch-n">03</span><h2>Colour</h2>
+<p>Every colour has a job. A colour without a job is not in the palette.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Fixed values.</b> Use the values below as they are. No lighter or darker variants. The only transparency is in the three shadows of <a href="#c05">chapter 05</a>.</li>
+  <li><b>Orange never carries small text on a light ground.</b> Orange on white reaches {{ORANGE_ON_WHITE}}:1, and 4.5:1 is required. Links, dates and author names are Teal.</li>
+  <li><b>The gradient is a surface, not a text colour.</b> Flame to Sun, left to right, on the hero, the newsletter band and primary buttons. All text on it is Ink. White text on the gradient is a no-go at any size, because its contrast changes with every line length and every translation.</li>
+  <li><b>Orange is a surface, never an outline.</b> Button outlines, underlines and the current-page ring are Teal. Chip borders are Control. Orange on white reaches only 2.17:1, and a control border needs 3:1.</li>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <li><b>States need more than colour.</b> Success and error always come with text and a symbol.</li>
+  <li><b>One light theme.</b> The site has one theme and declares <code>color-scheme: light</code>. A dark theme is not part of this guide: every dark pairing would need its own check.</li>
+  <li><b>The browser's own parts follow the palette.</b> Selected text is Ink on Orange. Native checkboxes, radio buttons and the text cursor are Teal, set with <code>accent-color</code> and <code>caret-color</code>. Scrollbars stay as the system draws them.</li>
+</ul>
+<h3 class="lbl">Palette</h3>
+<div class="spec">{{SWATCHES}}</div>
+<h3 class="lbl">Checked pairings</h3>
+<div class="spec"><div class="scroll" tabindex="0" role="group" aria-label="Table: checked pairings">{{CONTRAST}}</div>
+<p class="cap">Ratios are computed with the WCAG 2 formula. Text needs 4.5:1. Large text (24px, or 18.67px bold), control borders and focus rings need 3:1.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · readable call to action</p><div><span class="btn">Find a training</span></div></div>
+  <div><p class="nogo">NO-GO · white label on the gradient ({{WHITE_ON_SUN}}:1 at the yellow end)</p><div><span class="btn bad-white">Find a training</span></div></div>
+  
+  <div><p class="nogo">NO-GO · orange text link on white ({{ORANGE_ON_WHITE}}:1)</p><div><span style="color:var(--accent);font-weight:var(--w-label);text-decoration:underline">Read the curriculum</span></div></div>
+</div>
+</section>
+
+<section class="ch" id="c04"><header class="ch-h"><span class="ch-n">04</span><h2>Typography</h2>
+<p>Montserrat throughout, at sizes people can read.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>One family.</b> Montserrat 400 for reading, 600 for labels and navigation, 700 for headings. It is free under the SIL Open Font License.</li>
+  <li><b>Sentence case everywhere.</b> No uppercase headlines, eyebrows or button labels. Button labels are 16px.</li>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <li><b>Reading text.</b> Left-aligned, 55 to 75 characters per line, never justified. Section headings and their one-line intro may be centred. A paragraph of three lines or more may not.</li>
+  <li><b>Emphasis by weight.</b> Bold for a few words, in the surrounding colour. No coloured words inside a sentence.</li>
+  <li><b>Rhythm.</b> More space above a heading than below it. Heading to its text: 16px. Paragraph to paragraph: 16px. Text to its button: 24px. A new subsection inside an article starts 40px below the last paragraph. All four values are on the spacing scale of <a href="#c05">chapter 05</a>.</li>
+  <li><b>Headings follow the outline.</b> One page headline per page. No level is skipped, and no level is chosen for its size.</li>
+  <li><b>Every Markdown element has a style.</b> Editors write Markdown, so headings, lists, quotes, tables, code and figures each have one look, shown below. Code is set in the reader's system monospace typeface. No font is loaded for it.</li>
+  <li><b>German needs room.</b> Check every heading with the German text. "Zertifizierungsstellen" must fit a card title without being cut off. Where it does not fit, it breaks at a hyphen. <a href="#c11">Chapter 11</a> has the rules for all languages.</li>
+  <li><b>Fonts are served from isaqb.org.</b> WOFF2 files, split by script, so nobody downloads letters their language does not use. No request goes to a font service.</li>
+</ul>
+<h3 class="lbl">Type scale</h3>
+<div class="spec"><div class="scroll" tabindex="0" role="group" aria-label="Table: type scale">{{TYPESCALE}}</div>
+<div class="ts">
+  <div><small>Page headline</small><p style="font-size:clamp(32px,5.5vw,var(--h1));line-height:var(--lh-h1);font-weight:var(--w-head)">Clear standards</p></div>
+  <div><small>Section heading</small><p style="font-size:clamp(26px,4.4vw,var(--h2));line-height:var(--lh-h2);font-weight:var(--w-head)">Your next step in software architecture</p></div>
+  <div><small>Component heading</small><p style="font-size:var(--h3);line-height:var(--lh-h3);font-weight:var(--w-head);hyphens:manual" lang="de">Zertifizierungs&shy;stellen</p></div>
+  <div><small>Lead</small><p style="font-size:var(--lead);line-height:var(--lh-lead);font-family:var(--f-body);color:var(--body)">A shared foundation for your work as a software architect.</p></div>
+  <div><small>Reading text</small><p style="font-size:var(--p);line-height:var(--lh-p);font-family:var(--f-body);color:var(--body);max-width:58ch">The Foundation Level covers the fundamentals. The Advanced Level lets you go deeper in the areas that matter to your work, one module at a time.</p></div>
+</div></div>
+<h3 class="lbl" id="c04-article">Article text, as Markdown produces it</h3>
+<div class="spec"><div class="md">
+  <p class="md-h2">Why the Foundation Level comes first</p>
+  <p>The <span class="lnk">Foundation Level</span> covers the fundamentals of software architecture. The Advanced Level lets you go deeper in the areas that matter to your work, <b>one module at a time</b>.</p>
+  <ol><li>Attend a training with an accredited provider.</li><li>Take the exam with an independent certification body.</li></ol>
+  <blockquote><p style="margin:0">iSAQB makes software architecture expertise understandable, dependable and accessible through clear standards and an international expert community.</p><footer>Brand statement</footer></blockquote>
+  <span class="btn">Find a training</span>
+</div>
+<p class="cap">Heading, text with a link and bold words, list, quote, then one action. Lists, tables, code and figures each have one style as well. Quotes are set in the Lead size, without a bar. Tables scroll sideways in their own frame.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · a few bold words</p><p style="margin:0;font-size:var(--p)">Trainings are run by <b style="color:inherit">accredited providers</b>, not by iSAQB.</p></div>
+  <div><p class="nogo">NO-GO · small, bold, centred paragraph</p><p style="margin:0;font-size:13px;font-weight:var(--w-label);text-align:center;line-height:1.9" lang="de">Das International Software Architecture Qualification Board betreut und entwickelt als Non-Profit-Organisation das Zertifizierungsschema zum CPSA.</p></div>
+</div>
+</section>
+
+<section class="ch" id="c05"><header class="ch-h"><span class="ch-n">05</span><h2>Shape and space</h2>
+<p>Round and soft with one sharp line: pills, 14px cards, and the chevron of the logo as the signature.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Signature: the chevron.</b> The shape is read off the logo. The upper arm of its chevron falls at 35°, the lower arm rises at 24°, and the orange bar runs parallel to the lower arm. The logo itself is never a decoration and is never redrawn, see <a href="#c02">chapter 02</a>.</li>
+  <li><b>One cut per band.</b> The hero and the title band lose their lower right corner to a line at 24°, and one Teal bar lies along the cut. The footer may lose its upper left corner to the same line, with the bar in Orange. Not between ordinary sections, and not on cards, images or buttons.</li>
+  <li><b>The two angles are fixed.</b> 24° for every cut and bar, 35° and 24° for the mark and the level path. No other angle and no mirrored cut. The pair of angles is what makes the shape iSAQB's.</li>
+  <li><b>The mark means "this leads on".</b> A small chevron stands after a link that stands alone, between the steps of the breadcrumb and before a list entry in article text. Not in buttons, not inside a sentence, and never without words.</li>
+  <li><b>The levels are a path.</b> CPSA-F and CPSA-A, the two levels with trainings, are two steps in a row that point right. Each step is a link to its level. No other level has a step. Below 544px the steps stand below each other.</li>
+  <li><b>Radius.</b> Buttons, chips and the header bar are pills. Cards and images 14px. Inputs and messages 4px. The search field and the newsletter field are pills, because each joins a pill button.</li>
+  <li><b>Shadow.</b> Three, and no others. Primary button: 0 8px 16px, Flame at 28%. Provider tile: 0 6px 16px, Ink at 12%. Header bar and the search list: 0 4px 14px, Ink at 12%. Cards and text blocks carry none.</li>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <li><b>Spacing scale.</b> 4, 8, 12, 16, 24, 32, 40, 64, 96px for every distance between two elements. Sections are 96px apart on desktop and 64px on phones. The padding inside a button, a field or a filter belongs to that control and is listed with it in <a href="#c13">chapter 13</a>.</li>
+  <li><b>Widths.</b> Content 1240px. Reading column 608px, which holds about 70 characters of reading text in this typeface. Side gutter at least 24px, and 16px below 544px.</li>
+  <li><b>Grid.</b> 12 columns inside the content width, with 24px between them. Entry cards and article teasers stand two to a row, or four to a row on a hub with four entries. Related articles and address blocks stand three to a row. Below 544px everything is one column.</li>
+  <li><b>The first screen is as tall as its content.</b> The hero is never stretched to the height of the window, and the title band of an inner page stays below 240px on desktop.</li>
+  <li><b>Breakpoints.</b> Two: 544px and 921px. Below 544px the phone column of the type scale applies and grids become one column. Below 921px the header shows the menu button (<a href="#c07">chapter 07</a>). In between, layouts adapt by wrapping.</li>
+  <li><b>Alternate grounds, not boxes.</b> Sections alternate between Page, a warm off-white, and Mist, a warm sand. Cards, the header and form fields stay White and stand out on both. A section needs no border or card around it.</li>
+</ul>
+<h3 class="lbl">Specimen</h3>
+<div class="spec">
+  <div class="radii">
+    <div><i style="border-radius:var(--r-btn)"></i>Button</div><div><i style="border-radius:var(--r-card)"></i>Card, image</div><div><i style="border-radius:var(--r-input)"></i>Input</div>
+  </div>
+  <div class="space">
+    <div><i style="width:4px"></i>4</div><div><i style="width:8px"></i>8</div><div><i style="width:12px"></i>12</div><div><i style="width:16px"></i>16</div><div><i style="width:24px"></i>24</div><div><i style="width:32px"></i>32</div><div><i style="width:40px"></i>40</div><div><i style="width:64px"></i>64</div><div><i style="width:96px"></i>96</div>
+  </div>
+  
+  <div><div class="sgc">
+   <svg class="sgc-d" viewBox="0 0 320 214" role="img" aria-labelledby="chv-t"><title id="chv-t">Two lines meet in a point on the right. The upper line falls at 35 degrees, the lower line rises at 24 degrees. A bar runs parallel to the lower line.</title>
+    <path class="a" d="M150 104H292"/><path d="M153 6.7 292 104 109.3 185.3"/><path class="c" d="M262 126.5 79.3 207.8"/>
+    <path class="d" d="M244 104A48 48 0 0 1 252.7 76.5M244 104A48 48 0 0 0 248.2 123.5"/>
+    <text x="196" y="88">35°</text><text x="196" y="130">24°</text></svg>
+   <ul class="sgc-f"><li><b>35°</b>The upper arm of the logo's chevron falls.</li><li><b>24°</b>The lower arm rises. Every cut and every bar follows it.</li><li><b>One bar</b>lies along each cut, as orange lies under grey in the logo.</li></ul>
+  </div>
+  <div class="wvs sgc-s"><div class="lvp"><ol class="path" aria-label="The levels with trainings"><li><b>CPSA-F</b><span>Foundation Level</span></li><li class="is-hover"><b>CPSA-A</b><span>Advanced Level</span></li></ol></div>{{WAVE}}</div>
+  <div class="row sgc-m"><span class="lnk mkd">Explore the certification path</span><div class="crumbs"><ol><li><span class="a">Home</span></li><li><span class="a">About</span></li><li aria-current="page">Code of conduct</li></ol></div></div>
+  <p class="cap" style="margin-top:8px">The two angles of the logo, a band with its cut, the level path with its second step on hover, and the mark. A cut is 300px wide below a hero, 200px below a title band, 220px at the footer, and at most 42% of its band.</p></div>
+  
+  
+  
+  
+</div>
+</section>
+
+<section class="ch" id="c06"><header class="ch-h"><span class="ch-n">06</span><h2>Imagery without stock photos</h2>
+<p>A page works without stock photos. This chapter says what takes their place.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>No stock, no generated people.</b> No handshakes, keyboards, smiling models or hands in a circle. A page works without any photograph.</li>
+  <li><b>Three replacements.</b> Type: the headline carries the hero. Drawn content: the certification levels, a figure, a curriculum map. Brand shape: gradient and the cut of the chevron.</li>
+  <li><b>Real photos where people expect people.</b> Members and working groups on About, events and the Software Architecture Gathering, author portraits on blog articles. Nowhere else by default.</li>
+  <li><b>Conditions for a real photo.</b> Consent of the people shown, a record of source and date, alt text, at least 1200px wide. Ratio 3:2, corners 14px. No text, badge, tint or gradient on top.</li>
+  <li><b>Portraits.</b> A portrait is a square picture of at least 192px, shown at 64px, round. It is the one exception to the 3:2 ratio.</li>
+  <li><b>Photo shapes.</b> A photo beside text runs to the page edge, and its inner end is a half circle. A photo inside a column has 14px corners. Below 544px every photo is as wide as its column and has 14px corners.</li>
+  <li><b>Photos are served to fit.</b> Each photo comes in two widths, as AVIF or WebP with a JPEG fallback, and states its width and height, so the page does not jump while it loads. Photos below the first screen load when they are needed. No photo is stretched beyond its own size.</li>
+  <li><b>No photo yet?</b> Use initials for an author and leave out the image elsewhere. Do not fill the gap with a placeholder picture.</li>
+  <li><b>Diagrams are drawn in the palette.</b> Ink lines of 1.5px on White, text of 14px or more in the typeface for controls, Orange for the one element the diagram is about. A diagram is an SVG with real text. On a narrow screen it scrolls sideways in its own frame and is not shrunk.</li>
+  <li><b>Icons are functional.</b> Line icons from one set with an open licence, on a 24px grid, 1.75px stroke, one colour, with a text label. They mark entry cards and controls, not paragraphs.</li>
+</ul>
+<h3 class="lbl">Specimen: hub entry cards without photos</h3>
+<div class="spec mist">{{CARDS}}
+  <div class="row"><span class="ava">GW</span><div style="min-width:0"><b style="color:var(--ink);font-family:var(--f-head)">Author without a portrait</b><br><span class="cap">Initials on Teal, same size and position as a photo.</span></div></div>
+</div>
+<h3 class="lbl w">Specimen: a real photo beside text</h3>
+<div class="spec w"><div class="split"><div><b style="display:block;font:var(--w-head) var(--h3)/1.3 var(--f-head);color:var(--ink);margin-bottom:8px">The members' meeting</b><p>A short text about the meeting. It stands beside the photo, never on it.</p></div><div class="photo-ph">Real photo: members' meeting, with consent on record</div></div>
+<p class="cap">The photo runs to the page edge and ends in a half circle on its inner side. On a phone it stacks below the text with 14px corners.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · a real photo, plain</p><div class="photo-ph">Real photo: members' meeting, 3:2, with consent on record</div></div>
+  <div><p class="nogo">NO-GO · stock photo as hero</p><div class="stock">Stock photo: two smiling people in an office</div></div>
+  <div><p class="nogo">NO-GO · text on a photo</p><div class="stock" style="align-items:flex-end;justify-content:flex-start"><span style="background:var(--deep);color:#fff;padding:6px 10px">Shared knowledge.</span></div></div>
+</div>
+</section>
+
+<section class="ch" id="c07"><header class="ch-h"><span class="ch-n">07</span><h2>Components</h2>
+<p>The building blocks of every page.</p></header>
+<ul class="inch" aria-label="In this chapter">
+  <li><a href="#c07-buttons">Buttons and links</a></li><li><a href="#c07-header">Header</a></li><li><a href="#c07-search">Search</a></li><li><a href="#c07-dates">Training dates</a></li>
+  <li><a href="#c07-partners">Partner cards</a></li><li><a href="#c07-faq">Questions and answers</a></li><li><a href="#c07-steps">Numbered steps</a></li>
+  <li><a href="#c07-band">Title band and breadcrumb</a></li><li><a href="#c07-section">Section heading</a></li><li><a href="#c07-filter">Topic filter and pagination</a></li>
+  <li><a href="#c07-teaser">Article teaser</a></li><li><a href="#c07-messages">Messages</a></li><li><a href="#c07-form">Form and newsletter band</a></li>
+  <li><a href="#c07-figures">Provider logos and figures</a></li><li><a href="#c07-people">Author box, addresses, share row</a></li><li><a href="#c07-footer">Footer</a></li>
+</ul>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>One primary action per view.</b> The gradient pill, once per view. A second action is the outlined pill. The small pill on an entry card is that card's label and not a second button, see <a href="#c14">chapter 14</a>. Minimum height 48px. A long label wraps to a second line and the button grows with it.</li>
+  <li><b>Labels name the destination.</b> "Find a training", "Download the curriculum". Not "Learn more" on four cards in a row, not "Click here".</li>
+  <li><b>Links are underlined.</b> Teal text with a 2px teal underline. Navigation links show the line only on hover. The current page has a Teal outline.<span> A link that stands alone ends with the mark of <a href="#c05">chapter 05</a>.</span></li>
+  <li><b>The header holds four main entries.</b> Certifications, Trainings, Partners and Events, in this order. Each is a plain link to its overview page, without a drop-down: the overview page says where to go next. More is the only entry that opens a panel.</li>
+  <li><b>The header holds six entries at most.</b> It stays visible while scrolling. With German labels it must hold on one row at 921px. This guide uses four entries and More.</li>
+  <li><b>About us is in the footer.</b> The footer column "Association" holds Contact, About us, the certification page and Examinations. The header does not repeat them.</li>
+  <li><b>More holds the rest.</b> A button with a menu icon and the word "More" stands after the last entry. It opens a panel with two groups. "Help and documents" holds FAQ, Contact, Downloads and CPSA Glossary. "Stay up to date" holds News, Blog and Newsletter.</li>
+  <li><b>A heading in a menu never looks like a link.</b> The heading of a group is small, regular in weight and stands on a Mist strip across the panel. It has no icon, no hover and no focus. A link below it is larger and bold, at least 44px high, and starts with an icon. The difference must hold without colour.</li>
+  <li><b>The Partners menu leads to both lists.</b> Training providers and academic partners each have an entry for the list and one for "Become a …".</li>
+  <li><b>There is one menu button.</b> More is the same button at every width. Below 921px it says "Menu", and its panel holds everything: the four main entries first, then the two groups of More. No page shows two menu icons.</li>
+  <li><b>The language switch is one button.</b> A globe icon, the current language code and a down chevron. It opens the list of languages, each named in its own language. No flags: a flag names a country, not a language. The options and the rules are in <a href="#c11">chapter 11</a>.</li>
+  <li><b>Search is in the header of every page.</b> The key <span class="kbd">/</span> or Ctrl+K puts the focus in the field. From the second character a list opens below it, grouped by kind of page, with a link to all results. Without JavaScript the field sends the query to the results page.</li>
+  <li><b>Header on small screens.</b> From 1,100px the search is a field in the bar. Between 921px and 1,099px it shows its icon only, and More shows its icon without the word. Below 921px the four entries move into the panel of the menu button. Below 544px the language switch moves into the menu, as its first entry. The panel opens as a full-width list, closes with Escape and returns focus to the button.</li>
+  <li><b>A breadcrumb locates every page below the home page.</b> It stands in the title band. Each step is a link, except the last: that names the current page.</li>
+  <li><b>Cards are one link.</b> The whole card is clickable, with one visible action at the bottom edge. No nested buttons.</li>
+  <li><b>An article teaser is one link too.</b> Its title names the destination, so it carries no button.</li>
+  <li><b>Messages come in three kinds.</b> Information, success and error. Each has an icon, a full border and plain text. None is told by colour alone, and none disappears on its own.</li>
+  <li><b>Forms keep their labels.</b> A visible label above each field. The placeholder is not the label. A required field says so in its label, in words. An error stands below its field and says what to fix, and a summary above the form lists all errors. The search field is the one field without a label above it: the magnifier and its name stand inside.</li>
+</ul>
+<h3 class="lbl" id="c07-buttons">Buttons and links</h3>
+<div class="spec"><div class="grid3">
+  <div class="state"><span class="cap">Default</span><span class="btn">Find a training</span></div>
+  <div class="state"><span class="cap">Hover</span><span class="btn is-hover">Find a training</span></div>
+  <div class="state"><span class="cap">Keyboard focus</span><span class="btn is-focus">Find a training</span></div>
+  <div class="state"><span class="cap">Pressed</span><span class="btn is-pressed">Find a training</span></div>
+</div>
+<div class="row"><span class="btn alt w">All certification levels</span><a class="lnk" href="#c07-buttons">Explore the certification path</a></div>
+<div class="on-grad w"><div class="state"><span class="cap">On the gradient: primary</span><span class="btn">Find a training</span></div><div class="state"><span class="cap">On the gradient: second</span><span class="btn alt">See the levels</span></div></div>
+<p class="cap">Four buttons, no others. Primary: gradient pill, Ink label. Second: outlined pill. On the gradient: White primary, Teal second. The pill on an entry card is a label, not a target. No disabled buttons. States: <a href="#c09">chapter 09</a>.</p></div>
+<h3 class="lbl" id="c07-header">Header</h3>
+<div class="spec mist"><div class="hdr"><img src="{{LOGO}}" alt="iSAQB logo"><a href="#c07-header">Certifications</a><a class="on" href="#c07-header">Trainings</a><a href="#c07-header">Partners</a><a href="#c07-header">Events</a><span class="menu">{{I_MENU}}<span class="m-w">More</span><span class="m-n">Menu</span></span><span class="srch-b">{{I_SEARCH}}Search<span class="kbd">/</span></span><span class="lang"><span class="lsw-b" role="img" aria-label="Language: English">{{I_GLOBE}}EN{{I_DOWN}}</span></span></div>
+<p class="cap">White pill bar on the hero. Current page: teal outline. From left to right: the logo, four entries, More, the search field and the language button. Below 921px the bar changes to the form shown below.</p>
+<div class="pnls">
+  <div class="pnl"><span class="cap">More, from 921px: two groups</span>
+    <div class="pnl-b drop g5"><b>Help and documents</b><ul><li>{{I_HELP}}FAQ</li><li>{{I_MAIL}}Contact</li><li>{{I_LOAD}}Downloads</li><li>{{I_TERMS}}CPSA Glossary</li></ul><b>Stay up to date</b><ul><li>{{I_NEWS}}News</li><li>{{I_PEN}}Blog</li><li>{{I_MAIL}}Newsletter</li></ul></div></div>
+  <div class="pnl"><span class="cap">Menu, below 921px: every entry, then the groups of More</span>
+    <div class="pnl-b g5"><ul><li class="pl-lang">{{I_GLOBE}}English<small>first entry below 544px</small></li></ul><b>Main entries</b><ul><li>Certifications</li><li>Trainings</li><li>Partners</li><li>Events</li></ul><b>Help and documents</b><ul><li>{{I_HELP}}FAQ</li><li>{{I_MAIL}}Contact</li><li>{{I_LOAD}}Downloads</li><li>{{I_TERMS}}CPSA Glossary</li></ul><b>Stay up to date</b><ul><li>{{I_NEWS}}News</li><li>{{I_PEN}}Blog</li><li>{{I_MAIL}}Newsletter</li></ul></div></div>
+</div>
+<div class="phone-spec"><div class="hdr is-phone"><img src="{{LOGO}}" alt="iSAQB logo"><span class="srch-b bare" role="img" aria-label="Search button">{{I_SEARCH}}</span><span class="menu">{{I_MENU}}<span class="m-n">Menu</span></span></div>
+<p class="cap" style="margin-top:12px">Below 544px: logo, search button and the menu button. The language switch is the first entry of the menu.</p></div></div>
+<h3 class="lbl" id="c07-search">Search</h3>
+<div class="spec"><div class="grid2">
+  <div class="srch"><span class="cap">While typing: the field, and the list below it</span>
+    <div class="srch-f is-focus">{{I_SEARCH}}<span class="srch-q">green</span><span class="kbd">Esc</span></div>
+    <div class="srch-pop">
+      <span class="srch-t">Module<i>1</i></span>
+      <span class="srch-r on"><span><b>GREEN</b>: Green Software</span><small>Advanced Level module</small></span>
+      <span class="srch-t">News and articles<i>2</i></span>
+      <span class="srch-r"><span>New Advanced Level module <b>GREEN</b> introduced</span><small>News</small></span>
+      <span class="srch-r"><span>On the new module <b>Green</b> Software: an interview with its curator</span><small>Blog</small></span>
+      <span class="srch-all"><span class="lnk">Show all 3 results</span></span>
+    </div></div>
+  <div class="state"><span class="cap">At rest, in the header</span><div class="srch-f" style="width:min(100%,280px)">{{I_SEARCH}}<span class="srch-q" style="color:var(--body)">Search</span><span class="kbd">/</span></div>
+    <span class="cap" style="margin-top:12px">Below 921px: one button of 44px</span><span class="hdr" style="padding:0;box-shadow:none;border:0;background:none"><span class="srch-b bare" role="img" aria-label="Search button" style="margin:0">{{I_SEARCH}}</span></span></div>
+</div>
+<p class="cap">Groups with their hit count, matching words bold. The selected row has a tint and a 2px line. Arrow keys move, Enter opens, Escape closes and keeps the query.</p></div>
+<h3 class="lbl" id="c07-dates">Training dates</h3>
+<div class="spec"><div class="find tdf"><span class="fd"><small>Module</small><span class="sel">Foundation Level<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd"><small>Place</small><span class="sel">Any<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd"><small>Language</small><span class="sel">Any<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd"><small>Format</small><span class="sel">Any<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd"><small>Period</small><span class="sel">Next three months<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="btn">Show 3 dates</span></div>
+<ul class="tdl">
+  <li><span><b>12 January 2027</b><small>Tuesday, 4 days</small></span><span><b>Foundation Level</b><small>CPSA-F · Berlin · German</small></span><span class="td-p">Name of the provider</span><span class="lnk">Details and booking</span></li>
+  <li><span><b>26 January 2027</b><small>Tuesday, 4 days</small></span><span><b>Foundation Level</b><small>CPSA-F · Online · English</small></span><span class="td-p">Name of the provider</span><span class="lnk">Details and booking</span></li>
+  <li><span><b>9 February 2027</b><small>Tuesday, 4 days</small></span><span><b>Foundation Level</b><small>CPSA-F · Munich · German</small></span><span class="td-p">Name of the provider</span><span class="lnk">Details and booking</span></li>
+</ul>
+<p class="cap">Filters: module, place, language, format, period. A row is one link: date, module, place or "online", language, provider. Ordered by date. Dates on the same day in random order, so no provider is preferred. A filter that cannot apply says why in its field. No match: the list names the filter to loosen.</p></div>
+<div class="spec"><div class="find tdf"><span class="fd"><small>Level</small><span class="sel">Foundation<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd is-off"><small>Module</small><span class="sel">Advanced Level only<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="fd"><small>Language</small><span class="sel">Any<svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></span></div>
+<p class="cap">A filter that cannot apply: Mist ground, a dashed border, Body text at full contrast, and the reason in place of its value. A choice made in it before is cleared. Choosing another level brings it back.</p></div>
+<h3 class="lbl" id="c07-partners">Partner cards</h3>
+<div class="spec mist"><div class="pcs">
+  <div class="pc"><div class="pc-t"><h4>{{I_HOUSE}}Training providers</h4><p class="pc-n"><b>00</b> accredited training providers</p><p>Companies and individuals who run the CPSA trainings.</p><span class="btn alt">See all training providers</span></div><div class="pc-b"><b>Become a training provider</b><p>One sentence on what the partner gets.</p><span class="btn">Become a training provider</span></div></div>
+  <div class="pc"><div class="pc-t"><h4>{{I_SCHOOL}}Academic partners</h4><p class="pc-n"><b>00</b> universities and colleges</p><p>Universities and colleges that teach software architecture.</p><span class="btn alt">See all academic partners</span></div><div class="pc-b"><b>Become an academic partner</b><p>One sentence on what the partner gets.</p><span class="btn">Become an academic partner</span></div></div>
+</div>
+<p class="cap">For the Partners page only. Two cards of the same size: the upper part leads to the list, the Teal band invites to join. No logos, so no partner is featured. On a phone the cards stack.</p></div>
+<h3 class="lbl" id="c07-faq">Questions and answers</h3>
+<div class="spec"><div class="qa">
+  <details open><summary>How much does the Advanced Level exam cost?{{I_DOWN}}</summary><div><p>The answer opens below its question and pushes the others down. It has the width of reading text.</p><span class="lnk">Link to this answer</span></div></details>
+  <details><summary>Can I take the Foundation Level exam without a training?{{I_DOWN}}</summary><div><p>Example answer.</p></div></details>
+  <details><summary>What is the difference between a certification body and a training provider?{{I_DOWN}}</summary><div><p>Example answer.</p></div></details>
+</div>
+<p class="cap">Questions under their topic, the topics as jump links, not filters. The whole row opens the answer. Each question has its own address. Built with <code>details</code> and <code>summary</code>, so it works without JavaScript.</p></div>
+<h3 class="lbl" id="c07-steps">Numbered steps</h3>
+<div class="spec"><ol class="stp">
+  <li><b>Prepare for the Foundation Level</b><p>One or two sentences on what to do.</p><span class="btn">See the dates</span></li>
+  <li><b>Take the Foundation Level exam</b><p>Who holds it, how long it takes, what it needs.</p><span class="lnk">How the exam works</span></li>
+  <li class="goal"><b>You hold the CPSA-F certificate.</b></li>
+</ol>
+<p class="cap">For a fixed order, such as the way to a certificate. The line is decoration: the order is an ordered list. One button per step at most. The path ends with what the reader has reached.</p></div>
+<h3 class="lbl" id="c07-band">Title band and breadcrumb</h3>
+<div class="spec mist"><div class="tband"><p class="eyebrow w">International Software Architecture Qualification Board</p><h4>Code of conduct</h4>
+<div class="crumbs"><ol><li><span class="a">Home</span></li><li><span class="a">About</span></li><li aria-current="page">Code of conduct</li></ol></div>{{WAVE}}</div>
+<p class="cap">The gradient band, cut at 24°. The mark separates the steps of the breadcrumb. All text is Ink. The eyebrow is optional. In the page the breadcrumb is a <code>nav</code> element with the name "Breadcrumb". Long page titles wrap, and so does the breadcrumb.</p></div>
+<h3 class="lbl" id="c07-section">Section heading</h3>
+<div class="spec"><div class="sech"><p class="eyebrow w">Our quality promise</p><h4>Accredited training providers</h4>
+<p>Accredited providers and trainers pass a review before they may offer CPSA trainings.</p><span class="btn">Find an accredited training</span></div>
+<p class="cap">Heading, one or two lines of intro, one action, centred. An eyebrow stands above the heading only when it says something the heading does not.</p></div>
+<h3 class="lbl" id="c07-filter">Topic filter and pagination</h3>
+<div class="spec"><div class="chips"><span class="chip on">{{I_CHECK}}All topics</span><span class="chip">Foundation Level</span><span class="chip">Advanced Level</span><span class="chip">Community</span></div>
+<div class="pgn"><span class="chip">Previous</span><span class="chip sq">1</span><span class="chip sq on">2</span><span class="chip sq">3</span><span class="chip">Next</span></div>
+<p class="cap">Selected topic and current page are filled, the topic with a check mark. "Previous" and "Next" are words, and "Previous" is left out on the first page.</p></div>
+<h3 class="lbl" id="c07-teaser">Article teaser</h3>
+<div class="spec"><div class="tzs">
+  <div class="tz"><div class="photo-ph">Real photo, 3:2, only where one exists</div><span class="tz-t">Advanced Level</span><b>On the new Advanced Level module Green Software (GREEN)</b><span class="tz-m">28 August 2024 · 4 min read · Name of the author</span><span class="tz-x">The module covers the development of resource-efficient IT systems from the view of software architects.</span></div>
+  <div class="tz"><span class="tz-t">Foundation Level</span><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 6 min read · Name of the author</span><span class="tz-x">An excerpt has two or three lines and ends with a whole sentence, not with three dots.</span></div>
+</div>
+<p class="cap">Topic, title, then date, reading time and author in the Metadata size, then the excerpt. A teaser works without a picture. The whole teaser is one link, and on hover its title gains a 2px line. On the article page the author and the topic are links.</p></div>
+<h3 class="lbl" id="c07-messages">Messages</h3>
+<div class="spec"><div class="notes">
+  <div class="note">{{I_INFO}}<div><b>This article exists in English only.</b>The rest of the site stays in German.</div></div>
+  <div class="note ok">{{I_OK}}<div><b>One step left.</b>We sent an email to name@example.com. Open the link in it to confirm the newsletter.</div></div>
+  <div class="note bad">{{I_ERR}}<div><b>Two fields need a correction.</b><ul><li><span class="a">Email address: enter a complete address</span></li><li><span class="a">Message: write at least one sentence</span></li></ul></div></div>
+</div>
+<p class="cap">Information, success and error. A message stands where the reader looks: the language notice below the title band, the success message in place of the form, the error summary above the form. Each line of the summary leads to its field.</p></div>
+<h3 class="lbl" id="c07-form">Form and newsletter band</h3>
+<div class="spec"><form class="frm" id="cf" novalidate>
+  <div class="fld"><label for="f4">Name (required)</label><input id="f4" type="text" autocomplete="name"></div>
+  <div class="fld bad"><label for="f2">Email address (required)</label><input id="f2" type="email" value="name@" autocomplete="email" aria-invalid="true" aria-describedby="f2m"><p class="msg" id="f2m">{{I_ERR}}<span>Enter a complete email address, for example name@example.com.</span></p></div>
+  <div class="fld"><label for="f5">Topic</label><select id="f5"><option>General question</option><option>Press</option><option>Membership</option></select></div>
+  <div class="fld"><label for="f6">Message (required)</label><textarea id="f6" rows="4" aria-describedby="f6h"></textarea><p class="hint" id="f6h">We answer by email.</p></div>
+  <label class="chk"><input type="checkbox" id="f7"><span>I have read the <span class="a" style="color:var(--link)">privacy policy</span>. iSAQB may store my details to answer this request. (required)</span></label>
+  <button class="btn" type="submit">Send the message</button>
+</form>
+<p class="cap">Text field, field with an error, select, text area with a hint, consent that is not ticked in advance, one button. The button stays active: a click on an incomplete form shows the messages.</p>
+<div class="nl"><div><b>Stay informed</b><span>The iSAQB newsletter, about once a month.</span></div><form id="nlf"><label for="f3">Email address</label><input id="f3" type="email" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form><small>We use the address for the newsletter only. <span class="a">Privacy policy</span></small></div>
+<p class="cap">Says what comes and how often, and links the privacy policy. An error stands below the band, on White. After "Subscribe" the success message replaces the form.</p></div>
+<h3 class="lbl" id="c07-figures">Provider logos and figures</h3>
+<div class="spec"><div class="provs"><span class="prov">Provider logo</span><span class="prov">Provider logo</span><span class="prov">Provider logo</span><span class="prov">Provider logo</span><span class="prov">Provider logo</span><span class="prov">Provider logo</span></div>
+<p class="cap">Round white tiles with a soft shadow. A static grid on hub pages. On the home page they move as a marquee with a button that stops it, see <a href="#c09">chapter 09</a>.</p>
+<div class="fig"><b>30,000+</b><span>CPSA exams taken worldwide. A figure is drawn in type, not as an image, and always names what it counts.</span></div>
+<div class="figs"><div><b>2001</b><span>founded, as the German Software Architecture Board</span></div><div><b>40,000</b><span>CPSA-certified professionals</span></div><div><b>190</b><span>members and member companies</span></div></div>
+<p class="cap">One figure, or a row of three. No figure inside a circle: a longer language does not fit. The figures here are placeholders.</p></div>
+<h3 class="lbl" id="c07-people">Author box, addresses, share row</h3>
+<div class="spec">
+<div class="abox"><span class="ava">NA</span><div><b>Name of the author</b><small>Organisation · Country</small></div><p>Two or three sentences about the author's work, in the third person. The box stands below the article and above the related articles.</p></div>
+<div class="shr"><span>Share this article:</span><span class="lnk">LinkedIn</span><span class="lnk">XING</span><span class="lnk">Facebook</span></div>
+<div class="addrs">
+  <div class="addr"><b>For prospects and partners</b><span>iSAQB GmbH</span><span>Street and number</span><span>Postcode and city</span><span>Country</span><span>Phone: <span class="lnk">number with country code</span></span><span>Email: <span class="lnk">info@isaqb.org</span></span></div>
+  <div class="addr"><b>Press</b><span>iSAQB GmbH</span><span>Street and number</span><span>Postcode and city</span><span>Country</span><span>Phone: <span class="lnk">number with country code</span></span><span>Email: <span class="lnk">media@isaqb.org</span></span></div>
+  <div class="addr"><b>Membership</b><span>iSAQB e. V.</span><span>Street and number</span><span>Postcode and city</span><span>Country</span><span>Phone: <span class="lnk">number with country code</span></span><span>Email: <span class="lnk">office@isaqb.org</span></span></div>
+</div>
+<p class="cap">Share links are plain links: no widget, no script of a network. An address is an <code>address</code> element, its phone number and email are links.</p></div>
+<h3 class="lbl" id="c07-footer">Footer</h3>
+<div class="spec"><div class="ftw"><div class="ftr"><svg class="cut" viewBox="0 0 300 134" aria-hidden="true"><path class="cut-p" d="M0 0H300L0 134z"/><path class="cut-a" d="M0 112 225 11.5 244.2 24.9 0 134z"/></svg><div><b>International Software Architecture Qualification Board e. V.</b><span class="mail">info@isaqb.org</span></div><div><b>Association</b><ul><li>Contact</li><li>About us</li><li>Certification page</li><li>Examinations</li><li>Trademarks</li></ul></div><div><b>Service</b><ul><li>Blog</li><li>News</li><li>Downloads</li><li>FAQ</li></ul></div><div><b>Partners</b><ul><li>Accredited training providers</li><li>Academic partners</li><li>Certification bodies</li></ul></div></div>
+<div class="ftr-b"><span class="ftr-l" role="group" aria-label="Languages"><span lang="de">Deutsch</span><span aria-current="true">English</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span></span><span>© 2026 iSAQB e. V.</span><span class="a">Legal notice</span><span class="a">Privacy policy</span><span class="a">Accessibility</span><span class="ftr-s"><span>More from iSAQB:</span><span class="a">LinkedIn</span><span class="a">XING</span><span class="a">YouTube</span><span class="a">Facebook</span></span></div></div>
+<p class="cap">The upper left corner is cut at 24°, the bar in Orange. Four columns on Navy, then one bar on Ink with the languages, the copyright line, the legal pages and the networks, named in words.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · pill</p><div><span class="btn">Find a training</span></div></div>
+  <div><p class="nogo">NO-GO · square button</p><div><span class="btn bad-square w">Find a training</span></div></div>
+  <div><p class="nogo">NO-GO · label without destination</p><div><span class="btn">Learn more</span></div></div>
+</div>
+</section>
+
+<section class="ch" id="c08"><header class="ch-h"><span class="ch-n">08</span><h2>Page patterns</h2>
+<p>Six patterns. A new page picks one of them.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Only the home page gets the tall hero.</b> Every other page opens with a short title band: eyebrow, page title, breadcrumb.</li>
+  <li><b>Fixed order at the bottom.</b> Newsletter band, then provider logos, then footer. Proposal: provider logos stand on the home page and on the hubs for trainings and partners only. They do not repeat on every page.</li>
+  <li><b>The home page follows the prospect.</b> After the hero come the levels, then the way to a training date, then news.</li>
+  <li><b>The home page shows two levels.</b> Foundation and Advanced, the levels with trainings. No other level has a step, a card or a button on the home page.</li>
+  <li><b>The home page names no module.</b> It shows the Advanced Level as its three areas of competence, each with its number of modules, and links to the full list. Naming a few modules would favour them and the providers who teach them.</li>
+  <li><b>An overview page guides.</b> The page a main entry leads to opens with a short introduction and a few facts, then gives each entry one line that says when to go there. It does not repeat links the page already shows. Its text is a draft until iSAQB has checked it.</li>
+  <li><b>One job per section.</b> A section has one heading, one idea and at most one action.</li>
+  <li><b>Pages for search and data.</b> Proposal: the search results page and the training finder use the sixth pattern, Results. Pages for a curriculum, a module or a provider use Article, with a table of facts above the text. The glossary and the FAQ use List, the FAQ with jump links in place of the filter. The Partners page uses Hub, with two partner cards in place of the entry cards. The way to the certificate uses Article, with numbered steps in place of the text.</li>
+  <li><b>Printing.</b> An article and a curriculum page print as dark text on White, without header, newsletter band and footer lists. A printed link shows its address.</li>
+</ul>
+<h3 class="lbl">The six patterns</h3>
+<div class="spec spec-long"><div class="wfs">{{WIREFRAMES}}</div></div>
+</section>
+
+<section class="ch" id="c09"><header class="ch-h"><span class="ch-n">09</span><h2>Motion and states</h2>
+<p>Things respond when touched. Nothing moves on its own, except the provider marquee.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>State changes take 180ms, ease-out.</b> Colour and shadow change. Size, position and text do not move.</li>
+  
+  
+  
+  <li><b>Hover is more than a colour shift.</b> A button label gains a 2px underline on hover. The colour change alone is too small to see reliably.</li>
+  <li><b>Focus is always visible.</b> A 3px outline in Teal with 3px offset, Orange on dark grounds.</li>
+  <li><b>Nothing hides the focus.</b> The header stays visible while scrolling, so every page sets <code>scroll-padding-top</code> to its height. A focused element and the target of an in-page link never lie under the bar.</li>
+  <li><b>Pressed looks like hover.</b> On top of that the button loses its shadow while it is pressed.</li>
+  <li><b>No disabled buttons.</b> A form keeps its button active and answers with messages. A control that cannot be used is left out, or a sentence says why. A filter says it in its own field (<a href="#c07-dates">chapter 07</a>).</li>
+  <li><b>No scroll effects.</b> No parallax, no scroll hijacking, no content that stays invisible until it scrolls into view.</li>
+  <li><b>Provider marquee.</b> Two rows at 24px per second, in an order drawn at random on every visit. It stops while the pointer is on it and while a logo has the keyboard focus, and a visible button stops it for good. All logos get the same area. With "reduce motion" set it does not move and shows the logos as a static row.</li>
+  <li><b>Reduced motion.</b> With that setting, all transitions and smooth scrolling are off.</li>
+</ul>
+<h3 class="lbl">Every state of every control</h3>
+<div class="spec"><div class="scroll" tabindex="0" role="group" aria-label="Table: states of the controls"><table class="stt"><thead><tr><th scope="col">Control</th><th scope="col">Hover</th><th scope="col">Keyboard focus</th><th scope="col">Selected, current or error</th></tr></thead><tbody>
+<tr><td>Button</td><td>Hover colour, and a 2px line under the label</td><td>Ring of 3px, 3px away</td><td>Pressed: as hover, without the shadow</td></tr>
+<tr><td>Text link</td><td>The line grows by 1px and the text turns Ink</td><td>Ring</td><td>A visited link looks the same</td></tr>
+<tr><td>Navigation entry</td><td>A line under the label</td><td>Ring</td><td>Current page: a Teal outline</td></tr>
+<tr><td>Entry card</td><td>A 2px line under the label in its pill</td><td>Ring around the whole card</td><td>None</td></tr>
+<tr><td>Level step</td><td>Teal fill, White text, and a 2px line under the short name</td><td>As hover</td><td>None</td></tr>
+<tr><td>Article teaser</td><td>A 2px line under the title</td><td>Ring around the teaser</td><td>None</td></tr>
+<tr><td>Topic and page number</td><td>The outline turns Ink</td><td>Ring</td><td>Selected topic: filled, with a check mark. Current page: filled, and not a link</td></tr>
+<tr><td>Training date</td><td>Its action behaves like a text link</td><td>Ring around the row</td><td>None</td></tr>
+<tr><td>Question</td><td>A 2px line under the question</td><td>Ring inside the row</td><td>Open: the chevron points up</td></tr>
+<tr><td>Filter</td><td>No change</td><td>Ring</td><td>Cannot apply: dashed border, Mist ground, and the reason in the field</td></tr>
+<tr><td>Form field</td><td>No change</td><td>Ring, and the border stays</td><td>Error: border in Error, message with icon below the field</td></tr>
+<tr><td>Search result</td><td>Tint</td><td>Arrow keys move the selection</td><td>Selected: tint and a 2px line</td></tr>
+</tbody></table></div>
+<div class="grid3">
+  <div class="state"><span class="cap">Topic, hover</span><span class="chip is-hover">Advanced Level</span></div>
+  <div class="state"><span class="cap">Field, keyboard focus</span><div class="fld is-focus"><label for="s1">Email address</label><input id="s1" type="email" value="name@example.com" autocomplete="off"></div></div>
+  <div class="state"><span class="cap">Teaser, hover</span><div class="tz is-hover"><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 9 min read</span></div></div>
+</div>
+<div class="mq"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>&nbsp;Stop the logos</span><span class="cap">The button of the marquee. It stands at the end of the logo section and becomes "Start the logos" once the movement has stopped.</span></div>
+<p class="cap">The ring is always the same: 3px, 3px away from the control. The button states are shown in <a href="#c07-buttons">chapter 07</a>.</p></div>
+</section>
+
+<section class="ch" id="c10"><header class="ch-h"><span class="ch-n">10</span><h2>Accessibility</h2>
+<p>WCAG 2.2 level AA is the floor for every page and every component in this guide.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Contrast.</b> Only the pairings marked as passing in <a href="#c03">chapter 03</a>.</li>
+  <li><b>Keyboard.</b> Everything is reachable by Tab in reading order. The focus is always visible and never under the header. Menus and the search list close with Escape. A skip link leads to the content.</li>
+  <li><b>Targets.</b> Buttons that start an action are 48px high. Header controls, filters and all other targets are at least 44 by 44px. A link inside a sentence is exempt: it is as tall as its line.</li>
+  <li><b>Text.</b> Sizes in rem. The layout holds at 200% zoom, at 320px width without horizontal scrolling, and when a reader widens the spacing of lines, words and letters.</li>
+  <li><b>Structure.</b> One page headline, heading levels without gaps, and landmarks for header, navigation, main content and footer. The text of a link makes sense on its own.</li>
+  <li><b>Language.</b> Each page declares its language. An English certification name inside German text is marked as English. More in <a href="#c11">chapter 11</a>.</li>
+  <li><b>Images.</b> Alt text says what the photo shows. A diagram has a text that says what it shows. Decorative shapes are hidden from screen readers.</li>
+  <li><b>Not by colour alone.</b> Errors, success and the current navigation entry also carry text, a symbol or a line.</li>
+  <li><b>Forms.</b> Each label is tied to its field. Fields for name, email and phone carry <code>autocomplete</code>. An error message is tied to its field and names the fix.</li>
+  <li><b>Movement.</b> Nothing moves for longer than five seconds without a visible button that stops it. That is the rule behind the button of the marquee in <a href="#c09">chapter 09</a>.</li>
+  <li><b>Sound and video.</b> A video has captions and does not start on its own. A recording without pictures has a transcript.</li>
+  <li><b>Checked, not assumed.</b> Before release each template passes an automated check and one pass by keyboard alone. Each core task has a test that uses no mouse.</li>
+  <li><b>Statement and contact.</b> Proposal: one page says how accessible the site is and where to report a barrier. The footer links to it.</li>
+</ul>
+</section>
+
+<section class="ch" id="c11"><header class="ch-h"><span class="ch-n">11</span><h2>Languages</h2>
+<p>German and English at launch, more languages later. The rules hold for every language.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Design with the longest text.</b> German runs about a third longer than English. Lay out every button, navigation entry, card title and heading with the German text first. Nothing that holds text has a fixed width.</li>
+  <li><b>Long text wraps. It is never cut.</b> A label that does not fit wraps to a second line. A single long word breaks at a hyphen, which needs <code>hyphens: auto</code> and the right <code>lang</code> on the element. No ellipsis, no clipping, no smaller type for one language.</li>
+  <li><b>German compounds break at the joint.</b> "Zertifizierungs-stelle", not "Zertifizierungsstel-le". The browser does not know the joint, so a term list holds the soft hyphens for the long words of the site.</li>
+  <li><b>One typeface for every language.</b> Montserrat covers every language of the site.</li>
+  <li><b>Languages are named in their own language.</b> Deutsch, English, Italiano, Nederlands. No flags: a flag names a country, not a language.</li>
+  <li><b>The order of the languages is fixed.</b> By language code: de, en, it, nl. It is the same on every page.</li>
+  <li><b>Each entry leads to the same page in its language.</b> Each entry carries its own <code>lang</code> and <code>hreflang</code>. If the page does not exist in that language, the entry leads to that language's home page and says so in the list, with the note "home page". The language is never hidden.</li>
+  <li><b>The site never redirects by browser language.</b> It suggests none. It remembers only a choice the visitor made.</li>
+  <li><b>A language appears in the switch once it is live.</b> Not before.</li>
+  <li><b>Below 544px the switch is the first entry of the menu.</b> The bar there holds the logo, the search button and the menu button only.</li>
+  <li><b>A missing translation shows.</b> A page that does not exist in the reader's language appears in the language it has, with a message below the title band (<a href="#c07-messages">chapter 07</a>). Navigation, header and footer stay in the reader's language.</li>
+  <li><b>Numbers and dates follow the language.</b> 30,000+ in English, 30.000+ in German. Dates name the month as a word: 27 November 2026, 27. November 2026.</li>
+  <li><b>No text inside images.</b> Photos, blog teasers and diagrams carry no lettering, because an image is not translated with the page. A diagram that needs labels is an SVG with real text. The logo and the CPSA marks are names and stay as they are.</li>
+  <li><b>CSS uses logical properties.</b> <code>margin-inline-start</code>, not <code>margin-left</code>. <code>text-align: start</code>, not <code>left</code>. Right-to-left languages are out of scope. If one is added, the gradient direction, the cut, the level path and the mark must be mirrored.</li>
+</ul>
+<h3 class="lbl">Specimen: one button and one card title in two languages</h3>
+<div class="spec"><div class="xp">
+  <div><span class="cap">English</span><span class="btn">Find a training</span><b>Certification bodies</b></div>
+  <div lang="de"><span class="cap">Deutsch</span><span class="btn">Training finden</span><b>Zertifizierungsstellen</b></div>
+</div>
+<p class="cap">Translations are examples. Each needs a check by a native speaker before it goes live.</p></div>
+<h3 class="lbl" id="c11-switch">Language switch</h3>
+<div class="spec"><div class="opts">
+  <div class="opt"><h4>In the header: one button, one list</h4>
+    <div class="opt-s"><div class="lsw"><span class="lsw-b" role="img" aria-label="Language: English">{{I_GLOBE}}EN{{I_DOWN}}</span>
+    <ul><li lang="de">Deutsch</li><li class="on">English<svg viewBox="0 0 24 24" role="img" aria-label="current language"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li><li lang="it">Italiano<small>home page</small></li><li lang="nl">Nederlands</li></ul></div></div>
+    <p>A globe icon, the current code and a down chevron. The button opens a list of all languages by their own names, the current one with a check mark, not only a tint.</p></div>
+  <div class="opt"><h4>In the footer: the row of languages</h4>
+    <div class="opt-s"><div class="ftr-b"><span class="ftr-l" role="group" aria-label="Languages"><span lang="de">Deutsch</span><span aria-current="true">English</span><span lang="it">Italiano</span><span lang="nl">Nederlands</span></span></div></div>
+    <p>The footer bar starts with every live language by its own name, as <a href="#c07">chapter 07</a> says. Many people look for languages there.</p></div>
+</div>
+<p class="cap">Translations are examples. The note "home page" marks a language in which this page does not exist yet.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · a long label wraps</p><div class="narrow"><span class="btn" lang="de" style="hyphens:manual">Zertifizierungs&shy;stelle finden</span></div></div>
+  <div><p class="nogo">NO-GO · a label cut off</p><div><span class="btn bad-cut" lang="de">Zertifizierungsstelle finden</span></div></div>
+</div>
+</section>
+
+<section class="ch" id="c12"><header class="ch-h"><span class="ch-n">12</span><h2>Voice and wording</h2>
+<p>Write like a colleague who knows the subject: precise, approachable, sure without boasting.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Be clear.</b> Active verbs, short paragraphs, sentence case. One idea per sentence.</li>
+  <li><b>Name the right actor.</b> iSAQB writes the curricula. Accredited providers train. Independent certification bodies examine and certify. No sentence lets iSAQB train or examine.</li>
+  <li><b>Evidence, not superlatives.</b> A figure, a name or a link stands where "excellent", "leading" or "outstanding" would. No promised outcome.</li>
+  <li><b>Links and buttons name the destination.</b> As in <a href="#c07">chapter 07</a>. In German: "Lehrplan herunterladen", not "Hier klicken".</li>
+  <li><b>Messages help.</b> An error says what happened and what to do next, in the reader's words. No error code alone, and no blame. The 404 page says that the page is gone and offers the home page and the search.</li>
+  <li><b>English.</b> International English with British spelling.</li>
+  <li><b>German.</b> The meaning is translated, not the sentence structure. Official names stay as they are: "Foundation Level" and "Advanced Level".</li>
+  <li><b>Names, figures and dates.</b> Spelling and the ® mark follow <a href="#c02">chapter 02</a>. Numbers and dates follow <a href="#c11">chapter 11</a>.</li>
+</ul>
+<h3 class="lbl">Specimen: one message, written twice</h3>
+<div class="spec"><div class="grid2">
+  <div class="state"><span class="cap">English</span><b style="font:var(--w-head) var(--h3)/1.3 var(--f-head);color:var(--ink)">Build on your software architecture expertise.</b><span>Clear standards. Knowledge you can apply.</span><span class="btn" style="margin-top:8px">Find a training</span></div>
+  <div class="state" lang="de"><span class="cap">Deutsch</span><b style="font:var(--w-head) var(--h3)/1.3 var(--f-head);color:var(--ink)">Softwarearchitektur verstehen und gezielt vertiefen.</b><span>Klare Standards. Wissen für die Praxis.</span><span class="btn" style="margin-top:8px">Schulung finden</span></div>
+</div>
+<p class="cap">The German text is written anew, not translated word by word.</p></div>
+<h3 class="lbl">Go / No-go</h3>
+<div class="gng">
+  <div><p class="go">GO · evidence</p><p style="margin:0" lang="de">Alle Trainings werden von akkreditierten Trainingsprovidern durchgeführt.</p></div>
+  <div><p class="nogo">NO-GO · superlative</p><p style="margin:0" lang="de">Branchen-Exzellenz. Profitieren auch Sie von dieser exzellenten Partnerschaft!</p></div>
+  <div><p class="go">GO · an error that helps</p><p style="margin:0">We could not send your message. Check your connection and send it again.</p></div>
+  <div><p class="nogo">NO-GO · a code alone</p><p style="margin:0">Error 500.</p></div>
+</div>
+</section>
+
+<section class="ch" id="c13"><header class="ch-h"><span class="ch-n">13</span><h2>Building it</h2>
+<p>Astro builds the site from Markdown. This guide becomes one file of tokens and six templates.</p></header>
+<h3 class="lbl">Rules</h3>
+<ul class="rules">
+  <li><b>Tokens first.</b> The tokens file is the one source for colour, type, space and shape. Templates and components use tokens, never hex values.</li>
+  <li><b>One template per page pattern.</b> The six patterns of <a href="#c08">chapter 08</a> are six templates. Editors write Markdown and pick a pattern. They do not style a page.</li>
+  <li><b>No styling per page.</b> A colour or font size set by hand on one page is a defect.</li>
+  <li><b>Fonts stay local.</b> WOFF2 files in the repository, split by script, served from isaqb.org.</li>
+  <li><b>It works without JavaScript.</b> Every page shows its content with scripts off. Search, the logo marquee and filters fall back to a simpler form.</li>
+  <li><b>The build checks the guide.</b> Proposal: the build fails when a template uses a colour outside the tokens, when a pairing of <a href="#c03">chapter 03</a> falls below its limit, or when an image has no alternative text.</li>
+</ul>
+<h3 class="lbl">Build settings</h3>
+<div class="spec"><div class="scroll" tabindex="0" role="group" aria-label="Table: build settings">{{BUILD}}</div></div>
+<h3 class="lbl">Tokens</h3>
+<div class="spec"><p style="margin:0;max-width:var(--cap)">Every value of this guide is a CSS custom property in <code>isaqb-brand-tokens-{{VERSION}}.css</code>, built with this guide: in the atrium repository in <code>isaqb-brand-guide/dist/</code>, in the isaqb.org repository as <code>src/styles/isaqb-brand-tokens.css</code>. Use that file and do not copy values out of this guide. Text sizes are in rem, with the pixel value as a comment.</p></div>
+</section>
+
+<section class="ch" id="c14"><header class="ch-h"><span class="ch-n">14</span><h2>Open decisions</h2>
+<p>What the product owners still need to settle. Where the guide can recommend, it does.</p></header>
+<ol class="dec">
+  <li><span><b>Does the header fit at 921px?</b> <a href="#c07-header">Chapter 07</a> asks for one row at 921px with German labels. Measured in this guide, the bar with the search field needs about 950px with English labels and about 1,050px with German ones. Showing the search as an icon from 921px saves about 95px and is still not enough for German. Proposal: the menu button takes over below 1,080px instead of 921px, for the header only.</span></li>
+  
+  
+  
+  
+  <li><span><b>Pill header or full-width bar?</b> This guide shows the pill. Recommendation: a full-width bar on every page, because it stays visible while scrolling and holds the search.</span></li>
+  <li><span><b>How much gradient?</b> A hub page stacks a gradient title band, four gradient pills on its cards and a gradient newsletter band. Then nothing is left to mark the one action of the page. Recommendation: the label of an entry card becomes White text with a line on the Teal band, and the title band of an inner page becomes Mist. The gradient stays for the hero, the primary button and the newsletter band.</span></li>
+  <li><span><b>Gradient middle or logo orange?</b> Orange is <code>#FD9800</code>, the orange of the logo is <code>#F39200</code>. The two stand side by side in every header, {{ratio|#FD9800|#F39200}}:1 apart. Recommendation: the logo orange becomes the middle of the gradient.</span></li>
+  <li><span><b>One dark colour or two?</b> Teal <code>#0E3C4C</code> and Navy <code>#1D313E</code> are {{ratio|#0E3C4C|#1D313E}}:1 apart. Card band and footer read as one colour, and nobody would call this Teal a teal. Either the two become one colour, or Teal becomes lighter and still carries White text.</span></li>
+  <li><span><b>Is Montserrat right for long articles?</b> It is wide: at 17px its letters take as much room as Barlow's at 20px. Test one German article of 1,000 words in both before the decision.</span></li>
+  <li><span><b>Does the eyebrow stay?</b> Recommendation: optional, and only where it says something the heading does not.</span></li>
+  
+  <li><span><b>Where are real photos allowed?</b> Proposal in <a href="#c06">chapter 06</a>: About, events, author portraits. Someone has to own consent and the photo archive.</span></li>
+  <li><span><b>How often does ® appear?</b> <a href="#c02">Chapter 02</a> proposes once per page. The owner of the trademarks decides, and also says whether a mark of the chevron alone exists for the favicon.</span></li>
+  <li><span><b>How does the site address its readers in German?</b> "Sie" or "du", "Fachleute" or "Expert:innen", "Schulung" or "Training". Each needs one answer for the whole site.</span></li>
+  <li><span><b>Which figures are checked?</b> No figure goes live without a source and a date.</span></li>
+  <li><span><b>Does the training finder work?</b> <a href="#c07-dates">Chapter 07</a> proposes its filters and rows, and <a href="#c08">chapter 08</a> its pattern. It is the page the prospect needs most, and nobody has tested it with a prospect yet.</span></li>
+  <li><span><b>How do partner cards show who the partners are?</b> They show no logos, so no partner is featured (<a href="#c02">chapter 02</a>). Proposal: the number of partners and a link to the full list, where every partner has the same place.</span></li>
+  <li><span><b>Where are the originals?</b> The logo and the CPSA marks exist in the repository only as pictures cut from PDF files. The guide needs the vector files, and a place it can link to.</span></li>
+  <li><span><b>Who keeps the templates and this guide?</b> The static site needs one person who owns the six templates of <a href="#c08">chapter 08</a> and the token stylesheet. Editors write Markdown and do not style pages. The guide names no owner yet, and nobody to ask for an exception.</span></li>
+  <li><span><b>Which languages, and who checks them?</b> Each translation needs a check by a native speaker before it goes live. Right-to-left languages are out of scope.</span></li>
+</ol>
+</section>
+
+<section class="ch" id="a1"><header class="ch-h"><span class="ch-n">A</span><h2>Wolkenhart and iSAQB-Board 2025 Design</h2>
+<p>Where the look of isaqb.org comes from.</p></header>
+<ul class="rules plain">
+  <li><b>2025.</b> Benjamin Wolf and the design team of Wolkenhart designed 15 pages for iSAQB together with the iSAQB board: home, hubs, blog, article, contact, code of conduct, 404 and more. The orange gradient, the pill buttons, the card bands, the navy footer and the page set come from them.</li>
+  <li><b>2026.</b> For the relaunch the design was carried forward: without stock photos, with text contrast to WCAG 2.2 AA, and with the chevron of the logo in place of the wave.</li>
+  <li><b>Thank you.</b> iSAQB thanks Benjamin Wolf and <a href="https://wolkenhart.com/">Wolkenhart</a>, a web design agency in Heidenheim, for the design and for letting us build on it.</li>
+</ul>
+<div class="wk">
+  <figure><img src="{{WK_HOME}}" alt="Home page: orange gradient hero with a wave, white pill header, headline and two pill buttons. The photo on the right is blurred." width="960" height="700"><figcaption>Home page</figcaption></figure>
+  <figure><img src="{{WK_HUB}}" alt="Hub page for the certifications: gradient title band with breadcrumb and wave, entry cards with orange pill buttons. The photos are blurred." width="960" height="700"><figcaption>Hub: certifications</figcaption></figure>
+  <figure><img src="{{WK_ARTICLE}}" alt="Blog article: gradient title band, centred headline, article text with recent posts on the right. The photos are blurred." width="960" height="700"><figcaption>Blog article</figcaption></figure>
+  <figure><img src="{{WK_CONTACT}}" alt="Contact page: gradient title band, centred heading, three address blocks in a row. The photo is blurred." width="960" height="700"><figcaption>Contact</figcaption></figure>
+</div>
+<p class="cap">First screens of four of the 15 pages, reduced. <b>The photos are blurred</b>: they are stock photos, and their licence may not cover this guide.</p>
+</section>
+
+</main>
+<footer class="end wrap">iSAQB brand guide · version {{VERSION}} · {{DATE}} · warm with chevron · built from <code>isaqb-brand-guide/</code> in the atrium repository.</footer>
+</div>
+<script>
+(function(){
+  /* since draft 0.4 only direction A is built: no direction menu. A and A2 are two files, linked from the bar. */
+  var g=document.getElementById('guide'),bar=g.querySelector('.bar'),j=document.getElementById('jump');
+  var secs=[].slice.call(g.querySelectorAll('.cover,.ch'));
+  function barH(){g.style.setProperty('--bar-h',(bar.offsetHeight+12)+'px');}
+  function url(hash){try{history.replaceState(null,'',hash)}catch(e){}}
+
+  /* a heading may hold text for one direction only: the menu shows what the current direction shows */
+  function shown(el){var c=el.cloneNode(true),k='w';
+    [].forEach.call(c.querySelectorAll('.only'),function(o){if(!o.classList.contains(k))o.remove();});return c.textContent;}
+  function menu(){var keep=j.value;j.textContent='';
+    secs.forEach(function(s){var o=document.createElement('option');o.value=s.id;
+      o.textContent=s.id==='top'?'Contents':s.querySelector('.ch-n').textContent+' '+shown(s.querySelector('h2'));j.appendChild(o);});
+    if(keep)j.value=keep;}
+  menu();j.hidden=false;
+  j.addEventListener('change',function(){var s=document.getElementById(j.value);if(!s)return;s.scrollIntoView();url('#'+j.value);});
+  var tick=false;
+  function current(){tick=false;var lim=bar.offsetHeight+40,id='top';
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<=lim)id=s.id;});if(j.value!==id)j.value=id;}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(current);}},{passive:true});
+  window.addEventListener('resize',barH);barH();current();
+
+  [].forEach.call(g.querySelectorAll('.copy'),function(b){b.addEventListener('click',function(){
+    var pre=[].filter.call(b.parentNode.querySelectorAll('pre'),function(p){return p.offsetParent})[0];if(!pre)return;
+    function done(m){b.textContent=m;setTimeout(function(){b.textContent=b.dataset.label},2400);}
+    function pick(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);done('Selected. Copy with Ctrl+C or Cmd+C');}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(pre.textContent).then(function(){done('Copied')},pick);else pick();});});
+
+  [].forEach.call(g.querySelectorAll('form'),function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
+
+  /* direction E: the open layer moves to the level that was selected */
+  [].forEach.call(g.querySelectorAll('.h-e'),function(st){var ls=[].slice.call(st.querySelectorAll('.ly'));
+    ls.forEach(function(l){l.querySelector('.ly-h').addEventListener('click',function(){
+      ls.forEach(function(o){var on=o===l;o.classList.toggle('open',on);o.querySelector('.ly-h').setAttribute('aria-expanded',String(on));});});});});
+})();
+</script>

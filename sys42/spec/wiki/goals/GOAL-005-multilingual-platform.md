@@ -4,9 +4,9 @@ type: goal
 title: "Multilingual platform"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
+updated: 2026-12-22
 sources: ["[[SRC-007-multilingual-platform]]"]
-related: ["[[DT-031-public-glossary]]", "[[DT-012-curriculum]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-001-site-search]]", "[[FR-012-edit-the-own-provider-profile]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]"]
+related: ["[[DT-031-public-glossary]]", "[[DT-012-curriculum]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-001-site-search]]", "[[FR-012-edit-the-own-provider-profile]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DR-008-keep-addresses-in-english-in-every-language]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]
@@ -30,7 +30,7 @@ short-title: "multilingual"
 
 **Limits.** Arabic, Hebrew and Chinese are out of scope for now and optional later. Arabic and Hebrew are written right to left, so they would also need layout work. Ordering providers or trainers by page language is ruled out by [[GOAL-009-fairness-towards-providers-and-trainers]].
 
-**Addresses.** Every language has its own address prefix, including English (`/en/`). Regional variants, such as US and British English, are optional ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]).
+**Addresses.** Every language has its own address prefix, including English (`/en/`). The rest of the address is English in every language ([[DR-008-keep-addresses-in-english-in-every-language|DR-008]]). Regional variants, such as US and British English, are optional ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]).
 
 **Parent.** see `parent:`.
 

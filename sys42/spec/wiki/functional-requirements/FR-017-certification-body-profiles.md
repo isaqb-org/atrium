@@ -4,9 +4,9 @@ type: functional-requirement
 title: Certification body profiles
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]"]
-related: ["[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[STK-007-editorial-team]]", "[[STK-004-certification-prospect]]", "[[DT-034-content-tag]]", "[[FR-011-provider-profile-maintenance]]", "[[DT-037-partner-logo-marquee]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]"]
+updated: 2026-12-21
+sources: ["[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
+related: ["[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[STK-007-editorial-team]]", "[[STK-004-certification-prospect]]", "[[DT-034-content-tag]]", "[[FR-011-provider-profile-maintenance]]", "[[DT-037-partner-logo-marquee]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]", "[[ISS-026-who-edits-the-certification-body-profiles]]"]
 tags: [functional-requirement, certification-body]
 stereotype: agile
 level: feature
@@ -51,4 +51,4 @@ At launch, 100 % of licensed certification bodies have a complete profile in Ger
 - **Children:** projected from the `parent:` backlinks.
 
 > [!note] Open points
-> None.
+> - Who edits the certification body profiles: [[ISS-026-who-edits-the-certification-body-profiles|ISS-026]].

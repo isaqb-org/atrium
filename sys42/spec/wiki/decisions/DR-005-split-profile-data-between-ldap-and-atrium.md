@@ -4,8 +4,8 @@ type: decision-record
 title: Split profile data between LDAP and atrium
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
+updated: 2026-12-21
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
 related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DT-029-admin-app]]", "[[DT-044-profile-repository]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
 tags: [decision-record]
 aliases: []
@@ -44,7 +44,7 @@ Every [[DT-016-training-provider|training provider]] and [[STK-014-academic-part
 Chosen option: **3, split per field**, because the organisation's master data stays in one place, and the admin app only reads LDAP.
 
 - **From LDAP, read-only in atrium:** name, postal address (country and city taken from it), descriptions in all languages. The operator changes them in LDAP ([[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
-- **In atrium, edited by the provider:** logo and its alternative text, website, public contact email, phone, social media links, training formats ([[FR-012-edit-the-own-provider-profile|FR-012]]). For academic partners: logo and its alternative text, website, geo-coordinates, CPSA curricula taught, short description ([[FR-025-edit-the-own-academic-partner-profile|FR-025]]).
+- **In atrium, edited by the provider:** logo and its alternative text, website, public contact email, phone, social media links, training formats ([[FR-012-edit-the-own-provider-profile|FR-012]]). For academic partners: logo and its alternative text, website, geo-coordinates, CPSA curricula taught, social media links, short description ([[FR-025-edit-the-own-academic-partner-profile|FR-025]]).
 - **The contact person** for iSAQB is the LDAP account. atrium stores no personal contact data.
 - How LDAP holds descriptions in several languages: [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages|ISS-024]]. Where a provider's accredited CPSA trainings come from: [[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings|ISS-014]].
 

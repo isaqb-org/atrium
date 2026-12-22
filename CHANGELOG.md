@@ -18,6 +18,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   0.29.0, which reads this layout.
 
 ### Added
+- **iSAQB brand guide 1.0** in `isaqb-brand-guide/`: direction A Warm with
+  the chevron, as decided in issue #45, built with `make brand-guide`. It
+  records the decisions of 21 December 2026: language switch A, plain menu
+  entries, guided overview pages, no module named on the home page, warm
+  surfaces (new colour Page). The home page shows two levels, Foundation
+  and Advanced: the Expert Level has no training. The guide is a compact
+  reference for building the site: no history of the drafts, no token
+  listing (it points to the tokens file). Appendix A credits Wolkenhart and
+  the iSAQB board for the 2025 design and shows four of its pages, with the
+  stock photos blurred. It also builds the tokens file the isaqb.org site imports. The drafts stay in
+  `atrium-sandbox/layout/`.
+- `site-guides/`: a copy of the site's guide to working with Astro, made with
+  `make site-guides`. The README says which repository holds the master of
+  each document and how the copies are made.
 - A `Makefile` with `make dashboard`, `make down` and `make update`, short for
   the commands of `sys42/dashboard.sh`.
 - `CONTRIBUTING.md`: how to propose ideas and ask questions as GitHub
