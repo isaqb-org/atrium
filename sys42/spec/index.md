@@ -127,6 +127,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-028-tell-a-provider-when-its-accredited-curricula-change]]: Tell a provider when its accredited curricula change
 - [[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]: Link iSAQB's social media accounts in the footer
 - [[FR-030-share-an-article-on-a-social-network]]: Share an article on a social network
+- [[FR-031-keep-today-s-page-addresses-urls-working]]: Keep today's page addresses (URLs) working
 
 ## Quality requirements
 

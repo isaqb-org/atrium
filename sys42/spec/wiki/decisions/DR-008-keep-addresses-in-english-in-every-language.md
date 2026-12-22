@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-22
 updated: 2026-12-22
 sources: []
-related: ["[[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]"]
+related: ["[[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -51,4 +51,4 @@ Chosen option: **1, English in every language**, because the file name is then t
 ## More Information
 
 - Settles [[ISS-016-are-the-addresses-of-translated-pages-in-english-or-translat|ISS-016]].
-- The redirects: [[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement|ISS-017]], collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).
+- The redirects: [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]], collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).

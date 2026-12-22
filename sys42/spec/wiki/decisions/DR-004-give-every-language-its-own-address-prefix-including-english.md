@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-16
 updated: 2026-12-22
 sources: []
-related: ["[[ISS-015-does-english-get-the-address-prefix-en]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[STK-009-is-wg]]", "[[STK-012-product-owner]]", "[[DR-008-keep-addresses-in-english-in-every-language]]"]
+related: ["[[ISS-015-does-english-get-the-address-prefix-en]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[STK-009-is-wg]]", "[[STK-012-product-owner]]", "[[DR-008-keep-addresses-in-english-in-every-language]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -57,4 +57,4 @@ Chosen option: **2, a prefix for every language**, because all languages then fo
 
 - Settles [[ISS-015-does-english-get-the-address-prefix-en|ISS-015]].
 - The rest of an address is English in every language (`/de/about/`): [[DR-008-keep-addresses-in-english-in-every-language|DR-008]].
-- The redirects: [[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement|ISS-017]], collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).
+- The redirects: [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]], collected in [atrium#16](https://github.com/isaqb-org/atrium/issues/16).
