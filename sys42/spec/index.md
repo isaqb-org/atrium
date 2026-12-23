@@ -131,6 +131,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-032-log-in-from-every-page]]: Log in from every page
 - [[FR-033-show-the-services-an-account-may-use]]: Show the services an account may use
 - [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
+- [[FR-038-reach-every-curriculum-from-the-module-table]]: Reach every curriculum from the module table
 
 ## Quality requirements
 
@@ -235,3 +236,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
 - [[SRC-038-login-on-the-public-site]]: Login on the public site
+- [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
