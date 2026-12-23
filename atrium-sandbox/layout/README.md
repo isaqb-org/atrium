@@ -11,7 +11,16 @@ items F01 to F18).
 | Folder | What |
 |---|---|
 | [`brand-guide-v4/`](brand-guide-v4/) | Brand guide draft 0.4: `build.py` and `template.html` build it, `dist/` holds the HTML and PDF of both versions. Chapter 14 lists its open questions, chapter 15 the changes since draft 0.3. |
+| [`brand-guide-v5/`](brand-guide-v5/) | Brand guide draft 0.5 of 17 December 2026, built the same way. It adds what the prototype needed: headings in menus, filters without dead ends, partner cards, FAQ, numbered steps and the credit point planner. Its open questions are those of 0.4. |
 | [`proposals/`](proposals/) | The clickable proposals and their dashboard, an Astro site on a snapshot of today's isaqb.org. How to run it: [`proposals/README.md`](proposals/README.md). |
+
+## Update of 17 December 2026
+
+- New or rebuilt pages: Partners, FAQ, and "Your way to the certificate" with a credit point planner.
+- Headings in the menu no longer look like links. The Partners menu leads to both lists.
+- Gone: the Literature page. Six European languages remain. Brand guide 0.5 follows both.
+- The academic partner list no longer features four universities (GOAL-009).
+- The dashboard recommends a value for each choice. `make zip` packs the site for Netlify.
 
 ## What the team should discuss
 
@@ -19,9 +28,9 @@ Each choice can be switched on every page of the proposals ("Options" in
 the dark bar at the bottom); the dashboard shows the values side by side.
 
 1. **Wave or chevron**, the signature of A.
-2. **Language switch** for more languages (ES, FR, IT, NL, ZH): a list
+2. **Language switch** for more languages (ES, FR, IT, NL): a list
    behind the globe (recommended), DE/EN plus a globe, all languages in the
-   More panel, or only in the footer with a suggestion band. Guide 0.4,
+   More panel, or only in the footer with a suggestion band. Guide 0.5,
    chapter 11.
 3. **Menu entries:** drop-downs, or plain links to the overview pages
    (feedback F14, F15).
@@ -35,4 +44,4 @@ the dark bar at the bottom); the dashboard shows the values side by side.
    the providers who teach them.
 6. **Surfaces:** white and cool grey, or a warm off-white (F07).
 7. **Header width in German:** the labels need about 1,050 px, more than the
-   921 px where the full header starts. Guide 0.4, chapter 14.
+   921 px where the full header starts. Guide 0.5, chapter 14.
