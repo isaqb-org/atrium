@@ -17,7 +17,7 @@ import { CHOICE_IDS } from './options';
 import Newsletter from './parts/Newsletter.astro';
 import ProviderLogos from './parts/ProviderLogos.astro';
 import { getNavigation, link, BRAND, DEDICATED } from '../../lib/site';
-import { use, socialLabel } from './lib';
+import { use, socialLabel, iconOf } from './lib';
 const { meta, sig, sectionOf } = use(Astro);
 
 interface Props {
@@ -39,10 +39,19 @@ const bar = nav.main.filter((i) => i.label !== 'About us' && !MORE.includes(i.la
 const res = nav.main.find((i) => i.label === 'Resources');
 const blog = nav.main.find((i) => i.label === 'Blog');
 const pick = (label: string) => res?.children?.find((c) => c.label.startsWith(label));
+// what stands behind an entry, in a few words (More panel, wide screens only)
+const SAY: Record<string, string> = {
+  News: 'Announcements from iSAQB', Blog: 'Articles on software architecture', Newsletter: 'iSAQB news by email',
+  FAQ: 'Short answers to common questions', Contact: 'Who to write to, and where', Downloads: 'Curricula, exam rules, brochures', 'CPSA Glossary': 'The terms of the curricula',
+};
 const more = [
-  { title: 'News and contact', links: [pick('News'), blog, pick('Newsletter'), pick('Contact')] },
-  { title: 'Resources', links: [pick('Downloads'), pick('Literature'), pick('CPSA'), pick('FAQ')] },
-].map((g) => ({ ...g, links: g.links.filter((l): l is NonNullable<typeof l> => !!l) }));
+  { title: 'Help and documents', links: [pick('FAQ'), pick('Contact'), pick('Downloads'), pick('CPSA')] },
+  { title: 'Stay up to date', links: [pick('News'), blog, pick('Newsletter')] },
+].map((g) => ({ title: g.title, links: g.links.flatMap((l) => {
+  if (!l) return [];
+  const label = l.label.replace(/\s*®\s*/, ' ');
+  return [{ ...l, label, say: SAY[label], icon: iconOf(l.route ?? l.href) }];
+}) }));
 const moreOn = MORE.includes(sectionOf(path)?.label ?? '');
 const home = link(meta.id, '/');
 const section = sectionOf(path);
@@ -81,7 +90,7 @@ const here = (route?: string) => (route === path ? 'page' : undefined);
         <nav class="main-nav" id="main-nav" aria-label="Main" tabindex="-1">
           <ul class="menu">
             <li class="menu-close"><a href="#main">Close the menu</a></li>
-            <li class="menu-lang"><span>Language</span><Lang ui="row" id="menu" /></li>
+            <li class="menu-lang"><span class="menu-more-h">Language</span><Lang ui="row" id="menu" /></li>
             {bar.map((item, i) => {
               const on = section?.label === item.label;
               return item.children ? (
@@ -120,7 +129,7 @@ const here = (route?: string) => (route === path ? 'page' : undefined);
             {more.map((g) => (
               <li class="menu-more">
                 <p class="menu-more-h">{g.title}</p>
-                <ul>{g.links.map((l) => <li><a href={l.href} aria-current={here(l.route)}>{l.label.replace(/\s*®\s*/, ' ')}</a></li>)}</ul>
+                <ul aria-label={g.title}>{g.links.map((l) => <li><a class="more-link" href={l.href} aria-current={here(l.route)}><Icon name={l.icon} size={22} /><b>{l.label}</b></a></li>)}</ul>
               </li>
             ))}
           </ul>
@@ -136,7 +145,7 @@ const here = (route?: string) => (route === path ? 'page' : undefined);
               {more.map((g) => (
                 <section>
                   <h2 class="menu-more-h">{g.title}</h2>
-                  <ul>{g.links.map((l) => <li><a href={l.href} aria-current={here(l.route)}>{l.label.replace(/\s*®\s*/, ' ')}</a></li>)}</ul>
+                  <ul>{g.links.map((l) => <li><a class="more-link" href={l.href} aria-current={here(l.route)}><Icon name={l.icon} size={22} /><span><b>{l.label}</b><small>{l.say}</small></span></a></li>)}</ul>
                 </section>
               ))}
             </div>

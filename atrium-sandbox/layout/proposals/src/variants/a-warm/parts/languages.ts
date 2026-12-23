@@ -1,5 +1,5 @@
 // Languages for the language-switch options of brand guide draft 0.4, chapter 11. German and English
-// at launch, Spanish and French next, Italian, Dutch and Chinese as candidates (atrium GOAL-005).
+// at launch, Spanish and French next, Italian and Dutch as candidates (atrium GOAL-005). European languages only.
 // The prototype holds English pages only: German leads to the live site, the others are planned.
 export interface Lang {
   code: string;
@@ -31,8 +31,6 @@ export const LANGS: Lang[] = [
     hint: { text: 'Questa pagina è disponibile anche in italiano.', go: 'Leggi in italiano', close: 'Chiudi' } },
   { code: 'nl', name: 'Nederlands', short: 'NL', href: '#lang-nl', live: false, home: 'startpagina',
     hint: { text: 'Deze pagina is ook beschikbaar in het Nederlands.', go: 'Lees in het Nederlands', close: 'Sluiten' } },
-  { code: 'zh-Hans', name: '中文', short: '中文', href: '#lang-zh', live: false, home: '首页',
-    hint: { text: '本页面也有中文版。', go: '阅读中文版', close: '关闭' } },
 ];
 
 /** The four options of chapter 11, in the order of the guide. "list" is the recommendation. */

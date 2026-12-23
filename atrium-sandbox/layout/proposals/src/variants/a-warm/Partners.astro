@@ -1,0 +1,110 @@
+---
+// Partners: the two kinds of partner side by side, built alike. Each has its number, a few logos, the list
+// and the way to become one. Then one table for those who are still choosing.
+// Fairness (atrium GOAL-009): the logos of training providers are drawn at random on every visit.
+// Academic partners stand in alphabetical order (product owner, 2026-12-17).
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import Icon from './parts/Icon.astro';
+import { getProviders, getAcademicPartners, getCertBodies, getPage, providerRoute, partnerRoute, DEDICATED } from '../../lib/site';
+import { use } from './lib';
+import type { PageProps } from '../../lib/variant';
+const { L, crumbs } = use(Astro);
+const { path } = Astro.props as PageProps;
+const page = await getPage(path);
+const trail = await crumbs(path, 'Partners');
+const SHOWN = 8;
+const providers = await getProviders();
+const academic = await getAcademicPartners();
+const nBodies = (await getCertBodies()).length;
+const countries = new Set(academic.map((p) => p.data.details?.country).filter(Boolean)).size;
+// without JavaScript the draw of the build stands
+const draw = <T,>(xs: T[]) => xs.map((x) => [Math.random(), x] as const).sort((a, b) => a[0] - b[0]).map(([, x]) => x);
+const logosOf = (list: typeof providers | typeof academic, route: (id: string) => string) =>
+  list.filter((p) => p.data.logo).map((p) => ({ name: p.data.title, src: p.data.logo!, brand: p.data.title.split(/\s+/)[0].toLowerCase(), href: L(route(p.id)) }));
+
+const BECOME_P = L('/partners/become-a-training-provider/');
+const BECOME_A = L('/partners/become-an-academic-partner/');
+const kinds = [
+  {
+    id: 'providers', icon: 'classroom', name: 'Training providers', n: providers.length, unit: 'accredited training providers',
+    text: 'Companies and individuals who run the CPSA trainings. iSAQB accredits the provider, its trainers and every training.',
+    random: true, logos: draw(logosOf(providers, providerRoute)), list: L(DEDICATED.providers), listLabel: 'See all training providers',
+    become: 'Become a training provider', why: 'Offer CPSA trainings under the iSAQB quality seal, with your dates in the training finder.', href: BECOME_P,
+  },
+  {
+    id: 'academic', icon: 'school', name: 'Academic partners', n: academic.length, unit: `universities and colleges in ${countries} countries`,
+    text: 'Universities and colleges that teach software architecture. Their students can take the Foundation Level exam at half the fee.',
+    random: false, logos: logosOf(academic, partnerRoute).sort((a, b) => a.name.localeCompare(b.name)).slice(0, SHOWN), list: L(DEDICATED.partners), listLabel: 'See all academic partners',
+    become: 'Become an academic partner', why: 'Get teaching material and a trainer’s guide free of charge. The partnership costs nothing.', href: BECOME_A,
+  },
+];
+// Facts from today's pages "Become a Training Provider" and "Become an Academic Partner"
+const rows: [string, string, string][] = [
+  ['Who it is for', 'Organizations or individuals with proven competence in software architecture', 'Universities and colleges that teach software architecture'],
+  ['What you do', 'Run CPSA trainings that follow the iSAQB curricula', 'Teach your students, and let them take the Foundation Level exam alongside their regular ones'],
+  ['What you get', 'The quality seal, your dates in the training finder, and curriculum updates before they are published', 'Slides and a trainer’s guide free of charge, 50% off the exam for students, and free entry to the Software Architecture Gathering'],
+  ['What it takes', 'Three accreditations: the provider, the trainers, and each training', 'A recognition agreement with iSAQB, without fees'],
+];
+---
+<Layout title="Partners" description={page?.data.description} path={path}>
+  <TitleBand title="Partners" crumbs={trail} />
+
+  <section class="sec first" aria-labelledby="kinds-title">
+    <div class="wrap">
+      <p class="lead reading page-lead">iSAQB writes the standard. Its partners teach it: training providers in their courses, academic partners in their lecture halls.</p>
+      <h2 id="kinds-title" class="sr">Two kinds of partner</h2>
+      <div class="kinds">
+        {kinds.map((k) => (
+          <section class="kind" aria-labelledby={`k-${k.id}`}>
+            <div class="kind-top">
+              <h3 id={`k-${k.id}`}><Icon name={k.icon} size={32} />{k.name}</h3>
+              <p class="kind-n"><b>{k.n}</b> {k.unit}</p>
+              <p class="kind-text">{k.text}</p>
+              <ul class="kind-logos" aria-label={`Some ${k.name.toLowerCase()}, in ${k.random ? 'random' : 'alphabetical'} order`} data-draw={k.random ? SHOWN : undefined}>
+                {k.logos.map((l, i) => (
+                  <li hidden={i >= SHOWN} data-brand={l.brand}><a class="tile" href={l.href} title={l.name}><img src={l.src} alt={l.name} loading="lazy" decoding="async" /></a></li>
+                ))}
+              </ul>
+              <a class="btn btn-line" href={k.list}>{k.listLabel}</a>
+            </div>
+            <div class="kind-band">
+              <h4>{k.become}</h4>
+              <p>{k.why}</p>
+              <a class="btn btn-grad" href={k.href}>{k.become}</a>
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="fit-title">
+    <div class="wrap">
+      <div class="center-head"><h2 id="fit-title">Which partnership fits you?</h2></div>
+      <table class="fit">
+        <thead><tr><td></td><th scope="col">Training provider</th><th scope="col">Academic partner</th></tr></thead>
+        <tbody>
+          {rows.map(([h, p, a]) => <tr><th scope="row">{h}</th><td data-col="Training provider">{p}</td><td data-col="Academic partner">{a}</td></tr>)}
+          <tr class="fit-go"><th scope="row">Next step</th>
+            <td data-col="Training provider"><a class="text-link" href={BECOME_P}>How accreditation works</a></td>
+            <td data-col="Academic partner"><a class="text-link" href={BECOME_A}>How the program works</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fit-note">Looking for an exam? That is the job of the {nBodies} independent <a href={L('/certifications/certification-bodies/')}>certification bodies</a>. They examine, and never train.</p>
+    </div>
+  </section>
+
+  <script>
+    // a fair draw on every visit, and never two logos of one brand side by side (two companies can share one)
+    document.querySelectorAll<HTMLElement>('[data-draw]').forEach((ul) => {
+      const all = [...ul.children] as HTMLElement[];
+      for (let i = all.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [all[i], all[j]] = [all[j], all[i]]; }
+      const seen = new Set<string>();
+      const shown = all.filter((li) => seen.size < Number(ul.dataset.draw) && !seen.has(li.dataset.brand!) && seen.add(li.dataset.brand!));
+      all.forEach((li) => { li.hidden = true; });
+      shown.forEach((li) => { li.hidden = false; ul.append(li); });
+    });
+  </script>
+</Layout>

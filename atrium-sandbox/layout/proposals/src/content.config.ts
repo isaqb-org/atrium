@@ -3,7 +3,9 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { CONTENT_DIR, assertContentDir } from './lib/content-dir.mjs';
+import { parseFaq } from './lib/faq.mjs';
 
 assertContentDir();
 
@@ -28,6 +30,18 @@ const details = z
   .optional();
 
 export const collections = {
+  // the one long FAQ page of the snapshot, split into an entry per question
+  faq: defineCollection({
+    loader: {
+      name: 'faq-entries',
+      load: async ({ store, parseData, renderMarkdown }) => {
+        store.clear();
+        for (const { id, body, ...raw } of parseFaq(readFileSync(path.join(CONTENT_DIR, 'content/pages/faq.md'), 'utf8')))
+          store.set({ id, data: await parseData({ id, data: raw }), body, rendered: await renderMarkdown(body) });
+      },
+    },
+    schema: z.object({ question: z.string(), topic: z.string(), order: z.number() }),
+  }),
   pages: defineCollection({
     loader: glob({ pattern: '**/*.md', base: base('pages'), generateId }),
     schema: loose.extend({ route: z.string().optional(), description: z.string().optional() }),

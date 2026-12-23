@@ -1,33 +1,40 @@
 ---
-// Academic partners: universities that work with iSAQB, as round tiles, grouped by country.
+// Academic partners: universities that work with iSAQB, as round tiles, from A to Z. Nobody is featured (product owner, 2026-12-17).
 import Layout from './Layout.astro';
 import TitleBand from './parts/TitleBand.astro';
-import { getAcademicPartners, getFeaturedAcademicPartners, getPage, partnerRoute } from '../../lib/site';
+import { getAcademicPartners, getPage, partnerRoute, DEDICATED } from '../../lib/site';
 import { use } from './lib';
 import type { PageProps } from '../../lib/variant';
 const { L, crumbs } = use(Astro);
 const { path } = Astro.props as PageProps;
-const partners = await getAcademicPartners();
-const featured = await getFeaturedAcademicPartners();
+const partners = [...(await getAcademicPartners())].sort((a, b) => a.data.title.localeCompare(b.data.title));
 const page = await getPage(path);
 const trail = await crumbs(path, 'Academic partners');
-const countries = [...new Set(partners.map((p) => p.data.details?.country ?? 'Other'))].sort((a, b) => {
-  const n = (c: string) => partners.filter((p) => (p.data.details?.country ?? 'Other') === c).length;
-  return n(b) - n(a) || a.localeCompare(b);
-});
+const countries = new Set(partners.map((p) => p.data.details?.country).filter(Boolean)).size;
 const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 ---
 <Layout title="Academic Partners" description={page?.data.description as string | undefined} path={path}>
   <TitleBand eyebrow="Partners" title="Academic partners" crumbs={trail} />
 
-  <section class="sec first" aria-labelledby="feat-title">
+  <section class="sec first" aria-label="Introduction">
     <div class="wrap">
-      <p class="lead reading page-lead">{partners.length} universities in {countries.length} countries. Their students can take the optional CPSA-Foundation Level exam in addition to their regular university exams.</p>
-      <h2 id="feat-title" class="sr">Some of our academic partners</h2>
-      <ul class="featured">
-        {featured.map((p) => (
+      <p class="lead reading page-lead">{partners.length} universities in {countries} countries. Their students can take the optional CPSA-Foundation Level exam in addition to their regular university exams.</p>
+      <div class="acts list-acts">
+        <a class="btn btn-grad" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
+        <a class="btn btn-line" href={L(DEDICATED.partnersHub)}>About our partners</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" aria-labelledby="all-title">
+    <div class="wrap">
+      <div class="center-head">
+        <h2 id="all-title">All academic partners, A to Z</h2>
+      </div>
+      <ul class="prov-grid">
+        {partners.map((p) => (
           <li>
-            <a class="feat-card" href={L(partnerRoute(p.id))}>
+            <a class="prov-card" href={L(partnerRoute(p.id))}>
               <span class="tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials">{initials(p.data.title)}</span>}</span>
               <span class="name">{p.data.title}</span>
               <span class="meta">{[p.data.details?.city, p.data.details?.country].filter(Boolean).join(', ')}</span>
@@ -35,33 +42,6 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).s
           </li>
         ))}
       </ul>
-    </div>
-  </section>
-
-  <section class="sec mist" aria-labelledby="all-title">
-    <div class="wrap">
-      <div class="center-head">
-        <h2 id="all-title">All academic partners by country</h2>
-      </div>
-      {countries.map((c) => {
-        const list = partners.filter((p) => (p.data.details?.country ?? 'Other') === c);
-        return (
-          <section class="group-sec" aria-labelledby={`c-${c.replace(/\W+/g, '-')}`}>
-            <div class="group-head"><h3 id={`c-${c.replace(/\W+/g, '-')}`}>{c}</h3><span>{list.length} {list.length === 1 ? 'partner' : 'partners'}</span></div>
-            <ul class="prov-grid">
-              {list.map((p) => (
-                <li>
-                  <a class="prov-card" href={L(partnerRoute(p.id))}>
-                    <span class="tile">{p.data.logo ? <img src={p.data.logo} alt="" loading="lazy" /> : <span class="initials">{initials(p.data.title)}</span>}</span>
-                    <span class="name">{p.data.title}</span>
-                    {p.data.details?.city && <span class="meta">{p.data.details.city}</span>}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        );
-      })}
       <div class="center-act"><a class="btn btn-grad" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a></div>
     </div>
   </section>

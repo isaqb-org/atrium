@@ -3,15 +3,18 @@
 // version, and the choices under review in round 2 (variants/a-warm/options.ts). Neutral on purpose;
 // it is not part of any design.
 import { variants } from '../variants/registry';
-import { CHOICES } from '../variants/a-warm/options';
-interface Props { current: string; path: string }
-const { current, path } = Astro.props;
-const i = variants.findIndex((v) => v.id === current);
+import { CHOICES, TOUR } from '../variants/a-warm/options';
+// Without `current` it is the bar of the dashboard and of the compare view: the options only. They apply to
+// every preview on the page that does not show one fixed value.
+interface Props { current?: string; path?: string; home?: boolean }
+const { current, path = '/', home = true } = Astro.props;
+const i = Math.max(0, variants.findIndex((v) => v.id === current));
 const prev = variants[(i - 1 + variants.length) % variants.length];
 const next = variants[(i + 1) % variants.length];
 ---
 <nav class="ps" aria-label="Layout proposals" data-proposal-switcher>
-  <a class="ps-home" href="/" title="All proposals">▦ <span>All proposals</span></a>
+  {home && <a class="ps-home" href="/" title="All proposals">▦ <span>All proposals</span></a>}
+  {current && <>
   <a class="ps-step" href={`/${prev.id}${path}`} title={`Same page in ${prev.letter} · ${prev.name}`} aria-label={`Previous proposal: ${prev.letter}, ${prev.name}`}>‹</a>
   <label class="ps-cur">
     <span class="ps-sr">Proposal</span>
@@ -20,17 +23,24 @@ const next = variants[(i + 1) % variants.length];
     </select>
   </label>
   <a class="ps-step" href={`/${next.id}${path}`} title={`Same page in ${next.letter} · ${next.name}`} aria-label={`Next proposal: ${next.letter}, ${next.name}`}>›</a>
+  </>}
   <button class="ps-opt" type="button" aria-expanded="false" aria-controls="ps-panel" data-ps-opt>Options <span class="ps-n" data-ps-n></span></button>
   <button class="ps-hide" type="button" aria-label="Hide this bar" title="Hide (press p to show again)" onclick="this.closest('[data-proposal-switcher]').hidden=true">×</button>
   <div class="ps-panel" id="ps-panel" hidden data-ps-panel>
     <p class="ps-h">Choices under review</p>
     {CHOICES.map((c) => (
       <label class="ps-row">
-        <span>{c.label}</span>
-        <select data-ps-key={c.key}>{c.values.map((v) => <option value={v.id}>{v.label}</option>)}</select>
+        <span class="ps-l">{c.label} <small data-ps-state></small></span>
+        <select data-ps-key={c.key} data-rec={c.rec}>{c.values.map((v) => <option value={v.id}>{v.id === c.rec ? `★ ${v.label}` : v.label}</option>)}</select>
       </label>
     ))}
-    <p class="ps-note">Kept while you click around. <a href="/#choices">What each one means</a></p>
+    <div class="ps-acts"><button type="button" data-ps-rec>Use all ★ recommended</button>{current && <button type="button" data-ps-copy>Copy link to this view</button>}</div>
+    <p class="ps-note" role="status" data-ps-said></p>
+    {current && <>
+    <p class="ps-h">Pages to look at</p>
+    <ul class="ps-tour">{TOUR.map((t) => <li><a href={`/${current}${t.route}`} aria-current={t.route === path ? 'page' : undefined}>{t.label}</a></li>)}</ul>
+    </>}
+    <p class="ps-note">★ is our recommendation. Kept while you click around. <a href="/#choices">What each one means</a></p>
   </div>
 </nav>
 <script is:inline>
@@ -45,12 +55,24 @@ const next = variants[(i + 1) % variants.length];
     const count = () => {
       const changed = selects.filter((s) => s.selectedIndex > 0).length;
       n.textContent = changed ? `· ${changed} changed` : '';
+      selects.forEach((s) => {
+        const rec = s.value === s.dataset.rec;
+        const state = s.closest('label').querySelector('[data-ps-state]');
+        state.textContent = rec ? '★ recommended' : '';
+      });
     };
     selects.forEach((s) => {
       const key = s.dataset.psKey;
-      s.value = root.dataset[key] || s.options[0].value;
+      let kept = root.dataset[key];
+      try { kept ??= localStorage.getItem(key); } catch {}
+      s.value = kept;
+      if (s.selectedIndex < 0) s.selectedIndex = 0;
       s.addEventListener('change', () => {
         root.dataset[key] = s.value;
+        // the previews of the dashboard and the two panes of the compare view follow at once
+        document.querySelectorAll('iframe').forEach((f) => {
+          try { if (!new URLSearchParams(f.contentWindow.location.search).has(key)) f.contentDocument.documentElement.dataset[key] = s.value; } catch {}
+        });
         try { localStorage.setItem(key, s.value); } catch {}
         const u = new URL(location.href);
         if (u.searchParams.has(key)) { u.searchParams.set(key, s.value); history.replaceState(null, '', u); }
@@ -58,6 +80,14 @@ const next = variants[(i + 1) % variants.length];
       });
     });
     count();
+    // a link that shows this page with exactly these choices, to send to a colleague
+    const said = document.querySelector('[data-ps-said]');
+    document.querySelector('[data-ps-rec]').addEventListener('click', () => selects.forEach((s) => { s.value = s.dataset.rec; s.dispatchEvent(new Event('change')); }));
+    document.querySelector('[data-ps-copy]')?.addEventListener('click', async () => {
+      const u = new URL(location.pathname + location.hash, location.origin);
+      selects.forEach((s) => u.searchParams.set(s.dataset.psKey, s.value));
+      try { await navigator.clipboard.writeText(u.href); said.textContent = 'Link copied.'; } catch { said.textContent = u.href; }
+    });
     const set = (open) => { panel.hidden = !open; opt.setAttribute('aria-expanded', String(open)); };
     opt.addEventListener('click', () => set(panel.hidden));
     document.addEventListener('click', (e) => { if (!e.target.closest('[data-proposal-switcher]')) set(false); });
@@ -66,15 +96,16 @@ const next = variants[(i + 1) % variants.length];
       if (e.target.closest('input,select,textarea')) return;
       const bar = document.querySelector('[data-proposal-switcher]');
       if (e.key === 'p') bar.hidden = !bar.hidden;
-      if (e.key === '[') bar.querySelectorAll('.ps-step')[0].click();
-      if (e.key === ']') bar.querySelectorAll('.ps-step')[1].click();
+      if (e.key === '[') bar.querySelectorAll('.ps-step')[0]?.click();
+      if (e.key === ']') bar.querySelectorAll('.ps-step')[1]?.click();
     });
   })();
 </script>
 <style>
   .ps {
     all: initial;
-    position: fixed; z-index: 2147483000; inset-inline-end: 12px; inset-block-end: 12px;
+    /* at the left: Netlify puts its badge into the lower right corner */
+    position: fixed; z-index: 2147483000; inset-inline-start: 12px; inset-block-end: 12px;
     display: flex; align-items: center; gap: 2px; padding: 4px;
     font: 500 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; color: #fff;
     background: rgba(17, 17, 17, .9); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25);
@@ -96,15 +127,27 @@ const next = variants[(i + 1) % variants.length];
   .ps-n { font-weight: 400; opacity: .8; }
   .ps-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .ps-panel {
-    position: absolute; inset-inline-end: 0; inset-block-end: calc(100% + 8px); width: min(22rem, calc(100vw - 24px));
-    display: grid; gap: 6px; padding: 12px; background: rgba(17, 17, 17, .96); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3);
+    position: absolute; inset-inline-start: 0; inset-block-end: calc(100% + 8px); width: min(22rem, calc(100vw - 24px));
+    max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain;
+    display: grid; gap: 6px; padding: 12px; background: rgba(17, 17, 17, .97); border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3);
   }
   .ps-panel[hidden] { display: none; }
   .ps-h { margin: 0 0 2px; font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
   .ps-row { display: grid; gap: 2px; font-size: 13px; }
   .ps .ps-row select { justify-content: flex-start; font-weight: 600; background: rgba(255,255,255,.1); min-height: 34px; }
-  .ps-note { margin: 4px 0 0; font-size: 12px; opacity: .85; }
+  .ps-l { display: flex; justify-content: space-between; gap: 8px; }
+  .ps-l small { font-size: 12px; font-weight: 600; color: #ffc457; }
+  .ps .ps-opt:first-child { border: 0; margin: 0; border-radius: 7px; }
+  .ps-tour { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; margin: 0 0 8px; padding: 0; }
+  .ps .ps-tour a { min-height: 32px; font-size: 13px; background: rgba(255,255,255,.1); }
+  .ps .ps-tour a[aria-current] { background: #fff; color: #111; }
+  .ps-acts { display: flex; gap: 6px; margin-top: 6px; }
+  .ps .ps-acts button { flex: 1; font-size: 13px; background: rgba(255,255,255,.18); text-align: center; }
+  .ps-note:empty { display: none; }
+  .ps-note { overflow-wrap: anywhere; margin: 4px 0 0; font-size: 12px; opacity: .85; }
   .ps .ps-note a { display: inline; min-height: 0; min-width: 0; padding: 0; text-decoration: underline; }
-  @media (max-width: 560px) { .ps-home span { display: none; } .ps-cur select { max-width: 9rem; } }
+  @media (max-width: 560px) { .ps-home span { display: none; } .ps .ps-cur select { max-width: 7.5rem; } .ps .ps-step { min-width: 30px; padding: 0 4px; } .ps-n { display: none; } }
+  /* no room beside the badge: the bar stands above it */
+  @media (max-width: 760px) { .ps { inset-block-end: 72px; } .ps-panel { max-height: calc(100dvh - 136px); } }
   @media print { .ps { display: none; } }
 </style>

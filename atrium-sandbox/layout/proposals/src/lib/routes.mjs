@@ -12,11 +12,21 @@ export const DEDICATED = {
   finder: '/trainings/find-a-training/',
   providers: '/trainings/accredited-training-providers/',
   partners: '/partners/academic-partners/',
+  partnersHub: '/partners/',
+  faq: '/faq/',
+  way: '/certifications/your-way/',
+};
+
+/** Pages of the live site that the relaunch drops (decided 2026-12-17: the literature page). No page, no menu entry, no search hit. */
+export const REMOVED = new Set(['/certifications/recommended-literature/']);
+export const isRemoved = (url) => {
+  try { return REMOVED.has(new URL(url, 'https://www.isaqb.org').pathname); } catch { return false; }
 };
 
 export const providerRoute = (slug) => `/isaqbproviders/${slug}/`;
 export const partnerRoute = (slug) => `/partners/academic-partners/${slug}/`;
 export const certBodyRoute = (slug) => `/partner/${slug}/`;
+export const faqRoute = (slug) => `/faq/${slug}/`;
 
 function frontmatterField(file, field) {
   const text = readFileSync(file, 'utf8');
@@ -39,6 +49,7 @@ export function knownRoutes() {
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'providers'))) routes.add(providerRoute(path.basename(f, '.md')));
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'academic-partners'))) routes.add(partnerRoute(path.basename(f, '.md')));
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'cert-bodies'))) routes.add(certBodyRoute(path.basename(f, '.md')));
+  for (const r of REMOVED) routes.delete(r);
   cache = routes;
   return routes;
 }
@@ -57,6 +68,11 @@ export function localRoute(url) {
   if (!LIVE_HOSTS.has(u.hostname)) return undefined;
   if (u.pathname.startsWith('/de/') || u.pathname.startsWith('/wp-')) return undefined;
   let p = u.pathname.endsWith('/') ? u.pathname : `${u.pathname}/`;
+  // the FAQ entry on books takes the place of the literature page (public/_redirects does the same for typed addresses)
+  if (REMOVED.has(p)) return faqRoute('which-books');
+  // the live site's FAQ topics are pages of their own; here they are headings on the one FAQ page
+  const topic = p.match(/^\/faq\/([^/]+)\/$/);
+  if (topic) return `/faq/#${topic[1]}`;
   if (!knownRoutes().has(p)) return undefined;
   return p + u.hash;
 }

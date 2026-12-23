@@ -1,0 +1,116 @@
+---
+// "Your way to the certificate" (atrium GOAL-004): the whole path on one page, from the first requirement to the
+// CPSA-A, and a planner for the credit points of the Advanced Level. Facts from today's FAQ and exam pages;
+// the wording is a draft. All modules stand alike, in alphabetical order, and none is preselected (GOAL-009).
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import { getAdvancedModules, getModuleCredits, getTrainings, faqRoute, DEDICATED, BRAND } from '../../lib/site';
+import { use } from './lib';
+import type { PageProps } from '../../lib/variant';
+const { L, crumbs } = use(Astro);
+const { path } = Astro.props as PageProps;
+const trail = await crumbs(path, 'Your way to the certificate');
+const credits = getModuleCredits();
+const modules = getAdvancedModules().flatMap((m) => { const c = credits.find((x) => x.code === m.code); return c ? [{ ...m, ...c }] : []; }).sort((a, b) => a.code.localeCompare(b.code));
+const all = getTrainings();
+const nF = all.filter((t) => t.level === 'Foundation').length;
+const nA = all.filter((t) => t.level === 'Advanced').length;
+const AREAS = [{ key: 'method', name: 'Methodical', min: 10 }, { key: 'tech', name: 'Technological', min: 10 }, { key: 'comm', name: 'Communicative', min: 10 }] as const;
+const faq = (id: string) => L(faqRoute(id));
+---
+<Layout title="Your way to the certificate" description="Every step to the CPSA certificates of iSAQB: requirements, trainings, exams and credit points." path={path}>
+  <TitleBand eyebrow="Certifications" title="Your way to the certificate" crumbs={trail} />
+
+  <section class="sec first" aria-labelledby="way-title">
+    <div class="wrap way">
+      <p class="lead reading">Five steps, two certificates. The first one stands on its own, and it is valid for life.</p>
+      <h2 id="way-title" class="sr">The steps</h2>
+      <div class="way-cols">
+      <section aria-labelledby="way-f"><h3 class="way-h" id="way-f">Foundation Level</h3>
+      <ol class="way-steps">
+        <li class="way-step"><div><h4>Check what you bring</h4>
+          <p>You should have about 18 months of practice in software development, know a programming language well, and have met UML before.</p>
+          <p class="way-act"><a class="text-link" href={faq('foundation-requirements')}>All requirements</a></p></div></li>
+        <li class="way-step"><div><h4>Prepare for the Foundation Level</h4>
+          <p>An accredited training takes three to four days and covers everything in the exam. You may also study on your own.</p>
+          <p class="way-act"><a class="btn btn-teal" href={L(`${DEDICATED.finder}?level=Foundation`)}>See {nF} Foundation Level dates</a><a class="text-link" href={faq('exam-without-training')}>Study on your own</a></p></div></li>
+        <li class="way-step"><div><h4>Take the Foundation Level exam</h4>
+          <p>Multiple choice, about 40 questions in 75 minutes. You pass with 60% of the points, and you can repeat it without a waiting period. A certification body holds the exam, not iSAQB.</p>
+          <p class="way-act"><a class="text-link" href={L('/certifications/certification-bodies/')}>Find a certification body</a><a class="text-link" href={faq('foundation-exam')}>How the exam works</a></p></div></li>
+        <li class="way-mark"><div><img src={BRAND.cpsaFoundation} alt="" width="288" height="60" /><p><b>You hold the CPSA-F certificate.</b> It is valid for life.</p></div></li>
+      </ol></section>
+      <section aria-labelledby="way-a"><h3 class="way-h" id="way-a">Advanced Level</h3>
+      <ol class="way-steps from-4" start="4">
+        <li class="way-step"><div><h4>Collect 70 credit points</h4>
+          <p>Advanced Level trainings earn credit points in three areas of competence. You need 70 in total and at least 10 in each area. Points do not expire, and you can start before you hold the CPSA-F.</p>
+          <p class="way-act"><a class="btn btn-teal" href="#planner">Plan your credit points</a><a class="text-link" href={L(`${DEDICATED.finder}?level=Advanced`)}>See {nA} Advanced Level dates</a></p></div></li>
+        <li class="way-step"><div><h4>Take the Advanced Level exam</h4>
+          <p>You solve an architecture task in about 40 working hours, within three months, and defend your paper before two examiners. You need three years of professional experience.</p>
+          <p class="way-act"><a class="text-link" href={L('/certifications/cpsa-exams/advanced-level-exam/')}>How the exam works</a><a class="text-link" href={faq('exam-fees')}>What it costs</a></p></div></li>
+        <li class="way-mark"><div><img src={BRAND.cpsaAdvanced} alt="" width="288" height="60" /><p><b>You hold the CPSA-A certificate.</b></p></div></li>
+      </ol></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec mist" id="planner" aria-labelledby="plan-title">
+    <div class="wrap">
+      <div class="center-head"><h2 id="plan-title">Plan your credit points</h2><p>Tick the modules you have done or would like to do.</p></div>
+      <div class="plan" data-plan>
+        <fieldset class="plan-mods"><legend class="sr">Advanced Level modules</legend>
+          {modules.map((m) => (
+            <label class="plan-mod">
+              <input type="checkbox" data-method={m.method} data-tech={m.tech} data-comm={m.comm} />
+              <span class="plan-name"><b>{m.code}</b> {m.name}</span>
+              <span class="plan-pts">{AREAS.filter((a) => m[a.key] > 0).map((a) => `${m[a.key]} ${a.name.toLowerCase()}`).join(' · ')}</span>
+            </label>
+          ))}
+        </fieldset>
+        <div class="plan-sum" data-plan-sum hidden>
+          <p class="plan-total"><b data-total>0</b> of 70 credit points</p>
+          <div class="meter" data-meter="total" data-min="70"><span></span></div>
+          <dl>
+            {AREAS.map((a) => <div><dt>{a.name}</dt><dd><b data-area={a.key}>0</b> of {a.min}</dd><div class="meter" data-meter={a.key} data-min={a.min}><span></span></div></div>)}
+          </dl>
+          <p class="plan-say" aria-live="polite" data-say></p>
+          <button class="btn-quiet" type="button" data-clear hidden>Clear the selection</button>
+        </div>
+      </div>
+      <p class="plan-note">Credit points as on isaqb.org on 8 December 2026. iSAQB may revalue them every 12 months. <a href={faq('credit-points-changes')}>What to consider</a></p>
+    </div>
+  </section>
+  <script>
+    const plan = document.querySelector<HTMLElement>('[data-plan]');
+    if (plan) {
+      const boxes = [...plan.querySelectorAll<HTMLInputElement>('input')];
+      const $ = <T extends HTMLElement>(s: string) => plan.querySelector<T>(s)!;
+      const names: Record<string, string> = { method: 'methodical', tech: 'technological', comm: 'communicative' };
+      const update = () => {
+        const on = boxes.filter((b) => b.checked);
+        const sum: Record<string, number> = { method: 0, tech: 0, comm: 0 };
+        for (const b of on) for (const k in sum) sum[k] += Number(b.dataset[k]);
+        const total = sum.method + sum.tech + sum.comm;
+        $('[data-total]').textContent = String(total);
+        for (const k in sum) $(`[data-area="${k}"]`).textContent = String(sum[k]);
+        plan.querySelectorAll<HTMLElement>('[data-meter]').forEach((m) => {
+          const v = m.dataset.meter === 'total' ? total : sum[m.dataset.meter!];
+          const min = Number(m.dataset.min);
+          m.classList.toggle('full', v >= min);
+          (m.firstElementChild as HTMLElement).style.width = `${Math.min(100, (v / min) * 100)}%`;
+        });
+        const gaps = [
+          ...(total < 70 ? [`${70 - total} points in total`] : []),
+          ...Object.keys(sum).filter((k) => sum[k] < 10).map((k) => `${10 - sum[k]} ${names[k]}`),
+        ];
+        $('[data-say]').textContent = !on.length ? 'Nothing ticked yet.'
+          : gaps.length ? `Still missing: ${gaps.join(', ')}.`
+          : 'These modules give you enough credit points to register for the CPSA-A exam.';
+        $('[data-clear]').hidden = !on.length;
+      };
+      $('[data-plan-sum]').hidden = false;
+      boxes.forEach((b) => b.addEventListener('change', update));
+      $('[data-clear]').addEventListener('click', () => { boxes.forEach((b) => { b.checked = false; }); update(); boxes[0].focus(); });
+      update();
+    }
+  </script>
+</Layout>

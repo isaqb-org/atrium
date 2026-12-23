@@ -1,6 +1,7 @@
 ---
 // Two proposals side by side, on the same page: /compare/?l=d-timetable&r=e-layers&p=/
 import { variants } from '../variants/registry';
+import ProposalSwitcher from '../components/ProposalSwitcher.astro';
 ---
 <!doctype html>
 <html lang="en">
@@ -18,12 +19,13 @@ import { variants } from '../variants/registry';
           {variants.map((v) => <option value={v.id}>{v.letter} · {v.name}</option>)}
         </select>
       ))}
-      <span class="hint">Navigate in either pane; the address of each pane stays its own.</span>
+      <span class="hint">Navigate in either pane. “Options” at the bottom left changes both.</span>
     </header>
     <main>
       <iframe data-pane="l" title="Left proposal"></iframe>
       <iframe data-pane="r" title="Right proposal"></iframe>
     </main>
+    <ProposalSwitcher />
     <script is:inline define:vars={{ ids: variants.map((v) => v.id) }}>
       const q = new URLSearchParams(location.search);
       const state = { l: q.get('l') || ids[0], r: q.get('r') || ids[1], p: q.get('p') || '/' };

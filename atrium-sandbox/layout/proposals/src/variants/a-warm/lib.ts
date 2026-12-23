@@ -92,7 +92,7 @@ function sectionOf(route: string, id: string) {
   let r = route;
   if (r.startsWith('/isaqbproviders/')) r = '/trainings/accredited-training-providers/';
   if (r.startsWith('/partner/')) r = '/certifications/certification-bodies/';
-  if (r.startsWith('/news/')) r = '/service/';
+  if (r.startsWith('/news/') || r.startsWith('/faq/')) r = '/service/';
   return nav.main.find((item) => flat([item]).some((i) => i.route && i.route !== '/' && (r === i.route || r.startsWith(i.route.split('#')[0]))));
 }
 
@@ -130,6 +130,16 @@ export function firstSentence(s?: string) {
   const m = clean.match(/^.+?[.!?](\s|$)/);
   return (m ? m[0] : clean).trim();
 }
+
+// ---------- icons ----------
+const ICON: [RegExp, string][] = [
+  [/association/, 'people'], [/working-groups/, 'group'], [/community/, 'people'], [/code-of-conduct/, 'shield'],
+  [/cpsa-advanced-level\/$/, 'map'], [/exam/, 'exam'], [/certification-bodies/, 'body'], [/cpsa-certifications|foundation|advanced/, 'cert'],
+  [/find-a-training/, 'search'], [/become-a/, 'handshake'], [/training-providers|academic-partners/, 'school'],
+  [/contact/, 'phone'], [/news\/?$/, 'news'], [/newsletter/, 'mail'], [/downloads/, 'download'], [/blog/, 'blog'], [/your-way/, 'map'],
+  [/glossary/, 'glossary'], [/faq/, 'question'], [/events/, 'calendar'],
+];
+export const iconOf = (href: string) => ICON.find(([r]) => r.test(href))?.[1] ?? 'arrow';
 
 // ---------- news and blog teasers (read from the snapshot; not a content collection) ----------
 export interface Post {

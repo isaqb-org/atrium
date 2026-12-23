@@ -45,9 +45,18 @@ function dropStockPhotos(node) {
   });
 }
 
+/** European languages only (decided 2026-12-17): links to documents in Chinese, and Chinese in the list of languages. */
+function dropChinese(node) {
+  node.children = node.children?.filter((c) => !(c.type === 'element' && c.tagName === 'a' && /^中文/.test(textOf(c))));
+  if (node.type === 'text') node.value = node.value.replace('German, Chinese, Italian', 'German, Italian');
+  node.children?.forEach(dropChinese);
+}
+const textOf = (n) => (n.type === 'text' ? n.value : (n.children ?? []).map(textOf).join('')).trim();
+
 export default function rehypeSiteLinks() {
   return (tree, file) => {
     dropStockPhotos(tree);
+    dropChinese(tree);
     const from = routeOf(file);
     visit(tree, (node) => {
       if (node.type === 'raw' && typeof node.value === 'string') {

@@ -3,13 +3,15 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { CONTENT_DIR } from './content-dir.mjs';
-import { DEDICATED, knownRoutes, localRoute, providerRoute, partnerRoute, certBodyRoute } from './routes.mjs';
+import { DEDICATED, isRemoved, knownRoutes, localRoute, providerRoute, partnerRoute, certBodyRoute, faqRoute } from './routes.mjs';
+import { FAQ_TOPICS } from './faq.mjs';
 
-export { DEDICATED, providerRoute, partnerRoute, certBodyRoute };
+export { DEDICATED, providerRoute, partnerRoute, certBodyRoute, faqRoute };
 export type Page = CollectionEntry<'pages'>;
 export type Provider = CollectionEntry<'providers'>;
 export type AcademicPartner = CollectionEntry<'academicPartners'>;
 export type CertBody = CollectionEntry<'certBodies'>;
+export type FaqEntry = CollectionEntry<'faq'>;
 
 /** Prefix of a proposal, e.g. "/d-timetable". Every internal link goes through `link()`. */
 export const baseOf = (variantId: string) => `/${variantId}`;
@@ -43,16 +45,27 @@ function toItem(variantId: string, item: { label: string; url: string; children?
     href: route ? link(variantId, route) : item.url,
     external: !route,
     route,
-    children: item.children?.map((c) => toItem(variantId, c)),
+    children: item.children?.filter((c) => !isRemoved(c.url)).map((c) => toItem(variantId, c)),
   };
 }
 
 /** The live site's navbar, footer columns, legal and social links, with links mapped into the proposal. */
 export function getNavigation(variantId: string): Navigation {
   const nav = readJson('data/navigation.json');
+  const live = 'https://www.isaqb.org';
+  const main = nav.main.map((i: any) => {
+    // The path page is new: first entry of Certifications.
+    if (i.label === 'Certifications') return { ...i, children: [{ label: 'Your Way to the Certificate', url: live + DEDICATED.way }, ...i.children] };
+    // Two kinds of partner, built alike: the list, and below it how to become one. The live menu lacks the list of providers.
+    if (i.label === 'Partners') return { ...i, children: [
+      { label: 'Training Providers', url: live + DEDICATED.providers, children: [{ label: 'Become a Training Provider', url: `${live}/partners/become-a-training-provider/` }] },
+      { label: 'Academic Partners', url: live + DEDICATED.partners, children: [{ label: 'Become an Academic Partner', url: `${live}/partners/become-an-academic-partner/` }] },
+    ] };
+    return i;
+  });
   return {
-    main: nav.main.map((i: any) => toItem(variantId, i)),
-    footerColumns: nav.footer_columns.map((c: any) => ({ title: c.title, links: c.links.map((l: any) => toItem(variantId, l)) })),
+    main: main.map((i: any) => toItem(variantId, i)),
+    footerColumns: nav.footer_columns.map((c: any) => ({ title: c.title, links: c.links.filter((l: any) => !isRemoved(l.url)).map((l: any) => toItem(variantId, l)) })),
     legal: nav.legal.map((l: any) => toItem(variantId, l)),
     social: nav.social.map((l: any) => toItem(variantId, l)),
     copyright: nav.copyright ?? '',
@@ -266,8 +279,17 @@ export async function getPage(route: string) {
 /** Pages rendered by the generic Page component: all but the dedicated ones. */
 export async function getGenericPages() {
   const dedicated = new Set(Object.values(DEDICATED));
-  return (await getCollection('pages')).filter((p) => p.data.route && !dedicated.has(p.data.route));
+  return (await getCollection('pages')).filter((p) => p.data.route && !dedicated.has(p.data.route) && !isRemoved(p.data.route));
 }
+
+// ---------- FAQ ----------
+/** The FAQ topics with their entries, both in the fixed order of lib/faq.mjs (atrium FR-023). */
+export async function getFaq() {
+  const all = (await getCollection('faq')).sort((a, b) => a.data.order - b.data.order);
+  return FAQ_TOPICS.map((t) => ({ ...t, entries: all.filter((e) => e.data.topic === t.id) }));
+}
+/** An answer as HTML for one proposal: its links carry the placeholder "route:" in place of the proposal's prefix. */
+export const faqHtml = (e: FaqEntry, variantId: string) => (e.rendered?.html ?? '').replaceAll('href="route:', `href="${baseOf(variantId)}`);
 
 /** The path of the iSAQB logo and the CPSA level marks, served from /brand/. */
 export const BRAND = {

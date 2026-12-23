@@ -59,13 +59,13 @@ const places = [...new Set(trainings.filter((t) => t.format === 'classroom' && t
           </fieldset>
           <div class="selects">
             <label class="field"><span>Advanced module</span>
-              <select data-filter="module">
+              <select data-filter="module" data-off-when="level=Foundation" data-off-text="Advanced Level only">
                 <option value="">All modules</option>
                 {f.modules.map((m) => <option value={m.code}>{m.code} · {m.name}</option>)}
               </select>
             </label>
             <label class="field"><span>Place</span>
-              <select data-filter="place">
+              <select data-filter="place" data-off-when="format=online" data-off-text="Classroom only">
                 <option value="">Any place</option>
                 {places.map((p) => <option>{p}</option>)}
               </select>

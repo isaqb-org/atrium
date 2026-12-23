@@ -1,0 +1,85 @@
+---
+// FAQ overview (atrium FR-023): every question under the heading of its topic, with links to the headings, no filters.
+// Answers open in place (<details>, so also without JavaScript), and each has an address of its own to send to someone.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import Icon from './parts/Icon.astro';
+import { getFaq, faqHtml, faqRoute, getPage } from '../../lib/site';
+import { use } from './lib';
+import type { PageProps } from '../../lib/variant';
+const { L, crumbs, meta } = use(Astro);
+const { path } = Astro.props as PageProps;
+const page = await getPage(path);
+const trail = await crumbs(path, 'FAQ');
+const topics = await getFaq();
+const n = topics.reduce((s, t) => s + t.entries.length, 0);
+---
+<Layout title="FAQ" description={page?.data.description} path={path}>
+  <TitleBand eyebrow="Help" title="Frequently asked questions" crumbs={trail} />
+  <section class="sec first" aria-label="Questions and answers">
+    <div class="wrap faq-grid">
+      <nav class="faq-nav" aria-label="FAQ topics">
+        <h2>Topics</h2>
+        <ul>{topics.map((t) => <li><a href={`#${t.id}`}><span>{t.name}</span><small>{t.entries.length}<span class="sr"> questions</span></small></a></li>)}</ul>
+      </nav>
+      <div class="faq-main" data-faq>
+        <div class="faq-intro">
+          <p class="lead">{n} answers about the CPSA certification, its trainings and exams, and the association behind it.</p>
+          <button class="btn-quiet" type="button" aria-pressed="false" data-faq-all hidden>Open all answers</button>
+        </div>
+        {topics.map((t) => (
+          <section class="faq-topic" aria-labelledby={t.id}>
+            <h2 id={t.id}><Icon name={t.icon} size={28} />{t.name}</h2>
+            <div class="qas">
+              {t.entries.map((e) => (
+                <details class="qa" id={e.id}>
+                  <summary><h3>{e.data.question}</h3><Icon name="chevron" size={22} class="chev" /></summary>
+                  <div class="qa-a">
+                    <div class="prose" set:html={faqHtml(e, meta.id)} />
+                    <p class="qa-link"><a href={L(faqRoute(e.id))}><Icon name="link" size={18} />Link to this answer<span class="sr">: {e.data.question}</span></a></p>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </section>
+        ))}
+        <aside class="faq-ask" aria-labelledby="ask-title">
+          <div><h2 id="ask-title">Your question is not here?</h2><p>Write to us. For a booked training or exam, your training provider or certification body knows more.</p></div>
+          <a class="btn btn-teal" href={L('/service/contact/')}>Contact iSAQB</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+  <script>
+    const root = document.querySelector<HTMLElement>('[data-faq]');
+    if (root) {
+      const qas = [...root.querySelectorAll<HTMLDetailsElement>('details.qa')];
+      const all = root.querySelector<HTMLButtonElement>('[data-faq-all]')!;
+      const sync = () => {
+        const open = qas.every((d) => d.open);
+        all.setAttribute('aria-pressed', String(open));
+        all.textContent = open ? 'Close all answers' : 'Open all answers';
+      };
+      all.hidden = false;
+      all.addEventListener('click', () => { const open = !qas.every((d) => d.open); qas.forEach((d) => { d.open = open; }); sync(); });
+      qas.forEach((d) => d.addEventListener('toggle', sync));
+      // /faq/#exam-fees opens that answer
+      const go = () => {
+        const d = qas.find((x) => x.id === decodeURIComponent(location.hash.slice(1)));
+        if (d) { d.open = true; d.scrollIntoView(); }
+      };
+      go();
+      window.addEventListener('hashchange', go);
+      // the topic in view is marked in the topic list
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('.faq-nav a')];
+      const heads = links.map((a) => document.getElementById(a.hash.slice(1))!);
+      const mark = () => {
+        let at = 0;
+        heads.forEach((h, i) => { if (h.getBoundingClientRect().top < 200) at = i; });
+        links.forEach((a, i) => (i === at ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      };
+      mark();
+      window.addEventListener('scroll', mark, { passive: true });
+    }
+  </script>
+</Layout>

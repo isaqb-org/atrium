@@ -9,7 +9,7 @@ NAME ?= isaqb-proposals
 
 export CONTENT_DIR
 
-.PHONY: help content install dev build preview up down logs open check links clean
+.PHONY: help content install dev build preview up down logs open check links zip clean
 
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  make %-9s %s\n", $$1, $$2}'
@@ -51,5 +51,10 @@ check: ## Type-check the Astro project
 links: build ## Build, then check every internal link and asset in dist/
 	node scripts/check-links.mjs
 
+zip: ## Build afresh, check the links, and pack isaqb-prototype.zip for Netlify Drop
+	rm -rf ./dist ./node_modules/.astro
+	$(MAKE) links
+	node scripts/pack.mjs
+
 clean: ## Delete build output and the copied snapshot assets
-	rm -rf ./dist ./.astro ./public/assets
+	rm -rf ./dist ./.astro ./.pack ./public/assets ./isaqb-prototype.zip

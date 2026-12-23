@@ -1,0 +1,9 @@
+---
+import FaqAnswer from '../../../variants/a-warm/FaqAnswer.astro';
+import { getFaq, faqRoute } from '../../../lib/site';
+export async function getStaticPaths() {
+  return (await getFaq()).flatMap((topic) => topic.entries.map((entry) => ({ params: { slug: entry.id }, props: { entry, topic } })));
+}
+const { entry, topic } = Astro.props;
+---
+<FaqAnswer entry={entry} topic={topic} path={faqRoute(entry.id)} />

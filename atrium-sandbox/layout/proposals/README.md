@@ -32,12 +32,13 @@ repository, git-ignored).
 Without Docker (Node 22 or later): `make install`, then `make dev` for live reload on
 http://localhost:4321/.
 
-**Online:** publish by hand: run `make build`, then drag `dist/` onto the project's Deploys
-page in the Netlify web app. The preview carries `noindex` and a `robots.txt` that keeps
+**Online:** run `make zip`, then drag `isaqb-prototype.zip` onto <https://app.netlify.com/drop>,
+or onto the project's Deploys page to update a site that exists. The zip holds the finished site
+without the snapshot files that no page uses (about 16 MB). The preview carries `noindex` and a `robots.txt` that keeps
 search engines out.
 
 The atrium repository is public and this folder holds only code. The snapshot stays in its
-own repository: never commit its files, `dist/` or `public/assets/` here (`.gitignore` keeps
+own repository: never commit its files, `dist/`, the zip or `public/assets/` here (`.gitignore` keeps
 them out), and don't push the Docker image to a registry.
 
 ## What reviewers get
@@ -50,15 +51,18 @@ them out), and don't push the Docker image to a registry.
 | `/<proposal>/trainings/find-a-training/` | Training finder: all upcoming dates (580+), filter by level, module, format, language, month |
 | `/<proposal>/trainings/accredited-training-providers/` and `/<proposal>/isaqbproviders/<slug>/` | Training providers, e.g. socreatory, arc42, tecnovy, iTech Progress |
 | `/<proposal>/partners/academic-partners/` and `…/<slug>/` | Academic partners |
+| `/<proposal>/partners/` | Training providers and academic partners side by side, each with its list and "Become a …", and a table that compares the two |
+| `/<proposal>/faq/` and `…/<question>/` | The FAQ after FR-023: 34 entries under six topics, each also on a page of its own. `src/lib/faq.mjs` assigns topics and addresses |
+| `/<proposal>/certifications/your-way/` | New: the way to the certificates in five steps, with a credit point planner |
 | any address that does not exist, e.g. `/a-warm-chevron/nope/` | The 404 page, in German or English: `src/variants/a-warm/NotFound.astro` |
 | `/<proposal>/<any live path>/` | Every other page of the snapshot (About, Certifications, FAQ, …), so the navbar never dead-ends |
 
 Every proposal page has a small dark bar in the bottom corner: it switches to the same
 page in the other version (keys `[` and `]`, `p` hides it), and its "Options" panel switches
 the choices under review, listed in `src/variants/a-warm/options.ts`: the language switch
-(guide 0.4 chapter 11), and from a reviewer's feedback of 9 December the menu entries (drop-downs or
+(guide 0.4 chapter 11; European languages only since 17 December 2026), and from a reviewer's feedback of 9 December the menu entries (drop-downs or
 plain links), the overview pages (existing or draft text, `hub-drafts.ts`), the modules on the
-home page and the surfaces. Each choice sits on `<html data-…>` and switches by CSS. It is kept
+home page and the surfaces. `rec` and `why` in that file hold the recommendation for each choice. Each choice sits on `<html data-…>` and switches by CSS. It is kept
 in `localStorage`; `?<key>=<value>` in a URL sets it, and with `?demo=…` (`lang`, `menu`,
 `sub`, `mods`) the dashboard previews show it without changing the stored choice.
 

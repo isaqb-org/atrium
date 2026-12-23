@@ -3,15 +3,31 @@
 // header, and the four options for the language switch (guide chapter 11), each with a live preview.
 import { variants } from '../variants/registry';
 import { LSW_OPTIONS } from '../variants/a-warm/parts/languages';
-import { DEDICATED, FEATURED_PROVIDERS, FEATURED_ACADEMIC_PARTNERS, providerRoute, partnerRoute } from '../lib/site';
+import ProposalSwitcher from '../components/ProposalSwitcher.astro';
+import { CHOICES, REC_QUERY, TOUR } from '../variants/a-warm/options';
+import { DEDICATED, FEATURED_PROVIDERS, FEATURED_ACADEMIC_PARTNERS, providerRoute, partnerRoute, faqRoute } from '../lib/site';
 
 const pages = [
-  { label: 'Home page', route: DEDICATED.home },
-  { label: 'Training finder', route: DEDICATED.finder },
+  ...TOUR,
+  { label: 'Training providers', route: DEDICATED.providers },
   { label: 'Provider page', route: providerRoute(FEATURED_PROVIDERS[0]) },
   { label: 'Academic partners', route: DEDICATED.partners },
   { label: 'Academic partner', route: partnerRoute(FEATURED_ACADEMIC_PARTNERS[0]) },
-  { label: 'Content page', route: '/about/association/' },
+  { label: 'One FAQ answer', route: faqRoute('exam-fees') },
+];
+// what is new on each of the five pages
+const NEW: Record<string, { tag: string; text: string }> = {
+  '/': { tag: 'Changed', text: 'The second button of the hero leads to the new path page. The menu behind “More” has real headings now, and icons mark the links.' },
+  '/certifications/your-way/': { tag: 'New', text: 'From the first requirement to the CPSA-A in five steps, with a planner that adds up credit points for the Advanced Level.' },
+  '/trainings/find-a-training/': { tag: 'Changed', text: 'All upcoming dates. The filters no longer lead to dead ends: Foundation Level switches off the modules, Online switches off the places, and options without dates are greyed out.' },
+  '/partners/': { tag: 'Rebuilt', text: 'Training providers and academic partners side by side. Each has its list and its “Become a …”. A table compares the two.' },
+  '/faq/': { tag: 'Rebuilt', text: '34 questions under six topics. Answers open in place, and each has an address of its own to send to someone.' },
+};
+const IDEAS = [
+  { name: 'Contact, sorted by concern', why: 'Who answers questions about membership, press, an exam or a booked training. Already a Must requirement (FR-016), and no form is needed.', first: true },
+  { name: 'For employers', why: 'In-house trainings, certifying a team, checking a certificate. No page speaks to companies today.' },
+  { name: 'Choose your modules', why: 'All 22 Advanced Level modules with filters by area and credit points, linked to their dates. Takes over from today’s long module page.' },
+  { name: 'Events', why: 'Meetups and the Software Architecture Gathering as dated rows, like the training finder.' },
 ];
 const built = new Date().toISOString().slice(0, 10);
 const guideOf = (v: (typeof variants)[number]) => v.guide.split('/').pop()!.replace(/\.html$/, '');
@@ -21,7 +37,7 @@ const PER: { key: string; title: string; ref: string; text: string; views: { id:
   { key: 'nav', title: 'Menu entries', ref: 'F14, F15',
     text: 'Almost every entry opens a drop-down. For a first visitor that is a lot to choose from. The reviewer suggests plain links to overview pages that explain where to go.',
     views: [
-      { id: 'drop', label: 'With drop-downs, as now', path: '/', demo: 'sub' },
+      { id: 'drop', label: 'With drop-downs', path: '/', demo: 'sub' },
       { id: 'plain', label: 'Plain links to overview pages', path: '/', demo: 'sub' },
     ] },
   { key: 'hub', title: 'Overview pages', ref: 'F16, F17',
@@ -33,14 +49,14 @@ const PER: { key: string; title: string; ref: string; text: string; views: { id:
   { key: 'mods', title: 'Modules on the home page', ref: 'F11',
     text: 'The reviewer finds 22 module tiles a lot for a home page. Showing only a few would favour those modules and the providers who teach them, so both alternatives treat every module alike: all of them in a compact A-to-Z list, or none named, counted by area of competence.',
     views: [
-      { id: 'all', label: 'All 22 as tiles, as now', path: '/', demo: 'mods' },
+      { id: 'all', label: 'All 22 as tiles', path: '/', demo: 'mods' },
       { id: 'list', label: 'All 22 as a compact list', path: '/', demo: 'mods' },
       { id: 'areas', label: 'Three areas, no module named', path: '/', demo: 'mods' },
     ] },
   { key: 'surface', title: 'Surfaces', ref: 'F07',
     text: 'Pure white can feel clinical. A slightly warm off-white for the page and a warm sand for alternate sections, in place of White and the cool grey. Cards, header and fields stay White.',
     views: [
-      { id: 'cool', label: 'White and cool grey, as now', path: '/about/association/' },
+      { id: 'cool', label: 'White and cool grey', path: '/about/association/' },
       { id: 'warm', label: 'Warm off-white', path: '/about/association/' },
     ] },
 ];
@@ -79,14 +95,57 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
   <body>
     <header class="top">
       <div>
-        <p class="kicker">Round 2 · brand guide draft 0.4</p>
+        <p class="kicker">Round 2, update of 17 December 2026</p>
         <h1>isaqb.org layout proposals</h1>
         <p class="lead">
-          Reviewers of round&nbsp;1 clearly preferred design&nbsp;A, Warm. Round&nbsp;2 continues it in its two versions: A closes its bands
-          with a wave, A2 with the chevron of the logo. Both have the new header of draft&nbsp;0.4, four options for the language switch, and four choices from a reviewer’s feedback.
-          Same content as before: today’s isaqb.org, snapshot of 8&nbsp;December&nbsp;2026.
+          Design&nbsp;A, Warm, in two versions: A closes its bands with a wave, A2 with the chevron of the logo. Five pages to look at,
+          and six choices to make: wave or chevron, and the five below. Every page works, filled with the content of isaqb.org from 8&nbsp;December&nbsp;2026.
+        </p>
+        <p class="start">
+          {variants.map((v) => <a class="go-btn" href={`/${v.id}/?${REC_QUERY}`}>Open {v.letter}, {v.name.split(', ')[1]}, as recommended</a>)}
         </p>
       </div>
+    </header>
+
+    <main>
+      <section class="panel" aria-labelledby="tour-h">
+        <h2 id="tour-h">Five pages to look at</h2>
+        <ol class="tour">
+          {TOUR.map((t) => (
+            <li>
+              <a class="pv-shot" href={`/${variants[0].id}${t.route}`} aria-label={`Open: ${t.label}`}>
+                <div class="frame"><iframe src={`/${variants[0].id}${t.route}?demo=x`} title={`Preview: ${t.label}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
+              </a>
+              <h3>{t.label} <span class:list={['badge', { plain: NEW[t.route].tag === 'As before' }]}>{NEW[t.route].tag}</span></h3>
+              <p>{NEW[t.route].text}</p>
+              <p class="try">{variants.map((v, i) => <>{i > 0 && ' · '}<a href={`/${v.id}${t.route}`}>{v.letter} {v.name}</a></>)}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="gone"><b>Gone:</b> Chinese as a language, and the Literature page. The two books for self-study remain in the <a href={`/${variants[0].id}${faqRoute('exam-without-training')}`}>FAQ answer</a> on taking the exam without a training.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="dec-h" id="choices">
+        <h2 id="dec-h">The choices, and what we recommend</h2>
+        <p class="sub-lead">Switch them under <span class="tag">Options</span> in the dark bar at the bottom left: here, on every page, and in the side-by-side view. ★ marks our recommendation. On a page, “Copy link to this view” gives you a link with your choices, to send to a colleague.</p>
+        <div class="dec-wrap"><table class="dec">
+          <thead><tr><th scope="col">Choice</th><th scope="col">Recommended</th><th scope="col">Why</th><th scope="col">The alternatives</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#cmp-h">Wave or chevron</a></th><td><b>Open</b></td><td>A matter of taste for the group. Compare them side by side.</td><td>A, wave · A2, chevron</td></tr>
+            {CHOICES.map((c) => (
+              <tr>
+                <th scope="row"><a href={c.key === 'lsw' ? '#lsw-h' : `#c-${c.key}`}>{c.label}</a></th>
+                <td><b>{c.values.find((v) => v.id === c.rec)!.label}</b></td><td>{c.why}</td>
+                <td>{c.values.filter((v) => v.id !== c.rec).map((v) => v.label).join(' · ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+
+
+      <section class="panel" aria-labelledby="cmp-h">
+        <h2 id="cmp-h">Wave or chevron</h2>
       <form class="view" aria-label="Preview">
         <span>Preview</span>
         <label><input type="radio" name="pv" value={pages[0].route} checked /> Home page</label>
@@ -94,9 +153,6 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
         <label><input type="radio" name="pv" value="/?demo=menu" /> More open</label>
         <label><input type="radio" name="pv" value="phone" /> Phone</label>
       </form>
-    </header>
-
-    <main>
       <ol class="tiles">
         {variants.map((v) => (
           <li class="tile" data-id={v.id}>
@@ -113,6 +169,14 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
           </li>
         ))}
       </ol>
+        <h3 class="cmp-h3">Side by side, on any page</h3>
+        <form action="/compare/" method="get" class="cmp-form">
+          <input type="hidden" name="l" value={variants[0].id} />
+          <input type="hidden" name="r" value={variants[1].id} />
+          <label>Page <select name="p">{pages.map((p) => <option value={p.route}>{p.label}</option>)}</select></label>
+          <button type="submit">Compare</button>
+        </form>
+      </section>
 
       <section class="panel" aria-labelledby="hdr-h">
         <h2 id="hdr-h">What changed in the header</h2>
@@ -123,19 +187,21 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
           </ol>
           <ul class="changes">
             <li><b>About us leaves the header.</b> Everything under it is in the footer already, in the column Association.</li>
-            <li><b>Blog and Resources move behind “More”,</b> a hamburger with its word. Its panel holds News, Blog, Newsletter, Contact, Downloads, Literature, CPSA Glossary and FAQ.</li>
+            <li><b>Blog and Resources move behind “More”,</b> a hamburger with its word. Its panel has two groups: help and documents (FAQ, Contact, Downloads, CPSA Glossary), and what is new (News, Blog, Newsletter).</li>
             <li><b>Four entries remain in the bar:</b> Certifications, Trainings, Partners, Events. Draft 0.3 had seven, one more than its own rule allows.</li>
             <li><b>Search stays a field in the bar,</b> now down to 1100&nbsp;px wide (draft 0.3: 1360&nbsp;px). Narrower, it becomes a round button.</li>
             <li><b>One hamburger.</b> On wide screens “More” opens the overflow only. Below 921&nbsp;px the same place holds “Menu” with everything: the four entries, then the groups of More.</li>
+            <li><b>Headings no longer look like links.</b> A heading is a small label on a grey strip. A link is larger and bold, and has an icon.</li>
+            <li><b>Partners leads to both lists.</b> The list of training providers was missing in that menu.</li>
           </ul>
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="lsw-h" id="choices">
-        <h2 id="lsw-h">Language switch: four options for seven languages</h2>
+      <section class="panel" aria-labelledby="lsw-h">
+        <h2 id="lsw-h">Language switch: four options for six languages</h2>
         <p class="sub-lead">
-          German and English at launch, Spanish and French next, Italian, Dutch and Chinese as candidates. Each preview below opens the switch
-          on the home page. On any proposal page, the dark bar in the corner (<span class="tag">Lang</span>) switches between the options; the choice is kept
+          German and English at launch, Spanish and French next, Italian and Dutch as candidates. Each preview below opens the switch
+          on the home page. On any proposal page, the dark bar in the corner (<span class="tag">Options</span>) switches between the options; the choice is kept
           while you click around. Only German (on the live site) and English lead anywhere; the other languages say they are planned.
         </p>
         <ol class="lsw-cards">
@@ -159,18 +225,18 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
             <h3>Recommendation</h3>
             <p>
               <b>A in the bar, plus the suggestion band of D, plus the row of languages in the footer.</b> The button keeps the bar the same for two
-              languages or seven. The band reaches a reader before they look for the switch, in their own language. The footer row is where many
+              languages or six. The band reaches a reader before they look for the switch, in their own language. The footer row is where many
               people look last, and it costs nothing: all four previews already have it.
             </p>
           </div>
           <div>
             <h3>Rules for every option</h3>
             <ul>
-              <li>Every language is named in itself: Deutsch, English, Español, Français, Italiano, Nederlands, 中文. No flags: a flag names a country.</li>
+              <li>Every language is named in itself: Deutsch, English, Español, Français, Italiano, Nederlands. No flags: a flag names a country.</li>
               <li>A fixed order, by language code, the same on every page.</li>
               <li>An entry leads to the same page in that language. Where that page does not exist, it leads to that language’s home page and says so.</li>
               <li>The site never redirects by browser language. It remembers only a choice the visitor made.</li>
-              <li>A language appears in the switch once it is live. These previews show all seven, for review.</li>
+              <li>A language appears in the switch once it is live. These previews show all six, for review.</li>
               <li>Below 544&nbsp;px the switch is the first entry of the menu.</li>
             </ul>
           </div>
@@ -186,7 +252,7 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
         </p>
         <ol class="per-list">
           {PER.map((c) => (
-            <li class="per-card">
+            <li class="per-card" id={`c-${c.key}`}>
               <h3>{c.title} <span class="ref">{c.ref}</span></h3>
               <p>{c.text}</p>
               <ul class:list={['pv-row', `n${c.views.length}`]}>
@@ -195,7 +261,7 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
                     <a class="pv-shot" href={`/${variants[0].id}${v.path}?${c.key}=${v.id}`} aria-label={`Open: ${v.label}`}>
                       <div class="frame"><iframe src={`/${variants[0].id}${v.path}?${c.key}=${v.id}&demo=${v.demo ?? 'x'}${v.hash ?? ''}`} title={`Preview: ${v.label}`} loading="lazy" tabindex="-1" aria-hidden="true"></iframe></div>
                     </a>
-                    <p class="pv-label">{v.label}</p>
+                    <p class="pv-label">{v.label}{CHOICES.find((x) => x.key === c.key)!.rec === v.id && <span class="badge">Recommended</span>}</p>
                   </li>
                 ))}
               </ul>
@@ -204,14 +270,11 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
         </ol>
       </section>
 
-      <section class="panel" aria-labelledby="cmp-h">
-        <h2 id="cmp-h">Wave and chevron side by side</h2>
-        <form action="/compare/" method="get" class="cmp-form">
-          <input type="hidden" name="l" value={variants[0].id} />
-          <input type="hidden" name="r" value={variants[1].id} />
-          <label>Page <select name="p">{pages.map((p) => <option value={p.route}>{p.label}</option>)}</select></label>
-          <button type="submit">Compare</button>
-        </form>
+
+      <section class="panel" aria-labelledby="idea-h">
+        <h2 id="idea-h">Pages we could add next</h2>
+        <p class="sub-lead">Not built. Which of these does the launch need?</p>
+        <ul class="ideas">{IDEAS.map((x) => <li><h3>{x.name}{x.first && <span class="badge">Would do first</span>}</h3><p>{x.why}</p></li>)}</ul>
       </section>
     </main>
     <footer class="foot">
@@ -222,6 +285,7 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
       </p>
     </footer>
 
+    <ProposalSwitcher home={false} />
     <script is:inline>
       const form = document.querySelector('.view');
       form.addEventListener('change', () => {
@@ -313,10 +377,29 @@ const LSW_TEXT: Record<string, { how: string; pro: string; con: string }> = {
       .n3 .pv-shot { aspect-ratio: 1440 / 900; } .n3 .pv-shot .frame iframe { height: 900px; }
       .pv-shot:hover, .pv-shot:focus-visible { outline: 3px solid var(--ink); outline-offset: -3px; }
       .pv-label { margin: .4rem 0 0; font-size: .95rem; font-weight: 600; color: var(--ink); }
+      .cmp-h3 { margin: 1.5rem 0 .5rem !important; } .view { margin-bottom: .75rem; }
       .cmp-form { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: end; }
       .cmp-form label { display: grid; gap: .2rem; font-size: .9rem; font-weight: 600; }
       .cmp-form select, .cmp-form button { font: inherit; min-height: 40px; padding: 0 .6rem; border: 1px solid #999; border-radius: 6px; background: #fff; }
       .cmp-form button { background: var(--ink); color: #fff; border-color: var(--ink); padding-inline: 1.2rem; cursor: pointer; }
+      .start { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0 0; }
+      .go-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+      .go-btn:hover { text-decoration: underline; text-underline-offset: .2em; }
+      .tour { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 1.25rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); }
+      .tour .pv-shot { aspect-ratio: 1440 / 900; } .tour .pv-shot .frame iframe { height: 900px; }
+      .tour h3 { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: .7rem 0 .25rem; }
+      .tour p { margin: 0; } .tour .try { border: 0; padding-top: .3rem; }
+      .badge.plain { background: #eee; color: #444; }
+      .tour .badge, .pv-label .badge, .ideas .badge { margin-left: 0; }
+      .pv-label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+      .gone { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+      .dec-wrap { overflow-x: auto; }
+      .dec { width: 100%; min-width: 46rem; border-collapse: collapse; }
+      .dec :is(th, td) { padding: .7rem 1rem .7rem 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+      .dec thead th { font-size: .9rem; color: #555; } .dec tbody th { color: var(--ink); } .dec td b { color: #14553a; }
+      .ideas { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+      .ideas h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .2rem; } .ideas p { margin: 0; }
+      [id] { scroll-margin-top: 1rem; }
       .foot { padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem; font-size: .9rem; color: #666; }
       :focus-visible { outline: 3px solid #1a5fb4; outline-offset: 2px; }
     </style>

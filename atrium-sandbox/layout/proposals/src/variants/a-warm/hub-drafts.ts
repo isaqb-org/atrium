@@ -27,7 +27,8 @@ export const HUB_DRAFTS: Record<string, HubDraft> = {
   '/certifications/': {
     intro: 'The Certified Professional for Software Architecture (CPSA) comes in levels that build on each other: first the Foundation Level, then the Advanced Level. You learn in a training by an accredited provider, and you take the exam with an independent certification body.',
     entries: {
-      '/certifications/cpsa-certifications/': 'Start here if you are new: what each level covers, whom it is for, and how the levels build on each other.',
+      '/certifications/your-way/': 'Start here if you are new: every step to the certificate on one page, with a planner for the credit points.',
+      '/certifications/cpsa-certifications/': 'Go here to compare the levels: what each level covers, whom it is for, and how the levels build on each other.',
       '/certifications/cpsa-exams/': 'Go here when your training is done and you want to know how the exam works.',
       '/certifications/certification-bodies/': 'Go here to find an independent body that holds the exam.',
     },
@@ -54,22 +55,13 @@ export const HUB_DRAFTS: Record<string, HubDraft> = {
       '/trainings/accredited-training-providers/': 'Go here if you would rather choose the provider first: all accredited providers and what they offer.',
     },
   },
-  '/partners/': {
-    intro: 'Together with its partners, iSAQB forms an international network for the education of software architects. Training providers run the CPSA trainings. Universities and colleges join as academic partners.',
-    entries: {
-      '/partners/become-a-training-provider/': 'Go here if your company wants to offer CPSA trainings: the requirements and the way to accreditation.',
-      '/partners/academic-partners/': 'Go here to see which universities and colleges are academic partners of iSAQB.',
-      '/partners/become-an-academic-partner/': 'Go here if you teach at a university or college and want to become an academic partner.',
-    },
-  },
   '/service/': {
-    intro: 'Everything around the CPSA that is not a training: news from iSAQB, documents to download, reading lists, the glossary and answers to common questions.',
+    intro: 'Everything around the CPSA that is not a training: news from iSAQB, documents to download, the glossary and answers to common questions.',
     entries: {
       '/service/contact/': 'Go here to reach iSAQB with a question, a request or feedback.',
       '/news/': 'Go here for announcements from iSAQB.',
       '/service/newsletter/': 'Go here to get the news by e-mail.',
       '/service/downloads/': 'Go here for documents to download.',
-      '/certifications/recommended-literature/': 'Go here for the books recommended for the CPSA.',
       '/service/cpsa-glossary/': 'Go here when a term in a curriculum is unclear: the glossary defines it.',
       '/faq/': 'Go here for short answers to the questions people ask most.',
     },

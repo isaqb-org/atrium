@@ -1,0 +1,25 @@
+---
+// One question on a page of its own (atrium FR-023): the search finds it, and its address can be sent to someone.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import { faqHtml, faqRoute, DEDICATED, type FaqEntry } from '../../lib/site';
+import { use } from './lib';
+interface Props { entry: FaqEntry; topic: { id: string; name: string; entries: FaqEntry[] }; path: string }
+const { entry, topic, path } = Astro.props;
+const { L, meta } = use(Astro);
+const faq = L(DEDICATED.faq);
+const trail = [{ label: 'Home', href: L('/') }, { label: 'FAQ', href: faq }, { label: topic.name, href: `${faq}#${topic.id}` }, { label: 'Answer' }];
+---
+<Layout title={entry.data.question} path={path} newsletter={false}>
+  <TitleBand eyebrow={topic.name} title={entry.data.question} crumbs={trail} />
+  <section class="sec first" aria-label="Answer">
+    <div class="wrap answer-grid">
+      <article class="prose" set:html={faqHtml(entry, meta.id)} />
+      <aside class="answer-more" aria-labelledby="more-title">
+        <h2 id="more-title">More on {topic.name}</h2>
+        <ul>{topic.entries.filter((e) => e.id !== entry.id).map((e) => <li><a href={L(faqRoute(e.id))}>{e.data.question}</a></li>)}</ul>
+        <a class="btn btn-line" href={faq}>All questions</a>
+      </aside>
+    </div>
+  </section>
+</Layout>
