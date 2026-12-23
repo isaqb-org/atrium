@@ -40,7 +40,7 @@ Still open: the other questions in chapter 14 of the brand guide.
 ## Brand guide 1.0
 
 These decisions make up the iSAQB brand guide 1.0 of 21 December 2026. Its
-master is in atrium, in `isaqb-brand-guide/`. The build also writes the tokens
+master moves from atrium to the site repository. The build also writes the tokens
 file, the guide's values as CSS custom properties.
 
 ## Where each document's master lives
@@ -48,10 +48,9 @@ file, the guide's values as CSS custom properties.
 Each document has one master. The other repository holds a copy that nobody
 edits:
 
-- The brand guide and its tokens: the master is in atrium. The site repository
-  holds a copy in `docs/brand-guide/` and `src/styles/isaqb-brand-tokens.css`,
-  made with `make brand-guide`. The site takes every brand value from the
-  tokens file.
+- The brand guide and its tokens: the master moves to the site repository.
+  Atrium links to the guide and holds no copy. The site takes every brand value
+  from the tokens file.
 - The guide to working with Astro: the master is in the site repository,
   `docs/working-with-astro.md`, because it changes with the code. Atrium holds
   a copy in `site-guides/`, made with `make site-guides`.
