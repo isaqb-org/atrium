@@ -66,7 +66,7 @@ def metadata_text(text: str) -> str:
 
 def strip_delivery_lines(text: str) -> str:
     """Remove the two delivery fields from the frontmatter only. The same text
-    in the body (an example, a quoted rule) is requirement content (FR-035)."""
+    in the body (an example, a quoted rule) is requirement content (FR-032)."""
     match = FM.match(text)
     if not match:
         return text
