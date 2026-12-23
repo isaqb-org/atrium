@@ -148,6 +148,15 @@ every capture (the `sys42-capture` skill, step 7).
 - [[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]: Every atrium login goes through iSAQB's Keycloak with LDAP
 - [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]: atrium runs on iSAQB's infrastructure at Hetzner
 
+## Roadmap
+
+- [[RDM-001-first-production-release-of-isaqb-org]]: First production release of isaqb.org
+- [[RDM-002-first-version-of-the-provider-profile-self-service]]: First version of the provider profile self-service
+- [[RDM-003-complete-site-search]]: Complete site search
+- [[RDM-004-complete-provider-profile-self-service]]: Complete provider profile self-service
+- [[RDM-005-academic-partner-profile-self-service]]: Academic-partner profile self-service
+- [[RDM-006-curriculum-pages-and-certification-body-maintenance]]: Curriculum pages and certification body maintenance
+
 ## Building blocks
 
 ## Decisions
@@ -189,6 +198,14 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]: How does LDAP hold descriptions in several languages?
 - [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]: Which newsletter tool holds the subscribers and sends the newsletter?
 - [[ISS-026-who-edits-the-certification-body-profiles]]: Who edits the certification body profiles?
+- [[ISS-027-what-do-the-automated-tests-in-the-build-check]]: What do the automated tests in the build check?
+- [[ISS-028-how-long-do-the-old-addresses-redirect]]: How long do the old addresses redirect?
+- [[ISS-029-which-server-answers-with-the-redirects]]: Which server answers with the redirects?
+- [[ISS-030-what-does-the-login-page-offer-each-group]]: What does the login page offer each group?
+- [[ISS-031-which-special-addresses-does-isaqb-org-need]]: Which special addresses does isaqb.org need?
+- [[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]: How does the search handle incomplete input and weigh results?
+- [[ISS-033-who-translates-content-that-is-missing-in-german]]: Who translates content that is missing in German?
+- [[ISS-034-who-decides-whether-the-first-release-goes-ahead]]: Who decides whether the first release goes ahead?
 
 ## Sources
 
@@ -228,3 +245,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
+- [[SRC-037-roadmap-first-production-release-of-isaqb-org]]: Roadmap: first production release of isaqb.org
