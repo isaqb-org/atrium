@@ -18,14 +18,14 @@ resolved: null
 
 # Who decides whether the first release goes ahead?
 
-**What's unresolved.** Who decides on 2027-01-08 whether the first production release goes ahead, and under which conditions, is open.
+**What's unresolved.** At least two of the product owners decide together with the executive board and GerritB whether the first production release goes ahead. The conditions, and the day of the decision, are open.
 
 **Affects.** [[RDM-001-first-production-release-of-isaqb-org|RDM-001]]
 
-**Context / evidence.** Asked in the closing round of [[SRC-037-roadmap-first-production-release-of-isaqb-org|SRC-037]] and not answered.
+**Context / evidence.** Asked in the closing round of [[SRC-037-roadmap-first-production-release-of-isaqb-org|SRC-037]]. The deciders are settled.
 
 **Options.**
-1. The product owners and the [[STK-009-is-wg|Infrastructure Working Group]] decide together (recommended by the agent). Conditions: the link tests pass on the final import, every old address leads to an existing page, and switching back to today's site has been tried out.
-2. The product owners decide alone.
+1. Decide on 2027-01-08, under three conditions (recommended by the agent): the link tests pass on the final import, every old address leads to an existing page, and switching back to today's site has been tried out.
+2. Decide without fixed conditions. Faster to agree on, but a known defect may go live unnoticed.
 
 **Resolution.** —

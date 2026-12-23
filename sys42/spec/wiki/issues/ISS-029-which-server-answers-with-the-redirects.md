@@ -2,7 +2,7 @@
 id: ISS-029
 type: issue
 title: Which server answers with the redirects?
-status: open
+status: resolved
 created: 2026-12-23
 updated: 2026-12-23
 sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
@@ -13,7 +13,7 @@ kind: question
 category: architecture
 raised-by: human
 owner: "[[STK-013-technical-owner]]"
-resolved: null
+resolved: 2026-12-23
 ---
 
 # Which server answers with the redirects?
@@ -29,4 +29,4 @@ resolved: null
 2. Apache with a `.htaccess` that the build writes. No reload, but another web server to run.
 3. Traefik for whole domains, Caddy or Apache for pages and files.
 
-**Resolution.** —
+**Resolution.** Option 1: Caddy answers with the redirects ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]]). How Caddy gets the rules and when it reloads is worked out in the proof of concept ([atrium#49](https://github.com/isaqb-org/atrium/issues/49)).

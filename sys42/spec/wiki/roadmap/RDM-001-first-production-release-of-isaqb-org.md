@@ -4,7 +4,7 @@ type: roadmap-entry
 title: First production release of isaqb.org
 status: draft
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2026-12-23
 sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
 related: ["[[FR-001-site-search]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-003-complete-site-search]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[GOAL-005-multilingual-platform]]", "[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[RDM-006-curriculum-pages-and-certification-body-maintenance]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]", "[[ISS-028-how-long-do-the-old-addresses-redirect]]", "[[ISS-029-which-server-answers-with-the-redirects]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-031-which-special-addresses-does-isaqb-org-need]]", "[[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]", "[[ISS-034-who-decides-whether-the-first-release-goes-ahead]]"]
 tags: [roadmap-entry]
@@ -53,8 +53,8 @@ uses: []
 - **2027-01-05:** Automated tests run in that build and check at least all internal links ([[ISS-027-what-do-the-automated-tests-in-the-build-check|ISS-027]], [atrium#57](https://github.com/isaqb-org/atrium/issues/57)).
 - **2027-01-07:** Final import of the content of today's site. From then on nobody edits today's site. The automated tests run again ([atrium#35](https://github.com/isaqb-org/atrium/issues/35)).
 - **Before the release:** The old addresses that need a redirect are collected ([[ISS-028-how-long-do-the-old-addresses-redirect|ISS-028]], [atrium#16](https://github.com/isaqb-org/atrium/issues/16)).
-- **Before the release:** Proof of concept for the redirects: a container with Caddy and the redirect rules ([[ISS-029-which-server-answers-with-the-redirects|ISS-029]], [atrium#49](https://github.com/isaqb-org/atrium/issues/49)).
+- **Before the release:** Proof of concept for the redirects: a container with Caddy and the redirect rules ([atrium#49](https://github.com/isaqb-org/atrium/issues/49)).
 - **Before the release:** Login page, needed by the interim app for training dates ([[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]], [atrium#58](https://github.com/isaqb-org/atrium/issues/58)).
 - **Before the release:** Fuzzy search ([[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result|ISS-032]], [atrium#51](https://github.com/isaqb-org/atrium/issues/51)).
 - **Before the release:** Special addresses ([[ISS-031-which-special-addresses-does-isaqb-org-need|ISS-031]], [atrium#59](https://github.com/isaqb-org/atrium/issues/59)).
-- **2027-01-09:** Release ([[ISS-034-who-decides-whether-the-first-release-goes-ahead|ISS-034]]).
+- **2027-01-09:** Release. At least two of the [[STK-012-product-owner|product owners]] decide together with the [[STK-011-executive-board|executive board]] and GerritB whether it goes ahead ([[ISS-034-who-decides-whether-the-first-release-goes-ahead|ISS-034]]).

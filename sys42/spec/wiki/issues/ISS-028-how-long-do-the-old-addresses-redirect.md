@@ -18,7 +18,7 @@ resolved: null
 
 # How long do the old addresses redirect?
 
-**What's unresolved.** The old addresses shall redirect for a grace period. Its length is not set. [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]] and [[FR-022-keep-today-s-download-links-working|FR-022]] demand permanent redirects (301) and name no end.
+**What's unresolved.** The old addresses shall redirect for a grace period. Its length is not set. [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]] and [[FR-022-keep-today-s-download-links-working|FR-022]] demand permanent redirects (301) and name no end. The [[STK-009-is-wg|Infrastructure Working Group]], the [[STK-012-product-owner|product owners]] and the CTO decide it together.
 
 **Affects.** [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]], [[FR-022-keep-today-s-download-links-working|FR-022]], [[RDM-001-first-production-release-of-isaqb-org|RDM-001]]
 
