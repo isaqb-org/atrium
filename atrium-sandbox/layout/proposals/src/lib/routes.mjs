@@ -15,6 +15,8 @@ export const DEDICATED = {
   partnersHub: '/partners/',
   faq: '/faq/',
   way: '/certifications/your-way/',
+  blog: '/blog/',
+  news: '/news/',
 };
 
 /** Pages of the live site that the relaunch drops (decided 2026-12-17: the literature page). No page, no menu entry, no search hit. */
@@ -49,6 +51,7 @@ export function knownRoutes() {
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'providers'))) routes.add(providerRoute(path.basename(f, '.md')));
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'academic-partners'))) routes.add(partnerRoute(path.basename(f, '.md')));
   for (const f of walk(path.join(CONTENT_DIR, 'content', 'cert-bodies'))) routes.add(certBodyRoute(path.basename(f, '.md')));
+  for (const kind of ['blog', 'news']) for (const f of walk(path.join(CONTENT_DIR, 'content', kind))) routes.add(frontmatterField(f, 'route'));
   for (const r of REMOVED) routes.delete(r);
   cache = routes;
   return routes;

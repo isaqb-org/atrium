@@ -1,0 +1,43 @@
+---
+// The card beside every organisation profile: training provider (atrium FR-015), certification body (FR-018),
+// academic partner (FR-024). Shared fields stand here once; what only one kind has goes into the slot, as <div><dt><dd>.
+// A field without a value is left out.
+import Icon from './Icon.astro';
+interface Details { address?: string[]; email?: string; phone?: string; website?: string; social?: Record<string, string> }
+interface Props {
+  name: string;
+  /** what the page describes, for the note: "training provider" */
+  kind: string;
+  details?: Details;
+  logo?: string;
+  logoAlt?: string;
+  /** false where the page shows the logo elsewhere */
+  showLogo?: boolean;
+}
+const { name, kind, details: d = {}, logo, logoAlt, showLogo = true } = Astro.props;
+const SOCIAL: Record<string, string> = { x: 'X', xing: 'XING', youtube: 'YouTube', linkedin: 'LinkedIn', facebook: 'Facebook', instagram: 'Instagram', mastodon: 'Mastodon', bluesky: 'Bluesky' };
+const socials = Object.entries(d.social ?? {});
+const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const initials = name.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+---
+<aside class="aside-card" aria-label={`About ${name}`}>
+  {showLogo && <span class="tile big">{logo ? <img src={logo} alt={logoAlt || name} /> : <span class="initials" aria-hidden="true">{initials}</span>}</span>}
+  <dl>
+    <slot />
+    {!!d.address?.length && <div><dt>Address</dt><dd><address>{d.address.map((l, i) => <>{i > 0 && <br />}{l}</>)}</address></dd></div>}
+    {(d.email || d.phone) && (
+      <div><dt>Contact</dt><dd><ul class="contact-list">
+        {d.email && <li><a href={`mailto:${d.email}`}><Icon name="mail" size={18} />{d.email}</a></li>}
+        {d.phone && <li><a href={`tel:${d.phone.replace(/[^+\d]/g, '')}`}><Icon name="phone" size={18} />{d.phone}</a></li>}
+      </ul></dd></div>
+    )}
+    {socials.length > 0 && (
+      <div><dt>Social media</dt><dd><ul class="social-list">
+        {socials.map(([k, u]) => <li><a href={u} rel="noopener">{SOCIAL[k] ?? k}<span class="sr"> profile of {name}</span></a></li>)}
+      </ul></dd></div>
+    )}
+  </dl>
+  {d.website && <a class="btn btn-teal" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" size={18} /></a>}
+  <slot name="actions" />
+  <p class="card-note">This page is iSAQB’s entry for this {kind}, not its official website.</p>
+</aside>

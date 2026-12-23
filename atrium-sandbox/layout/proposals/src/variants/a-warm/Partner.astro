@@ -1,18 +1,23 @@
 ---
-// One academic partner: logo on a white panel, place, website, and the other partners in the same country.
+// Template "Academic partner" (atrium FR-024, FR-025): description, curricula taught, social media and website, and the other
+// partners in the same country. Today's profiles have no description: then the logo fills its place, on a white panel.
 import Layout from './Layout.astro';
 import TitleBand from './parts/TitleBand.astro';
 import Icon from './parts/Icon.astro';
+import ProfileCard from './parts/ProfileCard.astro';
+import { render } from 'astro:content';
 import { getAcademicPartners, partnerRoute, DEDICATED, type AcademicPartner } from '../../lib/site';
-import { use } from './lib';
+import { use, curriculumOf } from './lib';
 import type { PageProps } from '../../lib/variant';
 const { L, crumbs } = use(Astro);
 type Props = PageProps & { entry: AcademicPartner };
 const { path, entry } = Astro.props;
 const d = entry.data.details ?? {};
+const { Content } = await render(entry);
+const hasBody = !!entry.body?.trim();
+const curricula = (d.curricula ?? []).map(curriculumOf);
 const trail = await crumbs(path, entry.data.title);
 const others = (await getAcademicPartners()).filter((p) => p.id !== entry.id && d.country && p.data.details?.country === d.country);
-const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
 const place = [d.city, d.country].filter(Boolean).join(', ');
 const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).slice(0, 2).map((w) => w[0]).join('');
 ---
@@ -22,19 +27,20 @@ const initials = (s: string) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).s
   <section class="sec first">
     <div class="wrap detail">
       <div class="detail-main">
-        <div class="logo-panel">
-          {entry.data.logo ? <img src={entry.data.logo} alt={entry.data.logo_alt ?? `${entry.data.title} logo`} /> : <span class="tile big"><span class="initials">{initials(entry.data.title)}</span></span>}
-        </div>
-        <p class="lead reading">{entry.data.title} is an academic partner of iSAQB{place && <> in {place}</>}. Students at iSAQB partner universities can take the optional CPSA-Foundation Level exam in addition to their regular university exams.</p>
+        {!hasBody && entry.data.logo && <div class="logo-panel"><img src={entry.data.logo} alt={entry.data.logo_alt || entry.data.title} /></div>}
+        {hasBody && <div class="prose reading"><Content /></div>}
+        <p class:list={['reading', { lead: !hasBody }]}>{entry.data.title} is an academic partner of iSAQB{place && <> in {place}</>}. Students at iSAQB partner universities can take the optional CPSA-Foundation Level exam in addition to their regular university exams.</p>
       </div>
-      <aside class="aside-card" aria-label={`About ${entry.data.title}`}>
-        <dl>
-          {place && <div><dt>Location</dt><dd><span style="display:inline-flex;gap:8px;align-items:center"><Icon name="pin" size={18} />{place}</span></dd></div>}
-          <div><dt>Partnership</dt><dd>Academic partner of iSAQB</dd></div>
-        </dl>
-        {d.website && <a class="btn btn-teal" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" size={18} /></a>}
-        <a class="btn btn-line" href={L('/partners/become-an-academic-partner/')}>Become an academic partner</a>
-      </aside>
+      <ProfileCard name={entry.data.title} kind="academic partner" details={d} logo={entry.data.logo} logoAlt={entry.data.logo_alt} showLogo={hasBody || !entry.data.logo}>
+        {place && !d.address?.length && <div><dt>Location</dt><dd><span class="with-icon"><Icon name="pin" size={18} />{place}</span></dd></div>}
+        {curricula.length > 0 && (
+          <div><dt>CPSA curricula taught</dt><dd>
+            <ul class="chips">{curricula.map((c) => <li>{c.route ? <a class="chip-s" href={L(c.route)} title={c.title}>{c.label}</a> : <span class="chip-s">{c.label}</span>}</li>)}</ul>
+            <p class="dd-note">The partner’s own statement, not an accreditation.</p>
+          </dd></div>
+        )}
+        <a slot="actions" class="btn btn-line" href={L(DEDICATED.partners)}>All academic partners</a>
+      </ProfileCard>
     </div>
   </section>
 

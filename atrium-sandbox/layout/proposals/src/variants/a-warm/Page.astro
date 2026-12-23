@@ -1,24 +1,24 @@
 ---
-// Every other page (About, Certifications, module pages, FAQ, …) and the certification bodies.
+// Every other page (About, Certifications, module pages, …).
 // Title band, then the "Hub" pattern (entry cards) where the page has sub-pages in the menu,
 // a section navigation, and the Markdown in the reading column of 608px.
 import Layout from './Layout.astro';
 import TitleBand from './parts/TitleBand.astro';
 import Icon from './parts/Icon.astro';
+import ProseFix from './parts/ProseFix.astro';
 import { render, getCollection } from 'astro:content';
-import { getNavigation, getCertBodies, getTrainings, getAdvancedModules, certBodyRoute, DEDICATED, type Page, type CertBody, type NavItem } from '../../lib/site';
+import { getNavigation, getCertBodies, getTrainings, getAdvancedModules, certBodyRoute, DEDICATED, type Page, type NavItem } from '../../lib/site';
 import { use, firstSentence, iconOf } from './lib';
 import { HUB_DRAFTS } from './hub-drafts';
 import type { PageProps } from '../../lib/variant';
 const { L, crumbs, meta, sectionOf } = use(Astro);
-type Props = PageProps & { entry: Page | CertBody };
+type Props = PageProps & { entry: Page };
 const { path, entry } = Astro.props;
 const { Content } = await render(entry);
 const data = entry.data as Record<string, any>;
-const isBody = path.startsWith('/partner/');
 const section = sectionOf(path);
 const trail = await crumbs(path, entry.data.title);
-const eyebrow = isBody ? 'Certification body' : section && section.route !== path ? section.label : undefined;
+const eyebrow = section && section.route !== path ? section.label : undefined;
 
 // hub: this page's own menu entry has children
 const nav = getNavigation(meta.id);
@@ -56,17 +56,14 @@ const ownDesc = data.description as string | undefined;
 
 // Bands at the bottom follow the page patterns of guide chapter 08: hubs, lists and the contact page
 // end with the newsletter band, an article ends with the footer. Logos stand on two hubs only (rule 08.2).
-const band = !!own || ['/blog/', '/events/', '/service/contact/'].includes(path);
+const band = !!own || ['/events/', '/service/contact/'].includes(path);
 
 // section navigation: the menu entries of this page's section
 const local = section?.children ?? [];
-const showNav = !own && !isBody && local.length > 1;
+const showNav = !own && local.length > 1;
 
 // certification bodies page: show the bodies as tiles
 const bodies = path === '/certifications/certification-bodies/' ? await getCertBodies() : [];
-const d = (data.details ?? {}) as Record<string, any>;
-const host = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
-const examTypes = (data.isaqbexamtypes ?? []) as string[];
 
 // level and module pages lead to their trainings in the finder
 const mod = getAdvancedModules().find((m) => m.route === path);
@@ -154,7 +151,7 @@ const cta = (() => {
 
   {!repeatsOnly && <section class:list={['sec', { first: !own && !bodies.length, cont: !!own || bodies.length > 0 }]}>
     <div class="wrap">
-      <div class:list={['page-grid', { solo: !showNav && !isBody, 'with-card': isBody }]}>
+      <div class:list={['page-grid', { solo: !showNav }]}>
         {showNav && (
           <nav class="local-nav" aria-label={`${section!.label} section`}>
             <h2>{section!.label}</h2>
@@ -180,49 +177,8 @@ const cta = (() => {
           )}
           <Content />
         </article>
-        {isBody && (
-          <aside class="aside-card" aria-label={`About ${entry.data.title}`}>
-            {data.logo && <span class="tile big"><img src={data.logo} alt={data.logo_alt ?? `${entry.data.title} logo`} /></span>}
-            <dl>
-              {examTypes.length > 0 && <div><dt>Exam formats</dt><dd><ul class="chips">{examTypes.map((x) => <li><span class="chip-s">{x}</span></li>)}</ul></dd></div>}
-              {!!d.address?.length && <div><dt>Address</dt><dd><address>{d.address.map((l: string, i: number) => <>{l}{i < d.address.length - 1 && <br />}</>)}</address></dd></div>}
-              {(d.email || d.phone) && (
-                <div><dt>Contact</dt><dd><ul class="contact-list">
-                  {d.email && <li><a href={`mailto:${d.email}`}><Icon name="mail" size={18} />{d.email}</a></li>}
-                  {d.phone && <li><a href={`tel:${String(d.phone).replace(/\s+/g, '')}`}><Icon name="phone" size={18} />{d.phone}</a></li>}
-                </ul></dd></div>
-              )}
-            </dl>
-            {d.website && <a class="btn btn-teal" href={d.website} rel="noopener">Visit {host(d.website)}<Icon name="external" size={18} /></a>}
-            <a class="btn btn-line" href={L('/certifications/certification-bodies/')}>All certification bodies</a>
-          </aside>
-        )}
       </div>
     </div>
   </section>}
-  <script is:inline>
-    // A link that stands alone in a paragraph was a button in WordPress: show it as an outlined pill.
-    // "Read more" names no destination (guide chapter 07): use the link's title instead, and drop the caption it repeats.
-    // The title band holds the page's one headline (rule 04.6): a first-level heading in the text moves down one level.
-    document.querySelectorAll('[data-prose] h1').forEach(function (h) {
-      var h2 = document.createElement('h2');
-      for (var i = 0; i < h.attributes.length; i++) h2.setAttribute(h.attributes[i].name, h.attributes[i].value);
-      while (h.firstChild) h2.appendChild(h.firstChild);
-      h.replaceWith(h2);
-    });
-    document.querySelectorAll('[data-prose] p').forEach(function (p) {
-      // leftovers of the old site's filter widgets
-      if (/^(Loading…|Loading\.\.\.|Load more|Reset filter)$/.test(p.textContent.trim())) { p.hidden = true; return; }
-      var a = p.querySelectorAll('a');
-      if (a.length !== 1 || a[0].querySelector('img') || p.textContent.trim() !== a[0].textContent.trim()) return;
-      var link = a[0];
-      link.classList.add('cta');
-      var t = (link.getAttribute('title') || '').trim();
-      if (/^(read|learn) more$/i.test(link.textContent.trim()) && t) {
-        link.textContent = t;
-        var prev = p.previousElementSibling;
-        if (prev && prev.tagName === 'P' && prev.textContent.trim() === t) prev.hidden = true;
-      }
-    });
-  </script>
+  <ProseFix />
 </Layout>

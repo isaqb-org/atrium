@@ -1,0 +1,73 @@
+---
+// Template "Article": one blog post or news item (pattern "Article" of brand guide chapter 08): title band; date, reading
+// time and author; picture; text in the reading column; share row (atrium FR-030); authors; related articles. No newsletter band.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import ArticleTeaser from './parts/ArticleTeaser.astro';
+import ProseFix from './parts/ProseFix.astro';
+import { render } from 'astro:content';
+import { KINDS, TOPICS, bylineOf, kindOfArticle, listPath, modulesOf, pictureOf, readingTime, relatedTo, topicsOf, type Article } from '../../lib/articles';
+import { use, longDate } from './lib';
+const { L, crumbs } = use(Astro);
+const { entry } = Astro.props as { entry: Article };
+const { Content } = await render(entry);
+const kind = kindOfArticle(entry);
+const path = entry.data.route;
+const { title, authors } = entry.data;
+const pic = pictureOf(entry);
+const by = bylineOf(entry);
+const related = await relatedTo(entry);
+const trail = await crumbs(path, KINDS[kind].one);
+// topics lead to their list, modules to their page
+const topics = [
+  ...TOPICS.filter((t) => kind === 'blog' && t.id !== 'more' && topicsOf(entry).includes(t.id)).map((t) => ({ label: t.label, href: L(listPath('blog', t.id)) })),
+  ...modulesOf(entry).filter((m) => m.route).map((m) => ({ label: `${m.code}: ${m.name}`, href: L(m.route!) })),
+];
+// plain links: no widget, no script of a network. They carry the public address, not the one of this preview.
+const address = encodeURIComponent(`https://www.isaqb.org${path}`);
+const SHARE = [
+  { name: 'LinkedIn', href: `https://www.linkedin.com/sharing/share-offsite/?url=${address}` },
+  { name: 'XING', href: `https://www.xing.com/spi/shares/new?url=${address}` },
+  { name: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${address}` },
+];
+const initials = (s: string) => s.replace(/\b(Prof|Dr)\.\s*/g, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('');
+---
+<Layout title={title} description={entry.data.description} path={path} newsletter={false}>
+  <article>
+    <TitleBand eyebrow={KINDS[kind].title} title={title} crumbs={trail} />
+    <div class="wrap art">
+      <p class="art-meta">
+        <time datetime={entry.data.date.slice(0, 10)}>{longDate(entry.data.date)}</time>
+        <span>{readingTime(entry)} min read</span>
+        {by.length > 0 && <span>{authors.length ? <>By <a href="#authors">{by.join(', ')}</a></> : <>Posted by {by[0]}</>}</span>}
+      </p>
+      {topics.length > 0 && <ul class="chips art-topics" aria-label="Topics">{topics.map((t) => <li><a class="chip-s" href={t.href}>{t.label}</a></li>)}</ul>}
+      {pic && <img class="art-pic" src={pic.src} alt={pic.alt} width="1200" height="675" />}
+      <div class="prose" data-prose><Content /></div>
+      <div class="share">
+        <p id="share-label">Share this article:</p>
+        <ul aria-labelledby="share-label">{SHARE.map((s) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}</ul>
+      </div>
+      {authors.length > 0 && (
+        <section class="authors" id="authors" aria-labelledby="authors-title">
+          <h2 id="authors-title">{authors.length === 1 ? 'About the author' : 'About the authors'}</h2>
+          {authors.map((a) => (
+            <div class="abox">
+              <span class="ava">{a.photo ? <img src={a.photo} alt="" loading="lazy" width="96" height="96" /> : <span aria-hidden="true">{initials(a.name)}</span>}</span>
+              <div><h3>{a.name}</h3>{a.organisation && <p class="abox-org">{a.organisation}</p>}</div>
+              {a.bio && <p class="abox-bio">{a.bio}</p>}
+            </div>
+          ))}
+        </section>
+      )}
+    </div>
+  </article>
+  <section class="sec mist art-related" aria-labelledby="related-title">
+    <div class="wrap">
+      <div class="center-head"><h2 id="related-title">Read next</h2></div>
+      <ul class="posts three">{related.map((r) => <ArticleTeaser entry={r} excerpt={false} />)}</ul>
+      <div class="center-act"><a class="btn btn-line" href={L(`/${kind}/`)}>{KINDS[kind].back}</a></div>
+    </div>
+  </section>
+  <ProseFix />
+</Layout>

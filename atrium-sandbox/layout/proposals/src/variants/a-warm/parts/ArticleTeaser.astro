@@ -1,0 +1,22 @@
+---
+// Article teaser (brand guide chapter 07): topic, title, then date, reading time and author, then the excerpt.
+// The whole teaser is one link. It works without a picture.
+import { KINDS, bylineOf, kindOfArticle, modulesOf, pictureOf, readingTime, topicLabel, type Article } from '../../../lib/articles';
+import { use, longDate, firstSentence } from '../lib';
+interface Props { entry: Article; picture?: boolean; excerpt?: boolean; headingLevel?: 'h2' | 'h3'; eyebrow?: string }
+const { entry, picture = false, excerpt = true, headingLevel: H = 'h3', eyebrow = topicLabel(entry) } = Astro.props;
+const { L } = use(Astro);
+const pic = picture ? pictureOf(entry) : undefined;
+// without a picture, the module or the stream stands in its place, so that rows stay even
+const sign = modulesOf(entry)[0]?.code ?? KINDS[kindOfArticle(entry)].title;
+const by = bylineOf(entry);
+const text = firstSentence(entry.data.description);
+---
+<li class="post" data-kind={kindOfArticle(entry)}>
+  {pic && <img class="post-pic" src={pic.src} alt="" loading="lazy" width="1200" height="675" />}
+  {picture && !pic && <div class="post-pic post-sign" aria-hidden="true"><span>{sign}</span></div>}
+  <p class="post-topic">{eyebrow}</p>
+  <H class="post-title"><a href={L(entry.data.route)}>{entry.data.title}</a></H>
+  <p class="meta"><time datetime={entry.data.date.slice(0, 10)}>{longDate(entry.data.date)}</time> · {readingTime(entry)} min read{by.length > 0 && ` · ${by.join(', ')}`}</p>
+  {excerpt && text && <p>{text}</p>}
+</li>

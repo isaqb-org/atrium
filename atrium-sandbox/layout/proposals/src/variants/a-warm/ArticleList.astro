@@ -1,0 +1,54 @@
+---
+// Template "Article list": the blog or the news, newest first (pattern "List" of brand guide chapter 08):
+// topic filter, teasers two to a row, pagination. Topics and pages are addresses of their own, so nothing needs JavaScript.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import ArticleTeaser from './parts/ArticleTeaser.astro';
+import { KINDS, TOPICS, listPath, type ListProps } from '../../lib/articles';
+import { getPage } from '../../lib/site';
+import { use } from './lib';
+const { L, crumbs } = use(Astro);
+const { kind, topic, page, pages, total, items } = Astro.props as ListProps;
+const { title } = KINDS[kind];
+const INTRO = {
+  blog: 'Articles on software architecture, the curricula and the people behind them.',
+  news: 'Announcements from iSAQB: curricula, events and the association.',
+};
+const topicName = TOPICS.find((t) => t.id === topic)?.label;
+const path = listPath(kind, topic, page);
+const head = [title, topicName, page > 1 && `page ${page}`].filter(Boolean).join(', ');
+const about = await getPage(`/${kind}/`);
+const trail = await crumbs(`/${kind}/`, title);
+---
+<Layout title={head} description={(about?.data.description as string | undefined) ?? INTRO[kind]} path={path}>
+  <TitleBand title={title} crumbs={trail} />
+  <section class="sec first" aria-labelledby="list-title">
+    <div class="wrap art-list">
+      <p class="lead">{INTRO[kind]}</p>
+      {kind === 'blog' && (
+        <nav class="topics" aria-label="Topics">
+          <ul class="chip-row">
+            {[undefined, ...TOPICS.map((t) => t.id)].map((id) => (
+              <li><a class="chip-a" href={L(listPath(kind, id))} aria-current={id === topic ? 'page' : undefined}>{TOPICS.find((t) => t.id === id)?.label ?? 'All topics'}</a></li>
+            ))}
+          </ul>
+        </nav>
+      )}
+      <h2 id="list-title" class="list-count">{total} {topicName ? `articles on “${topicName}”` : kind === 'blog' ? 'articles' : 'news items'}{pages > 1 && `, page ${page} of ${pages}`}</h2>
+      <ul class="posts">
+        {items.map((entry) => <ArticleTeaser entry={entry} picture />)}
+      </ul>
+      {pages > 1 && (
+        <nav class="pgn" aria-label="Pages">
+          <ul class="chip-row">
+            {page > 1 && <li><a class="chip-a" rel="prev" href={L(listPath(kind, topic, page - 1))}>Previous</a></li>}
+            {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+              <li><a class="chip-a sq" href={L(listPath(kind, topic, n))} aria-current={n === page ? 'page' : undefined}><span class="sr">Page </span>{n}</a></li>
+            ))}
+            {page < pages && <li><a class="chip-a" rel="next" href={L(listPath(kind, topic, page + 1))}>Next</a></li>}
+          </ul>
+        </nav>
+      )}
+    </div>
+  </section>
+</Layout>

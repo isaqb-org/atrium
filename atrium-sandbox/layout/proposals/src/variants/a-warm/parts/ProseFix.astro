@@ -1,0 +1,28 @@
+---
+// Repairs converted WordPress text in every [data-prose] of a page: headings, buttons, leftovers.
+---
+<script is:inline>
+  // A link that stands alone in a paragraph was a button in WordPress: show it as an outlined pill.
+  // "Read more" names no destination (guide chapter 07): use the link's title instead, and drop the caption it repeats.
+  // The title band holds the page's one headline (rule 04.6): a first-level heading in the text moves down one level.
+  document.querySelectorAll('[data-prose] h1').forEach(function (h) {
+    var h2 = document.createElement('h2');
+    for (var i = 0; i < h.attributes.length; i++) h2.setAttribute(h.attributes[i].name, h.attributes[i].value);
+    while (h.firstChild) h2.appendChild(h.firstChild);
+    h.replaceWith(h2);
+  });
+  document.querySelectorAll('[data-prose] p').forEach(function (p) {
+    // leftovers of the old site's filter widgets
+    if (/^(Loading…|Loading\.\.\.|Load more|Reset filter)$/.test(p.textContent.trim())) { p.hidden = true; return; }
+    var a = p.querySelectorAll('a');
+    if (a.length !== 1 || a[0].querySelector('img') || p.textContent.trim() !== a[0].textContent.trim()) return;
+    var link = a[0];
+    link.classList.add('cta');
+    var t = (link.getAttribute('title') || '').trim();
+    if (/^(read|learn) more$/i.test(link.textContent.trim()) && t) {
+      link.textContent = t;
+      var prev = p.previousElementSibling;
+      if (prev && prev.tagName === 'P' && prev.textContent.trim() === t) prev.hidden = true;
+    }
+  });
+</script>

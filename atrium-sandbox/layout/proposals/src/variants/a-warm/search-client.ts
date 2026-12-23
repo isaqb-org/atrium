@@ -18,7 +18,7 @@ export function loadIndex(url: string): Promise<Hit[]> {
 }
 
 /** The kind of one hit, from the name of its group: "Certification bodies" → "Certification body". */
-export const kindOf = (group: string) => group.replace(/ies$/, 'y').replace(/s$/, '');
+export const kindOf = (group: string) => group === 'News and articles' ? 'News or article' : group.replace(/ies$/, 'y').replace(/s$/, '');
 
 const wordsOf = (q: string) => q.toLowerCase().split(/\s+/).filter(Boolean);
 

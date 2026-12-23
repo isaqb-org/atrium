@@ -1,0 +1,40 @@
+---
+// Template "Certification body" (atrium FR-018): description, and a card with exam types, levels, exam languages, countries,
+// address, email, social media and website. No exam fees: they stand once, on the page of the way to the certificate.
+import Layout from './Layout.astro';
+import TitleBand from './parts/TitleBand.astro';
+import ProfileCard from './parts/ProfileCard.astro';
+import ProseFix from './parts/ProseFix.astro';
+import { render } from 'astro:content';
+import { certBodyRoute, type CertBody } from '../../lib/site';
+import { use } from './lib';
+const { L, crumbs } = use(Astro);
+const { entry } = Astro.props as { entry: CertBody };
+const { Content } = await render(entry);
+const { title, description, logo, logo_alt, details = {}, isaqbexamtypes: types, levels, languages, countries } = entry.data;
+const path = certBodyRoute(entry.id);
+const trail = await crumbs(path, title);
+const { phone: _phone, ...shown } = details; // FR-018 names address, email, website and social media, no phone
+---
+<Layout title={title} description={description} path={path} newsletter={false}>
+  <TitleBand eyebrow="Certification body" title={title} crumbs={trail} />
+  <section class="sec first">
+    <div class="wrap detail">
+      <div class="detail-main">
+        {entry.body?.trim() ? <div class="prose reading" data-prose><Content /></div> : description && <p class="lead reading">{description}</p>}
+      </div>
+      <div class="detail-main d-train">
+        <h2>Taking the exam here</h2>
+        <p class="reading">Certification bodies hold the CPSA exams and issue the certificates. iSAQB itself does not conduct exams. Ask {title} for dates, languages and fees.</p>
+        <p class="acts"><a class="btn btn-grad" href={L('/certifications/your-way/')}>Your way to the certificate</a> <a class="btn btn-line" href={L('/certifications/certification-bodies/')}>All certification bodies</a></p>
+      </div>
+      <ProfileCard name={title} kind="certification body" details={shown} logo={logo} logoAlt={logo_alt}>
+        {!!types?.length && <div><dt>Exam types</dt><dd><ul class="chips">{types.map((x) => <li><span class="chip-s">{x}</span></li>)}</ul></dd></div>}
+        {!!levels?.length && <div><dt>Levels</dt><dd>{levels.join(', ')}</dd></div>}
+        {!!languages?.length && <div><dt>Exam languages</dt><dd>{languages.join(', ')}</dd></div>}
+        {!!countries?.length && <div><dt>Holds exams in</dt><dd>{countries.join(', ')}</dd></div>}
+      </ProfileCard>
+    </div>
+  </section>
+  <ProseFix />
+</Layout>

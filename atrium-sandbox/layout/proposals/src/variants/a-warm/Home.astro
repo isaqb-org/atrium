@@ -8,7 +8,9 @@ import Layout from './Layout.astro';
 import BandEnd from './parts/BandEnd.astro';
 import TrainingRow from './parts/TrainingRow.astro';
 import { getPage, getTrainings, getTrainingSample, getAdvancedModules, getModuleCredits, getProviders, DEDICATED, BRAND, type Training } from '../../lib/site';
-import { use, latestPosts, longDate, firstSentence } from './lib';
+import { use } from './lib';
+import { getArticles } from '../../lib/articles';
+import ArticleTeaser from './parts/ArticleTeaser.astro';
 import type { PageProps } from '../../lib/variant';
 const { L, sig } = use(Astro);
 
@@ -29,8 +31,8 @@ const AREAS = [
 ] as const;
 const areas = AREAS.map((a) => ({ ...a, n: credits.filter((c) => c[a.key] > 0).length }));
 const nProviders = (await getProviders()).length;
-const blog = latestPosts('blog', 2);
-const news = latestPosts('news', 2);
+const blog = (await getArticles('blog')).slice(0, 2);
+const news = (await getArticles('news')).slice(0, 2);
 
 // a varied handful of next dates: Foundation online and classroom, English, then different Advanced modules
 const sample = getTrainingSample(30);
@@ -173,16 +175,9 @@ const levels = [
       <div class="wrap">
         <div class="center-head"><h2 id="news-title">News from iSAQB</h2></div>
         <ul class="posts">
-          {news.map((b) => (
-            <li class="post">
-              <p class="post-topic">News</p>
-              <h3><a href={b.url} rel="noopener">{b.title}<span class="sr"> (on isaqb.org)</span></a></h3>
-              <p class="meta"><time datetime={b.date.slice(0, 10)}>{longDate(b.date)}</time></p>
-              {b.description && <p>{firstSentence(b.description)}</p>}
-            </li>
-          ))}
+          {news.map((entry) => <ArticleTeaser entry={entry} eyebrow="News" />)}
         </ul>
-        <div class="center-act"><a class="btn btn-line" href="https://www.isaqb.org/news/" rel="noopener">All news<span class="sr"> (on isaqb.org)</span></a></div>
+        <div class="center-act"><a class="btn btn-line" href={L('/news/')}>All news</a></div>
       </div>
     </section>
   )}
@@ -192,14 +187,7 @@ const levels = [
       <div class="wrap">
         <div class="center-head"><h2 id="blog-title">From the iSAQB blog</h2></div>
         <ul class="posts">
-          {blog.map((b) => (
-            <li class="post">
-              <p class="post-topic">{b.category ?? 'Blog'}</p>
-              <h3><a href={b.url} rel="noopener">{b.title}<span class="sr"> (on isaqb.org)</span></a></h3>
-              <p class="meta"><time datetime={b.date.slice(0, 10)}>{longDate(b.date)}</time></p>
-              {b.description && <p>{firstSentence(b.description)}</p>}
-            </li>
-          ))}
+          {blog.map((entry) => <ArticleTeaser entry={entry} />)}
         </ul>
         <div class="center-act"><a class="btn btn-line" href={L('/blog/')}>All blog articles</a></div>
       </div>

@@ -1,9 +1,6 @@
-// Helpers of proposal A (Warm): date formatting, breadcrumbs, sections, news and blog teasers.
+// Helpers of proposal A (Warm): date formatting, breadcrumbs, sections.
 // Everything here reads shared data; nothing is invented.
-import { readdirSync, readFileSync } from 'node:fs';
-import path from 'node:path';
 import { getCollection } from 'astro:content';
-import { CONTENT_DIR } from '../../lib/content-dir.mjs';
 import { getAdvancedModules, getNavigation, link, type NavItem, type Training } from '../../lib/site';
 import { wave, versionOf, signatureOf } from './meta';
 
@@ -76,6 +73,14 @@ export const monthLabel = (ym: string) => {
 const MODULES = getAdvancedModules();
 export const moduleInfo = (code?: string | null) => MODULES.find((m) => m.code === code);
 
+/** A curriculum as a profile names it ("Foundation", "Advanced" or a module code), with its page. */
+export function curriculumOf(code: string): { label: string; title?: string; route?: string } {
+  if (code === 'Foundation') return { label: 'Foundation Level', route: '/certifications/cpsa-certifications/cpsa-foundation-level/' };
+  if (code === 'Advanced') return { label: 'Advanced Level', route: '/certifications/cpsa-certifications/advanced-level/' };
+  const m = moduleInfo(code);
+  return { label: code, title: m?.name, route: m?.route };
+}
+
 /** Title and level label of a training. */
 export function courseOf(t: Training) {
   if (t.level === 'Foundation') return { title: 'Foundation Level', tag: 'CPSA-F', route: '/certifications/cpsa-certifications/cpsa-foundation-level/' };
@@ -127,7 +132,7 @@ async function crumbs(L: (route: string) => string, route: string, current: stri
 export function firstSentence(s?: string) {
   if (!s) return '';
   const clean = s.replace(/\s+/g, ' ').replace(/®/g, '').trim();
-  const m = clean.match(/^.+?[.!?](\s|$)/);
+  const m = clean.match(/^.+?(?<!\b(?:Dr|Prof|vs|No|e\.\s?g|i\.\s?e|e))[.!?](\s|$)/);
   return (m ? m[0] : clean).trim();
 }
 
@@ -140,49 +145,6 @@ const ICON: [RegExp, string][] = [
   [/glossary/, 'glossary'], [/faq/, 'question'], [/events/, 'calendar'],
 ];
 export const iconOf = (href: string) => ICON.find(([r]) => r.test(href))?.[1] ?? 'arrow';
-
-// ---------- news and blog teasers (read from the snapshot; not a content collection) ----------
-export interface Post {
-  title: string;
-  date: string;
-  description?: string;
-  url: string;
-  category?: string;
-}
-function field(text: string, name: string) {
-  const m = text.match(new RegExp(`^${name}:\\s*(.+)$`, 'm'));
-  if (!m) return undefined;
-  let v = m[1].trim();
-  if (v.startsWith("'") && v.endsWith("'")) v = v.slice(1, -1).replace(/''/g, "'");
-  else if (v.startsWith('"') && v.endsWith('"')) v = v.slice(1, -1);
-  return v.replace(/\u00ad/g, '');
-}
-/** Latest posts of the live site's news or blog, newest first. They link to the live site. */
-export function latestPosts(kind: 'news' | 'blog', n = 3): Post[] {
-  const dir = path.join(CONTENT_DIR, 'content', kind);
-  let files: string[] = [];
-  try {
-    files = readdirSync(dir).filter((f) => f.endsWith('.md'));
-  } catch {
-    return [];
-  }
-  return files
-    .map((f) => {
-      const text = readFileSync(path.join(dir, f), 'utf8').split(/^---$/m)[1] ?? '';
-      const route = field(text, 'route') ?? `/${kind}/${f.replace(/\.md$/, '')}/`;
-      const cat = text.match(/^categories:\s*\n-\s*(.+)$/m)?.[1]?.trim();
-      return {
-        title: field(text, 'title') ?? f,
-        date: field(text, 'date') ?? '',
-        description: field(text, 'description'),
-        url: `https://www.isaqb.org${route}`,
-        category: cat && cat !== 'Uncategorized' ? cat : undefined,
-      };
-    })
-    .filter((p) => p.date)
-    .sort((a, b) => b.date.localeCompare(a.date))
-    .slice(0, n);
-}
 
 /** Short label of a social link: "Follow us on LinkedIn" → "LinkedIn". */
 export const socialLabel = (s: string) => s.replace(/^(follow|watch) us on\s+/i, '').trim();

@@ -1,0 +1,8 @@
+---
+import Article from '../../../variants/a-warm/Article.astro';
+import ArticleList from '../../../variants/a-warm/ArticleList.astro';
+import { articlePaths } from '../../../lib/articles';
+export const getStaticPaths = () => articlePaths('blog');
+const props = Astro.props;
+---
+{props.type === 'list' ? <ArticleList {...props} /> : <Article entry={props.entry} />}

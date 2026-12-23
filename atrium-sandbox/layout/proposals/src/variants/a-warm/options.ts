@@ -41,6 +41,8 @@ export const TOUR = [
   { route: '/trainings/find-a-training/', label: 'Find a training' },
   { route: '/partners/', label: 'Partners' },
   { route: '/faq/', label: 'FAQ' },
+  { route: '/blog/', label: 'Blog' },
+  { route: '/news/', label: 'News' },
 ];
 
 /** { lsw: ['list', …], … } for the inline script that sets the attributes before the first paint */

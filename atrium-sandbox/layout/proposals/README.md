@@ -54,6 +54,8 @@ them out), and don't push the Docker image to a registry.
 | `/<proposal>/partners/` | Training providers and academic partners side by side, each with its list and "Become a …", and a table that compares the two |
 | `/<proposal>/faq/` and `…/<question>/` | The FAQ after FR-023: 34 entries under six topics, each also on a page of its own. `src/lib/faq.mjs` assigns topics and addresses |
 | `/<proposal>/certifications/your-way/` | New: the way to the certificates in five steps, with a credit point planner |
+| `/<proposal>/blog/`, `/<proposal>/news/` and `…/<slug>/` | Blog and news: list with topics and pages, and the articles. All pages are static |
+| `/<proposal>/partner/<slug>/` | Certification bodies, after FR-018 |
 | any address that does not exist, e.g. `/a-warm-chevron/nope/` | The 404 page, in German or English: `src/variants/a-warm/NotFound.astro` |
 | `/<proposal>/<any live path>/` | Every other page of the snapshot (About, Certifications, FAQ, …), so the navbar never dead-ends |
 
@@ -102,6 +104,21 @@ Content is read at build time from `CONTENT_DIR` with Astro content collections
 (`src/content.config.ts`); `scripts/sync-assets.mjs` copies the snapshot's `assets/` into
 `public/assets/` (git-ignored). After changing the Markdown pipeline, delete
 `node_modules/.astro` so the content cache re-renders.
+
+### Templates
+
+One component per content type, in `src/variants/a-warm/`. A collection in `src/content.config.ts` checks the fields.
+
+| Content | Collection | Template | Shared parts |
+|---|---|---|---|
+| Blog post, news item | `articles` (strict) | `Article.astro`, `ArticleList.astro` | `parts/ArticleTeaser.astro`; topics, reading time and related articles in `src/lib/articles.ts` |
+| Training provider | `providers` | `Provider.astro` | `parts/ProfileCard.astro` |
+| Academic partner | `academicPartners` | `Partner.astro` | `parts/ProfileCard.astro` |
+| Certification body | `certBodies` | `CertBody.astro` | `parts/ProfileCard.astro` |
+| Any other page | `pages` | `Page.astro` | |
+
+The profile card shows address, contact, website and at most five social media links (SRC-036), and leaves out what a
+profile does not have.
 
 ### Adding a proposal
 
