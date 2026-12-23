@@ -132,6 +132,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-033-show-the-services-an-account-may-use]]: Show the services an account may use
 - [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
 - [[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
+- [[FR-036-show-the-usage-statistics-after-the-login]]: Show the usage statistics after the login
 
 ## Quality requirements
 
@@ -197,6 +198,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-035-what-can-people-change-under-master-data-self-service]]: What can people change under master data self-service?
 - [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
 - [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
+- [[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]: How does atrium get the visit numbers from Plausible?
 
 ## Sources
 
@@ -238,3 +240,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
 - [[SRC-038-login-on-the-public-site]]: Login on the public site
 - [[SRC-039-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand
+- [[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]: Statistics for the board, the CTO and atrium members

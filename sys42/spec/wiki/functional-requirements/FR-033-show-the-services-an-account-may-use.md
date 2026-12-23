@@ -5,8 +5,8 @@ title: Show the services an account may use
 status: draft
 created: 2026-12-23
 updated: 2026-12-23
-sources: ["[[SRC-038-login-on-the-public-site]]"]
-related: ["[[FR-032-log-in-from-every-page]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[EIF-003-diwan]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]"]
+sources: ["[[SRC-038-login-on-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]"]
+related: ["[[FR-032-log-in-from-every-page]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[EIF-003-diwan]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[FR-036-show-the-usage-statistics-after-the-login]]"]
 tags: [functional-requirement, login]
 stereotype: agile
 level: story
@@ -41,7 +41,7 @@ As **someone who has logged in** I want **to see the services my account may use
 | DIWAN | training providers | [[EIF-003-diwan|DIWAN]] |
 | Master data self-service | open | [[ISS-035-what-can-people-change-under-master-data-self-service|ISS-035]] |
 | Member services | [[STK-003-member|members]] | open |
-| Usage statistics | [[STK-011-executive-board|executive board]], CTO, atrium team | open |
+| Usage statistics | [[STK-011-executive-board|executive board]], CTO, [[STK-012-product-owner|product owner]] | [[FR-036-show-the-usage-statistics-after-the-login|FR-036]] |
 
 ## Hierarchy
 
@@ -50,4 +50,4 @@ As **someone who has logged in** I want **to see the services my account may use
 
 > [!note] Open points
 > - What people can change under master data self-service: [[ISS-035-what-can-people-change-under-master-data-self-service|ISS-035]].
-> - Which services members get, and which statistics are shown to whom.
+> - Which services members get.
