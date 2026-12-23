@@ -1,14 +1,14 @@
 # iSAQB brand guide
 
-The brand and web design guide of iSAQB for the relaunch of isaqb.org, version 1.0 of
-21 December 2026: direction A Warm with the chevron of the logo, as the product owners decided
+The brand and web design guide of iSAQB for the relaunch of isaqb.org, version 1.1 of
+23 December 2026: direction A Warm with the chevron of the logo, as the product owners decided
 in [issue #45](https://github.com/isaqb-org/atrium/issues/45).
 It also records the choices decided on 21 December 2026: language switch A, plain menu entries,
 guided overview pages, no module named on the home page, and warm surfaces.
 
-**Read it:** [`dist/isaqb-brand-guide-1.0.html`](dist/isaqb-brand-guide-1.0.html) (one file, fonts included)
-or [`dist/isaqb-brand-guide-1.0.pdf`](dist/isaqb-brand-guide-1.0.pdf).
-Chapter 14 lists the questions version 1.0 still leaves open.
+**Read it:** [`dist/isaqb-brand-guide-1.1.html`](dist/isaqb-brand-guide-1.1.html) (one file, fonts included)
+or [`dist/isaqb-brand-guide-1.1.pdf`](dist/isaqb-brand-guide-1.1.pdf).
+Chapter 14 lists the questions this version still leaves open.
 
 This folder is the master. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout/`](../atrium-sandbox/layout/).
 
@@ -17,8 +17,8 @@ This folder is the master. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout
 | `template.html` | The text and the styles of the guide |
 | `build.py` | Palettes, type scale and tokens; builds `dist/` from the template |
 | `assets/` | Logo, CPSA marks and the typefaces (SIL Open Font License); in `assets/wolkenhart/` four first screens of the 2025 Wolkenhart design, for appendix A |
-| `dist/isaqb-brand-guide-1.0.html`, `.pdf` | The guide |
-| `dist/isaqb-brand-tokens-1.0.css` | The tokens of chapter 13 as CSS custom properties, for the site |
+| `dist/isaqb-brand-guide-1.1.html`, `.pdf` | The guide |
+| `dist/isaqb-brand-tokens-1.1.css` | The tokens of chapter 13 as CSS custom properties, for the site |
 
 ## Change it
 
@@ -27,7 +27,13 @@ make brand-guide          # from the repository root: python3 isaqb-brand-guide/
 ```
 
 The PDF needs Google Chrome. A new release gets a new `VERSION` and `DATE` in `build.py`, an
-entry in chapter 15, and a new pair of files in `dist/`; delete the files of the version before.
+entry in the list of versions below, and a new pair of files in `dist/`; delete the files of the version before.
+
+## Versions
+
+- **1.1, 23 December 2026.** "Log in" is the last line of the More panel and of the menu, and the last link of the
+  legal pages in the footer ([FR-032](../sys42/spec/wiki/functional-requirements/FR-032-log-in-from-every-page.md)). The tokens are unchanged.
+- **1.0, 21 December 2026.** First release.
 
 ## Copy to the site
 
@@ -36,7 +42,7 @@ tokens in `src/styles/isaqb-brand-tokens.css`. Nobody edits the copies. After a 
 site repository, with atrium checked out next to it:
 
 ```sh
-make brand-guide BRAND=1.0
+make brand-guide BRAND=1.1
 ```
 
 then commit there. The site README says the same.

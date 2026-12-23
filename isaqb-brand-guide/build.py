@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Build the iSAQB brand guide, version 1.0, from template.html.
+"""Build the iSAQB brand guide, version 1.1, from template.html.
 
-Usage: python3 build.py            -> dist/isaqb-brand-guide-1.0.html and dist/isaqb-brand-tokens-1.0.css
-       python3 build.py --pdf      -> also dist/isaqb-brand-guide-1.0.pdf (needs Google Chrome)
+Usage: python3 build.py            -> dist/isaqb-brand-guide-1.1.html and dist/isaqb-brand-tokens-1.1.css
+       python3 build.py --pdf      -> also dist/isaqb-brand-guide-1.1.pdf (needs Google Chrome)
 
 Edit the palettes and type scales below, or the text in template.html, then rebuild.
 The tokens file holds the same CSS custom properties that chapter 13 of the guide shows. The
 isaqb.org site imports a copy of it, so the guide and the site cannot disagree on a value.
 
-Version 1.0 is direction A (Warm) with the chevron of the logo, as the product owners decided
+Version 1 is direction A (Warm) with the chevron of the logo, as the product owners decided
 (atrium issue #45). The drafts 0.1 to 0.5, with the other directions and the wave, stay in
 atrium-sandbox/layout/.
 
@@ -27,8 +27,8 @@ DIST = HERE / "dist"
 OLD = ["warm", "clear", "bridge"]
 NEW = ["timetable", "layers", "planes", "norm"]
 KEYS = ["warm"]  # since draft 0.4 only direction A is built. OLD and NEW still name the slots of {{v|..}} and {{x|..}}.
-VERSION = "1.0"
-DATE = "21 December 2026"
+VERSION = "1.1"
+DATE = "23 December 2026"
 CLS = {"warm": "w", "clear": "c", "bridge": "b", "timetable": "d", "layers": "e", "planes": "f", "norm": "g"}
 LETTER = {"warm": "A", "clear": "B", "bridge": "C", "timetable": "D", "layers": "E", "planes": "F", "norm": "G"}
 
@@ -369,6 +369,7 @@ ICONS = {
 }
 # icons of controls and messages: 24px grid, 1.75px stroke, drawn for this guide
 UI_ICONS = {
+    "LOGIN": '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M4 12h11M10.5 7.5 15 12l-4.5 4.5"/>',
     "SEARCH": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "INFO": '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
     "OK": '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6.5"/>',
