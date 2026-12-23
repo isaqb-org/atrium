@@ -42,7 +42,7 @@ mark. The [iSAQB brand guide](isaqb-brand-guide/) sets the look of the new isaqb
 | [`sys42/spec/index.md`](sys42/spec/index.md) | The index of all wiki pages |
 | [`sys42/spec/inbox/`](sys42/spec/inbox/) | Sources that wait to be captured: notes, interviews, research |
 | [`sys42/spec/archive/`](sys42/spec/archive/) | Captured sources: the originals in `captured/`, their source records in `sources/` |
-| [`isaqb-brand-guide/`](isaqb-brand-guide/) | The iSAQB brand and web design guide, version 1.0: its source, the built guide and the tokens the site imports |
+| [`isaqb-brand-guide/`](isaqb-brand-guide/) | The iSAQB brand and web design guide, version 1.0: its source, the built guide and the tokens the site imports. It moves to the site repository ([DR-009](sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)) |
 | [`site-guides/`](site-guides/) | Copies of how-to guides of the isaqb.org site, such as working with Astro |
 | [`atrium-sandbox/`](atrium-sandbox/) | Material the team still has to discuss before it becomes a source, such as emails and chat messages |
 | [`sys42/custom/`](sys42/custom/) | atrium's own conventions, brand and About page |
@@ -58,8 +58,9 @@ committed in the repository that receives them:
 | iSAQB brand guide and its tokens | atrium, `isaqb-brand-guide/` | site, `docs/brand-guide/` and `src/styles/isaqb-brand-tokens.css` | `make brand-guide` in the site repository |
 | Working with Astro | site, `docs/working-with-astro.md` | atrium, `site-guides/` | `make site-guides` here |
 
-The master is where the document changes: the brand guide with decisions of the product
-owners, the Astro guide with the code it describes.
+The master is where the document changes. The brand guide's master therefore moves to the
+site repository, next to the layout that follows it ([DR-009](sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)).
+Until that move is done, the table above applies.
 
 Changes that matter to readers are in [`CHANGELOG.md`](CHANGELOG.md); the
 day-to-day work is in the git history.
