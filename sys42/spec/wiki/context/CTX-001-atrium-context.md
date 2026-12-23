@@ -31,7 +31,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - [[EIF-003-diwan|DIWAN]] — inbound · training dates
 - [[EIF-004-mail-server|Mail server]] — outbound · newsletter confirmations, accreditation notices, the operator's weekly digest
 - [[EIF-005-map-provider|Map provider]] — inbound · map tiles and geo-coordinates (planned)
-- [[EIF-006-visitor-statistics-service|Visitor statistics service]] — outbound · page views
+- [[EIF-006-visitor-statistics-service|Visitor statistics service]] (Plausible) — outbound · page views, clicks on external links, downloads, form submissions
 - [[EIF-007-forgejo|Forgejo]] — both · site and profile repositories, build start
 - [[EIF-008-keycloak|Keycloak]] — inbound · logins, organisation and groups of an account
 - [[EIF-009-curriculum-repositories|Curriculum repositories]] — inbound · curriculum versions, dates, languages
@@ -47,4 +47,4 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 > [!note] Open points
 > - How training dates come from DIWAN: [[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]].
 > - Which newsletter tool holds the subscribers and sends the newsletter: [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne|ISS-025]].
-> - Which map provider and which visitor statistics service: chosen later.
+> - Which map provider: chosen later.

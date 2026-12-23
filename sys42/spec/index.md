@@ -131,6 +131,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-032-log-in-from-every-page]]: Log in from every page
 - [[FR-033-show-the-services-an-account-may-use]]: Show the services an account may use
 - [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
+- [[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
 
 ## Quality requirements
 
@@ -163,6 +164,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-006-publish-profile-changes-without-review]]: Publish profile changes without review
 - [[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]: Store profiles as files in a profile repository of their own
 - [[DR-008-keep-addresses-in-english-in-every-language]]: Keep addresses in English in every language
+- [[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]: Keep the brand guide's master in the site repository
 
 ## Issues
 
@@ -235,3 +237,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
 - [[SRC-038-login-on-the-public-site]]: Login on the public site
+- [[SRC-039-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand
