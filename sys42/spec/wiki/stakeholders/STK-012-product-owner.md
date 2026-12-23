@@ -4,8 +4,8 @@ type: stakeholder
 title: "product owner"
 status: draft
 created: 2026-11-25
-updated: 2026-12-15
-sources: ["[[SRC-002-stakeholder-names]]"]
+updated: 2026-12-23
+sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
 related: ["[[STK-013-technical-owner]]", "[[STK-011-executive-board]]", "[[DT-026-diwan]]", "[[FR-001-site-search]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[ISS-012-does-the-showcase-need-pages-of-its-own]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]"]
 tags: [stakeholder]
 aliases: ["PO"]
@@ -31,6 +31,8 @@ context-role: none
 - At least in the start phase, the work goes beyond what volunteers can do.
 
 **Interactions.**
+
+**Holders.** ClaudiaF, MikeK and GernotS hold the role together.
 
 > [!note] Recommended, not adopted
 > Recommended as a small group of 2 to 3 people from the association. Not yet adopted by the [[STK-011-executive-board|executive board]].
