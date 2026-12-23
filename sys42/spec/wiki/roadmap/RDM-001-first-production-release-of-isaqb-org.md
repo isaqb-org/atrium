@@ -5,7 +5,7 @@ title: First production release of isaqb.org
 status: draft
 created: 2026-12-22
 updated: 2026-12-23
-sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
 related: ["[[FR-001-site-search]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-003-complete-site-search]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[GOAL-005-multilingual-platform]]", "[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[RDM-006-curriculum-pages-and-certification-body-maintenance]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]", "[[ISS-028-how-long-do-the-old-addresses-redirect]]", "[[ISS-029-which-server-answers-with-the-redirects]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-031-which-special-addresses-does-isaqb-org-need]]", "[[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]", "[[ISS-034-who-decides-whether-the-first-release-goes-ahead]]"]
 tags: [roadmap-entry]
 kind: release
@@ -27,6 +27,9 @@ targets:
   - { to: "[[FR-022-keep-today-s-download-links-working]]" }
   - { to: "[[FR-023-answer-frequent-questions-on-pages-of-their-own]]" }
   - { to: "[[FR-031-keep-today-s-page-addresses-urls-working]]" }
+  - { to: "[[FR-032-log-in-from-every-page]]" }
+  - { to: "[[FR-033-show-the-services-an-account-may-use]]" }
+  - { to: "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]" }
 uses: []
 ---
 
@@ -39,9 +42,9 @@ uses: []
 - Pages for the certification bodies and their list, the contact page, the downloads page and the FAQ. Curriculum pages follow with [[RDM-006-curriculum-pages-and-certification-body-maintenance|RDM-006]].
 - The [[FR-001-site-search|site search]] with popup, results page, grouping, typo tolerance and keyboard use. It also finds a word by its beginning ([atrium#51](https://github.com/isaqb-org/atrium/issues/51)). The rest follows with [[RDM-003-complete-site-search|RDM-003]].
 - All redirects from today's page addresses and download links, for a grace period ([[ISS-028-how-long-do-the-old-addresses-redirect|ISS-028]]).
-- A login page, reached through the hamburger menu of the top navigation. It uses Keycloak ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]) and offers each group its options ([[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]]).
+- A login page, reached through the hamburger menu of the top navigation. It uses Keycloak ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]) and shows each account its services ([[FR-032-log-in-from-every-page|FR-032]], [[FR-033-show-the-services-an-account-may-use|FR-033]], [[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]]).
 - Special addresses such as `/brand`, `/imprint`, `/privacy`, `/terms` and `/.well-known/security.txt` ([[ISS-031-which-special-addresses-does-isaqb-org-need|ISS-031]]).
-- An interim app in which [[DT-016-training-provider|training providers]] maintain their [[DT-020-training-date|training dates]] until [[DT-026-diwan|DIWAN]] is live. It stores them in SQLite. Its requirements are collected in [atrium#52](https://github.com/isaqb-org/atrium/issues/52), its interface to DIWAN is open ([[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]]).
+- An interim app in which [[DT-016-training-provider|training providers]] maintain their [[DT-020-training-date|training dates]] until [[DT-026-diwan|DIWAN]] is live. It stores them in SQLite ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]). More requirements are collected in [atrium#52](https://github.com/isaqb-org/atrium/issues/52), its interface to DIWAN is open ([[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]]).
 
 **If the interim app is late.** The release does not wait for it. The site then shows the training dates from a static data file, filled from today's site on 2027-01-07, and changes are entered by hand.
 
