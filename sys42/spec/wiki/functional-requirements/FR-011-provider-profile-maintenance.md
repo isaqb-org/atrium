@@ -32,7 +32,7 @@ Every accredited provider has a [[DT-030-provider-page|provider page]] and a log
 
 **Requirements in short.**
 - Every accredited provider has a public page ([[FR-015-show-the-public-provider-page|FR-015]]).
-- A profile needs name, postal address and website. Everything else is optional: logo, description, email, phone, social media links and training formats ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q6]]). These rules apply to every change after launch; existing profiles are shown as they are.
+- A profile needs name, logo, postal address and website. Everything else is optional: description, email, phone, social media links and training formats ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q6]]). These rules apply to every change after launch; existing profiles are shown as they are.
 - Name, postal address and descriptions come from LDAP, read-only; the provider edits the rest ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
 - iSAQB sets the accredited CPSA trainings. Who enters them is open ([[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings|ISS-014]]).
 - Providers create and edit their own profile ([[FR-012-edit-the-own-provider-profile|FR-012]]). Changes are published without review ([[DR-006-publish-profile-changes-without-review|DR-006]]). The operator manages accounts, is notified of changes and can revert them ([[FR-014-manage-provider-accounts|FR-014]]).
@@ -40,7 +40,7 @@ Every accredited provider has a [[DT-030-provider-page|provider page]] and a log
 - Login uses Keycloak with LDAP ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]).
 
 **Success metric(s).**
-- At launch, 100 % of active providers have a profile with name, postal address and website, whoever entered it.
+- At launch, 100 % of active providers have a profile with name, logo, postal address and website, whoever entered it.
 - Once self-service runs, every saved change is public within one hour ([[QR-006-a-profile-change-is-public-within-one-hour|QR-006]]).
 
 **Scope.** in: the public page, login, editing the own profile, hiding and deleting · out: [[DT-020-training-date|training dates]], maintained in [[DT-026-diwan|DIWAN]], and until DIWAN goes live in a service of their own ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]).

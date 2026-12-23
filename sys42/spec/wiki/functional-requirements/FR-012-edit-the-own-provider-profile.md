@@ -31,7 +31,7 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 - **Given** I am logged in to the [[DT-029-admin-app|admin app]] **then** I can create and update my own profile, and no other ([[QR-004-every-account-reaches-only-its-own-profile|QR-004]]).
 - **Given** I log in and my organisation has no profile yet **then** I create it, with the fields from LDAP already filled in.
 - **Given** my profile **then** I edit the logo and its alternative text, the website link, the public contact email, phone, social media links and training formats. Name, postal address and descriptions come from LDAP and I cannot change them; the operator does ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
-- **Given** a change to a profile after launch **then** it is published only with name, postal address and website link. All other fields are optional ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q6]]).
+- **Given** a change to a profile after launch **then** it is published only with name, logo, postal address and website link. All other fields are optional ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q6]]).
 - **Given** the training formats **then** I choose any of classroom, online/remote and eLearning, or none.
 - **Given** a profile **then** phone and social media links are optional ([attributes in atrium issue 21](https://github.com/isaqb-org/atrium/issues/21#issuecomment-7565883601)).
 - **Given** the social media links **then** I enter at most five and choose the networks myself; atrium excludes no network ([[SRC-036-social-media-links-on-isaqb-org#Decisions in the opening round|SRC-036]]).

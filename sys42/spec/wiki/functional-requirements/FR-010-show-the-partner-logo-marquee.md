@@ -4,8 +4,8 @@ type: functional-requirement
 title: "Show the partner logo marquee"
 status: draft
 created: 2026-11-26
-updated: 2026-12-17
-sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
+updated: 2026-12-23
+sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-038-login-on-the-public-site]]"]
 related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]", "[[DT-038-home-page]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DT-014-certification-body]]", "[[DR-006-publish-profile-changes-without-review]]"]
 tags: [functional-requirement, fairness]
 stereotype: agile
@@ -30,6 +30,7 @@ As a [[STK-001-training-provider|training provider]] I want **my logo on the [[D
 
 - **Given** the home page **then** it shows the [[DT-037-partner-logo-marquee|partner logo marquee]] with the logos of all active accredited [[DT-016-training-provider|training providers]]; suspended or departed providers and trainers do not appear. Logos of [[DT-014-certification-body|certification bodies]] never appear ([[SRC-029-certification-body-profiles#Decisions in the opening round|SRC-029]]).
 - **Given** a provider with several companies or locations **then** it appears exactly once, with one logo. The provider chooses that logo and maintains it with its profile.
+- **Given** a provider whose profile has no logo yet, for example one taken over from today's isaqb.org **then** its name stands as text in a tile of the same size ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q7]]).
 - **Given** I open or reload the home page **then** the order is drawn at random anew; there is no sorting, not even alphabetical.
 - **Given** JavaScript is not available **then** an order applies that is drawn at random anew on every deploy ([[QR-002-every-javascript-feature-has-a-fallback|QR-002]]).
 - **Given** any logo **then** it links to the provider's [[DT-030-provider-page|provider page]], and its link or alternative text names the provider.
