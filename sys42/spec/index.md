@@ -133,6 +133,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
 - [[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
 - [[FR-036-show-the-usage-statistics-after-the-login]]: Show the usage statistics after the login
+- [[FR-037-show-the-results-of-the-automated-checks]]: Show the results of the automated checks
 
 ## Quality requirements
 
@@ -241,3 +242,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-038-login-on-the-public-site]]: Login on the public site
 - [[SRC-039-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand
 - [[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]: Statistics for the board, the CTO and atrium members
+- [[SRC-041-quality-page-of-the-public-site]]: Quality page of the public site
