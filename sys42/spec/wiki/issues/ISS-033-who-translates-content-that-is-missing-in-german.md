@@ -1,0 +1,32 @@
+---
+id: ISS-033
+type: issue
+title: Who translates content that is missing in German?
+status: open
+created: 2026-12-23
+updated: 2026-12-23
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
+related: ["[[RDM-001-first-production-release-of-isaqb-org]]", "[[GOAL-005-multilingual-platform]]", "[[ISS-018-what-happens-to-content-that-exists-only-in-german]]", "[[ISS-020-how-do-editors-notice-outdated-translations]]", "[[STK-007-editorial-team]]"]
+tags: [issue]
+severity: major
+kind: question
+category: content
+raised-by: human
+owner: "[[STK-012-product-owner]]"
+resolved: null
+---
+
+# Who translates content that is missing in German?
+
+**What's unresolved.** 24 blog posts, 6 news items and one FAQ entry exist only in English. Who translates them, who checks the translation, and whether old items need one is open.
+
+**Affects.** [[GOAL-005-multilingual-platform|GOAL-005]], [[STK-007-editorial-team|STK-007]], [[RDM-001-first-production-release-of-isaqb-org|RDM-001]]
+
+**Context / evidence.** Nothing is translated for the first release. Until then, [[GOAL-005-multilingual-platform|GOAL-005]] shows the English text with a note. GitHub: [isaqb-org/atrium issue 60](https://github.com/isaqb-org/atrium/issues/60), [isaqb-org/atrium issue 61](https://github.com/isaqb-org/atrium/issues/61), [isaqb-org/atrium issue 62](https://github.com/isaqb-org/atrium/issues/62).
+
+**Options.**
+1. Translate all of them after the release, the newest first.
+2. Translate news and the FAQ entry, and blog posts only on request (recommended by the agent). Old blog posts have few readers left.
+3. Translate nothing and keep the note.
+
+**Resolution.** —

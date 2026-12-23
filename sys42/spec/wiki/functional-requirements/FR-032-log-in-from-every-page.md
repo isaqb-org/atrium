@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-23
 updated: 2026-12-23
 sources: ["[[SRC-038-login-on-the-public-site]]"]
-related: ["[[FR-033-show-the-services-an-account-may-use]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[EIF-008-keycloak]]", "[[DT-029-admin-app]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[QR-005-the-public-site-works-without-the-admin-app]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]", "[[STK-003-member]]"]
+related: ["[[FR-033-show-the-services-an-account-may-use]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[EIF-008-keycloak]]", "[[DT-029-admin-app]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[QR-005-the-public-site-works-without-the-admin-app]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]", "[[STK-003-member]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
 tags: [functional-requirement, login]
 stereotype: agile
 level: story

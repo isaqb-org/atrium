@@ -4,9 +4,9 @@ type: issue
 title: What happens to content that exists only in German?
 status: open
 created: 2026-12-16
-updated: 2026-12-17
-sources: []
-related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]"]
+updated: 2026-12-23
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
+related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]"]
 tags: [issue]
 severity: minor
 kind: question
@@ -22,7 +22,7 @@ resolved: null
 
 **Affects.** [[GOAL-005-multilingual-platform|multilingual platform]], the fallback for every language, and the work of the [[STK-007-editorial-team|editorial team]]
 
-**Context / evidence.** Among today's pages, blog posts and news, one news item exists only in German (2026-12-16). Research: [Astro i18n summary](https://github.com/isaqb-org/atrium/blob/cf8472589798774373c48545f0b597d3d5a7ee36/atrium-sandbox/astro-framework/astro-i18n-summary.md), under team discussion in the sandbox, not captured yet.
+**Context / evidence.** Among today's pages, blog posts and news, one news item exists only in German (2026-12-16). In the content captured on 2026-12-22 no item exists only in German: that news item has an English counterpart ([[ISS-033-who-translates-content-that-is-missing-in-german|ISS-033]] lists what is missing in German). Research: [Astro i18n summary](https://github.com/isaqb-org/atrium/blob/cf8472589798774373c48545f0b597d3d5a7ee36/atrium-sandbox/astro-framework/astro-i18n-summary.md), under team discussion in the sandbox, not captured yet.
 
 **Options.**
 1. Every page needs an English version (recommended by the agent). The fallback stays simple, but German-only news needs a translation first.

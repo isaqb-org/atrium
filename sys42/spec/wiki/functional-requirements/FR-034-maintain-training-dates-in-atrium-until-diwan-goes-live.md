@@ -5,8 +5,8 @@ title: Maintain training dates in atrium until DIWAN goes live
 status: draft
 created: 2026-12-23
 updated: 2026-12-23
-sources: ["[[SRC-038-login-on-the-public-site]]"]
-related: ["[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-029-admin-app]]", "[[EIF-003-diwan]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[STK-001-training-provider]]", "[[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]", "[[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]"]
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-029-admin-app]]", "[[EIF-003-diwan]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[STK-001-training-provider]]", "[[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]", "[[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
 tags: [functional-requirement, training-dates]
 stereotype: agile
 level: story
@@ -33,12 +33,16 @@ As a [[STK-001-training-provider|training provider]] I want **to maintain my tra
 - **Given** DIWAN goes live **then** it replaces this service, and providers maintain their training dates there only ([[SRC-038-login-on-the-public-site#Decisions in the opening round|SRC-038]]).
 - **Given** DIWAN goes live **then** the training dates entered in atrium are handed over to it, and no provider enters them again ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q3]]).
 
+The dates are stored in SQLite ([[SRC-037-roadmap-first-production-release-of-isaqb-org|SRC-037]]).
+
+**If the service is late.** The first release does not wait for it. The site then shows the training dates from a static data file, filled from today's site on 2027-01-07, and changes are entered by hand ([[RDM-001-first-production-release-of-isaqb-org|RDM-001]]).
+
 ## Hierarchy
 
 - **Parent:** none.
 - **Children:** none.
 
 > [!note] Open points
-> - Where the service stores the dates and how they reach the site: [[ISS-036-how-does-the-interim-service-store-and-publish-training-date|ISS-036]].
+> - How the dates reach the site, how fast, and whether iSAQB checks them first: [[ISS-036-how-does-the-interim-service-store-and-publish-training-date|ISS-036]].
 > - How the dates move to DIWAN: [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan|ISS-037]].
 > - How DIWAN's training dates reach atrium afterwards: [[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]].
