@@ -19,8 +19,8 @@ Note from a conversation with the product owner: isaqb.org/brand serves the curr
 
 ## Closing round
 1. Does isaqb.org/brand redirect to /en/brand/, or show the guide itself? → open, see [[FR-032-show-the-current-brand-guide-at-isaqb-org-brand|FR-032]]
-2. Can visitors download the logo and the tokens file there too? → open, see FR-032
-3. Is the priority "Should" right? → open, see FR-032
+2. Can visitors download the logo and the tokens file there too? → No. Agencies are not the target group.
+3. Is the priority "Should" right? → Yes.
 
 ## Decisions in the opening round
 - The master of the brand guide moves from atrium to the site repository, so that isaqb.org/brand always shows the current version. The alternatives were an automatic check and copying by hand ([[DR-009-keep-the-brand-guide-s-master-in-the-site-repository|DR-009]]).
