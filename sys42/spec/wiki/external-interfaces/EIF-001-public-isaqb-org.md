@@ -24,4 +24,5 @@ flows:
 **Belongs to.** [[CTX-001-atrium-context|atrium context]]
 
 > [!note] Open points
-> The Chinese Foundation Level curriculum is not published here yet. The Foundation Level working group publishes it before the relaunch ([[SRC-042-re-organize-curricula-downloads#Closing round|SRC-042, Q3]]).
+> - The Chinese Foundation Level curriculum is not published here yet. The Foundation Level working group publishes it before the relaunch ([[SRC-042-re-organize-curricula-downloads#Closing round|SRC-042, Q3]]).
+> - The Italian, Spanish and Portuguese Foundation Level curricula here are version 2021.1, the English and German ones 2025.1-rev2 ([[SRC-042-re-organize-curricula-downloads#Closing round|SRC-042, Q4]]). Who updates them, and by when, is open.
