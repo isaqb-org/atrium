@@ -18,7 +18,7 @@ captured-pages: ["[[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]", "
 Note from a conversation with the product owner: isaqb.org/brand serves the current brand guide, in English, as HTML with a PDF download.
 
 ## Closing round
-1. Does isaqb.org/brand redirect to /en/brand/, or show the guide itself? → open, see [[FR-032-show-the-current-brand-guide-at-isaqb-org-brand|FR-032]]
+1. Does isaqb.org/brand redirect to /en/brand/, or show the guide itself? → It redirects.
 2. Can visitors download the logo and the tokens file there too? → No. Agencies are not the target group.
 3. Is the priority "Should" right? → Yes.
 

@@ -28,7 +28,7 @@ As an **[[STK-007-editorial-team|editor]]** working with iSAQB's brand I want **
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** the address isaqb.org/brand **when** a visitor opens it **then** they get the brand guide as a web page (HTML), without a login.
+- **Given** the address isaqb.org/brand **when** a visitor opens it **then** it redirects to /en/brand/ ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]), which shows the brand guide as a web page (HTML), without a login.
 - **Given** the brand guide **then** a visible link downloads the same version as PDF.
 - **Given** a new version of the brand guide is merged in the [[DT-039-site-repository|site repository]] **when** the site is next published **then** isaqb.org/brand shows that version, and nobody has to change an address or a link.
 - **Given** the web page, the PDF and the tokens file (the guide's values as CSS) **when** their versions differ **then** the site build stops with an error.
@@ -43,4 +43,4 @@ The guide's master is in the site repository, so there is no copy that can be ou
 - **Children:** none.
 
 > [!note] Open points
-> - Does isaqb.org/brand redirect to /en/brand/, as [[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]] suggests, or show the guide itself?
+> None.
