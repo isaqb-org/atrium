@@ -4,9 +4,9 @@ type: functional-requirement
 title: Academic-partner profile maintenance
 status: draft
 created: 2026-12-17
-updated: 2026-12-21
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
-related: ["[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-014-manage-provider-accounts]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]"]
+updated: 2026-12-23
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[FR-011-provider-profile-maintenance]]", "[[FR-014-manage-provider-accounts]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-032-log-in-from-every-page]]"]
 tags: [functional-requirement, academic-partner-profile]
 stereotype: agile
 level: feature

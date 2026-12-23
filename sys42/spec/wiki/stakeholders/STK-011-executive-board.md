@@ -4,9 +4,9 @@ type: stakeholder
 title: "executive board"
 status: draft
 created: 2026-11-25
-updated: 2026-12-21
-sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
-related: ["[[DT-002-isaqb-association]]", "[[DT-005-general-meeting]]", "[[DT-004-member]]", "[[STK-012-product-owner]]", "[[ISS-007-english-labels-of-member-types]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]"]
+updated: 2026-12-23
+sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]"]
+related: ["[[DT-002-isaqb-association]]", "[[DT-005-general-meeting]]", "[[DT-004-member]]", "[[STK-012-product-owner]]", "[[ISS-007-english-labels-of-member-types]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]", "[[FR-036-show-the-usage-statistics-after-the-login]]"]
 tags: [stakeholder]
 aliases: ["iSAQB board", "board"]
 translations: {de: "Vorstand"}

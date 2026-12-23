@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Provider profile maintenance"
 status: draft
 created: 2026-11-26
-updated: 2026-12-22
-sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
-related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-015-show-the-public-provider-page]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[DT-044-profile-repository]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-004-complete-provider-profile-self-service]]"]
+updated: 2026-12-23
+sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-015-show-the-public-provider-page]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]", "[[DT-044-profile-repository]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-004-complete-provider-profile-self-service]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: feature
@@ -28,11 +28,11 @@ As a [[STK-001-training-provider|training provider]] I want **to keep my own pro
 
 **PROBLEM / GOAL**
 
-Every accredited provider has a [[DT-030-provider-page|provider page]] and a logo in the [[DT-037-partner-logo-marquee|partner logo marquee]]. Providers maintain the content themselves; iSAQB checks every change before it goes public.
+Every accredited provider has a [[DT-030-provider-page|provider page]] and a logo in the [[DT-037-partner-logo-marquee|partner logo marquee]]. Providers maintain the content themselves. iSAQB trusts them: a change goes public without a check, and the operator can revert it ([[DR-006-publish-profile-changes-without-review|DR-006]], [[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q5]]).
 
 **Requirements in short.**
 - Every accredited provider has a public page ([[FR-015-show-the-public-provider-page|FR-015]]).
-- A profile needs name, logo, description in German and English, postal address, website, email and at least one training format. Phone and social media links are optional. These rules apply to every change after launch; existing profiles are shown as they are.
+- A profile needs name, logo, postal address and website. Everything else is optional: description, email, phone, social media links and training formats ([[SRC-038-login-on-the-public-site#Closing round|SRC-038, Q6]]). These rules apply to every change after launch; existing profiles are shown as they are.
 - Name, postal address and descriptions come from LDAP, read-only; the provider edits the rest ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]]).
 - iSAQB sets the accredited CPSA trainings. Who enters them is open ([[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings|ISS-014]]).
 - Providers create and edit their own profile ([[FR-012-edit-the-own-provider-profile|FR-012]]). Changes are published without review ([[DR-006-publish-profile-changes-without-review|DR-006]]). The operator manages accounts, is notified of changes and can revert them ([[FR-014-manage-provider-accounts|FR-014]]).
@@ -40,10 +40,10 @@ Every accredited provider has a [[DT-030-provider-page|provider page]] and a log
 - Login uses Keycloak with LDAP ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]).
 
 **Success metric(s).**
-- At launch, 100 % of active providers have a complete profile in German and English, whoever entered it.
+- At launch, 100 % of active providers have a profile with name, logo, postal address and website, whoever entered it.
 - Once self-service runs, every saved change is public within one hour ([[QR-006-a-profile-change-is-public-within-one-hour|QR-006]]).
 
-**Scope.** in: the public page, login, editing the own profile, hiding and deleting · out: [[DT-020-training-date|training dates]], maintained in [[DT-026-diwan|DIWAN]].
+**Scope.** in: the public page, login, editing the own profile, hiding and deleting · out: [[DT-020-training-date|training dates]], maintained in [[DT-026-diwan|DIWAN]], and until DIWAN goes live in a service of their own ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]).
 
 **Launch.** Self-service comes after launch, first with [[RDM-002-first-version-of-the-provider-profile-self-service|RDM-002]] and completely with [[RDM-004-complete-provider-profile-self-service|RDM-004]]. Until then, the [[STK-007-editorial-team|editorial team]] or the [[STK-008-operator|operator]] enters the profiles.
 

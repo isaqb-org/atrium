@@ -128,7 +128,11 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]: Link iSAQB's social media accounts in the footer
 - [[FR-030-share-an-article-on-a-social-network]]: Share an article on a social network
 - [[FR-031-keep-today-s-page-addresses-urls-working]]: Keep today's page addresses (URLs) working
+- [[FR-032-log-in-from-every-page]]: Log in from every page
+- [[FR-033-show-the-services-an-account-may-use]]: Show the services an account may use
+- [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
 - [[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
+- [[FR-036-show-the-usage-statistics-after-the-login]]: Show the usage statistics after the login
 
 ## Quality requirements
 
@@ -208,6 +212,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]: How does the search handle incomplete input and weigh results?
 - [[ISS-033-who-translates-content-that-is-missing-in-german]]: Who translates content that is missing in German?
 - [[ISS-034-who-decides-whether-the-first-release-goes-ahead]]: Who decides whether the first release goes ahead?
+- [[ISS-035-what-can-people-change-under-master-data-self-service]]: What can people change under master data self-service?
+- [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
+- [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
+- [[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]: How does atrium get the visit numbers from Plausible?
 
 ## Sources
 
@@ -248,4 +256,6 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
 - [[SRC-037-roadmap-first-production-release-of-isaqb-org]]: Roadmap: first production release of isaqb.org
+- [[SRC-038-login-on-the-public-site]]: Login on the public site
 - [[SRC-039-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand
+- [[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]: Statistics for the board, the CTO and atrium members

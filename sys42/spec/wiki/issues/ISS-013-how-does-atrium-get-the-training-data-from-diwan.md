@@ -4,9 +4,9 @@ type: issue
 title: How does atrium get the training data from DIWAN?
 status: open
 created: 2026-12-16
-updated: 2026-12-22
-sources: ["[[SRC-026-diwan-and-atrium-content-repository]]", "[[SRC-035-context-systems]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
-related: ["[[DT-026-diwan]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[EIF-003-diwan]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
+updated: 2026-12-23
+sources: ["[[SRC-026-diwan-and-atrium-content-repository]]", "[[SRC-035-context-systems]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[DT-026-diwan]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[EIF-003-diwan]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
 tags: [issue]
 severity: major
 kind: question
