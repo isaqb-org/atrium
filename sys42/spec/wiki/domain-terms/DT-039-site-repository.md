@@ -5,8 +5,8 @@ title: site repository
 status: draft
 created: 2026-12-15
 updated: 2026-12-23
-sources: ["[[SRC-025-site-repository-on-forgejo]]", "[[SRC-033-content-on-forgejo]]", "[[SRC-035-context-systems]]", "[[SRC-038-the-brand-guide-at-isaqb-org-brand]]"]
-related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[EIF-007-forgejo]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]"]
+sources: ["[[SRC-025-site-repository-on-forgejo]]", "[[SRC-033-content-on-forgejo]]", "[[SRC-035-context-systems]]", "[[SRC-039-the-brand-guide-at-isaqb-org-brand]]"]
+related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[EIF-007-forgejo]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]"]
 tags: [domain-term, atrium]
 aliases: ["content repository"]
 translations: {}

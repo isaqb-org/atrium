@@ -1,5 +1,5 @@
 ---
-id: SRC-038
+id: SRC-039
 type: source
 title: The brand guide at isaqb.org/brand
 status: captured
@@ -10,7 +10,7 @@ source-type: document
 origin: "sys42/spec/archive/captured/brand-guide-address.md"
 captured: 2026-12-23
 sha256: cc95f13c5f9f4fa35efeae6fd609318eafbaf9e8e749ca6a6cf2ef5b5ec22a3e
-captured-pages: ["[[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[DT-039-site-repository]]"]
+captured-pages: ["[[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[DT-039-site-repository]]"]
 ---
 
 # The brand guide at isaqb.org/brand

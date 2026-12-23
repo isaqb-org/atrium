@@ -128,7 +128,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]: Link iSAQB's social media accounts in the footer
 - [[FR-030-share-an-article-on-a-social-network]]: Share an article on a social network
 - [[FR-031-keep-today-s-page-addresses-urls-working]]: Keep today's page addresses (URLs) working
-- [[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
+- [[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]: Show the current brand guide at isaqb.org/brand
 
 ## Quality requirements
 
@@ -230,4 +230,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
-- [[SRC-038-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand
+- [[SRC-039-the-brand-guide-at-isaqb-org-brand]]: The brand guide at isaqb.org/brand

@@ -5,8 +5,8 @@ title: Keep the brand guide's master in the site repository
 status: draft
 created: 2026-12-23
 updated: 2026-12-23
-sources: ["[[SRC-038-the-brand-guide-at-isaqb-org-brand]]"]
-related: ["[[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[GOAL-007-openness-of-code-and-architecture]]"]
+sources: ["[[SRC-039-the-brand-guide-at-isaqb-org-brand]]"]
+related: ["[[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[GOAL-007-openness-of-code-and-architecture]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -14,7 +14,7 @@ decided: 2026-12-23
 decision-makers: ["product owner"]
 consulted: []
 informed: []
-drivers: ["[[FR-032-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[GOAL-008-low-cost-of-ownership]]"]
+drivers: ["[[FR-035-show-the-current-brand-guide-at-isaqb-org-brand]]", "[[GOAL-008-low-cost-of-ownership]]"]
 amends: []
 superseded-by: []
 ---
@@ -25,7 +25,7 @@ superseded-by: []
 
 ## Context and Problem Statement
 
-isaqb.org/brand must always show the current brand guide ([[FR-032-show-the-current-brand-guide-at-isaqb-org-brand|FR-032]]). With the master in the atrium repository, someone has to copy each release to the [[DT-039-site-repository|site repository]] by hand. A forgotten copy leaves an old version online, and nobody notices. Where should the master be?
+isaqb.org/brand must always show the current brand guide ([[FR-035-show-the-current-brand-guide-at-isaqb-org-brand|FR-035]]). With the master in the atrium repository, someone has to copy each release to the [[DT-039-site-repository|site repository]] by hand. A forgotten copy leaves an old version online, and nobody notices. Where should the master be?
 
 ## Considered Options
 
