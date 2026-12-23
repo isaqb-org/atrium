@@ -17,7 +17,7 @@ The layout is called **isaqb27**. It has two versions under comparison, wave and
 6. **Literature:** the importer may read the recommended books of today's site. They are not published for now.
 7. **Redirects:** the build generates the redirects configuration from `content/redirects.yml`. How it is handled on the server is discussed with the CTO and operations.
 8. **Web server:** Traefik, not nginx. Details to be settled.
-9. **Brand guide:** stays in Atrium for now. A versioned reference copy goes into Forgejo `docs/brand-guide/` when the site goes productive.
+9. **Brand guide:** its master moves from Atrium to the site repository. isaqb.org/brand shows the current version.
 
 ---
 
@@ -81,7 +81,7 @@ Goal: cut over from WordPress to Astro on Hetzner in English and German.
 ### Launch quality checks and docs
 - [ ] Verify core tasks by keyboard alone ([QR-003](../../wiki/quality-requirements/QR-003-every-core-task-by-keyboard-alone.md)) and no-JS fallbacks including site search ([QR-002](../../wiki/quality-requirements/QR-002-every-javascript-feature-has-a-fallback.md)).
 - [ ] Run page quality checks ([GOAL-006](../../wiki/goals/GOAL-006-technical-excellence-of-the-running-site.md)) and verify one single release package is tested, deployed and rollback-tested on Hetzner.
-- [ ] Add versioned brand guide reference to `docs/brand-guide/` (one master owner) and finish `docs/working-with-astro.md` ([DR-002](../../wiki/decisions/DR-002-build-the-isaqb-org-site-with-astro.md)).
+- [ ] Move the brand guide's master to the site repository and show it at isaqb.org/brand, and finish `docs/working-with-astro.md` ([DR-002](../../wiki/decisions/DR-002-build-the-isaqb-org-site-with-astro.md)).
 
 ---
 

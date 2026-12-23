@@ -66,7 +66,7 @@ isaqb.org-site/
     ├── editing-content.md
     ├── content-model.md
     ├── working-with-astro.md  guide promised by DR-002
-    └── brand-guide/           versioned reference copy when productive
+    └── brand-guide/           master of the brand guide, shown at isaqb.org/brand
 ```
 
 ## Standing rules
