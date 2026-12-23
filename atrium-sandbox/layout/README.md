@@ -1,38 +1,14 @@
-# Layout, round 2
+# Layout of the new isaqb.org
 
-Where it came from: layout round 1 (branch `select-layout`, issues
-[atrium#12](https://github.com/isaqb-org/atrium/issues/12) and
-[atrium#18](https://github.com/isaqb-org/atrium/issues/18)) compared seven
-directions; reviewers clearly preferred A, Warm. Round 2, built from
-2026-12-15, keeps A in its two versions, wave and chevron, and adds a
-reviewer's written feedback of 2026-12-09 (paraphrased in the dashboard,
-items F01 to F18).
+**Decided.** On 21 December 2026 the atrium product owners chose direction A, Warm, with the chevron
+([atrium#45](https://github.com/isaqb-org/atrium/issues/45)).
 
-| Folder | What |
+| What | Where |
 |---|---|
-| [`brand-guide-v4/`](brand-guide-v4/) | Brand guide draft 0.4: `build.py` and `template.html` build it, `dist/` holds the HTML and PDF of both versions. Chapter 14 lists its open questions, chapter 15 the changes since draft 0.3. |
-| [`proposals/`](proposals/) | The clickable proposals and their dashboard, an Astro site on a snapshot of today's isaqb.org. How to run it: [`proposals/README.md`](proposals/README.md). |
+| Brand guide 1.0, the valid one | [`isaqb-brand-guide/`](../../isaqb-brand-guide/) in this repository, until it moves to the site repository ([DR-009](../../sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)) |
+| Layout and content of the site | the site repository, [isaqb.org-site](https://forgejo.isaqb.org/atrium/isaqb.org-site) on iSAQB's Forgejo |
+| Draft 0.4 of the brand guide, kept as history | [`brand-guide-v4/`](brand-guide-v4/) |
 
-## What the team should discuss
-
-Each choice can be switched on every page of the proposals ("Options" in
-the dark bar at the bottom); the dashboard shows the values side by side.
-
-1. **Wave or chevron**, the signature of A.
-2. **Language switch** for more languages (ES, FR, IT, NL, ZH): a list
-   behind the globe (recommended), DE/EN plus a globe, all languages in the
-   More panel, or only in the footer with a suggestion band. Guide 0.4,
-   chapter 11.
-3. **Menu entries:** drop-downs, or plain links to the overview pages
-   (feedback F14, F15).
-4. **Overview pages:** their existing text without the repeated links, or a
-   guided text with an introduction and one "Go here if…" line per entry
-   (F16, F17). The guided text is a draft: someone at iSAQB has to check
-   it.
-5. **Advanced Level modules on the home page:** all 22 as tiles, all 22 as
-   a compact A-to-Z list, or none named and counted by area of competence
-   (F11). Showing only a few was left out: it would favour those modules and
-   the providers who teach them.
-6. **Surfaces:** white and cool grey, or a warm off-white (F07).
-7. **Header width in German:** the labels need about 1,050 px, more than the
-   921 px where the full header starts. Guide 0.4, chapter 14.
+The clickable prototype that served the decision was in `proposals/`. It was removed in December 2026, because its
+layout and content live in the site repository now. Its last state is on the branch
+[`prototype-round-2`](https://github.com/isaqb-org/atrium/tree/prototype-round-2).

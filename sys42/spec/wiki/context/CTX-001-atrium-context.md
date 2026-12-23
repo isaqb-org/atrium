@@ -4,7 +4,7 @@ type: context
 title: atrium context
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-23
 sources: ["[[SRC-035-context-systems]]"]
 related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]"]
 tags: [context]
@@ -31,7 +31,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - [[EIF-003-diwan|DIWAN]] — inbound · training dates
 - [[EIF-004-mail-server|Mail server]] — outbound · newsletter confirmations, accreditation notices, the operator's weekly digest
 - [[EIF-005-map-provider|Map provider]] — inbound · map tiles and geo-coordinates (planned)
-- [[EIF-006-visitor-statistics-service|Visitor statistics service]] — outbound · page views
+- [[EIF-006-visitor-statistics-service|Visitor statistics service]] (Plausible) — outbound · page views, clicks on external links, downloads, form submissions
 - [[EIF-007-forgejo|Forgejo]] — both · site and profile repositories, build start
 - [[EIF-008-keycloak|Keycloak]] — inbound · logins to the admin app
 - [[EIF-009-curriculum-repositories|Curriculum repositories]] — inbound · curriculum versions, dates, languages
@@ -47,4 +47,4 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 > [!note] Open points
 > - How training dates come from DIWAN: [[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]].
 > - Which newsletter tool holds the subscribers and sends the newsletter: [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne|ISS-025]].
-> - Which map provider and which visitor statistics service: chosen later.
+> - Which map provider: chosen later.
