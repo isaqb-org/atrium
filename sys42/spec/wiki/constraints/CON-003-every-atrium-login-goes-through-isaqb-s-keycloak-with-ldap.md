@@ -4,9 +4,9 @@ type: constraint
 title: Every atrium login goes through iSAQB's Keycloak with LDAP
 status: draft
 created: 2026-12-16
-updated: 2026-12-17
-sources: ["[[SRC-027-provider-profile-pages]]", "[[SRC-035-context-systems]]"]
-related: ["[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[DT-029-admin-app]]", "[[FR-014-manage-provider-accounts]]", "[[EIF-008-keycloak]]"]
+updated: 2026-12-23
+sources: ["[[SRC-027-provider-profile-pages]]", "[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[STK-008-operator]]", "[[STK-009-is-wg]]", "[[DT-029-admin-app]]", "[[FR-014-manage-provider-accounts]]", "[[EIF-008-keycloak]]", "[[FR-032-log-in-from-every-page]]"]
 tags: [constraint]
 category: technical
 ---

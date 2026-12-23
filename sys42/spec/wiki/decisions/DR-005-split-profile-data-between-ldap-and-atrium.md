@@ -4,9 +4,9 @@ type: decision-record
 title: Split profile data between LDAP and atrium
 status: draft
 created: 2026-12-17
-updated: 2026-12-21
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]"]
-related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DT-029-admin-app]]", "[[DT-044-profile-repository]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
+updated: 2026-12-23
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DT-029-admin-app]]", "[[DT-044-profile-repository]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture

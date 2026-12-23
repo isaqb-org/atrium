@@ -4,9 +4,9 @@ type: context
 title: atrium context
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
-sources: ["[[SRC-035-context-systems]]"]
-related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]"]
+updated: 2026-12-23
+sources: ["[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]"]
 tags: [context]
 kind: technical
 diagram: generated
@@ -20,7 +20,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 **In scope.** [[DT-027-atrium|atrium]] is iSAQB's public website at www.isaqb.org with its search, curriculum and FAQ pages, the [[DT-030-provider-page|provider pages]] and academic-partner profiles, the [[DT-029-admin-app|admin app]] for profile self-service, and the newsletter sign-up. It shows data that other systems own, such as training dates and curricula, and keeps the profiles itself.
 
 **Out of scope.**
-- Maintaining [[DT-020-training-date|training dates]] and issuing certificates of attendance: [[EIF-003-diwan|DIWAN]] does.
+- Maintaining [[DT-020-training-date|training dates]] and issuing certificates of attendance: [[EIF-003-diwan|DIWAN]] does. Until DIWAN goes live, atrium offers a service for training dates ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]).
 - Maintaining accounts, organisation master data and accreditations: the [[EIF-002-isaqb-ldap-directory|LDAP directory]] holds them, the operator maintains them.
 - Writing and publishing curricula: the [[EIF-009-curriculum-repositories|curriculum repositories]] and [[EIF-001-public-isaqb-org|public.isaqb.org]] do.
 - A contact form ([[FR-016-find-the-right-contact-for-a-concern|FR-016]]).
@@ -33,7 +33,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - [[EIF-005-map-provider|Map provider]] — inbound · map tiles and geo-coordinates (planned)
 - [[EIF-006-visitor-statistics-service|Visitor statistics service]] — outbound · page views
 - [[EIF-007-forgejo|Forgejo]] — both · site and profile repositories, build start
-- [[EIF-008-keycloak|Keycloak]] — inbound · logins to the admin app
+- [[EIF-008-keycloak|Keycloak]] — inbound · logins, organisation and groups of an account
 - [[EIF-009-curriculum-repositories|Curriculum repositories]] — inbound · curriculum versions, dates, languages
 
 **User roles.**

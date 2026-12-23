@@ -128,6 +128,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]: Link iSAQB's social media accounts in the footer
 - [[FR-030-share-an-article-on-a-social-network]]: Share an article on a social network
 - [[FR-031-keep-today-s-page-addresses-urls-working]]: Keep today's page addresses (URLs) working
+- [[FR-032-log-in-from-every-page]]: Log in from every page
+- [[FR-033-show-the-services-an-account-may-use]]: Show the services an account may use
+- [[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]: Maintain training dates in atrium until DIWAN goes live
 
 ## Quality requirements
 
@@ -189,6 +192,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]: How does LDAP hold descriptions in several languages?
 - [[ISS-025-which-newsletter-tool-holds-the-subscribers-and-sends-the-ne]]: Which newsletter tool holds the subscribers and sends the newsletter?
 - [[ISS-026-who-edits-the-certification-body-profiles]]: Who edits the certification body profiles?
+- [[ISS-035-what-can-people-change-under-master-data-self-service]]: What can people change under master data self-service?
+- [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
+- [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
 
 ## Sources
 
@@ -228,3 +234,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-034-provider-and-academic-partner-profile-self-service]]: Provider and academic-partner profile self-service
 - [[SRC-035-context-systems]]: Context systems
 - [[SRC-036-social-media-links-on-isaqb-org]]: Social media links on isaqb.org
+- [[SRC-038-login-on-the-public-site]]: Login on the public site
