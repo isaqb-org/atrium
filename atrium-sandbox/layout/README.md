@@ -5,7 +5,7 @@
 
 | What | Where |
 |---|---|
-| Brand guide 1.0, the valid one | [`isaqb-brand-guide/`](../../isaqb-brand-guide/) in this repository |
+| Brand guide 1.0, the valid one | [`isaqb-brand-guide/`](../../isaqb-brand-guide/) in this repository, until it moves to the site repository ([DR-009](../../sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)) |
 | Layout and content of the site | the site repository, [isaqb.org-site](https://forgejo.isaqb.org/atrium/isaqb.org-site) on iSAQB's Forgejo |
 | Draft 0.4 of the brand guide, kept as history | [`brand-guide-v4/`](brand-guide-v4/) |
 
