@@ -23,6 +23,7 @@ Note: blog posts get topic tags instead of categories, shown as chips, and the e
 3. How do the topic tags work in German? → The list holds an English and a German name for each. They are set once, in the English file, and apply to both versions.
 4. Who decides on the list? → The product owners approve the first list and the table for the existing posts. After that, the editorial team decides on new topic tags.
 5. Where does the cleanup task go? → Into a GitHub issue, [atrium#74](https://github.com/isaqb-org/atrium/issues/74). Claude drafts the list and the table, the product owners review them.
+6. What came out of the review? → The product owner approved the list and the table on 2026-12-24 ([atrium#74](https://github.com/isaqb-org/atrium/issues/74)). Skill areas are a fourth kind of topic tag, only for articles that are not about one module. A theme needs at least two articles, blog posts or news items, instead of two blog posts. Atrium links to the list in the site repository and holds no copy.
 
 ## Decisions in the opening round
 - The list of topic tags is binding: a topic tag that is not on it stops the site build.
