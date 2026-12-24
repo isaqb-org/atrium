@@ -50,6 +50,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-043-faq-entry]]: FAQ entry
 - [[DT-044-profile-repository]]: profile repository
 - [[DT-045-topic-tag]]: topic tag
+- [[DT-046-member-profile]]: member profile
 
 ## Goals
 
@@ -138,6 +139,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-038-reach-every-curriculum-from-the-module-table]]: Reach every curriculum from the module table
 - [[FR-039-tag-articles-from-one-list]]: Tag articles from one list
 - [[FR-040-show-the-topic-tags-of-an-article]]: Show the topic tags of an article
+- [[FR-041-members-page-and-member-self-service]]: Members page and member self-service
+- [[FR-042-show-the-public-members-page]]: Show the public members page
+- [[FR-043-filter-the-members-by-body-and-training]]: Filter the members by body and training
+- [[FR-044-edit-the-own-member-profile]]: Edit the own member profile
+- [[FR-045-leave-the-members-page]]: Leave the members page
+- [[FR-046-show-the-supporting-members]]: Show the supporting members
 
 ## Quality requirements
 
@@ -166,6 +173,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[RDM-004-complete-provider-profile-self-service]]: Complete provider profile self-service
 - [[RDM-005-academic-partner-profile-self-service]]: Academic-partner profile self-service
 - [[RDM-006-curriculum-pages-and-certification-body-maintenance]]: Curriculum pages and certification body maintenance
+- [[RDM-007-members-page-with-self-service]]: Members page with self-service
 
 ## Building blocks
 
@@ -221,6 +229,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
 - [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
 - [[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]: How does atrium get the visit numbers from Plausible?
+- [[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]: Does LDAP hold the member data that the members page needs?
+- [[ISS-040-where-are-member-profiles-stored]]: Where are member profiles stored?
+- [[ISS-041-may-members-be-listed-publicly-by-default]]: May members be listed publicly by default?
 
 ## Sources
 
@@ -267,3 +278,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-041-quality-page-of-the-public-site]]: Quality page of the public site
 - [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
 - [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
+- [[SRC-044-members-page]]: Members page
