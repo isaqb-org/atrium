@@ -4,9 +4,9 @@ type: functional-requirement
 title: Share an article on a social network
 status: draft
 created: 2026-12-21
-updated: 2026-12-21
+updated: 2026-12-24
 sources: ["[[SRC-036-social-media-links-on-isaqb-org]]"]
-related: ["[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]", "[[QR-002-every-javascript-feature-has-a-fallback]]"]
+related: ["[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[FR-040-show-the-topic-tags-of-an-article]]"]
 tags: [functional-requirement, social-media]
 stereotype: agile
 level: story
