@@ -49,6 +49,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-042-curriculum-repository]]: curriculum repository
 - [[DT-043-faq-entry]]: FAQ entry
 - [[DT-044-profile-repository]]: profile repository
+- [[DT-045-topic-tag]]: topic tag
 
 ## Goals
 
@@ -135,6 +136,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-036-show-the-usage-statistics-after-the-login]]: Show the usage statistics after the login
 - [[FR-037-show-the-results-of-the-automated-checks]]: Show the results of the automated checks
 - [[FR-038-reach-every-curriculum-from-the-module-table]]: Reach every curriculum from the module table
+- [[FR-039-tag-articles-from-one-list]]: Tag articles from one list
+- [[FR-040-show-the-topic-tags-of-an-article]]: Show the topic tags of an article
 
 ## Quality requirements
 
@@ -263,3 +266,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]: Statistics for the board, the CTO and atrium members
 - [[SRC-041-quality-page-of-the-public-site]]: Quality page of the public site
 - [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
+- [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
