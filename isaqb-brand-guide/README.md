@@ -10,7 +10,9 @@ guided overview pages, no module named on the home page, and warm surfaces.
 or [`dist/isaqb-brand-guide-1.1.pdf`](dist/isaqb-brand-guide-1.1.pdf).
 Chapter 14 lists the questions this version still leaves open.
 
-This folder is the master. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout/`](../atrium-sandbox/layout/).
+This folder is the master until the guide moves to the site repository
+([DR-009](../sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)). From then on, https://www.isaqb.org/brand
+shows the current version once the new site is live. The drafts 0.1 to 0.5 stay in [`atrium-sandbox/layout/`](../atrium-sandbox/layout/).
 
 | File | What |
 |---|---|

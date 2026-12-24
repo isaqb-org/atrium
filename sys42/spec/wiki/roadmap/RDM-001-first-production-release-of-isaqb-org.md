@@ -1,0 +1,63 @@
+---
+id: RDM-001
+type: roadmap-entry
+title: First production release of isaqb.org
+status: draft
+created: 2026-12-22
+updated: 2026-12-23
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
+related: ["[[FR-001-site-search]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-003-complete-site-search]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[GOAL-005-multilingual-platform]]", "[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[RDM-006-curriculum-pages-and-certification-body-maintenance]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]", "[[ISS-028-how-long-do-the-old-addresses-redirect]]", "[[ISS-029-which-server-answers-with-the-redirects]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-031-which-special-addresses-does-isaqb-org-need]]", "[[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]", "[[ISS-034-who-decides-whether-the-first-release-goes-ahead]]"]
+tags: [roadmap-entry]
+kind: release
+release-key: "isaqb-org-1.0"
+target-date: "2027-01-09"
+responsible: "[[STK-012-product-owner]]"
+targets:
+  - { to: "[[FR-002-show-results-while-typing]]" }
+  - { to: "[[FR-003-show-all-results-on-a-results-page]]" }
+  - { to: "[[FR-004-rank-and-group-results]]" }
+  - { to: "[[FR-005-tolerate-typos-and-spellings]]" }
+  - { to: "[[FR-007-search-all-public-content]]" }
+  - { to: "[[FR-008-operate-the-search-by-keyboard]]" }
+  - { to: "[[FR-015-show-the-public-provider-page]]" }
+  - { to: "[[FR-016-find-the-right-contact-for-a-concern]]" }
+  - { to: "[[FR-018-show-the-public-certification-body-page]]" }
+  - { to: "[[FR-020-show-the-list-of-certification-bodies]]" }
+  - { to: "[[FR-021-offer-a-downloads-page-for-documents]]" }
+  - { to: "[[FR-022-keep-today-s-download-links-working]]" }
+  - { to: "[[FR-023-answer-frequent-questions-on-pages-of-their-own]]" }
+  - { to: "[[FR-031-keep-today-s-page-addresses-urls-working]]" }
+  - { to: "[[FR-032-log-in-from-every-page]]" }
+  - { to: "[[FR-033-show-the-services-an-account-may-use]]" }
+  - { to: "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]" }
+uses: []
+---
+
+# First production release of isaqb.org
+
+**Deliverable.** The new isaqb.org, built with Astro ([[DR-002-build-the-isaqb-org-site-with-astro|DR-002]]), replaces today's site at www.isaqb.org.
+
+**Contains.**
+- All news, blog posts, provider profiles and academic partners of today's site, in German and English. Content that exists only in English is not translated for this release ([[ISS-033-who-translates-content-that-is-missing-in-german|ISS-033]]).
+- Pages for the certification bodies and their list, the contact page, the downloads page and the FAQ. Curriculum pages follow with [[RDM-006-curriculum-pages-and-certification-body-maintenance|RDM-006]].
+- The [[FR-001-site-search|site search]] with popup, results page, grouping, typo tolerance and keyboard use. It also finds a word by its beginning ([atrium#51](https://github.com/isaqb-org/atrium/issues/51)). The rest follows with [[RDM-003-complete-site-search|RDM-003]].
+- All redirects from today's page addresses and download links, for a grace period ([[ISS-028-how-long-do-the-old-addresses-redirect|ISS-028]]).
+- A login page, reached through the hamburger menu of the top navigation. It uses Keycloak ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]) and shows each account its services ([[FR-032-log-in-from-every-page|FR-032]], [[FR-033-show-the-services-an-account-may-use|FR-033]], [[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]]).
+- Special addresses such as `/brand`, `/imprint`, `/privacy`, `/terms` and `/.well-known/security.txt` ([[ISS-031-which-special-addresses-does-isaqb-org-need|ISS-031]]).
+- An interim app in which [[DT-016-training-provider|training providers]] maintain their [[DT-020-training-date|training dates]] until [[DT-026-diwan|DIWAN]] is live. It stores them in SQLite ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]). More requirements are collected in [atrium#52](https://github.com/isaqb-org/atrium/issues/52), its interface to DIWAN is open ([[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]]).
+
+**If the interim app is late.** The release does not wait for it. The site then shows the training dates from a static data file, filled from today's site on 2027-01-07, and changes are entered by hand.
+
+**On the way to the release.**
+
+- **2026-12-22, done:** Proof of concept on iSAQB's infrastructure with parts of today's site.
+- **Done:** Proof of concept for capturing today's isaqb.org, German and English content.
+- **2027-01-04:** The layout prototype runs on isaqb.dev, the test environment, with a fully automated build and deployment.
+- **2027-01-05:** Automated tests run in that build and check at least all internal links ([[ISS-027-what-do-the-automated-tests-in-the-build-check|ISS-027]], [atrium#57](https://github.com/isaqb-org/atrium/issues/57)).
+- **2027-01-07:** Final import of the content of today's site. From then on nobody edits today's site. The automated tests run again ([atrium#35](https://github.com/isaqb-org/atrium/issues/35)).
+- **Before the release:** The old addresses that need a redirect are collected ([[ISS-028-how-long-do-the-old-addresses-redirect|ISS-028]], [atrium#16](https://github.com/isaqb-org/atrium/issues/16)).
+- **Before the release:** Proof of concept for the redirects: a container with Caddy and the redirect rules ([atrium#49](https://github.com/isaqb-org/atrium/issues/49)).
+- **Before the release:** Login page, needed by the interim app for training dates ([[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]], [atrium#58](https://github.com/isaqb-org/atrium/issues/58)).
+- **Before the release:** Fuzzy search ([[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result|ISS-032]], [atrium#51](https://github.com/isaqb-org/atrium/issues/51)).
+- **Before the release:** Special addresses ([[ISS-031-which-special-addresses-does-isaqb-org-need|ISS-031]], [atrium#59](https://github.com/isaqb-org/atrium/issues/59)).
+- **2027-01-09:** Release. At least two of the [[STK-012-product-owner|product owners]] decide together with the [[STK-011-executive-board|executive board]] and GerritB whether it goes ahead ([[ISS-034-who-decides-whether-the-first-release-goes-ahead|ISS-034]]).
