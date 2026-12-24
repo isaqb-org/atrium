@@ -4,7 +4,7 @@ type: external-interface
 title: public.isaqb.org
 status: draft
 created: 2026-12-16
-updated: 2026-12-23
+updated: 2026-12-24
 sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-035-context-systems]]", "[[SRC-042-re-organize-curricula-downloads]]"]
 related: ["[[DT-042-curriculum-repository]]", "[[DT-012-curriculum]]", "[[DT-035-curriculum-page]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[FR-022-keep-today-s-download-links-working]]", "[[CTX-001-atrium-context]]", "[[FR-038-reach-every-curriculum-from-the-module-table]]"]
 tags: [external-interface]
@@ -24,5 +24,4 @@ flows:
 **Belongs to.** [[CTX-001-atrium-context|atrium context]]
 
 > [!note] Open points
-> - The Chinese Foundation Level curriculum is not published here yet. The Foundation Level working group publishes it before the relaunch ([[SRC-042-re-organize-curricula-downloads#Closing round|SRC-042, Q3]]).
-> - The Italian, Spanish and Portuguese Foundation Level curricula here are version 2021.1, the English and German ones 2025.1-rev2 ([[SRC-042-re-organize-curricula-downloads#Closing round|SRC-042, Q4]]). Who updates them, and by when, is open.
+> None.
