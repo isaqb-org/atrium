@@ -4,9 +4,9 @@ type: external-interface
 title: public.isaqb.org
 status: draft
 created: 2026-12-16
-updated: 2026-12-17
-sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-035-context-systems]]"]
-related: ["[[DT-042-curriculum-repository]]", "[[DT-012-curriculum]]", "[[DT-035-curriculum-page]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[FR-022-keep-today-s-download-links-working]]", "[[CTX-001-atrium-context]]"]
+updated: 2026-12-24
+sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-035-context-systems]]", "[[SRC-042-re-organize-curricula-downloads]]"]
+related: ["[[DT-042-curriculum-repository]]", "[[DT-012-curriculum]]", "[[DT-035-curriculum-page]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[FR-022-keep-today-s-download-links-working]]", "[[CTX-001-atrium-context]]", "[[FR-038-reach-every-curriculum-from-the-module-table]]"]
 tags: [external-interface]
 partner: "iSAQB's curriculum publishing: the curriculum repositories on GitHub and the site public.isaqb.org generated from them"
 tier: supply

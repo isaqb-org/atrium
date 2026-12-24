@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Offer a page per curriculum version"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
-sources: ["[[SRC-019-curriculum-pages]]", "[[SRC-031-curriculum-downloads]]"]
-related: ["[[DT-035-curriculum-page]]", "[[DT-032-module-page]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]", "[[EIF-001-public-isaqb-org]]", "[[DT-042-curriculum-repository]]", "[[STK-007-editorial-team]]"]
+updated: 2026-12-24
+sources: ["[[SRC-019-curriculum-pages]]", "[[SRC-031-curriculum-downloads]]", "[[SRC-042-re-organize-curricula-downloads]]"]
+related: ["[[DT-035-curriculum-page]]", "[[DT-032-module-page]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]", "[[EIF-001-public-isaqb-org]]", "[[DT-042-curriculum-repository]]", "[[STK-007-editorial-team]]", "[[FR-038-reach-every-curriculum-from-the-module-table]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story

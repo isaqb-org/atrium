@@ -4,9 +4,9 @@ type: functional-requirement
 title: Offer a downloads page for documents
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-031-curriculum-downloads]]"]
-related: ["[[EIF-001-public-isaqb-org]]", "[[DT-012-curriculum]]", "[[DT-035-curriculum-page]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-022-keep-today-s-download-links-working]]", "[[STK-007-editorial-team]]", "[[DT-034-content-tag]]"]
+updated: 2026-12-23
+sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-042-re-organize-curricula-downloads]]"]
+related: ["[[EIF-001-public-isaqb-org]]", "[[DT-012-curriculum]]", "[[DT-035-curriculum-page]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[FR-022-keep-today-s-download-links-working]]", "[[STK-007-editorial-team]]", "[[DT-034-content-tag]]", "[[FR-038-reach-every-curriculum-from-the-module-table]]"]
 tags: [functional-requirement, downloads]
 stereotype: agile
 level: story
