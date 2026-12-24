@@ -4,7 +4,7 @@ type: functional-requirement
 title: Show the results of the automated checks
 status: draft
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources: ["[[SRC-041-quality-page-of-the-public-site]]"]
 related: ["[[FR-033-show-the-services-an-account-may-use]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[STK-011-executive-board]]", "[[STK-012-product-owner]]", "[[STK-013-technical-owner]]"]
 tags: [functional-requirement, quality]
@@ -28,8 +28,8 @@ As a member of the **[[STK-011-executive-board|executive board]]**, as **CTO** o
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** the address isaqb.org/quality **when** anybody opens it **then** it redirects to /en/quality/ ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]), which shows the results without a login ([[SRC-041-quality-page-of-the-public-site#Decisions in the opening round|SRC-041]]).
-- **Given** the page **then** it shows for the published version:
+- **Given** the address isaqb.org/site-metrics **when** anybody opens it **then** it redirects to /en/site-metrics/ ([[DR-004-give-every-language-its-own-address-prefix-including-english|DR-004]]), which shows the results without a login ([[SRC-041-quality-page-of-the-public-site#Decisions in the opening round|SRC-041]]).
+- **Given** the page **then** its title is "Site Metrics" ([[SRC-041-quality-page-of-the-public-site#Closing round|SRC-041, Q4]]), and it shows for the published version:
   1. when it was built
   2. the number of pages
   3. how many internal links were checked, and how many are broken

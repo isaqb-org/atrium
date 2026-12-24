@@ -4,7 +4,7 @@ type: functional-requirement
 title: Show the services an account may use
 status: draft
 created: 2026-12-23
-updated: 2026-12-23
+updated: 2026-12-24
 sources: ["[[SRC-038-login-on-the-public-site]]", "[[SRC-041-quality-page-of-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]"]
 related: ["[[FR-032-log-in-from-every-page]]", "[[FR-037-show-the-results-of-the-automated-checks]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[EIF-003-diwan]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[FR-036-show-the-usage-statistics-after-the-login]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]"]
 tags: [functional-requirement, login]
@@ -42,7 +42,7 @@ As **someone who has logged in** I want **to see the services my account may use
 | Master data self-service | open | [[ISS-035-what-can-people-change-under-master-data-self-service|ISS-035]] |
 | Member services | [[STK-003-member|members]] | open |
 | Usage statistics | [[STK-011-executive-board|executive board]], CTO, [[STK-012-product-owner|product owner]] | [[FR-036-show-the-usage-statistics-after-the-login|FR-036]] |
-| Quality of this website | executive board, CTO, product owner, other official roles | [[FR-037-show-the-results-of-the-automated-checks|FR-037]] |
+| Site Metrics | executive board, CTO, product owner, other official roles | [[FR-037-show-the-results-of-the-automated-checks|FR-037]] |
 
 ## Hierarchy
 
