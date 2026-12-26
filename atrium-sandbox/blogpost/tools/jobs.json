@@ -1,0 +1,156 @@
+[
+ {
+  "url": "https://www.isaqb.org/",
+  "out": "today-home-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/",
+  "out": "wave-home-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/",
+  "out": "chevron-home-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://www.isaqb.org/",
+  "out": "today-home-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/",
+  "out": "wave-home-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/",
+  "out": "chevron-home-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://www.isaqb.org/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "today-foundation-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "wave-foundation-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "chevron-foundation-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://www.isaqb.org/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "today-foundation-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "wave-foundation-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/certifications/cpsa-certifications/cpsa-foundation-level/",
+  "out": "chevron-foundation-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://www.isaqb.org/faq/",
+  "out": "today-faq-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/faq/",
+  "out": "wave-faq-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/faq/",
+  "out": "chevron-faq-desktop.jpg",
+  "mobile": false
+ },
+ {
+  "url": "https://www.isaqb.org/faq/",
+  "out": "today-faq-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/faq/",
+  "out": "wave-faq-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/faq/",
+  "out": "chevron-faq-mobile.jpg",
+  "mobile": true
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/a-warm/",
+  "out": "r1-a-warm.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/b-clear/",
+  "out": "r1-b-clear.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/c-bridge/",
+  "out": "r1-c-bridge.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/d-timetable/",
+  "out": "r1-d-timetable.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/e-layers/",
+  "out": "r1-e-layers.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/f-planes/",
+  "out": "r1-f-planes.jpg"
+ },
+ {
+  "url": "https://isaqb-atrium-layout-proposal.netlify.app/g-norm/",
+  "out": "r1-g-norm.jpg"
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/certifications/your-way/",
+  "out": "chevron-yourway-desktop.jpg"
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/",
+  "out": "wave-footer.jpg",
+  "selector": "footer",
+  "dpr": 1
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-wave/",
+  "out": "wave-home-full.jpg",
+  "full": true
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/",
+  "out": "chevron-footer.jpg",
+  "selector": "footer",
+  "dpr": 1
+ },
+ {
+  "url": "https://atrium-layout-a-comparison.netlify.app/a-warm-chevron/",
+  "out": "chevron-home-full.jpg",
+  "full": true
+ },
+ {
+  "url": "https://www.isaqb.org/",
+  "out": "today-footer.jpg",
+  "selector": "footer"
+ },
+ {
+  "url": "https://www.isaqb.org/",
+  "out": "today-home-full.jpg",
+  "full": true
+ }
+]

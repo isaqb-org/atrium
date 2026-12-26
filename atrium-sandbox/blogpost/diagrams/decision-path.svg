@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 70 1280 490" width="1280" height="490" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">From today's isaqb.org to the chevron: the decision path</title>
+  <desc id="d">Six stages from left to right: the 2025 sample pages, the concept guide v0 of September 2026, round 1 with seven directions, the choice of direction A Warm, round 2 with the wave and the chevron version of A, and the verdict for the chevron on 21 December 2026, recorded in brand guide 1.0. Below, the number of candidates shrinks from seven to two to one. All proposals were built on the content of today's isaqb.org.</desc>
+  <style>
+    .ink{fill:#091C24}.body{fill:#2B3A42}
+    .t{font-size:17px;font-weight:700}.s{font-size:14px}.dt{font-size:14px;font-weight:600;fill:#2B3A42}
+    .line{stroke:#091C24;stroke-width:1.5;fill:none}
+  </style>
+  <rect width="1280" height="560" fill="#FFFFFF"/>
+
+  <!-- time axis -->
+  <path class="line" d="M60 140H1230"/>
+  <path class="line" d="M1222 134l8 6-8 6"/>
+
+  <!-- stage 1 -->
+  <g transform="translate(120 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">2025</text>
+    <circle cx="0" cy="140" r="9" fill="#FFFFFF" stroke="#091C24" stroke-width="1.5"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Sample pages</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">15 mock-ups by</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">Benjamin Wolf and the</text>
+    <text class="s body" x="0" y="248" text-anchor="middle">Wolkenhart design team</text>
+  </g>
+  <!-- stage 2 -->
+  <g transform="translate(320 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">Sep 2026</text>
+    <circle cx="0" cy="140" r="9" fill="#FFFFFF" stroke="#091C24" stroke-width="1.5"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Concept guide v0</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">brand statement,</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">voice, palette</text>
+  </g>
+  <!-- stage 3 -->
+  <g transform="translate(520 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">8–10 Dec 2026</text>
+    <circle cx="0" cy="140" r="9" fill="#091C24"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Round 1</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">seven directions, A to G,</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">clickable, brand guide 0.3</text>
+  </g>
+  <!-- stage 4 -->
+  <g transform="translate(720 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">by 15 Dec 2026</text>
+    <circle cx="0" cy="140" r="9" fill="#091C24"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Choice: A, Warm</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">board, atrium POs,</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">K&amp;S Webagentur,</text>
+    <text class="s body" x="0" y="248" text-anchor="middle">volunteers</text>
+  </g>
+  <!-- stage 5 -->
+  <g transform="translate(920 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">17 Dec 2026</text>
+    <circle cx="0" cy="140" r="9" fill="#091C24"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Round 2</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">A with the wave,</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">A2 with the chevron,</text>
+    <text class="s body" x="0" y="248" text-anchor="middle">brand guide 0.5</text>
+  </g>
+  <!-- stage 6 -->
+  <g transform="translate(1120 0)">
+    <text class="dt" x="0" y="112" text-anchor="middle">21 Dec 2026</text>
+    <circle cx="0" cy="140" r="11" fill="#F39200" stroke="#091C24" stroke-width="1.5"/>
+    <text class="t ink" x="0" y="186" text-anchor="middle">Verdict: chevron</text>
+    <text class="s body" x="0" y="210" text-anchor="middle">atrium POs,</text>
+    <text class="s body" x="0" y="229" text-anchor="middle">brand guide 1.0</text>
+  </g>
+
+  <!-- shared content band -->
+  <rect x="440" y="282" width="760" height="40" rx="20" fill="#F0F4F8"/>
+  <text class="s ink" x="820" y="307" text-anchor="middle">every proposal runs on the same content: a snapshot of today's isaqb.org (8 Dec 2026)</text>
+
+  <!-- funnel of candidates -->
+  <text class="dt" x="60" y="392">Candidates</text>
+  <g transform="translate(520 400)">
+    <g fill="#091C24">
+      <circle cx="-60" cy="0" r="9"/><circle cx="-40" cy="0" r="9"/><circle cx="-20" cy="0" r="9"/><circle cx="0" cy="0" r="9"/>
+      <circle cx="20" cy="0" r="9"/><circle cx="40" cy="0" r="9"/><circle cx="60" cy="0" r="9"/>
+    </g>
+    <text class="t ink" x="0" y="44" text-anchor="middle">7 directions</text>
+  </g>
+  <path class="line" d="M600 400H660"/><path class="line" d="M652 394l8 6-8 6"/>
+  <g transform="translate(720 400)">
+    <circle cx="0" cy="0" r="9" fill="#091C24"/>
+    <text class="t ink" x="0" y="44" text-anchor="middle">1 direction</text>
+  </g>
+  <path class="line" d="M740 400H880"/><path class="line" d="M872 394l8 6-8 6"/>
+  <g transform="translate(920 400)">
+    <circle cx="-14" cy="0" r="9" fill="#091C24"/><circle cx="14" cy="0" r="9" fill="#091C24"/>
+    <text class="t ink" x="0" y="44" text-anchor="middle">2 versions</text>
+  </g>
+  <path class="line" d="M954 400H1080"/><path class="line" d="M1072 394l8 6-8 6"/>
+  <g transform="translate(1120 400)">
+    <circle cx="0" cy="0" r="11" fill="#F39200" stroke="#091C24" stroke-width="1.5"/>
+    <text class="t ink" x="0" y="44" text-anchor="middle">1 layout</text>
+  </g>
+
+  <text class="s body" x="60" y="520">Each step narrowed the choice on real pages, not on mood boards. Dates after the brand guide drafts 0.3 to 0.5 and version 1.0.</text>
+</svg>
