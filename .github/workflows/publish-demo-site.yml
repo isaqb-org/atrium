@@ -50,6 +50,9 @@ jobs:
         env:
           DEMO_WIKI: ${{ github.workspace }}/atrium
           SITE_OUT: ${{ runner.temp }}/build
+          # The dashboard also fetches example wikis that atrium does not publish.
+          # Skip them, so a branch missing there cannot stop this build.
+          SITE_DEMOS: /dev/null
         run: dashboard/site/build.sh
 
       - name: Assemble site folder
