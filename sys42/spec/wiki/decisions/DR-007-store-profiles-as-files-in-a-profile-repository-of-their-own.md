@@ -4,9 +4,9 @@ type: decision-record
 title: Store profiles as files in a profile repository of their own
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
+updated: 2026-12-24
 sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[DT-044-profile-repository]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DT-029-admin-app]]", "[[FR-026-copy-ldap-data-into-the-profiles]]"]
+related: ["[[DT-044-profile-repository]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DT-029-admin-app]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-040-where-are-member-profiles-stored]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
