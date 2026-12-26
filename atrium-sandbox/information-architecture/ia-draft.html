@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information architecture of isaqb.org — draft</title>
+<meta name="claude:search" content="A draft information architecture for the relaunched isaqb.org website: audiences and tasks, content inventory, a proposed site map diagram, navigation, labels, metadata, search and address rules, with the decisions still open. Reads like a design document or IA specification with a sitemap tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#FBF8F3,#0C1A20);--ink:light-dark(#091C24,#ECF1F2);--body:light-dark(#2B3A42,#C9D3D6);
+ --mist:light-dark(#F4EEE5,#15272F);--line:light-dark(#E2D9CC,#26404A);--teal:#0E3C4C;--link:light-dark(#0E3C4C,#8FD0E0);--orange:#FD9800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--body);font:16.5px/1.6 Montserrat,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+header{background:var(--teal);color:#fff;padding:44px 20px 0}
+.wrap{max-width:1240px;margin:0 auto}
+.eyebrow{margin:0 0 8px;font-weight:600;color:#fff;opacity:.85;font-size:15px}
+h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;color:#fff;max-width:20ch}
+.lead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;padding:26px 0 34px;font-size:17px}
+.lead p{margin:0 0 10px;color:#E3ECEE}
+.lead b{color:#fff}
+.open{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.open li{display:flex;gap:10px;align-items:baseline;color:#E3ECEE;font-size:15px}
+.chip{flex:none;background:var(--orange);color:#091C24;font-weight:700;font-size:12px;border-radius:11px;padding:2px 9px}
+.figure{background:#fff;border-radius:10px 10px 0 0;padding:clamp(8px,2vw,22px);box-shadow:0 -1px 0 rgba(0,0,0,.05)}
+.map{display:block;width:100%;height:auto}
+figcaption{font-size:13px;color:#5B6A72;padding:8px 4px 0}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;white-space:nowrap;padding:6px 16px;max-width:1240px;margin:0 auto}
+nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:10px 10px;border-radius:6px}
+nav a:hover,nav a:focus-visible{background:var(--mist)}
+main{padding:12px 20px 60px}
+article{max-width:860px;margin:0 auto}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15;color:var(--ink);margin:52px 0 14px;font-weight:800}
+h3{font-size:20px;color:var(--ink);margin:32px 0 10px}
+p,li{max-width:70ch}
+a{color:var(--link);text-decoration-thickness:2px;text-underline-offset:3px}
+strong{color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:14px 0 22px}
+th{text-align:left;color:var(--ink);background:var(--mist);font-weight:700}
+th,td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+pre{background:var(--mist);padding:16px 18px;border-radius:8px;font-size:13.5px;line-height:1.45}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em}
+:not(pre)>code{background:var(--mist);padding:1px 5px;border-radius:4px}
+footer{border-top:1px solid var(--line);padding:22px 20px 40px;font-size:13px;color:var(--body);text-align:center}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+@media(max-width:900px){.lead{grid-template-columns:minmax(0,1fr)}nav{position:static}}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <p class="eyebrow">atrium · draft for the product owners · 26 December 2026</p>
+  <h1>Information architecture of isaqb.org</h1>
+  <div class="lead">
+   <div>
+    <p><b>Keep the structure, fix the words and the links.</b> The new site imported its tree from today's isaqb.org, and those addresses must keep working. This draft proposes no new addresses. It changes labels, the breadcrumb and cross-links.</p>
+    <p>Four header entries lead to overview pages: Certifications, Trainings, Partners and Events. Help and news sit behind More; About us and the legal pages sit in the footer. Before launch, a text-only tree test of the core tasks shows whether people find their next step.</p>
+   </div>
+   <ul class="open" aria-label="Open decisions">
+    <li><span class="chip">P1</span>Put Modules under the Advanced Level</li>
+    <li><span class="chip">P2</span>Drop "CPSA" from labels inside Certifications</li>
+    <li><span class="chip">P3</span>Give Events dated entries, or move it behind More</li>
+    <li><span class="chip">P4</span>Rename the Resources hub "Help and documents"</li>
+    <li><span class="chip">P5</span>Remove the two empty imported pages</li>
+   </ul>
+  </div>
+  <figure class="figure" style="margin:0">
+   <svg class="map" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1760 1032" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Proposed site map of isaqb.org</title>
+  <desc id="d">Home leads to four header entries, Certifications, Trainings, Partners and Events, each a plain link to its overview page, and to the More panel with the groups Help and documents and Stay up to date plus Log in. About us, legal pages, the brand guide and the quality page are in the footer. Search, the language switch and the breadcrumb are on every page. Orange tags P1 to P5 mark the decisions listed in section 10 of the draft.</desc>
+  <style>
+    .h{font-size:19px;font-weight:700}.l{font-size:15px;font-weight:700;fill:#091C24}.l2{font-size:14px;font-weight:500;fill:#091C24}
+    .n{font-size:12px;fill:#5B6A72}.n2{font-size:13px;fill:#2B3A42}.g{font-size:13px;font-weight:500;fill:#2B3A42}
+    .cap{font-size:12px;font-weight:700;letter-spacing:.08em;fill:#5B6A72}.tag{font-size:12px;font-weight:700;fill:#091C24}
+    .wire{stroke:#5B6A72;stroke-width:1.3;fill:none}
+  </style>
+  <rect width="1760" height="1032" fill="#FFFFFF"/>
+  <path class="wire" d="M164.16666666666666 150V210"/>
+  <rect x="30" y="210" width="268.3333333333333" height="52" rx="6" fill="#0E3C4C"/>
+  <text x="164.16666666666666" y="243" text-anchor="middle" class="h" fill="#FFFFFF">Certifications</text>
+  <path class="wire" d="M38 268V308H46"/>
+  <rect x="46" y="278" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="56" y="303" class="l">Your way to the certificate</text>
+  <text x="56" y="322" class="n">start here, credit planner</text>
+  <path class="wire" d="M38 338V369H46"/>
+  <rect x="46" y="348" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="56" y="373" class="l">Levels</text>
+  <g><rect x="258.3333333333333" y="356" width="34" height="22" rx="11" fill="#FD9800"/><text x="275.3333333333333" y="371.5" text-anchor="middle" class="tag">P2</text></g>
+  <path class="wire" d="M56 392V421H64"/>
+  <rect x="64" y="400" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="74" y="425" class="l2">Foundation Level (CPSA-F)</text>
+  <path class="wire" d="M56 444V482H64"/>
+  <rect x="64" y="452" width="234.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="74" y="477" class="l2">Advanced Level (CPSA-A)</text>
+  <text x="74" y="496" class="n">parent of Modules</text>
+  <g><rect x="258.3333333333333" y="460" width="34" height="22" rx="11" fill="#FD9800"/><text x="275.3333333333333" y="475.5" text-anchor="middle" class="tag">P1</text></g>
+  <path class="wire" d="M74 514V552H82"/>
+  <rect x="82" y="522" width="216.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="92" y="547" class="l2">Modules</text>
+  <text x="92" y="566" class="n">22, by 3 areas of competence</text>
+  <path class="wire" d="M38 582V613H46"/>
+  <rect x="46" y="592" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="56" y="617" class="l">Exams</text>
+  <g><rect x="258.3333333333333" y="600" width="34" height="22" rx="11" fill="#FD9800"/><text x="275.3333333333333" y="615.5" text-anchor="middle" class="tag">P2</text></g>
+  <path class="wire" d="M56 636V665H64"/>
+  <rect x="64" y="644" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="74" y="669" class="l2">Foundation Level exam</text>
+  <path class="wire" d="M56 688V717H64"/>
+  <rect x="64" y="696" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="74" y="721" class="l2">Advanced Level exam</text>
+  <path class="wire" d="M38 738V778H46"/>
+  <rect x="46" y="748" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="56" y="773" class="l">Certification bodies</text>
+  <text x="56" y="792" class="n">12 profiles</text>
+  <path class="wire" d="M38 808V848H46"/>
+  <rect x="46" y="818" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#5B6A72" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="56" y="843" class="l">Verify a certificate</text>
+  <text x="56" y="862" class="n">or remove the empty pages</text>
+  <g><rect x="258.3333333333333" y="826" width="34" height="22" rx="11" fill="#FD9800"/><text x="275.3333333333333" y="841.5" text-anchor="middle" class="tag">P5</text></g>
+  <path class="wire" d="M450.5 150V210"/>
+  <rect x="316.3333333333333" y="210" width="268.3333333333333" height="52" rx="6" fill="#0E3C4C"/>
+  <text x="450.5" y="243" text-anchor="middle" class="h" fill="#FFFFFF">Trainings</text>
+  <path class="wire" d="M324.3333333333333 268V308H332.3333333333333"/>
+  <rect x="332.3333333333333" y="278" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="342.3333333333333" y="303" class="l">Find a training</text>
+  <text x="342.3333333333333" y="322" class="n">~590 upcoming dates</text>
+  <path class="wire" d="M324.3333333333333 338V378H332.3333333333333"/>
+  <rect x="332.3333333333333" y="348" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="342.3333333333333" y="373" class="l">Training providers</text>
+  <text x="342.3333333333333" y="392" class="n">66 profiles</text>
+  <path class="wire" d="M736.8333333333333 150V210"/>
+  <rect x="602.6666666666666" y="210" width="268.3333333333333" height="52" rx="6" fill="#0E3C4C"/>
+  <text x="736.8333333333333" y="243" text-anchor="middle" class="h" fill="#FFFFFF">Partners</text>
+  <path class="wire" d="M610.6666666666666 268V308H618.6666666666666"/>
+  <rect x="618.6666666666666" y="278" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="628.6666666666666" y="303" class="l">Training providers</text>
+  <text x="628.6666666666666" y="322" class="n">same list as in Trainings</text>
+  <path class="wire" d="M628.6666666666666 340V369H636.6666666666666"/>
+  <rect x="636.6666666666666" y="348" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="646.6666666666666" y="373" class="l2">Become a training provider</text>
+  <path class="wire" d="M610.6666666666666 390V430H618.6666666666666"/>
+  <rect x="618.6666666666666" y="400" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="628.6666666666666" y="425" class="l">Academic partners</text>
+  <text x="628.6666666666666" y="444" class="n">44 profiles</text>
+  <path class="wire" d="M628.6666666666666 462V491H636.6666666666666"/>
+  <rect x="636.6666666666666" y="470" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="646.6666666666666" y="495" class="l2">Become an academic partner</text>
+  <path class="wire" d="M1023.1666666666666 150V210"/>
+  <rect x="889" y="210" width="268.3333333333333" height="52" rx="6" fill="#0E3C4C"/>
+  <text x="1023.1666666666666" y="243" text-anchor="middle" class="h" fill="#FFFFFF">Events</text>
+  <g><rect x="1115.3333333333333" y="225" width="34" height="22" rx="11" fill="#FD9800"/><text x="1132.3333333333333" y="240.5" text-anchor="middle" class="tag">P3</text></g>
+  <path class="wire" d="M897 268V308H905"/>
+  <rect x="905" y="278" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#5B6A72" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="915" y="303" class="l">Dated overview</text>
+  <text x="915" y="322" class="n">meetups, conferences</text>
+  <path class="wire" d="M1309.5 150V210"/>
+  <rect x="1175.3333333333333" y="210" width="268.3333333333333" height="52" rx="6" fill="#091C24"/>
+  <text x="1309.5" y="243" text-anchor="middle" class="h" fill="#FFFFFF">More</text>
+  <rect x="1175.3333333333333" y="278" width="268.3333333333333" height="28" fill="#F4EEE5"/>
+  <text x="1187.3333333333333" y="297" class="g">Help and documents</text>
+  <g><rect x="1401.6666666666665" y="281" width="34" height="22" rx="11" fill="#FD9800"/><text x="1418.6666666666665" y="296.5" text-anchor="middle" class="tag">P4</text></g>
+  <path class="wire" d="M1183.3333333333333 306V346H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="316" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="341" class="l">FAQ</text>
+  <text x="1201.3333333333333" y="360" class="n">34 entries</text>
+  <path class="wire" d="M1183.3333333333333 376V407H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="386" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="411" class="l">Contact</text>
+  <path class="wire" d="M1183.3333333333333 428V468H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="438" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="463" class="l">Downloads</text>
+  <text x="1201.3333333333333" y="482" class="n">52 documents</text>
+  <path class="wire" d="M1183.3333333333333 498V529H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="508" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="533" class="l">CPSA Glossary</text>
+  <rect x="1175.3333333333333" y="560" width="268.3333333333333" height="28" fill="#F4EEE5"/>
+  <text x="1187.3333333333333" y="579" class="g">Stay up to date</text>
+  <path class="wire" d="M1183.3333333333333 588V628H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="598" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="623" class="l">News</text>
+  <text x="1201.3333333333333" y="642" class="n">23 items</text>
+  <path class="wire" d="M1183.3333333333333 658V698H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="668" width="252.33333333333331" height="60" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="693" class="l">Blog</text>
+  <text x="1201.3333333333333" y="712" class="n">52 posts</text>
+  <path class="wire" d="M1183.3333333333333 728V759H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="738" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="763" class="l">Newsletter</text>
+  <path d="M1175.3333333333333 788H1443.6666666666665" stroke="#5B6A72" stroke-width="1"/>
+  <path class="wire" d="M1183.3333333333333 788V819H1191.3333333333333"/>
+  <rect x="1191.3333333333333" y="798" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1201.3333333333333" y="823" class="l">Log in</text>
+  <path class="wire" d="M1595.8333333333333 150V210"/>
+  <rect x="1461.6666666666665" y="210" width="268.3333333333333" height="52" rx="6" fill="#F4EEE5"/>
+  <text x="1595.8333333333333" y="243" text-anchor="middle" class="h" fill="#091C24">Footer</text>
+  <path class="wire" d="M1469.6666666666665 268V299H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="278" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="303" class="l">About us</text>
+  <path class="wire" d="M1487.6666666666665 322V351H1495.6666666666665"/>
+  <rect x="1495.6666666666665" y="330" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1505.6666666666665" y="355" class="l2">Association</text>
+  <path class="wire" d="M1487.6666666666665 374V403H1495.6666666666665"/>
+  <rect x="1495.6666666666665" y="382" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1505.6666666666665" y="407" class="l2">Working groups</text>
+  <path class="wire" d="M1487.6666666666665 426V455H1495.6666666666665"/>
+  <rect x="1495.6666666666665" y="434" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1505.6666666666665" y="459" class="l2">Community</text>
+  <path class="wire" d="M1487.6666666666665 478V507H1495.6666666666665"/>
+  <rect x="1495.6666666666665" y="486" width="234.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1505.6666666666665" y="511" class="l2">Code of conduct</text>
+  <rect x="1461.6666666666665" y="538" width="268.3333333333333" height="28" fill="#F4EEE5"/>
+  <text x="1473.6666666666665" y="557" class="g">Legal</text>
+  <path class="wire" d="M1469.6666666666665 566V597H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="576" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="601" class="l">Imprint · Privacy · Trademarks</text>
+  <path class="wire" d="M1469.6666666666665 618V649H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="628" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="653" class="l">Log in</text>
+  <rect x="1461.6666666666665" y="680" width="268.3333333333333" height="28" fill="#F4EEE5"/>
+  <text x="1473.6666666666665" y="699" class="g">Site</text>
+  <path class="wire" d="M1469.6666666666665 708V739H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="718" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="743" class="l">Brand guide · Quality</text>
+  <rect x="780" y="54" width="200" height="52" rx="6" fill="#FD9800"/>
+  <text x="880" y="87" text-anchor="middle" class="h" fill="#091C24">Home</text>
+  <path class="wire" d="M880 106V150"/>
+  <path class="wire" d="M164.16666666666666 150H1595.8333333333333"/>
+  <rect x="436.83333333333326" y="178" width="600" height="20" fill="#FFFFFF"/>
+  <rect x="1500.8333333333333" y="178" width="190" height="20" fill="#FFFFFF"/>
+  <text x="736.8333333333333" y="192" text-anchor="middle" class="cap">HEADER — plain links to overview pages, then the More panel</text>
+  <text x="1595.8333333333333" y="192" text-anchor="middle" class="cap">FOOTER — every page</text>
+  <rect x="30" y="908" width="1700" height="46" rx="6" fill="#FBF8F3" stroke="#F4EEE5" stroke-width="2"/>
+  <text x="46" y="937" class="l2"><tspan font-weight="700">On every page:</tspan>  search (/ or Ctrl+K) · language switch EN / DE · breadcrumb below Home · newsletter band · Log in in More and footer</text>
+  <rect x="30" y="967" width="22" height="18" rx="4" fill="#0E3C4C"/><text x="62" y="982" class="n2">header entry, leads to an overview page</text>
+  <rect x="360" y="967" width="22" height="18" rx="4" fill="#FFF" stroke="#091C24" stroke-width="1.4"/><text x="392" y="982" class="n2">page on the site today</text>
+  <rect x="590" y="967" width="22" height="18" rx="4" fill="#FFF" stroke="#5B6A72" stroke-width="1.4" stroke-dasharray="5 3"/><text x="622" y="982" class="n2">proposed, not built</text>
+  <rect x="800" y="967" width="22" height="18" fill="#F4EEE5"/><text x="832" y="982" class="n2">group heading, not a link</text>
+  <g><rect x="1040" y="966" width="34" height="22" rx="11" fill="#FD9800"/><text x="1057" y="981.5" text-anchor="middle" class="tag">P1</text></g>
+  <text x="1084" y="982" class="n2">decision needed, see section 10</text>
+  <text x="1730" y="1012" text-anchor="end" class="n">Proposed site map, IA draft 26 Dec 2026 · site main f46014f · brand guide 1.1 ch. 08 · labels in English</text>
+</svg>
+
+   <figcaption>Proposed site map. Counts from the site repository, main f46014f, 23 Dec 2026. Labels in English; German follows the same tree.</figcaption>
+  </figure>
+ </div>
+</header>
+<nav aria-label="Sections"><div class="scroll"><a href="#what-information-architecture-means-for-a-website">What information architecture means for a website</a><a href="#audiences-and-top-tasks">Audiences and top tasks</a><a href="#content-inventory">Content inventory</a><a href="#site-map">Site map</a><a href="#navigation-model">Navigation model</a><a href="#labels-and-vocabulary">Labels and vocabulary</a><a href="#content-model-and-metadata">Content model and metadata</a><a href="#search">Search</a><a href="#address-rules">Address rules</a><a href="#decisions-needed">Decisions needed</a><a href="#how-to-validate">How to validate</a><a href="#sources">Sources</a></div></nav>
+<main><article>
+<p>This draft describes how the new isaqb.org is organised today: its content, groups, labels,
+navigation, search and addresses. It then proposes a target structure. It is a starting point
+for decisions, not a decision. Everything marked <strong>Proposal</strong> needs the POs.</p>
+<h2 id="what-information-architecture-means-for-a-website">1. What &quot;information architecture&quot; means for a website</h2>
+<p>The standard reference is Rosenfeld, Morville and Arango, <em>Information Architecture for the Web
+and Beyond</em> (4th ed., 2015). Their working definition: the combination of <strong>organisation,
+labelling, navigation and search systems</strong> of a site. Put simply, IA is the structure behind the
+pages. Visual design and the code that renders it are separate concerns.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Question it answers</th>
+<th>On isaqb.org</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Organisation</td>
+<td>Which content exists, and how is it grouped?</td>
+<td>Sections, content types, facets such as level or topic tag</td>
+</tr>
+<tr>
+<td>Labelling</td>
+<td>What do we call each group and link?</td>
+<td>Menu labels, page titles, terms like &quot;credit point&quot;</td>
+</tr>
+<tr>
+<td>Navigation</td>
+<td>How do people move between pages?</td>
+<td>Header, More panel, footer, breadcrumb, overview pages, cross-links</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>How do people find a page directly?</td>
+<td>Site search with live list and results page</td>
+</tr>
+</tbody></table>
+</div><p>Three distinctions matter for the work ahead:</p>
+<ul>
+<li><strong>IA is not navigation.</strong> The menu is only the visible part. Below it sit the content model,
+the vocabulary and the metadata. A taxonomy is backstage structure that supports the visible
+navigation (<a href="https://www.nngroup.com/articles/ia-study-guide/" target="_blank" rel="noopener">NN/g</a>).</li>
+<li><strong>Rooms and doors.</strong> Organisation builds the rooms; navigation adds the doors and windows. A
+bad room is not fixed with more doors.</li>
+<li><strong>Discover, then test.</strong> Card sorting shows how people group content. Tree testing checks
+whether a proposed structure works, before any visual design
+(<a href="https://www.nngroup.com/articles/card-sorting-tree-testing-differences/" target="_blank" rel="noopener">NN/g</a>).</li>
+</ul>
+<p>The usual deliverables, and where this draft covers them:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Deliverable</th>
+<th>Section</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Audiences and their top tasks</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Content inventory</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Site map (structure and page hierarchy)</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Navigation model</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Labels and controlled vocabulary</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Content model and metadata</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Search</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Address rules</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Validation plan</td>
+<td>11</td>
+</tr>
+</tbody></table>
+</div><h2 id="audiences-and-top-tasks">2. Audiences and top tasks</h2>
+<p>The site&#39;s structure follows the people it serves. The core tasks come from
+<a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/goals/GOAL-002-excellent-usability.md" target="_blank" rel="noopener">GOAL-002</a> and
+<a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/goals/GOAL-004-clear-path-to-certification.md" target="_blank" rel="noopener">GOAL-004</a>. The other rows
+are <strong>proposals</strong>: <a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/issues/ISS-008-core-tasks-for-alumni-members-and-employers.md" target="_blank" rel="noopener">ISS-008</a>
+is still open.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Audience</th>
+<th>Top task</th>
+<th>Entry point today</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prospect, new to CPSA</td>
+<td>Understand the path to the certificate</td>
+<td>Home → levels; Certifications → <em>Your way</em></td>
+<td>agreed</td>
+</tr>
+<tr>
+<td>Prospect</td>
+<td>Choose a suitable module</td>
+<td>Advanced Level modules (table of 22)</td>
+<td>agreed</td>
+</tr>
+<tr>
+<td>Prospect</td>
+<td>Find an accredited training</td>
+<td>Trainings → <em>Find a training</em></td>
+<td>agreed</td>
+</tr>
+<tr>
+<td>Prospect with credit points</td>
+<td>Register for the Advanced exam</td>
+<td>Certifications → CPSA Exams</td>
+<td>agreed (GOAL-004 persona)</td>
+</tr>
+<tr>
+<td>Everyone</td>
+<td>Look up a term</td>
+<td>More → CPSA Glossary</td>
+<td>agreed</td>
+</tr>
+<tr>
+<td>Everyone</td>
+<td>Find a given page, e.g. the CPSA-F exam fee</td>
+<td>Search</td>
+<td>agreed</td>
+</tr>
+<tr>
+<td>Training provider (prospective)</td>
+<td>Learn how to get accredited</td>
+<td>Partners → Become a training provider</td>
+<td>proposal</td>
+</tr>
+<tr>
+<td>Training provider</td>
+<td>Update its own profile</td>
+<td>Log in</td>
+<td>proposal (RDM-002)</td>
+</tr>
+<tr>
+<td>Academic partner (prospective)</td>
+<td>Learn how to join</td>
+<td>Partners → Become an academic partner</td>
+<td>proposal</td>
+</tr>
+<tr>
+<td>Alumni</td>
+<td>Stay current, meet others</td>
+<td>More → News / Blog; About us → Community</td>
+<td>proposal</td>
+</tr>
+<tr>
+<td>Member</td>
+<td>Find association matters</td>
+<td>Footer → About us</td>
+<td>proposal</td>
+</tr>
+<tr>
+<td>Employer</td>
+<td>Understand what a CPSA certificate says</td>
+<td>Certifications overview</td>
+<td>proposal</td>
+</tr>
+<tr>
+<td>Press, curious</td>
+<td>Who is iSAQB?</td>
+<td>Footer → About us</td>
+<td>proposal</td>
+</tr>
+</tbody></table>
+</div><p>What follows from this table:</p>
+<ul>
+<li>The prospect drives the header. That is already the logic of brand guide 1.1, chapter 08:
+&quot;The home page follows the prospect.&quot;</li>
+<li>The association topics (members, board, working groups) are real, but they are not what most
+visitors come for. The footer placement of <em>About us</em> matches that.</li>
+</ul>
+<h2 id="content-inventory">3. Content inventory</h2>
+<p>Counted in the site repository, English unless noted. German counts in brackets.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Content type</th>
+<th>Count</th>
+<th>Address pattern</th>
+<th>Page pattern (guide 1.1, ch. 08)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Home</td>
+<td>1</td>
+<td><code>/</code></td>
+<td>Home</td>
+</tr>
+<tr>
+<td>Overview pages (hubs)</td>
+<td>7</td>
+<td><code>/certifications/</code>, <code>/certifications/cpsa-certifications/</code>, <code>/certifications/cpsa-exams/</code>, <code>/trainings/</code>, <code>/partners/</code>, <code>/about/</code>, <code>/service/</code></td>
+<td>Hub</td>
+</tr>
+<tr>
+<td>Topic pages</td>
+<td>~25</td>
+<td><code>/certifications/…</code>, <code>/about/…</code>, <code>/service/…</code></td>
+<td>Article</td>
+</tr>
+<tr>
+<td>Advanced Level module pages</td>
+<td>22</td>
+<td><code>/certifications/cpsa-certifications/cpsa-advanced-level/&lt;module&gt;/</code></td>
+<td>Article with facts table</td>
+</tr>
+<tr>
+<td>Training provider profiles</td>
+<td>66</td>
+<td><code>/isaqbproviders/&lt;slug&gt;/</code></td>
+<td>Article with facts table</td>
+</tr>
+<tr>
+<td>Academic partner profiles</td>
+<td>44</td>
+<td><code>/partners/academic-partners/&lt;slug&gt;/</code></td>
+<td>Article with facts table</td>
+</tr>
+<tr>
+<td>Certification body profiles</td>
+<td>12</td>
+<td><code>/partner/&lt;slug&gt;/</code></td>
+<td>Article with facts table</td>
+</tr>
+<tr>
+<td>Blog posts</td>
+<td>52 (28)</td>
+<td><code>/blog/&lt;slug&gt;/</code></td>
+<td>Article</td>
+</tr>
+<tr>
+<td>News items</td>
+<td>23 (17)</td>
+<td><code>/news/&lt;slug&gt;/</code></td>
+<td>Article</td>
+</tr>
+<tr>
+<td>FAQ entries</td>
+<td>34 (33)</td>
+<td><code>/faq/&lt;slug&gt;/</code>, topics as headings on <code>/faq/</code></td>
+<td>List</td>
+</tr>
+<tr>
+<td>Documents to download</td>
+<td>52 files</td>
+<td><code>/service/downloads/</code> + files</td>
+<td>List (tables by topic)</td>
+</tr>
+<tr>
+<td>Training dates</td>
+<td>~590 upcoming (snapshot)</td>
+<td><code>/trainings/find-a-training/</code></td>
+<td>Results</td>
+</tr>
+<tr>
+<td>Utility pages</td>
+<td>8</td>
+<td><code>/search/</code>, <code>/login/</code>, <code>/login/services/</code>, <code>/quality/</code>, <code>/brand/</code>, imprint, privacy, trademarks</td>
+<td>various</td>
+</tr>
+<tr>
+<td>Recommended books</td>
+<td>47 imported</td>
+<td>no pages</td>
+<td>—</td>
+</tr>
+</tbody></table>
+</div><p>Every address has a language prefix (<code>/en/…</code>, <code>/de/…</code>, <a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md" target="_blank" rel="noopener">DR-004</a>).
+English slugs stay in German (<a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md" target="_blank" rel="noopener">DR-008</a>).</p>
+<h2 id="site-map">4. Site map</h2>
+<h3 id="today">4.1 Today</h3>
+<pre><code>Home
+├── Certifications                          (Hub, header)
+│   ├── Your way to the certificate         (new, path page with planner)
+│   ├── CPSA Level Overview                 (Hub)
+│   │   ├── Foundation Level
+│   │   ├── Advanced Level                  (credit points, final exam)
+│   │   └── Advanced Level Modules          (table → 22 module pages)
+│   ├── CPSA Exams
+│   │   ├── Foundation Level Exam
+│   │   └── Advanced Level Exam
+│   ├── Certification Bodies                (list → 12 profiles under /partner/)
+│   ├── Certified Professionals Directory   (not in any menu; no body text)
+│   └── CPSA Online Self-Assessment         (not in any menu; no body text)
+├── Trainings                               (Hub, header)
+│   ├── Find a training                     (finder)
+│   └── Accredited training providers       (list → 66 profiles under /isaqbproviders/)
+├── Partners                                (Hub with two partner cards, header)
+│   ├── Training providers → list           + Become a training provider
+│   └── Academic partners  → list (44)      + Become an academic partner
+├── Events                                  (header; one long page)
+├── Resources /service/                     (Hub; behind More, label not shown)
+│   ├── Contact, Newsletter, Downloads, CPSA Glossary
+│   ├── News  (/news/, list + items)
+│   └── FAQ   (/faq/, one page with topics + entry pages)
+├── Blog (/blog/, list + posts)             (behind More)
+├── About us                                (Hub, footer only)
+│   ├── Association, Working Groups, Community, Code of Conduct
+└── Utility: Search, Log in (+ services), Quality, Brand, Imprint, Privacy, Trademarks, 404
+</code></pre>
+<h3 id="proposed">4.2 Proposed</h3>
+<p>The changes are small on purpose. The structure was imported from today&#39;s site, and its
+addresses must keep working (<a href="https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md" target="_blank" rel="noopener">FR-031</a>).
+The proposal moves labels and links, not addresses.</p>
+<p>The diagram at the top of this page shows the proposed structure. The same structure as text:</p>
+<pre><code>Home
+├── Certifications
+│   ├── Your way to the certificate        ← first entry, &quot;start here&quot;
+│   ├── Levels                             (was &quot;CPSA Level Overview&quot;)
+│   │   ├── Foundation Level (CPSA-F)
+│   │   └── Advanced Level (CPSA-A)
+│   │       └── Modules                    (was &quot;Advanced Level Modules&quot;; grouped by 3 areas of competence)
+│   ├── Exams
+│   │   ├── Foundation Level exam
+│   │   └── Advanced Level exam
+│   ├── Certification bodies
+│   └── Verify a certificate               ← P5: replaces the empty directory page, or remove
+├── Trainings
+│   ├── Find a training
+│   └── Training providers
+├── Partners
+│   ├── Training providers   + Become a training provider
+│   └── Academic partners    + Become an academic partner
+├── Events                                  ← P3: overview with dated entries, or move behind More
+├── [More]
+│   ├── Help and documents: FAQ · Contact · Downloads · CPSA Glossary
+│   └── Stay up to date:    News · Blog · Newsletter
+│   └── Log in
+└── Footer: About us (Association, Working groups, Community, Code of conduct) · Legal · Brand · Quality
+</code></pre>
+<p>Moves in the proposal, each with the reason:</p>
+<ul>
+<li><strong>P1. &quot;Advanced Level&quot; and its &quot;Modules&quot; become parent and child.</strong> Today they are siblings
+with near-identical labels: &quot;Advanced Level&quot; and &quot;Advanced Level Modules&quot;, at routes
+<code>advanced-level/</code> and <code>cpsa-advanced-level/</code>. The breadcrumb can make the parent visible
+without changing the addresses.</li>
+<li><strong>P2. Drop the &quot;CPSA&quot; prefix in labels inside the Certifications section.</strong> The section is
+already about CPSA. Keep the codes CPSA-F and CPSA-A as short labels; they are what people
+search for and what certificates say.</li>
+<li><strong>P3. Events.</strong> It holds a main slot in the header, one of four, but is a single long page
+without dates you can filter. Either give it an overview with dated entries (meetups,
+conferences), or swap it with <em>Blog/News</em>. Decide with the visit numbers
+after launch (FR-036).</li>
+<li><strong>P4. The Resources hub <code>/service/</code>.</strong> It exists and has an overview text, but no menu links
+to it: More lists its children directly. Keep the page for the breadcrumb, and retitle it
+&quot;Help and documents&quot; to match the More group it stands for.</li>
+<li><strong>P5. Empty imported pages.</strong> <em>Certified Professionals Directory</em> and <em>CPSA Online
+Self-Assessment</em> have titles but no body text, and nothing links to them. Each either gets a
+purpose (an employer task such as &quot;verify a certificate&quot;, see ISS-008) or is removed with a
+redirect.</li>
+</ul>
+<h2 id="navigation-model">5. Navigation model</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Navigation system</th>
+<th>What it holds</th>
+<th>Rule source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Global: header bar</td>
+<td>Certifications, Trainings, Partners, Events, plain links without drop-downs; More; search; language button</td>
+<td>Guide 1.1, ch. 08</td>
+</tr>
+<tr>
+<td>Global: More panel</td>
+<td>Two groups (Help and documents; Stay up to date) + Log in</td>
+<td>Guide 1.1, ch. 08</td>
+</tr>
+<tr>
+<td>Global: footer</td>
+<td>Association · Service · Partners columns; legal bar with Log in; social links</td>
+<td>Guide 1.1, ch. 08; FR-029</td>
+</tr>
+<tr>
+<td>Local: overview pages</td>
+<td>Intro, a few facts, one &quot;Go here if …&quot; line per entry</td>
+<td>Guide 08.6; <code>src/lib/hub-drafts.ts</code></td>
+</tr>
+<tr>
+<td>Location: breadcrumb</td>
+<td>On every page below Home, in the title band</td>
+<td>Guide 1.1, ch. 08</td>
+</tr>
+<tr>
+<td>Contextual: cross-links</td>
+<td>Module → its trainings and curriculum; provider → its trainings; FAQ ↔ topic pages; article → topic tags</td>
+<td>FR-038, FR-040</td>
+</tr>
+<tr>
+<td>Supplemental: search, glossary, FAQ</td>
+<td>Direct access that bypasses the tree</td>
+<td>FR-001 ff., DT-031, FR-023</td>
+</tr>
+</tbody></table>
+</div><p>What works well:</p>
+<ul>
+<li><strong>Plain header links to overview pages.</strong> Fewer choices at once, and each overview page
+explains the choices it offers. This was a point in Per Starke&#39;s feedback (F14–F17), and it is
+now in the guide.</li>
+<li><strong>One login entry for every kind of account.</strong></li>
+<li><strong>A breadcrumb that follows the content tree, not the URL.</strong> Provider profiles sit under
+Trainings, and certification bodies under Certifications, although their addresses say
+<code>/isaqbproviders/</code> and <code>/partner/</code>.</li>
+</ul>
+<p>Gaps:</p>
+<ul>
+<li><strong>N1. The Partners section is reached two ways.</strong> &quot;Training providers&quot; appears under Trainings
+and again under Partners. That is fine for the user, but both must be one list at one address.
+Today they already are; keep it that way.</li>
+<li><strong>N2. No overview text for Partners and Events.</strong> <code>hub-drafts.ts</code> covers six hubs. Partners
+uses partner cards by design; Events has no hub at all (see P3).</li>
+<li><strong>N3. Contextual links are the weakest system.</strong> Proposal: every module page links to &quot;next
+dates for this module&quot; (a finder query); every FAQ answer links to one topic page; every
+topic page lists the two or three FAQ entries about it.</li>
+<li><strong>N4. Alumni and members have no entry point</strong> beyond News, Blog and Community. This depends
+on ISS-008.</li>
+</ul>
+<h2 id="labels-and-vocabulary">6. Labels and vocabulary</h2>
+<p>Labels should match the words visitors use and the domain terms in the wiki (<code>DT-…</code>). One
+concept, one label, in the menu, the breadcrumb, the page title and the search groups alike.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Label today (varies)</th>
+<th>Proposed label (EN)</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The level overview</td>
+<td>CPSA Level Overview</td>
+<td>Levels</td>
+<td>P2</td>
+</tr>
+<tr>
+<td>Advanced Level modules</td>
+<td>Advanced Level Modules / Modules</td>
+<td>Modules</td>
+<td>P1; DT-011</td>
+</tr>
+<tr>
+<td>Training providers</td>
+<td>Training Providers / Accredited training providers / isaqbproviders</td>
+<td>Training providers</td>
+<td>&quot;accredited&quot; in the intro text, not the label; DT-016</td>
+</tr>
+<tr>
+<td>Help section</td>
+<td>Resources / Service</td>
+<td>Help and documents</td>
+<td>P4; matches More</td>
+</tr>
+<tr>
+<td>Exams</td>
+<td>CPSA Exams / Examinations (footer)</td>
+<td>Exams</td>
+<td>footer says &quot;Examinations&quot;</td>
+</tr>
+<tr>
+<td>Certifications hub in footer</td>
+<td>Certification Page</td>
+<td>Certifications</td>
+<td>same label as header</td>
+</tr>
+<tr>
+<td>Credit point</td>
+<td>used everywhere, no domain term</td>
+<td>Credit point</td>
+<td>ISS-006</td>
+</tr>
+<tr>
+<td>Certification body</td>
+<td>licensed / accredited / independent</td>
+<td>Certification body</td>
+<td>ISS-005</td>
+</tr>
+</tbody></table>
+</div><p>German labels come from today&#39;s German menu and <code>content/ui/de.yml</code>, which is not yet reviewed.
+<strong>Proposal:</strong> one controlled vocabulary file (EN + DE per concept), next to the topic-tag list,
+used by the menu, the breadcrumb and the search groups. The topic tags (FR-039) already work this
+way.</p>
+<h2 id="content-model-and-metadata">7. Content model and metadata</h2>
+<p>The organisation schemes the site uses, by content type:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Content type</th>
+<th>Organised by</th>
+<th>Facets (metadata)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Training date</td>
+<td>task: find a date</td>
+<td>level, module, language, format (classroom/online), place, date, provider</td>
+</tr>
+<tr>
+<td>Module</td>
+<td>area of competence</td>
+<td>code, credit points per area, curriculum versions (FR-009)</td>
+</tr>
+<tr>
+<td>Provider / partner / body</td>
+<td>alphabet; country</td>
+<td>languages, modules accredited, location (map)</td>
+</tr>
+<tr>
+<td>Blog post</td>
+<td>date; topic</td>
+<td>topic tag (required, from one list), author</td>
+</tr>
+<tr>
+<td>News item</td>
+<td>date</td>
+<td>topic tag (optional)</td>
+</tr>
+<tr>
+<td>FAQ entry</td>
+<td>topic</td>
+<td>topic heading on <code>/faq/</code></td>
+</tr>
+<tr>
+<td>Download</td>
+<td>topic</td>
+<td>table by topic; curricula and glossary link to public.isaqb.org</td>
+</tr>
+</tbody></table>
+</div><p>Proposals:</p>
+<ul>
+<li><strong>M1. Reuse the module codes as a shared key.</strong> One module code (<code>DDD</code>, <code>WEBSEC</code> …) should tie
+together the module page, its training dates, its curriculum versions, its FAQ entries and the
+articles about it. The blog already carries these codes in the old field <code>categories</code>. FR-039
+replaces that field with topic tags, so keep the module codes <em>as</em> topic tags where they apply.</li>
+<li><strong>M2. Give the FAQ topics the same vocabulary as the sections.</strong> Exams, Credit points,
+Trainings, Membership. Then the search can group FAQ hits next to the topic pages they belong
+to.</li>
+<li><strong>M3. Books.</strong> 47 recommended books are imported, without pages. The literature page was
+replaced by one FAQ entry (decided 17 Dec 2026). Either attach the books to the modules they
+fit, or drop them from the content.</li>
+</ul>
+<h2 id="search">8. Search</h2>
+<p>The site search (FR-001 to FR-008) is already part of the IA: results are grouped by kind of page.
+<strong>Proposal:</strong> use the content types of section 3 as the groups, in this order:</p>
+<ol>
+<li>Pages and modules</li>
+<li>Trainings</li>
+<li>FAQ</li>
+<li>Glossary terms</li>
+<li>Providers and partners</li>
+<li>Articles</li>
+</ol>
+<p>Use the vocabulary of section 6 as synonyms (FR-006), so &quot;CPSA-A&quot;, &quot;Advanced&quot; and &quot;Advanced Level&quot;
+lead to the same pages, in both languages.</p>
+<h2 id="address-rules">9. Address rules</h2>
+<p>These rules exist already and the IA builds on them:</p>
+<ul>
+<li>Language prefix on every address (<code>/en/</code>, <code>/de/</code>), English slugs in every language (DR-004, DR-008).</li>
+<li>Today&#39;s addresses keep working; every change goes into <code>content/redirects.yml</code> (FR-031, FR-022).</li>
+<li>Short addresses for a few utility pages: <code>/brand/</code>, <code>/quality/</code>.</li>
+</ul>
+<p>Known oddities, inherited and kept for FR-031: <code>/isaqbproviders/</code>, <code>/partner/</code> for certification
+bodies, <code>/service/</code> for the help hub, and the pair <code>advanced-level/</code> vs <code>cpsa-advanced-level/</code>.
+They are invisible to users once the breadcrumb and the labels are right (P1, P4). Renaming them
+only pays off together with redirects; <strong>not proposed for the launch.</strong></p>
+<h2 id="decisions-needed">10. Decisions needed</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>Options</th>
+<th>Recommendation</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>Nest &quot;Modules&quot; under &quot;Advanced Level&quot;?</td>
+<td>nest in breadcrumb and labels / leave as siblings</td>
+<td>nest</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>Drop &quot;CPSA&quot; in section labels?</td>
+<td>drop / keep</td>
+<td>drop, keep CPSA-F / CPSA-A as codes</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>What happens to Events in the header?</td>
+<td>dated overview / swap with Blog-News / keep as is</td>
+<td>dated overview, review with visit numbers</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>Name of the <code>/service/</code> hub</td>
+<td>Help and documents / Resources / Service</td>
+<td>Help and documents</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>The two empty pages</td>
+<td>give a purpose / remove with redirect</td>
+<td>remove for launch, keep &quot;verify a certificate&quot; for ISS-008</td>
+</tr>
+<tr>
+<td>M1</td>
+<td>Module codes as topic tags</td>
+<td>yes / no</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>Recommended books</td>
+<td>attach to modules / drop</td>
+<td>decide with the curriculum WGs</td>
+</tr>
+<tr>
+<td>V1</td>
+<td>Controlled vocabulary file EN + DE</td>
+<td>yes / no</td>
+<td>yes, before the German review</td>
+</tr>
+</tbody></table>
+</div><h2 id="how-to-validate">11. How to validate</h2>
+<ul>
+<li><strong>Tree test</strong> of the proposed site map, text only, with the core tasks of section 2 as
+questions. For example: &quot;Where would you register for the Advanced Level exam?&quot; or &quot;Where do
+you find what CPSA-F costs?&quot; At least 15 participants per language. This gives the target for
+GOAL-004 an early check: ≥ 80 % name their correct next step.</li>
+<li><strong>Open card sort</strong> of the More panel and the footer only (about 20 cards). Those are the parts
+with the least certain grouping.</li>
+<li><strong>After launch:</strong> search queries without results and the visit numbers per section (FR-036)
+show where the structure fails.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>L. Rosenfeld, P. Morville, J. Arango: <em>Information Architecture for the Web and Beyond</em>,
+4th ed., O&#39;Reilly 2015. Chapter 1 of an earlier edition:
+<a href="https://oreilly.com/library/view/information-architecture-for/0596527349/ch01.html" target="_blank" rel="noopener">Defining Information Architecture</a></li>
+<li>Wikipedia: <a href="https://en.wikipedia.org/wiki/Information_architecture" target="_blank" rel="noopener">Information architecture</a></li>
+<li>NN/g: <a href="https://www.nngroup.com/articles/ia-study-guide/" target="_blank" rel="noopener">Information Architecture Study Guide</a></li>
+<li>NN/g: <a href="https://www.nngroup.com/articles/card-sorting-tree-testing-differences/" target="_blank" rel="noopener">Card Sorting vs. Tree Testing</a></li>
+<li>iSAQB brand guide 1.1, chapter 08 (header, More, page patterns, overview pages)</li>
+<li>isaqb.org site repository: <code>content/</code>, <code>src/lib/site.ts</code>, <code>src/lib/hub-drafts.ts</code>, <code>src/layouts/Layout.astro</code></li>
+<li>atrium wiki: GOAL-002, GOAL-004, ISS-005, ISS-006, ISS-008, DR-004, DR-008, FR-009, FR-031, FR-036, FR-038, FR-039</li>
+</ul>
+
+</article></main>
+<footer>Draft, not decided. Source: <code>atrium-sandbox/information-architecture/ia-draft.md</code>; diagram from <code>tools/sitemap.mjs</code>.</footer>
+</body>
+</html>
