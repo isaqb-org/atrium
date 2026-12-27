@@ -1,22 +1,26 @@
 ---
 title: "Information architecture of isaqb.org — draft"
-date: 2026-12-24
-status: draft, for discussion with the atrium POs
+date: 2026-12-26
+status: Proposal the atrium POs
 based-on: site repository main f46014f (23 Dec 2026), brand guide 1.1, atrium GOAL-002 and GOAL-004
 ---
 
-# Information architecture of isaqb.org — draft
+# Proposal for an Information Architecture of isaqb.org
 
-This draft describes how the new isaqb.org is organised today: its content, groups, labels,
-navigation, search and addresses. It then proposes a target structure. It is a starting point
-for decisions, not a decision. Everything marked **Proposal** needs the POs.
+This proposal describes how the new isaqb.org shall be organised: its content, groups, labels,
+navigation, search and addresses, with a target structure. 
+
+It is a starting point for decisions. Everything marked **Proposal** needs the POs.
 
 ## 1. What "information architecture" means for a website
 
-The standard reference is Rosenfeld, Morville and Arango, *Information Architecture for the Web
-and Beyond* (4th ed., 2015). Their working definition: the combination of **organisation,
-labelling, navigation and search systems** of a site. Put simply, IA is the structure behind the
-pages. Visual design and the code that renders it are separate concerns.
+The information architecture (IA) is the structure behind the pages, the combination of **organisation,
+labelling, navigation and search systems**. 
+Visual design and the code that renders it are separate concerns.
+
+This notion of IA is based upon Rosenfeld, Morville and Arango, *Information Architecture for the Web
+and Beyond* (4th ed., 2015). 
+
 
 | System | Question it answers | On isaqb.org |
 |---|---|---|
@@ -25,18 +29,10 @@ pages. Visual design and the code that renders it are separate concerns.
 | Navigation | How do people move between pages? | Header, More panel, footer, breadcrumb, overview pages, cross-links |
 | Search | How do people find a page directly? | Site search with live list and results page |
 
-Three distinctions matter for the work ahead:
+IA does more than pure navigation: Menus are only the visible part. 
+Below it sit the content model, the vocabulary and the metadata. 
+That taxonomy is backstage structure that supports the visible navigation ([NN/g](https://www.nngroup.com/articles/ia-study-guide/)).
 
-- **IA is not navigation.** The menu is only the visible part. Below it sit the content model,
-  the vocabulary and the metadata. A taxonomy is backstage structure that supports the visible
-  navigation ([NN/g](https://www.nngroup.com/articles/ia-study-guide/)).
-- **Rooms and doors.** Organisation builds the rooms; navigation adds the doors and windows. A
-  bad room is not fixed with more doors.
-- **Discover, then test.** Card sorting shows how people group content. Tree testing checks
-  whether a proposed structure works, before any visual design
-  ([NN/g](https://www.nngroup.com/articles/card-sorting-tree-testing-differences/)).
-
-The usual deliverables, and where this draft covers them:
 
 | Deliverable | Section |
 |---|---|
@@ -100,7 +96,7 @@ Counted in the site repository, English unless noted. German counts in brackets.
 | Documents to download | 52 files | `/service/downloads/` + files | List (tables by topic) |
 | Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/` | Results |
 | Utility pages | 8 | `/search/`, `/login/`, `/login/services/`, `/quality/`, `/brand/`, imprint, privacy, trademarks | various |
-| Recommended books | 47 imported | no pages | — |
+
 
 Every address has a language prefix (`/en/…`, `/de/…`, [DR-004](../../sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
 English slugs stay in German ([DR-008](../../sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
@@ -142,7 +138,7 @@ Home
 
 ### 4.2 Proposed
 
-The changes are small on purpose. The structure was imported from today's site, and its
+The changes are small on purpose. The structure was partially created from the 2026-version site, and its
 addresses must keep working ([FR-031](../../sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md)).
 The proposal moves labels and links, not addresses.
 
@@ -223,20 +219,18 @@ What works well:
 
 Gaps:
 
-- **N1. The Partners section is reached two ways.** "Training providers" appears under Trainings
-  and again under Partners. That is fine for the user, but both must be one list at one address.
-  Today they already are; keep it that way.
-- **N2. No overview text for Partners and Events.** `hub-drafts.ts` covers six hubs. Partners
+
+- **N1. No overview text for Partners and Events.** `hub-drafts.ts` covers six hubs. Partners
   uses partner cards by design; Events has no hub at all (see P3).
-- **N3. Contextual links are the weakest system.** Proposal: every module page links to "next
+- **N2. Contextual links are the weakest system.** Proposal: every module page links to "next
   dates for this module" (a finder query); every FAQ answer links to one topic page; every
   topic page lists the two or three FAQ entries about it.
-- **N4. Alumni and members have no entry point** beyond News, Blog and Community. This depends
+- **N3. Alumni and members have no entry point** beyond News, Blog and Community. This depends
   on ISS-008.
 
 ## 6. Labels and vocabulary
 
-Labels should match the words visitors use and the domain terms in the wiki (`DT-…`). One
+Labels should match the words visitors use and the domain terms in the atrium-wiki (`DT-…`). One
 concept, one label, in the menu, the breadcrumb, the page title and the search groups alike.
 
 | Concept | Label today (varies) | Proposed label (EN) | Note |
