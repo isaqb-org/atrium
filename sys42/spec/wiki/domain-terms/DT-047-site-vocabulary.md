@@ -5,8 +5,8 @@ title: site vocabulary
 status: draft
 created: 2026-12-28
 updated: 2026-12-28
-sources: ["[[SRC-045-one-vocabulary-for-the-names-on-the-site]]"]
-related: ["[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-031-public-glossary]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-039-site-repository]]", "[[STK-012-product-owner]]", "[[STK-007-editorial-team]]", "[[DT-027-atrium]]"]
+sources: ["[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-031-isaqb-terminology]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-039-site-repository]]", "[[STK-012-product-owner]]", "[[STK-007-editorial-team]]", "[[DT-027-atrium]]"]
 tags: [domain-term, atrium]
 aliases: []
 translations: {de: "Website-Vokabular"}
@@ -23,4 +23,4 @@ stereotype:
 
 The [[STK-012-product-owner|product owners]] approve the first list. After that, the [[STK-007-editorial-team|editorial team]] decides on the names ([atrium#93](https://github.com/isaqb-org/atrium/issues/93)). The list itself is a file in the [[DT-039-site-repository|site repository]]. Atrium holds the rules, not a copy of the list.
 
-**Distinguish from.** [[DT-031-public-glossary|Public glossary]]: explains terms to visitors and holds their synonyms. [[DT-034-content-tag|Content tag]]: says which kinds of pages exist, the site vocabulary says what they are called. [[DT-045-topic-tag|Topic tag]]: the subject of an article, from a list of its own. Texts of buttons, forms and error messages are not part of it.
+**Distinguish from.** [[DT-031-isaqb-terminology|iSAQB terminology]]: explains iSAQB's own terms to visitors and holds their synonyms. [[DT-034-content-tag|Content tag]]: says which kinds of pages exist, the site vocabulary says what they are called. [[DT-045-topic-tag|Topic tag]]: the subject of an article, from a list of its own. Texts of buttons, forms and error messages are not part of it.

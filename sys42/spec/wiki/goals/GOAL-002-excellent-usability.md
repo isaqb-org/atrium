@@ -4,9 +4,9 @@ type: goal
 title: "Excellent usability for every audience"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
-sources: ["[[SRC-004-excellent-usability]]", "[[SRC-011-site-search]]"]
-related: ["[[DT-031-public-glossary]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
+updated: 2026-12-28
+sources: ["[[SRC-004-excellent-usability]]", "[[SRC-011-site-search]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[DT-031-isaqb-terminology]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DT-048-glossary]]", "[[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]
@@ -33,7 +33,8 @@ short-title: "excellent usability"
 | [[STK-004-certification-prospect\|Certification prospect]] | Understand the path to certification |
 | [[STK-004-certification-prospect\|Certification prospect]] | Choose a suitable module |
 | [[STK-004-certification-prospect\|Certification prospect]] | Find an accredited training |
-| Everyone | Look up a term in the [[DT-031-public-glossary\|public glossary]] |
+| Everyone | Look up a term in the [[DT-031-isaqb-terminology\|iSAQB terminology]] |
+| Everyone | Look up a term of software architecture in the [[DT-048-glossary\|glossary]] |
 | Everyone | Find a given page via the [[DT-036-site-search\|site search]], e.g. the exam fee for CPSA-F or the latest Foundation curriculum |
 
 **Sub-goals.** [[GOAL-003-fast-training-date-search]], [[GOAL-004-clear-path-to-certification]].

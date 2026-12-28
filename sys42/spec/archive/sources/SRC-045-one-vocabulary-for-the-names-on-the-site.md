@@ -10,7 +10,7 @@ source-type: document
 origin: "sys42/spec/archive/captured/one-vocabulary-for-the-names-on-the-site.md"
 captured: 2026-12-28
 sha256: d3fd36219be8e5e7a05cd923365f2fa045628b4f9ac6f0f577cfe37f92c32992
-captured-pages: ["[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-034-content-tag]]", "[[FR-004-rank-and-group-results]]", "[[DT-031-public-glossary]]", "[[DT-045-topic-tag]]", "[[STK-007-editorial-team]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
+captured-pages: ["[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-034-content-tag]]", "[[FR-004-rank-and-group-results]]", "[[DT-031-isaqb-terminology]]", "[[DT-045-topic-tag]]", "[[STK-007-editorial-team]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
 ---
 
 # One vocabulary for the names on the site

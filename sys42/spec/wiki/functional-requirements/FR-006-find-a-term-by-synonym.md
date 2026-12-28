@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Find a term by synonym"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
-sources: ["[[SRC-016-find-by-synonym]]"]
-related: ["[[DT-031-public-glossary]]"]
+updated: 2026-12-28
+sources: ["[[SRC-016-find-by-synonym]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[DT-031-isaqb-terminology]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story
@@ -28,9 +28,9 @@ As a **visitor** I want **to find a term by another name too**, so that **I need
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** the [[DT-031-public-glossary|public glossary]] lists synonyms of a term ("provider" for training provider) **when** I search for a synonym **then** the term is among the first 3 results.
+- **Given** the [[DT-031-isaqb-terminology|iSAQB terminology]] lists synonyms of a term ("provider" for training provider) **when** I search for a synonym **then** the term is among the first 3 results.
 
-The synonyms are a column in the public glossary.
+The synonyms are a column in the iSAQB terminology.
 
 ## Hierarchy
 
