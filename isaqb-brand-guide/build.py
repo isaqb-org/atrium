@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build the iSAQB brand guide, version 1.1, from template.html.
+"""Build the iSAQB brand guide, version 1.2, from template.html.
 
-Usage: python3 build.py            -> dist/isaqb-brand-guide-1.1.html and dist/isaqb-brand-tokens-1.1.css
-       python3 build.py --pdf      -> also dist/isaqb-brand-guide-1.1.pdf (needs Google Chrome)
+Usage: python3 build.py            -> dist/isaqb-brand-guide-1.2.html and dist/isaqb-brand-tokens-1.2.css
+       python3 build.py --pdf      -> also dist/isaqb-brand-guide-1.2.pdf (needs Google Chrome)
 
 Edit the palettes and type scales below, or the text in template.html, then rebuild.
 The tokens file holds the same CSS custom properties that chapter 13 of the guide shows. The
@@ -27,8 +27,8 @@ DIST = HERE / "dist"
 OLD = ["warm", "clear", "bridge"]
 NEW = ["timetable", "layers", "planes", "norm"]
 KEYS = ["warm"]  # since draft 0.4 only direction A is built. OLD and NEW still name the slots of {{v|..}} and {{x|..}}.
-VERSION = "1.1"
-DATE = "23 December 2026"
+VERSION = "1.2"
+DATE = "28 December 2026"
 CLS = {"warm": "w", "clear": "c", "bridge": "b", "timetable": "d", "layers": "e", "planes": "f", "norm": "g"}
 LETTER = {"warm": "A", "clear": "B", "bridge": "C", "timetable": "D", "layers": "E", "planes": "F", "norm": "G"}
 

@@ -1222,7 +1222,8 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>The home page names no module.</b> It shows the Advanced Level as its three areas of competence, each with its number of modules, and links to the full list. Naming a few modules would favour them and the providers who teach them.</li>
   <li><b>An overview page guides.</b> The page a main entry leads to opens with a short introduction and a few facts, then gives each entry one line that says when to go there. It does not repeat links the page already shows. Its text is a draft until iSAQB has checked it.</li>
   <li><b>One job per section.</b> A section has one heading, one idea and at most one action.</li>
-  <li><b>Pages for search and data.</b> Proposal: the search results page and the training finder use the sixth pattern, Results. Pages for a curriculum, a module or a provider use Article, with a table of facts above the text. The glossary and the FAQ use List, the FAQ with jump links in place of the filter. The Partners page uses Hub, with two partner cards in place of the entry cards. The way to the certificate uses Article, with numbered steps in place of the text.</li>
+  <li><b>Pages for search and data.</b> Proposal: the search results page and the training finder use the sixth pattern, Results. Pages for a curriculum, a module or a provider use Article, with a table of facts above the text. The entry page of the glossary, the iSAQB terminology and the FAQ use List, the FAQ with jump links in place of the filter. The page of a glossary term uses Article. The Partners page uses Hub, with two partner cards in place of the entry cards. The way to the certificate uses Article, with numbered steps in place of the text.</li>
+  <li><b>One page shows the header bar only.</b> The full glossary graph fills the window below the header bar. The bar holds the way back to the glossary, a search field for terms and references, and the language switch. The page has no title band, no newsletter band, no provider logos and no footer. It is the one exception to the six patterns. The entry page of the glossary, one step back, uses List and carries the footer.</li>
   <li><b>Printing.</b> An article and a curriculum page print as dark text on White, without header, newsletter band and footer lists. A printed link shows its address.</li>
 </ul>
 <h3 class="lbl">The six patterns</h3>
@@ -1230,7 +1231,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 </section>
 
 <section class="ch" id="c09"><header class="ch-h"><span class="ch-n">09</span><h2>Motion and states</h2>
-<p>Things respond when touched. Nothing moves on its own, except the provider marquee.</p></header>
+<p>Things respond when touched. Nothing moves on its own, except the provider marquee and the glossary graph while it arranges itself.</p></header>
 <h3 class="lbl">Rules</h3>
 <ul class="rules">
   <li><b>State changes take 180ms, ease-out.</b> Colour and shadow change. Size, position and text do not move.</li>
@@ -1244,6 +1245,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>No disabled buttons.</b> A form keeps its button active and answers with messages. A control that cannot be used is left out, or a sentence says why. A filter says it in its own field (<a href="#c07-dates">chapter 07</a>).</li>
   <li><b>No scroll effects.</b> No parallax, no scroll hijacking, no content that stays invisible until it scrolls into view.</li>
   <li><b>Provider marquee.</b> Two rows at 24px per second, in an order drawn at random on every visit. It stops while the pointer is on it and while a logo has the keyboard focus, and a visible button stops it for good. All logos get the same area. With "reduce motion" set it does not move and shows the logos as a static row.</li>
+  <li><b>Glossary graph.</b> The graph of the glossary arranges itself for about two seconds after it loads and after a change of its options. Then it stands still. After that it moves only while a visitor drags a node, and the node stays where it is dropped. With "reduce motion" set it appears already arranged.</li>
   <li><b>Reduced motion.</b> With that setting, all transitions and smooth scrolling are off.</li>
 </ul>
 <h3 class="lbl">Every state of every control</h3>
@@ -1283,7 +1285,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>Images.</b> Alt text says what the photo shows. A diagram has a text that says what it shows. Decorative shapes are hidden from screen readers.</li>
   <li><b>Not by colour alone.</b> Errors, success and the current navigation entry also carry text, a symbol or a line.</li>
   <li><b>Forms.</b> Each label is tied to its field. Fields for name, email and phone carry <code>autocomplete</code>. An error message is tied to its field and names the fix.</li>
-  <li><b>Movement.</b> Nothing moves for longer than five seconds without a visible button that stops it. That is the rule behind the button of the marquee in <a href="#c09">chapter 09</a>.</li>
+  <li><b>Movement.</b> Nothing moves for longer than five seconds without a visible button that stops it. That is the rule behind the button of the marquee in <a href="#c09">chapter 09</a>. The glossary graph needs no button, because it stops by itself after about two seconds.</li>
   <li><b>Sound and video.</b> A video has captions and does not start on its own. A recording without pictures has a transcript.</li>
   <li><b>Checked, not assumed.</b> Before release each template passes an automated check and one pass by keyboard alone. Each core task has a test that uses no mouse.</li>
   <li><b>Statement and contact.</b> Proposal: one page says how accessible the site is and where to report a barrier. The footer links to it.</li>
@@ -1369,7 +1371,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>One template per page pattern.</b> The six patterns of <a href="#c08">chapter 08</a> are six templates. Editors write Markdown and pick a pattern. They do not style a page.</li>
   <li><b>No styling per page.</b> A colour or font size set by hand on one page is a defect.</li>
   <li><b>Fonts stay local.</b> WOFF2 files in the repository, split by script, served from isaqb.org.</li>
-  <li><b>It works without JavaScript.</b> Every page shows its content with scripts off. Search, the logo marquee and filters fall back to a simpler form.</li>
+  <li><b>It works without JavaScript.</b> Every page shows its content with scripts off. Search, the logo marquee, the glossary graph and filters fall back to a simpler form.</li>
   <li><b>The build checks the guide.</b> Proposal: the build fails when a template uses a colour outside the tokens, when a pairing of <a href="#c03">chapter 03</a> falls below its limit, or when an image has no alternative text.</li>
 </ul>
 <h3 class="lbl">Build settings</h3>
