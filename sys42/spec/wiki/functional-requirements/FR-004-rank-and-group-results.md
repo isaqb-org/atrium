@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Rank and group results"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
-sources: ["[[SRC-014-categorised-results]]"]
-related: ["[[DT-034-content-tag]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[FR-005-tolerate-typos-and-spellings]]"]
+updated: 2026-12-28
+sources: ["[[SRC-014-categorised-results]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]"]
+related: ["[[DT-034-content-tag]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[FR-005-tolerate-typos-and-spellings]]", "[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story
@@ -28,7 +28,7 @@ As a **visitor** I want **the best results on top and grouped by kind**, so that
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** results of several [[DT-034-content-tag|content tags]] **when** the popup or the results page shows them **then** each page appears once, grouped by its main tag, and each group shows its tag name and hit count.
+- **Given** results of several [[DT-034-content-tag|content tags]] **when** the popup or the results page shows them **then** each page appears once, grouped by its main tag, and each group shows the name of its tag from the [[DT-047-site-vocabulary|site vocabulary]] and its hit count.
 - **Given** a query hits titles and text **then** title hits come before text hits, and exact hits before fuzzy ones, within each group.
 - **Given** the fixed query list of the site search **then** the expected result is in first place in at least 80 % of the cases.
 - **Given** a tag has no results **then** its group is not shown.

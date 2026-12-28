@@ -51,6 +51,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-044-profile-repository]]: profile repository
 - [[DT-045-topic-tag]]: topic tag
 - [[DT-046-member-profile]]: member profile
+- [[DT-047-site-vocabulary]]: site vocabulary
 
 ## Goals
 
@@ -145,6 +146,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-044-edit-the-own-member-profile]]: Edit the own member profile
 - [[FR-045-leave-the-members-page]]: Leave the members page
 - [[FR-046-show-the-supporting-members]]: Show the supporting members
+- [[FR-047-use-one-name-for-each-part-of-the-site]]: Use one name for each part of the site
 - [[FR-048-reach-the-service-status-from-the-footer]]: Reach the service status from the footer
 
 ## Quality requirements
@@ -281,4 +283,5 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
 - [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
 - [[SRC-044-members-page]]: Members page
+- [[SRC-045-one-vocabulary-for-the-names-on-the-site]]: One vocabulary for the names on the site
 - [[SRC-046-status-link-in-footer]]: Status link in footer
