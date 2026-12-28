@@ -14,7 +14,7 @@ certification, the training market and the association's work.
 This repository holds atrium's requirements and architecture, worked out in
 the open. It contains no production code yet.
 
-**Read the specification:** https://isaqb-atrium.netlify.app/demo/
+**Read the specification:** https://isaqb-atrium.netlify.app/
 
 ## What atrium covers
 
@@ -84,7 +84,7 @@ day-to-day work is in the git history.
 
 ## Working with the specification
 
-- **Read it** on the [public site](https://isaqb-atrium.netlify.app/demo/),
+- **Read it** on the [public site](https://isaqb-atrium.netlify.app/),
   which every push to `main` rebuilds, or locally with
   `make dashboard` at `http://localhost:8080`. It needs Docker or
   Podman, and finds the one that runs. `make` lists the other commands.
@@ -111,7 +111,7 @@ atrium runs on two things from Systems42 that are released separately:
    footer: it names the release, and warns on every page when that release
    does not support atrium's metamodel version.
 3. Commit `sys42/sys42.yaml` as `Dashboard <version>` and push. The push to
-   `main` rebuilds the [public site](https://isaqb-atrium.netlify.app/demo/)
+   `main` rebuilds the [public site](https://isaqb-atrium.netlify.app/)
    with that release, in about three minutes. Its footer then names the new
    release. Reload the page if it still shows the old one.
 

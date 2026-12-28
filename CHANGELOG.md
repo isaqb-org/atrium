@@ -11,6 +11,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ## [Unreleased]
 
 ### Changed
+- **The public site is at https://isaqb-atrium.netlify.app/, without `/demo/`.**
+  It shows only atrium's specification: no demo bar, and no "demo" in the
+  footer. Old links to `/demo/` no longer work. Search engines are still asked
+  not to list the site. The dashboard release is 0.34.0.
 - **The inbox and the archive replace `sys42/spec/raw/`** (metamodel 0.9,
   synced from Systems42 `1a4c968`). Sources that wait to be captured are in
   `sys42/spec/inbox/`, captured originals in `sys42/spec/archive/captured/`,

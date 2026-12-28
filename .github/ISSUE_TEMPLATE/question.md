@@ -7,7 +7,7 @@ assignees: ''
 
 ---
 
-Ask anything about atrium that the [specification](https://isaqb-atrium.netlify.app/demo/) does not answer, or answers unclearly.
+Ask anything about atrium that the [specification](https://isaqb-atrium.netlify.app/) does not answer, or answers unclearly.
 
 If the question is about a specific wiki page, name or link it (for example FR-012 or ISS-016).
 
