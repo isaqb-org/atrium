@@ -31,8 +31,15 @@ resolved: null
 - The file names a [[DT-049-glossary-topic|glossary topic]] for every term. The eight topics are a proposal that the working group has not decided.
 - atrium reads the curricula from the releases of their repositories on GitHub ([[EIF-009-curriculum-repositories|EIF-009]]).
 
+From the build of the glossary repository, read on 2026-12-28 ([glossary issue 275](https://github.com/isaqb-org/glossary/issues/275)):
+- The glossary is built by iSAQB's shared curriculum builder and a shared workflow. Its one hook of its own is a script that reads all term files before every build.
+- On a release, the shared workflow publishes the whole build folder on public.isaqb.org and packs it into the zip file of the release. A file that the hook writes into the build folder is published at `https://public.isaqb.org/glossary/glossary.json`, without a change to the shared workflow.
+- A file of its own on the GitHub release needs a change to the shared workflow, which names the files of a release.
+
 **Options.** For the second point:
-1. A file of the release on GitHub: the way atrium already reads the curricula. [[EIF-001-public-isaqb-org|public.isaqb.org]] stays the place for files that atrium only links to. Recommended in the closing round of SRC-047.
-2. Next to the HTML file on public.isaqb.org: one place for everything a release publishes, but a second way of reading for the site build.
+1. A file of the release on GitHub: the way atrium already reads the curricula. [[EIF-001-public-isaqb-org|public.isaqb.org]] stays the place for files that atrium only links to. Recommended in the closing round of SRC-047, before the build was read. It needs a change to the shared workflow of all curricula.
+2. Next to the HTML file on public.isaqb.org: one place for everything a release publishes, and an address that stays the same from release to release. The site build reads it without the GitHub API. It needs no change outside the glossary repository.
+
+**Proposal.** The glossary's own build hook writes the export file with every release, and the release publishes it on public.isaqb.org (option 2). Glossary issue 275 puts this to the working group, with the structure of the file. If the group agrees, [[EIF-001-public-isaqb-org|EIF-001]] and [[EIF-010-glossary-repository|EIF-010]] say that atrium reads this one file from public.isaqb.org at build time.
 
 **Resolution.**
