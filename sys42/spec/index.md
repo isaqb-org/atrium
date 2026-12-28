@@ -147,6 +147,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-045-leave-the-members-page]]: Leave the members page
 - [[FR-046-show-the-supporting-members]]: Show the supporting members
 - [[FR-047-use-one-name-for-each-part-of-the-site]]: Use one name for each part of the site
+- [[FR-048-reach-the-service-status-from-the-footer]]: Reach the service status from the footer
 
 ## Quality requirements
 
@@ -234,6 +235,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]: Does LDAP hold the member data that the members page needs?
 - [[ISS-040-where-are-member-profiles-stored]]: Where are member profiles stored?
 - [[ISS-041-may-members-be-listed-publicly-by-default]]: May members be listed publicly by default?
+- [[ISS-042-how-does-isaqb-org-show-the-service-status]]: How does isaqb.org show the service status?
 
 ## Sources
 
@@ -282,3 +284,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
 - [[SRC-044-members-page]]: Members page
 - [[SRC-045-one-vocabulary-for-the-names-on-the-site]]: One vocabulary for the names on the site
+- [[SRC-046-status-link-in-footer]]: Status link in footer

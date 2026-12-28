@@ -11,7 +11,7 @@ Open an [issue](https://github.com/isaqb-org/atrium/issues/new/choose):
 - **feature request** for a new feature or a change to the website, the
   provider app, contact and newsletter, or the data feeds.
 - **question** for anything the
-  [specification](https://isaqb-atrium.netlify.app/demo/) does not answer,
+  [specification](https://isaqb-atrium.netlify.app/) does not answer,
   or answers unclearly.
 
 This repository is public. Do not post email addresses, phone numbers or
@@ -35,7 +35,7 @@ messages, goes to [`atrium-sandbox/`](atrium-sandbox/). Read its
 [rules](atrium-sandbox/README.md): it is public too.
 
 Work on a branch and open a pull request against `main`. Pushes to `main`
-rebuild the [public site](https://isaqb-atrium.netlify.app/demo/); a pull
+rebuild the [public site](https://isaqb-atrium.netlify.app/); a pull
 request only builds it, so a broken page shows up before the merge. Names in
 this repository are written as FirstnameL (for example GernotS), without
 email addresses.
