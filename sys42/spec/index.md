@@ -35,7 +35,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-028-training-finder]]: training finder
 - [[DT-029-admin-app]]: admin app
 - [[DT-030-provider-page]]: provider page
-- [[DT-031-public-glossary]]: public glossary
+- [[DT-031-isaqb-terminology]]: iSAQB terminology
 - [[DT-032-module-page]]: module page
 - [[DT-033-content-contributor]]: content contributor
 - [[DT-034-content-tag]]: content tag
@@ -52,6 +52,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-045-topic-tag]]: topic tag
 - [[DT-046-member-profile]]: member profile
 - [[DT-047-site-vocabulary]]: site vocabulary
+- [[DT-048-glossary]]: glossary
+- [[DT-049-glossary-topic]]: glossary topic
+- [[DT-050-glossary-graph]]: glossary graph
 
 ## Goals
 
@@ -81,6 +84,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[STK-012-product-owner]]: product owner
 - [[STK-013-technical-owner]]: technical owner
 - [[STK-014-academic-partner]]: academic partner
+- [[STK-015-glossary-working-group]]: glossary working group
 
 ## Context
 - [[CTX-001-atrium-context]]: atrium context
@@ -96,6 +100,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[EIF-007-forgejo]]: Forgejo
 - [[EIF-008-keycloak]]: Keycloak
 - [[EIF-009-curriculum-repositories]]: Curriculum repositories
+- [[EIF-010-glossary-repository]]: Glossary repository
 
 ## Diagrams
 
@@ -148,6 +153,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-046-show-the-supporting-members]]: Show the supporting members
 - [[FR-047-use-one-name-for-each-part-of-the-site]]: Use one name for each part of the site
 - [[FR-048-reach-the-service-status-from-the-footer]]: Reach the service status from the footer
+- [[FR-049-glossary-of-software-architecture-terms-on-the-site]]: Glossary of software architecture terms on the site
+- [[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]: Look up a glossary term on a page of its own
+- [[FR-051-browse-the-glossary-from-a-to-z-and-by-topic]]: Browse the glossary from A to Z and by topic
+- [[FR-052-explore-the-glossary-as-a-graph]]: Explore the glossary as a graph
 
 ## Quality requirements
 
@@ -177,8 +186,11 @@ every capture (the `sys42-capture` skill, step 7).
 - [[RDM-005-academic-partner-profile-self-service]]: Academic-partner profile self-service
 - [[RDM-006-curriculum-pages-and-certification-body-maintenance]]: Curriculum pages and certification body maintenance
 - [[RDM-007-members-page-with-self-service]]: Members page with self-service
+- [[RDM-008-glossary-pages-and-glossary-graph]]: Glossary pages and glossary graph
 
 ## Building blocks
+
+- [[BB-001-glossary]]: Glossary
 
 ## Decisions
 
@@ -191,6 +203,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]: Store profiles as files in a profile repository of their own
 - [[DR-008-keep-addresses-in-english-in-every-language]]: Keep addresses in English in every language
 - [[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]: Keep the brand guide's master in the site repository
+- [[DR-010-build-the-glossary-pages-from-an-export-of-the-glossary-repo]]: Build the glossary pages from an export of the glossary repository
 
 ## Issues
 
@@ -236,6 +249,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-040-where-are-member-profiles-stored]]: Where are member profiles stored?
 - [[ISS-041-may-members-be-listed-publicly-by-default]]: May members be listed publicly by default?
 - [[ISS-042-how-does-isaqb-org-show-the-service-status]]: How does isaqb.org show the service status?
+- [[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]: Does the glossary working group build the export file, and where is it published?
 
 ## Sources
 
@@ -285,3 +299,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-044-members-page]]: Members page
 - [[SRC-045-one-vocabulary-for-the-names-on-the-site]]: One vocabulary for the names on the site
 - [[SRC-046-status-link-in-footer]]: Status link in footer
+- [[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]: Glossary and glossary graph on isaqb.org

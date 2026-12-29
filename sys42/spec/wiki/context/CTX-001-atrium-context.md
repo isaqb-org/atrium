@@ -4,9 +4,9 @@ type: context
 title: atrium context
 status: draft
 created: 2026-12-17
-updated: 2026-12-24
-sources: ["[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-044-members-page]]"]
-related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[STK-003-member]]", "[[FR-041-members-page-and-member-self-service]]"]
+updated: 2026-12-28
+sources: ["[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-044-members-page]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[STK-003-member]]", "[[FR-041-members-page-and-member-self-service]]", "[[EIF-010-glossary-repository]]", "[[DT-048-glossary]]", "[[STK-015-glossary-working-group]]"]
 tags: [context]
 kind: technical
 diagram: generated
@@ -23,6 +23,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - Maintaining [[DT-020-training-date|training dates]] and issuing certificates of attendance: [[EIF-003-diwan|DIWAN]] does. Until DIWAN goes live, atrium offers a service for training dates ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]).
 - Maintaining accounts, organisation master data and accreditations: the [[EIF-002-isaqb-ldap-directory|LDAP directory]] holds them, the operator maintains them.
 - Writing and publishing curricula: the [[EIF-009-curriculum-repositories|curriculum repositories]] and [[EIF-001-public-isaqb-org|public.isaqb.org]] do.
+- Writing the [[DT-048-glossary|glossary]]: the [[STK-015-glossary-working-group|glossary working group]] does, in the [[EIF-010-glossary-repository|glossary repository]].
 - A contact form ([[FR-016-find-the-right-contact-for-a-concern|FR-016]]).
 
 **External interfaces.**
@@ -35,6 +36,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - [[EIF-007-forgejo|Forgejo]] — both · site and profile repositories, build start
 - [[EIF-008-keycloak|Keycloak]] — inbound · logins, organisation and groups of an account
 - [[EIF-009-curriculum-repositories|Curriculum repositories]] — inbound · curriculum versions, dates, languages
+- [[EIF-010-glossary-repository|Glossary repository]] — inbound · terms, references and links of the glossary
 
 **User roles.**
 - [[STK-004-certification-prospect|Certification prospect]] and other visitors — read the public site, sign up for the newsletter.
@@ -43,7 +45,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 - [[STK-007-editorial-team|Editorial team]] — maintains the site's content.
 - [[STK-008-operator|Operator]] — issues logins, maintains LDAP, watches profile changes.
 
-**Explanation.** atrium owns little data itself: the profiles and the site's content. Everything else it reads at build time (training dates, curricula, LDAP data), so the public site keeps working when a neighbour is down ([[QR-005-the-public-site-works-without-the-admin-app|QR-005]]). The admin app is the only part that talks to Keycloak and LDAP while a user works.
+**Explanation.** atrium owns little data itself: the profiles and the site's content. Everything else it reads at build time (training dates, curricula, the glossary, LDAP data), so the public site keeps working when a neighbour is down ([[QR-005-the-public-site-works-without-the-admin-app|QR-005]]). The admin app is the only part that talks to Keycloak and LDAP while a user works.
 
 > [!note] Open points
 > - How training dates come from DIWAN: [[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]].
