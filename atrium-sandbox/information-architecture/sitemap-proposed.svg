@@ -148,12 +148,15 @@
   <text x="1487.6666666666665" y="601" class="l">Imprint · Privacy · Trademarks</text>
   <path class="wire" d="M1469.6666666666665 618V649H1477.6666666666665"/>
   <rect x="1477.6666666666665" y="628" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
-  <text x="1487.6666666666665" y="653" class="l">Log in</text>
-  <rect x="1461.6666666666665" y="680" width="268.3333333333333" height="28" fill="#F4EEE5"/>
-  <text x="1473.6666666666665" y="699" class="g">Site</text>
-  <path class="wire" d="M1469.6666666666665 708V739H1477.6666666666665"/>
-  <rect x="1477.6666666666665" y="718" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
-  <text x="1487.6666666666665" y="743" class="l">Brand guide · Quality</text>
+  <text x="1487.6666666666665" y="653" class="l">Status (status.isaqb.org)</text>
+  <path class="wire" d="M1469.6666666666665 670V701H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="680" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="705" class="l">Log in</text>
+  <rect x="1461.6666666666665" y="732" width="268.3333333333333" height="28" fill="#F4EEE5"/>
+  <text x="1473.6666666666665" y="751" class="g">Site</text>
+  <path class="wire" d="M1469.6666666666665 760V791H1477.6666666666665"/>
+  <rect x="1477.6666666666665" y="770" width="252.33333333333331" height="42" rx="5" fill="#FFFFFF" stroke="#091C24" stroke-width="1.4"/>
+  <text x="1487.6666666666665" y="795" class="l">Brand guide · Quality</text>
   <rect x="780" y="54" width="200" height="52" rx="6" fill="#FD9800"/>
   <text x="880" y="87" text-anchor="middle" class="h" fill="#091C24">Home</text>
   <path class="wire" d="M880 106V150"/>

@@ -96,6 +96,7 @@ Counted in the site repository, English unless noted. German counts in brackets.
 | Documents to download | 52 files | `/service/downloads/` + files | List (tables by topic) |
 | Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/` | Results |
 | Utility pages | 8 | `/search/`, `/login/`, `/login/services/`, `/quality/`, `/brand/`, imprint, privacy, trademarks | various |
+| External: service status | 1 | `https://status.isaqb.org`, linked from the footer bar | outside the site |
 
 
 Every address has a language prefix (`/en/…`, `/de/…`, [DR-004](../../sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
@@ -172,6 +173,7 @@ Home
 │   └── Stay up to date:    News · Blog · Newsletter
 │   └── Log in
 └── Footer: About us (Association, Working groups, Community, Code of conduct) · Legal · Brand · Quality
+    └── Footer bar: Imprint · Privacy · Trademarks · Status (status.isaqb.org) · Log in
 ```
 
 Moves in the proposal, each with the reason:
@@ -201,7 +203,7 @@ Moves in the proposal, each with the reason:
 |---|---|---|
 | Global: header bar | Certifications, Trainings, Partners, Events, plain links without drop-downs; More; search; language button | Guide 1.1, ch. 08 |
 | Global: More panel | Two groups (Help and documents; Stay up to date) + Log in | Guide 1.1, ch. 08 |
-| Global: footer | Association · Service · Partners columns; legal bar with Log in; social links | Guide 1.1, ch. 08; FR-029 |
+| Global: footer | Association · Service · Partners columns; legal bar with Status (external, `https://status.isaqb.org`) left of Log in; social links | Guide 1.1, ch. 08; FR-029 |
 | Local: overview pages | Intro, a few facts, one "Go here if …" line per entry | Guide 08.6; `src/lib/hub-drafts.ts` |
 | Location: breadcrumb | On every page below Home, in the title band | Guide 1.1, ch. 08 |
 | Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040 |

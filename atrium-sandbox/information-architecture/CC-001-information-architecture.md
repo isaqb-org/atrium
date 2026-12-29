@@ -33,7 +33,7 @@ structure is the same in all languages; only the labels differ.
 |---|---|
 | Header | Certifications, Trainings, Partners, Events. Each is a plain link to its overview page, with no drop-down |
 | More panel | "Help and documents" (FAQ, Contact, Downloads, CPSA Glossary), "Stay up to date" (News, Blog, Newsletter), Log in |
-| Footer | About us with its four pages, the legal pages, the brand guide, the quality page |
+| Footer | About us with its four pages, the legal pages, the brand guide, the quality page; in the bar, Status (external, `https://status.isaqb.org`) left of Log in |
 | Every page | Search, language switch, breadcrumb below the home page |
 
 **Overview pages.** An overview page opens with a short introduction and a

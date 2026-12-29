@@ -52,6 +52,7 @@ const columns = [
     ['Code of conduct', { d: 1 }],
     ['Legal', { group: true }],
     ['Imprint · Privacy · Trademarks', {}],
+    ['Status (status.isaqb.org)', {}],
     ['Log in', {}],
     ['Site', { group: true }],
     ['Brand guide · Quality', {}],
