@@ -797,6 +797,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
     <div><b>Fixed</b><span>No stock photos. Original logo artwork. Free typefaces only. WCAG 2.2 AA contrast. A static site built from Markdown.</span></div>
     
     <div><b>Credits</b><span>The design builds on the 2025 design of Wolkenhart and the iSAQB board, see <a href="#a1">appendix A</a>.</span></div>
+    <div><b>Changes</b><span>What changed from version to version: <a href="#a2">appendix B</a>.</span></div>
     <div><b>Example content</b><span>Headlines, figures and provider tiles are placeholders. Check every figure before it goes live.</span></div>
   </div>
   <ol class="toc">
@@ -807,7 +808,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
     <li><a href="#c09"><i>09</i>Motion and states</a></li><li><a href="#c10"><i>10</i>Accessibility</a></li>
     <li><a href="#c11"><i>11</i>Languages</a></li><li><a href="#c12"><i>12</i>Voice and wording</a></li>
     <li><a href="#c13"><i>13</i>Building it</a></li><li><a href="#c14"><i>14</i>Open decisions</a></li>
-    <li><a href="#a1"><i>A</i>Wolkenhart and iSAQB-Board 2025 Design</a></li>
+    <li><a href="#a1"><i>A</i>Wolkenhart and iSAQB-Board 2025 Design</a></li><li><a href="#a2"><i>B</i>Changes</a></li>
   </ol>
 </header>
 
@@ -1160,10 +1161,10 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 <p class="cap">Selected topic and current page are filled, the topic with a check mark. "Previous" and "Next" are words, and "Previous" is left out on the first page.</p></div>
 <h3 class="lbl" id="c07-teaser">Article teaser</h3>
 <div class="spec"><div class="tzs">
-  <div class="tz"><div class="photo-ph">Real photo, 3:2, only where one exists</div><span class="tz-t">Advanced Level</span><b>On the new Advanced Level module Green Software (GREEN)</b><span class="tz-m">28 August 2024 · 4 min read · Name of the author</span><span class="tz-x">The module covers the development of resource-efficient IT systems from the view of software architects.</span></div>
-  <div class="tz"><span class="tz-t">Foundation Level</span><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 6 min read · Name of the author</span><span class="tz-x">An excerpt has two or three lines and ends with a whole sentence, not with three dots.</span></div>
+  <div class="tz"><div class="photo-ph">Real photo, 3:2, only where one exists</div><span class="tz-t">Advanced Level</span><b>On the new Advanced Level module Green Software (GREEN)</b><span class="tz-m">28 August 2024 · Name of the author</span><span class="tz-x">The module covers the development of resource-efficient IT systems from the view of software architects.</span></div>
+  <div class="tz"><span class="tz-t">Foundation Level</span><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · Name of the author</span><span class="tz-x">An excerpt has two or three lines and ends with a whole sentence, not with three dots.</span></div>
 </div>
-<p class="cap">Topic, title, then date, reading time and author in the Metadata size, then the excerpt. A teaser works without a picture. The whole teaser is one link, and on hover its title gains a 2px line. On the article page the author and the topic are links.</p></div>
+<p class="cap">Topic, title, then date and author in the Metadata size, then the excerpt. No reading time: it adds no content and makes the line longer. A teaser works without a picture. The whole teaser is one link, and on hover its title gains a 2px line. On the article page the author and the topic are links.</p></div>
 <h3 class="lbl" id="c07-messages">Messages</h3>
 <div class="spec"><div class="notes">
   <div class="note">{{I_INFO}}<div><b>This article exists in English only.</b>The rest of the site stays in German.</div></div>
@@ -1266,7 +1267,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 <div class="grid3">
   <div class="state"><span class="cap">Topic, hover</span><span class="chip is-hover">Advanced Level</span></div>
   <div class="state"><span class="cap">Field, keyboard focus</span><div class="fld is-focus"><label for="s1">Email address</label><input id="s1" type="email" value="name@example.com" autocomplete="off"></div></div>
-  <div class="state"><span class="cap">Teaser, hover</span><div class="tz is-hover"><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 9 min read</span></div></div>
+  <div class="state"><span class="cap">Teaser, hover</span><div class="tz is-hover"><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024</span></div></div>
 </div>
 <div class="mq"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>&nbsp;Stop the logos</span><span class="cap">The button of the marquee. It stands at the end of the logo section and becomes "Start the logos" once the movement has stopped.</span></div>
 <p class="cap">The ring is always the same: 3px, 3px away from the control. The button states are shown in <a href="#c07-buttons">chapter 07</a>.</p></div>
@@ -1421,6 +1422,16 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <figure><img src="{{WK_CONTACT}}" alt="Contact page: gradient title band, centred heading, three address blocks in a row. The photo is blurred." width="960" height="700"><figcaption>Contact</figcaption></figure>
 </div>
 <p class="cap">First screens of four of the 15 pages, reduced. <b>The photos are blurred</b>: they are stock photos, and their licence may not cover this guide.</p>
+</section>
+
+<section class="ch" id="a2"><header class="ch-h"><span class="ch-n">B</span><h2>Changes</h2>
+<p>What each version changed. The newest comes first.</p></header>
+<ul class="rules plain">
+  <li><b>1.3, 29 December 2026.</b> Article teasers and article pages show no reading time (<a href="#c07-teaser">chapter 07</a>). This list of changes is new. The tokens are unchanged.</li>
+  <li><b>1.2, 28 December 2026.</b> The glossary graph moves for about two seconds, then stands still (<a href="#c09">chapter 09</a>). Its page shows the header bar only (<a href="#c08">chapter 08</a>).</li>
+  <li><b>1.1, 23 December 2026.</b> "Log in" is the last line of the More panel and the menu, and the last link of the footer bar.</li>
+  <li><b>1.0, 21 December 2026.</b> First release.</li>
+</ul>
 </section>
 
 </main>
