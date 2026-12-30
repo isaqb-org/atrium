@@ -5,6 +5,9 @@
 - **Changelog:**
   - `v2` — added cooperating providers (`cooperating_provider_ids`), the list of validation rules, unpublished changes with Publish for all of them, linked first and last day, summary and email after every publication, own repository, test hosting. The export stays at `schema_version: 1`, because no producer or consumer uses it yet.
   - `v1` — added required `duration_days` field (and calendar-span sanity rule) to Training records.
+- **Implementation status (2026-12-30):** Working prototype in [training-dates-self-service](https://forgejo.isaqb.org/atrium/training-dates-self-service), whose README describes the current behaviour. Steps 1, 2 and 4 of section 5 are open; step 3 is built except for the Keycloak login and the deployment at Hetzner. Two differences from this concept for now:
+  - `provider_id` is the address name of the provider on isaqb.org (e.g. `arc42-dr-gernot-starke`), until the LDAP attribute is decided (section 6, question 1).
+  - The bulk import accepts dates without `booking_url`. They stay out of the export until the provider adds the link.
 - **Scope:** Interface between training-date producers (interim self-service app → future DIWAN) and the static `isaqb.org-site` Astro build.
 - **Related context:** `isaqb.org-site` static build (DR-002), Hetzner hosting (CON-004), pull-at-build export pattern established by `tools/glossary-export.mjs` (DR-010 / EIF-010).
 
@@ -233,7 +236,7 @@ More rules will follow. Each rule therefore has one entry in a rule list in the 
 The container can run on Fly.io for a limited test: one machine in Frankfurt with one volume. Conditions:
 
 - Test only. CON-004 rules out a separate hosting service for production.
-- The test login checks no password, so a shared password protects the whole test app.
+- The test login checks no password, and the demo is open to everyone with its address. So it holds test data only, never dates that must stay correct.
 - Test data without trainer names, and `PUBLISH_MAIL_TO` set to a team address.
 - The iSAQB site build never reads the export of the test app.
 
