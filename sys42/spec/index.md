@@ -221,6 +221,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
 - [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
 - [[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]: How does atrium get the visit numbers from Plausible?
+- [[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]: How does the server keep the statistics page and its shared links behind the login?
 
 ## Sources
 
@@ -267,3 +268,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-041-quality-page-of-the-public-site]]: Quality page of the public site
 - [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
 - [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
+- [[SRC-048-statistics-in-atrium]]: Statistics in atrium
