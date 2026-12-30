@@ -251,6 +251,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-042-how-does-isaqb-org-show-the-service-status]]: How does isaqb.org show the service status?
 - [[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]: Does the glossary working group build the export file, and where is it published?
 - [[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]: How does the server keep the statistics page and its shared links behind the login?
+- [[ISS-045-how-does-a-personal-login-identify-roles-and-organisations]]: How does a personal login identify roles and organisations?
 
 ## Sources
 
