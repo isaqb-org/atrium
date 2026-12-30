@@ -1,8 +1,8 @@
 ---
 title: "Information architecture of isaqb.org — draft"
 date: 2026-12-26
-status: Proposal the atrium POs
-based-on: site repository main f46014f (23 Dec 2026), brand guide 1.1, atrium GOAL-002 and GOAL-004
+status: WIP from the atrium POs
+based-on: site repository main f46014f (23 Dec 2026), brand guide 1.3, atrium GOAL-002 and GOAL-004
 ---
 
 # Proposal for an Information Architecture of isaqb.org
@@ -10,16 +10,15 @@ based-on: site repository main f46014f (23 Dec 2026), brand guide 1.1, atrium GO
 This proposal describes how the new isaqb.org shall be organised: its content, groups, labels,
 navigation, search and addresses, with a target structure. 
 
-It is a starting point for decisions. Everything marked **Proposal** needs the POs.
+It's work in progress, major changes need the atrium POs.
 
 ## 1. What "information architecture" means for a website
 
 The information architecture (IA) is the structure behind the pages, the combination of **organisation,
 labelling, navigation and search systems**. 
-Visual design and the code that renders it are separate concerns.
+Visual design and the code that renders it are separate concerns, see [[Wikipedia-IA]](#ref-wikipedia).
 
-This notion of IA is based upon Rosenfeld, Morville and Arango, *Information Architecture for the Web
-and Beyond* (4th ed., 2015). 
+This notion of IA follows Rosenfeld, Morville and Arango, see [[Rosenfeld+2015]](#ref-rosenfeld2015).
 
 
 | System | Question it answers | On isaqb.org |
@@ -31,7 +30,7 @@ and Beyond* (4th ed., 2015).
 
 IA does more than pure navigation: Menus are only the visible part. 
 Below it sit the content model, the vocabulary and the metadata. 
-That taxonomy is backstage structure that supports the visible navigation ([NN/g](https://www.nngroup.com/articles/ia-study-guide/)).
+That taxonomy is backstage structure that supports the visible navigation, see [[NNg-IA]](#ref-nng-ia).
 
 
 | Deliverable | Section |
@@ -72,8 +71,8 @@ is still open.
 
 What follows from this table:
 
-- The prospect drives the header. That is already the logic of brand guide 1.1, chapter 08:
-  "The home page follows the prospect."
+- The prospect drives the header. That is the logic of chapter 08 of the brand guide, see
+  [[Brandguide]](#ref-brandguide): "The home page follows the prospect."
 - The association topics (members, board, working groups) are real, but they are not what most
   visitors come for. The footer placement of *About us* matches that.
 
@@ -81,7 +80,7 @@ What follows from this table:
 
 Counted in the site repository, English unless noted. German counts in brackets.
 
-| Content type | Count | Address pattern | Page pattern (guide 1.1, ch. 08) |
+| Content type | Count | Address pattern | Page pattern ([[Brandguide]](#ref-brandguide), ch. 08) |
 |---|---|---|---|
 | Home | 1 | `/` | Home |
 | Overview pages (hubs) | 7 | `/certifications/`, `/certifications/cpsa-certifications/`, `/certifications/cpsa-exams/`, `/trainings/`, `/partners/`, `/about/`, `/service/` | Hub |
@@ -104,108 +103,39 @@ English slugs stay in German ([DR-008](../../sys42/spec/wiki/decisions/DR-008-ke
 
 ## 4. Site map
 
-### 4.1 Today
+![Site map: Home leads to four header entries (Certifications, Trainings, Partners, Events) and the More panel; About us, the legal pages, Status and Log in are in the footer. Orange tags mark the open decisions P1 to P5.](sitemap.svg)
 
-```
-Home
-├── Certifications                          (Hub, header)
-│   ├── Your way to the certificate         (new, path page with planner)
-│   ├── CPSA Level Overview                 (Hub)
-│   │   ├── Foundation Level
-│   │   ├── Advanced Level                  (credit points, final exam)
-│   │   └── Advanced Level Modules          (table → 22 module pages)
-│   ├── CPSA Exams
-│   │   ├── Foundation Level Exam
-│   │   └── Advanced Level Exam
-│   ├── Certification Bodies                (list → 12 profiles under /partner/)
-│   ├── Certified Professionals Directory   (not in any menu; no body text)
-│   └── CPSA Online Self-Assessment         (not in any menu; no body text)
-├── Trainings                               (Hub, header)
-│   ├── Find a training                     (finder)
-│   └── Accredited training providers       (list → 66 profiles under /isaqbproviders/)
-├── Partners                                (Hub with two partner cards, header)
-│   ├── Training providers → list           + Become a training provider
-│   └── Academic partners  → list (44)      + Become an academic partner
-├── Events                                  (header; one long page)
-├── Resources /service/                     (Hub; behind More, label not shown)
-│   ├── Contact, Newsletter, Downloads, CPSA Glossary
-│   ├── News  (/news/, list + items)
-│   └── FAQ   (/faq/, one page with topics + entry pages)
-├── Blog (/blog/, list + posts)             (behind More)
-├── About us                                (Hub, footer only)
-│   ├── Association, Working Groups, Community, Code of Conduct
-└── Utility: Search, Log in (+ services), Quality, Brand, Imprint, Privacy, Trademarks, 404
-```
+*`sitemap.svg` is generated by `tools/sitemap.mjs`: run `node tools/sitemap.mjs` in this folder. Change the
+structure there, not in the SVG. Its labels are those of `content/vocabulary.yml` (section 6).*
 
-### 4.2 Proposed
+The structure keeps the addresses of the 2026 site ([FR-031](../../sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md)):
+it moves labels and links, not addresses. The orange tags mark the decisions that are still open:
 
-The changes are small on purpose. The structure was partially created from the 2026-version site, and its
-addresses must keep working ([FR-031](../../sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md)).
-The proposal moves labels and links, not addresses.
-
-![Proposed site map: Home leads to four header entries (Certifications, Trainings, Partners, Events) and the More panel; About us and the legal pages are in the footer. Orange tags mark the decisions P1 to P5.](sitemap-proposed.png)
-
-*The diagram is generated by `tools/sitemap.mjs` (`node tools/sitemap.mjs` writes `sitemap-proposed.svg`); the PNG is
-that SVG rendered at 2x. The same structure as text:*
-
-```
-Home
-├── Certifications
-│   ├── Your way to the certificate        ← first entry, "start here"
-│   ├── Levels                             (was "CPSA Level Overview")
-│   │   ├── Foundation Level (CPSA-F)
-│   │   └── Advanced Level (CPSA-A)
-│   │       └── Modules                    (was "Advanced Level Modules"; grouped by 3 areas of competence)
-│   ├── Exams
-│   │   ├── Foundation Level exam
-│   │   └── Advanced Level exam
-│   ├── Certification bodies
-│   └── Verify a certificate               ← P5: replaces the empty directory page, or remove
-├── Trainings
-│   ├── Find a training
-│   └── Training providers
-├── Partners
-│   ├── Training providers   + Become a training provider
-│   └── Academic partners    + Become an academic partner
-├── Events                                  ← P3: overview with dated entries, or move behind More
-├── [More]
-│   ├── Help and documents: FAQ · Contact · Downloads · CPSA Glossary
-│   └── Stay up to date:    News · Blog · Newsletter
-│   └── Log in
-└── Footer: About us (Association, Working groups, Community, Code of conduct) · Legal · Brand · Quality
-    └── Footer bar: Imprint · Privacy · Trademarks · Status (status.isaqb.org) · Log in
-```
-
-Moves in the proposal, each with the reason:
-
-- **P1. "Advanced Level" and its "Modules" become parent and child.** Today they are siblings
-  with near-identical labels: "Advanced Level" and "Advanced Level Modules", at routes
-  `advanced-level/` and `cpsa-advanced-level/`. The breadcrumb can make the parent visible
-  without changing the addresses.
-- **P2. Drop the "CPSA" prefix in labels inside the Certifications section.** The section is
-  already about CPSA. Keep the codes CPSA-F and CPSA-A as short labels; they are what people
-  search for and what certificates say.
-- **P3. Events.** It holds a main slot in the header, one of four, but is a single long page
-  without dates you can filter. Either give it an overview with dated entries (meetups,
-  conferences), or swap it with *Blog/News*. Decide with the visit numbers
-  after launch (FR-036).
-- **P4. The Resources hub `/service/`.** It exists and has an overview text, but no menu links
-  to it: More lists its children directly. Keep the page for the breadcrumb, and retitle it
-  "Help and documents" to match the More group it stands for.
-- **P5. Empty imported pages.** *Certified Professionals Directory* and *CPSA Online
-  Self-Assessment* have titles but no body text, and nothing links to them. Each either gets a
-  purpose (an employer task such as "verify a certificate", see ISS-008) or is removed with a
+- **P1. "Advanced Level" and its "Modules" become parent and child** ([atrium#86](https://github.com/isaqb-org/atrium/issues/86)).
+  Today they are siblings with near-identical labels, at routes `advanced-level/` and
+  `cpsa-advanced-level/`. The breadcrumb makes the parent visible without changing the addresses.
+- **P2. The "CPSA" prefix in labels inside the Certifications section** ([atrium#87](https://github.com/isaqb-org/atrium/issues/87)).
+  The codes CPSA-F and CPSA-A stay as short labels; they are what people search for and what
+  certificates say.
+- **P3. Events** ([atrium#88](https://github.com/isaqb-org/atrium/issues/88)). It holds one of four header slots, but is a single
+  long page without dates to filter. Either it gets an overview with dated entries (meetups,
+  conferences), or it swaps with *Blog/News*, decided with the visit numbers after launch (FR-036).
+- **P4. The help hub `/service/`** ([atrium#89](https://github.com/isaqb-org/atrium/issues/89)). No menu links to it: More lists its
+  children directly. The page stays for the breadcrumb, titled "Help and documents" like its More group.
+- **P5. Empty imported pages** ([atrium#90](https://github.com/isaqb-org/atrium/issues/90)). *Certified Professionals Directory* and
+  *CPSA Online Self-Assessment* have titles but no body text, and nothing links to them. Each either
+  gets a purpose (an employer task such as "verify a certificate", see ISS-008) or is removed with a
   redirect.
 
 ## 5. Navigation model
 
 | Navigation system | What it holds | Rule source |
 |---|---|---|
-| Global: header bar | Certifications, Trainings, Partners, Events, plain links without drop-downs; More; search; language button | Guide 1.1, ch. 08 |
-| Global: More panel | Two groups (Help and documents; Stay up to date) + Log in | Guide 1.1, ch. 08 |
-| Global: footer | Association · Service · Partners columns; legal bar with Status (external, `https://status.isaqb.org`) left of Log in; social links | Guide 1.1, ch. 08; FR-029 |
-| Local: overview pages | Intro, a few facts, one "Go here if …" line per entry | Guide 08.6; `src/lib/hub-drafts.ts` |
-| Location: breadcrumb | On every page below Home, in the title band | Guide 1.1, ch. 08 |
+| Global: header bar | Certifications, Trainings, Partners, Events, plain links without drop-downs; More; search; language button | [[Brandguide]](#ref-brandguide), ch. 08 |
+| Global: More panel | Two groups (Help and documents; Stay up to date) + Log in | [[Brandguide]](#ref-brandguide), ch. 08 |
+| Global: footer | Association · Service · Partners columns; legal bar with Status (external, `https://status.isaqb.org`) left of Log in; social links | [[Brandguide]](#ref-brandguide), ch. 08; FR-029 |
+| Local: overview pages | Intro, a few facts, one "Go here if …" line per entry | [[Brandguide]](#ref-brandguide), 08.6; `src/lib/hub-drafts.ts` |
+| Location: breadcrumb | On every page below Home, in the title band | [[Brandguide]](#ref-brandguide), ch. 08 |
 | Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040 |
 | Supplemental: search, glossary, FAQ | Direct access that bypasses the tree | FR-001 ff., DT-031, FR-023 |
 
@@ -219,37 +149,58 @@ What works well:
   Trainings, and certification bodies under Certifications, although their addresses say
   `/isaqbproviders/` and `/partner/`.
 
-Gaps:
+To be done:
 
-
-- **N1. No overview text for Partners and Events.** `hub-drafts.ts` covers six hubs. Partners
-  uses partner cards by design; Events has no hub at all (see P3).
-- **N2. Contextual links are the weakest system.** Proposal: every module page links to "next
-  dates for this module" (a finder query); every FAQ answer links to one topic page; every
-  topic page lists the two or three FAQ entries about it.
-- **N3. Alumni and members have no entry point** beyond News, Blog and Community. This depends
-  on ISS-008.
+- **N1. Overview texts for Partners and Events.** `hub-drafts.ts` covers six overview pages.
+  Partners uses partner cards by design; Events has no overview page at all (see P3).
+  ([atrium#112](https://github.com/isaqb-org/atrium/issues/112), [site#58](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/58))
+- **N2. Contextual links.** Every module page links to the next dates for this module (a query of
+  the training finder); every FAQ answer links to one topic page; every topic page lists the two
+  or three FAQ entries about it. ([atrium#113](https://github.com/isaqb-org/atrium/issues/113), [site#59](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/59))
+- **N3. Entry points for alumni and members** beyond News, Blog and Community. They depend on
+  ISS-008. ([atrium#114](https://github.com/isaqb-org/atrium/issues/114), [site#60](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/60))
 
 ## 6. Labels and vocabulary
 
-Labels should match the words visitors use and the domain terms in the atrium-wiki (`DT-…`). One
-concept, one label, in the menu, the breadcrumb, the page title and the search groups alike.
+Labels match the words visitors use and the domain terms of the atrium wiki (`DT-…`).
 
-| Concept | Label today (varies) | Proposed label (EN) | Note |
+- **One concept, one label**, in the menu, the footer, the breadcrumb, the page title and the
+  groups of the search results.
+- **One source.** `content/vocabulary.yml` in the site repository holds every label, in English and
+  German, under a key that never changes ([atrium#93](https://github.com/isaqb-org/atrium/issues/93), decided 26 Dec 2026).
+  `content/navigation.yml` arranges the keys into header, More panel and footer. The build stops
+  when the title of a page in the menu differs from its label.
+- **Spelling.** Sentence case, no "®". Each content type also has a singular, for single search hits.
+- **Aliases.** Each concept may carry aliases per language. The search uses them (section 8).
+- **A new label** gets its key and both languages in `content/vocabulary.yml` first, then it is used.
+
+The labels of the main concepts:
+
+| Concept | Key | English | German |
 |---|---|---|---|
-| The level overview | CPSA Level Overview | Levels | P2 |
-| Advanced Level modules | Advanced Level Modules / Modules | Modules | P1; DT-011 |
-| Training providers | Training Providers / Accredited training providers / isaqbproviders | Training providers | "accredited" in the intro text, not the label; DT-016 |
-| Help section | Resources / Service | Help and documents | P4; matches More |
-| Exams | CPSA Exams / Examinations (footer) | Exams | footer says "Examinations" |
-| Certifications hub in footer | Certification Page | Certifications | same label as header |
-| Credit point | used everywhere, no domain term | Credit point | ISS-006 |
-| Certification body | licensed / accredited / independent | Certification body | ISS-005 |
+| Certifications section | `certifications` | Certifications | Zertifizierungen |
+| Path page | `your-way` | Your way to the certificate | Ihr Weg zum Zertifikat |
+| Level overview | `levels` | Levels | Level |
+| Advanced Level modules | `modules` | Modules | Module |
+| Exams | `exams` | CPSA Examinations | CPSA-Prüfungen |
+| Certification bodies | `certification-bodies` | Certification bodies | Zertifizierungsstellen |
+| Trainings section | `trainings` | Trainings | Trainings |
+| Training finder | `find-a-training` | Find a CPSA training | CPSA-Training finden |
+| Training providers | `training-providers` | Training providers | Trainingsanbieter |
+| Partners section | `partners` | Partners | Partner |
+| Academic partners | `academic-partners` | Academic partners | Akademische Partner |
+| Events | `events` | Events | Events |
+| Help section (`/service/`) | `help` | Help and documents | Hilfe und Dokumente |
+| News, blog, newsletter group | `stay-up-to-date` | Stay up to date | Auf dem Laufenden bleiben |
+| Glossary | `glossary` | CPSA glossary | CPSA-Glossar |
+| About us | `about` | About us | Über uns |
+| Login | `log-in` | Log in | Anmelden |
 
-German labels come from today's German menu and `content/ui/de.yml`, which is not yet reviewed.
-**Proposal:** one controlled vocabulary file (EN + DE per concept), next to the topic-tag list,
-used by the menu, the breadcrumb and the search groups. The topic tags (FR-039) already work this
-way.
+> **Open, to be fixed as soon as possible** ([site#62](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/62)). Four points in atrium still
+> touch labels: the "CPSA" prefix ([atrium#87](https://github.com/isaqb-org/atrium/issues/87), "Levels" next to "CPSA Examinations"),
+> the term for credit point (ISS-006), Modules under Advanced Level ([atrium#86](https://github.com/isaqb-org/atrium/issues/86)) and the
+> name of the help hub ([atrium#89](https://github.com/isaqb-org/atrium/issues/89)). Until they are decided, `content/vocabulary.yml`
+> as it stands applies.
 
 ## 7. Content model and metadata
 
@@ -265,6 +216,12 @@ The organisation schemes the site uses, by content type:
 | FAQ entry | topic | topic heading on `/faq/` |
 | Download | topic | table by topic; curricula and glossary link to public.isaqb.org |
 
+**No books, no literature list.** The site has no book pages and no list of recommended
+literature. Each iSAQB curriculum keeps a detailed reference list of its own. The FAQ entry
+*Which books should I read?* points there, with the
+[Foundation Level curriculum](https://public.isaqb.org/curriculum-foundation/) as its example
+(decided 30 Dec 2026, [atrium#92](https://github.com/isaqb-org/atrium/issues/92)).
+
 Proposals:
 
 - **M1. Reuse the module codes as a shared key.** One module code (`DDD`, `WEBSEC` …) should tie
@@ -274,37 +231,53 @@ Proposals:
 - **M2. Give the FAQ topics the same vocabulary as the sections.** Exams, Credit points,
   Trainings, Membership. Then the search can group FAQ hits next to the topic pages they belong
   to.
-- **M3. Books.** 47 recommended books are imported, without pages. The literature page was
-  replaced by one FAQ entry (decided 17 Dec 2026). Either attach the books to the modules they
-  fit, or drop them from the content.
 
 ## 8. Search
 
-The site search (FR-001 to FR-008) is already part of the IA: results are grouped by kind of page.
-**Proposal:** use the content types of section 3 as the groups, in this order:
+Search is a main way into the site, of equal rank with the navigation. It is first class:
+fuzzy, incremental, grouped by content type, and fed by the vocabulary. The requirements are
+FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/issues/115) and [site#61](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/61) detail them.
 
-1. Pages and modules
-2. Trainings
-3. FAQ
-4. Glossary terms
-5. Providers and partners
-6. Articles
-
-Use the vocabulary of section 6 as synonyms (FR-006), so "CPSA-A", "Advanced" and "Advanced Level"
-lead to the same pages, in both languages.
+- **Scope.** Every public page in the visitor's language: titles, headings and body text, FAQ
+  answers, module pages (code, name, areas of competence), profiles of providers, partners and
+  certification bodies (name, place, modules), glossary terms with their definitions, articles.
+  Training dates appear as the next 3 with a link to the training finder (FR-004).
+- **Incremental.** Results from the second character, updated with every keystroke (FR-002,
+  QR-001). The word being typed matches as a prefix: "archi" finds "architecture".
+- **Fuzzy.** Typos allowed by word length (FR-005). Case, umlauts, ß, hyphens and spaces are folded:
+  "CPSA-F", "CPSA F" and "cpsaf" are one query, so are "Pruefung" and "Prüfung". Singular and plural
+  match.
+- **Groups.** The groups are the content types of section 3, named from `content/vocabulary.yml`,
+  in this order: modules, pages, training dates, FAQ answers, glossary, training providers,
+  academic partners, certification bodies, blog articles, news items.
+- **Aliases.** The aliases of `content/vocabulary.yml` (section 6), the module codes with former
+  module names, and the synonyms of the public glossary (FR-006, DT-031) lead to the same pages, in
+  both languages: "CPSA-A", "Advanced" and "Advanced Level" find the same page. An alias hit counts as
+  a title hit.
+- **Ranking.** Exact before fuzzy; title and alias before heading, heading before body text. A
+  query that is a module code puts its module page first.
+- **Results page.** It narrows by content type and topic tag, and its address holds the query
+  (FR-003).
+- **No results.** The page says so, offers the closest terms and the main entry points, and the
+  query is recorded without personal data for the editorial team (FR-036).
+- **Static.** The index is built per language at build time and searched in the browser, without an
+  external service. The popup loads it on first focus.
+- **Measured.** A fixed list of typical queries runs with every build; the expected page is first
+  in at least 80 % of them (FR-004).
 
 ## 9. Address rules
 
-These rules exist already and the IA builds on them:
-
-- Language prefix on every address (`/en/`, `/de/`), English slugs in every language (DR-004, DR-008).
-- Today's addresses keep working; every change goes into `content/redirects.yml` (FR-031, FR-022).
-- Short addresses for a few utility pages: `/brand/`, `/quality/`.
-
-Known oddities, inherited and kept for FR-031: `/isaqbproviders/`, `/partner/` for certification
-bodies, `/service/` for the help hub, and the pair `advanced-level/` vs `cpsa-advanced-level/`.
-They are invisible to users once the breadcrumb and the labels are right (P1, P4). Renaming them
-only pays off together with redirects; **not proposed for the launch.**
+- Every address starts with its language prefix, `/en/` or `/de/`
+  ([DR-004](../../sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
+- Slugs are English in every language
+  ([DR-008](../../sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
+- Slugs use lower case and hyphens, and every address ends with a slash.
+- Every address of the 2026 site keeps working. Every changed or removed address gets a rule in
+  `content/redirects.yml` (FR-031, FR-022).
+- Utility pages have a short address: `/brand/`, `/quality/`.
+- The inherited addresses `/isaqbproviders/`, `/partner/` (certification bodies), `/service/`
+  (help) and the pair `advanced-level/` and `cpsa-advanced-level/` stay for the launch. The
+  breadcrumb and the labels hide them (P1, P4). They are renamed only together with a redirect.
 
 ## 10. Decisions needed
 
@@ -316,28 +289,35 @@ only pays off together with redirects; **not proposed for the launch.**
 | P4 | Name of the `/service/` hub | Help and documents / Resources / Service | Help and documents |
 | P5 | The two empty pages | give a purpose / remove with redirect | remove for launch, keep "verify a certificate" for ISS-008 |
 | M1 | Module codes as topic tags | yes / no | yes |
-| M3 | Recommended books | attach to modules / drop | decide with the curriculum WGs |
-| V1 | Controlled vocabulary file EN + DE | yes / no | yes, before the German review |
+
+Decided: V1, one vocabulary file in English and German ([atrium#93](https://github.com/isaqb-org/atrium/issues/93), 26 Dec 2026); M3, no books
+([atrium#92](https://github.com/isaqb-org/atrium/issues/92), 30 Dec 2026).
 
 ## 11. How to validate
 
-- **Tree test** of the proposed site map, text only, with the core tasks of section 2 as
+- **Tree test** of the site map, text only, with the core tasks of section 2 as
   questions. For example: "Where would you register for the Advanced Level exam?" or "Where do
   you find what CPSA-F costs?" At least 15 participants per language. This gives the target for
   GOAL-004 an early check: ≥ 80 % name their correct next step.
 - **Open card sort** of the More panel and the footer only (about 20 cards). Those are the parts
-  with the least certain grouping.
+  with the least certain grouping. Card sorts find a structure, tree tests check one, see
+  [[NNg-Testing]](#ref-nng-testing).
 - **After launch:** search queries without results and the visit numbers per section (FR-036)
   show where the structure fails.
 
-## Sources
+## References
 
-- L. Rosenfeld, P. Morville, J. Arango: *Information Architecture for the Web and Beyond*,
-  4th ed., O'Reilly 2015. Chapter 1 of an earlier edition:
-  [Defining Information Architecture](https://oreilly.com/library/view/information-architecture-for/0596527349/ch01.html)
-- Wikipedia: [Information architecture](https://en.wikipedia.org/wiki/Information_architecture)
-- NN/g: [Information Architecture Study Guide](https://www.nngroup.com/articles/ia-study-guide/)
-- NN/g: [Card Sorting vs. Tree Testing](https://www.nngroup.com/articles/card-sorting-tree-testing-differences/)
-- iSAQB brand guide 1.1, chapter 08 (header, More, page patterns, overview pages)
-- isaqb.org site repository: `content/`, `src/lib/site.ts`, `src/lib/hub-drafts.ts`, `src/layouts/Layout.astro`
-- atrium wiki: GOAL-002, GOAL-004, ISS-005, ISS-006, ISS-008, DR-004, DR-008, FR-009, FR-031, FR-036, FR-038, FR-039
+- <a id="ref-rosenfeld2015"></a>**[Rosenfeld+2015]** L. Rosenfeld, P. Morville, J. Arango:
+  [*Information Architecture for the Web and Beyond*](https://www.oreilly.com/library/view/information-architecture-4th/9781491913529/),
+  4th ed., O'Reilly 2015.
+- <a id="ref-nng-ia"></a>**[NNg-IA]** Nielsen Norman Group:
+  [Information Architecture Study Guide](https://www.nngroup.com/articles/ia-study-guide/).
+- <a id="ref-nng-testing"></a>**[NNg-Testing]** Nielsen Norman Group:
+  [Card Sorting vs. Tree Testing](https://www.nngroup.com/articles/card-sorting-tree-testing-differences/).
+- <a id="ref-wikipedia"></a>**[Wikipedia-IA]** Wikipedia:
+  [Information architecture](https://en.wikipedia.org/wiki/Information_architecture).
+- <a id="ref-brandguide"></a>**[Brandguide]** iSAQB brand guide, version 1.3 of 29 December 2026,
+  [`isaqb-brand-guide/dist/isaqb-brand-guide-1.3.html`](../../isaqb-brand-guide/dist/isaqb-brand-guide-1.3.html);
+  chapter 08 for header, More panel, page patterns and overview pages.
+- isaqb.org site repository: `content/`, `src/lib/site.ts`, `content/vocabulary.yml`, `content/navigation.yml`, `src/lib/hub-drafts.ts`, `src/lib/search-index.ts`, `src/layouts/Layout.astro`
+- atrium wiki: GOAL-002, GOAL-004, ISS-006, ISS-008, DR-004, DR-008, FR-001 to FR-008, FR-009, FR-022, FR-031, FR-036, FR-038, FR-039, QR-001

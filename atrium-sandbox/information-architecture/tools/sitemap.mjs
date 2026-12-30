@@ -1,8 +1,11 @@
-// Writes sitemap-proposed.svg: the proposed site map of section 4.2 of ia-draft.md.
+// Writes sitemap.svg: the site map of section 4 of ia-draft.md, with Montserrat embedded so it renders the same everywhere.
+// Labels as in content/vocabulary.yml of the site repository (section 6).
 // Run: node tools/sitemap.mjs   (from atrium-sandbox/information-architecture)
 // Entry: [label, options], options: d = depth (0..2), tag = decision id, dashed = proposed/undecided,
 // group = a group heading of the More panel (not a link), note = small grey second line.
 import fs from 'node:fs';
+
+const FONT = fs.readFileSync(new URL('../../../isaqb-brand-guide/assets/fonts/montserrat.woff2', import.meta.url)).toString('base64');
 
 const C = { ink: '#091C24', body: '#2B3A42', teal: '#0E3C4C', orange: '#FD9800', page: '#FBF8F3', mist: '#F4EEE5', grey: '#5B6A72' };
 
@@ -13,14 +16,14 @@ const columns = [
     ['Foundation Level (CPSA-F)', { d: 1 }],
     ['Advanced Level (CPSA-A)', { d: 1, tag: 'P1', note: 'parent of Modules' }],
     ['Modules', { d: 2, note: '22, by 3 areas of competence' }],
-    ['Exams', { tag: 'P2' }],
+    ['CPSA Examinations', { tag: 'P2' }],
     ['Foundation Level exam', { d: 1 }],
     ['Advanced Level exam', { d: 1 }],
     ['Certification bodies', { note: '12 profiles' }],
     ['Verify a certificate', { tag: 'P5', dashed: true, note: 'or remove the empty pages' }],
   ] },
   { title: 'Trainings', kind: 'header', items: [
-    ['Find a training', { note: '~590 upcoming dates' }],
+    ['Find a CPSA training', { note: '~590 upcoming dates' }],
     ['Training providers', { note: '66 profiles' }],
   ] },
   { title: 'Partners', kind: 'header', items: [
@@ -37,7 +40,7 @@ const columns = [
     ['FAQ', { note: '34 entries' }],
     ['Contact', {}],
     ['Downloads', { note: '52 documents' }],
-    ['CPSA Glossary', {}],
+    ['CPSA glossary', {}],
     ['Stay up to date', { group: true }],
     ['News', { note: '23 items' }],
     ['Blog', { note: '52 posts' }],
@@ -51,7 +54,8 @@ const columns = [
     ['Community', { d: 1 }],
     ['Code of conduct', { d: 1 }],
     ['Legal', { group: true }],
-    ['Imprint · Privacy · Trademarks', {}],
+    ['Imprint · Privacy policy', {}],
+    ['Trademarks', {}],
     ['Status (status.isaqb.org)', {}],
     ['Log in', {}],
     ['Site', { group: true }],
@@ -130,13 +134,14 @@ util.push(`<rect x="${M + 560}" y="${ly - 15}" width="22" height="18" rx="4" fil
 util.push(`<rect x="${M + 770}" y="${ly - 15}" width="22" height="18" fill="${C.mist}"/><text x="${M + 802}" y="${ly}" class="n2">group heading, not a link</text>`);
 util.push(tag(M + 1010, ly - 16, 'P1'));
 util.push(`<text x="${M + 1054}" y="${ly}" class="n2">decision needed, see section 10</text>`);
-util.push(`<text x="${W - M}" y="${ly + 30}" text-anchor="end" class="n">Proposed site map, IA draft 26 Dec 2026 · site main f46014f · brand guide 1.1 ch. 08 · labels in English</text>`);
+util.push(`<text x="${W - M}" y="${ly + 30}" text-anchor="end" class="n">Site map of isaqb.org · information architecture, 30 Dec 2026 · brand guide 1.3 ch. 08 · labels from content/vocabulary.yml, in English</text>`);
 const H = ly + 50;
 
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
-  <title id="t">Proposed site map of isaqb.org</title>
-  <desc id="d">Home leads to four header entries, Certifications, Trainings, Partners and Events, each a plain link to its overview page, and to the More panel with the groups Help and documents and Stay up to date plus Log in. About us, legal pages, the brand guide and the quality page are in the footer. Search, the language switch and the breadcrumb are on every page. Orange tags P1 to P5 mark the decisions listed in section 10 of the draft.</desc>
+  <title id="t">Site map of isaqb.org</title>
+  <desc id="d">Home leads to four header entries, Certifications, Trainings, Partners and Events, each a plain link to its overview page, and to the More panel with the groups Help and documents and Stay up to date plus Log in. About us, legal pages, the brand guide and the quality page are in the footer. Search, the language switch and the breadcrumb are on every page. Orange tags P1 to P5 mark the decisions listed in section 10 of the information architecture.</desc>
   <style>
+    @font-face{font-family:Montserrat;src:url(data:font/woff2;base64,${FONT}) format('woff2');font-weight:100 900}
     .h{font-size:19px;font-weight:700}.l{font-size:15px;font-weight:700;fill:${C.ink}}.l2{font-size:14px;font-weight:500;fill:${C.ink}}
     .n{font-size:12px;fill:${C.grey}}.n2{font-size:13px;fill:${C.body}}.g{font-size:13px;font-weight:500;fill:${C.body}}
     .cap{font-size:12px;font-weight:700;letter-spacing:.08em;fill:${C.grey}}.tag{font-size:12px;font-weight:700;fill:${C.ink}}
@@ -148,5 +153,5 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" wid
   ${util.join('\n  ')}
 </svg>
 `;
-fs.writeFileSync(new URL('../sitemap-proposed.svg', import.meta.url), svg);
-console.log('wrote sitemap-proposed.svg', W, 'x', H);
+fs.writeFileSync(new URL('../sitemap.svg', import.meta.url), svg);
+console.log('wrote sitemap.svg', W, 'x', H);
