@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Rank and group results"
 status: draft
 created: 2026-11-25
-updated: 2026-12-28
+updated: 2026-12-31
 sources: ["[[SRC-014-categorised-results]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]"]
-related: ["[[DT-034-content-tag]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[FR-005-tolerate-typos-and-spellings]]", "[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]"]
+related: ["[[DT-034-content-tag]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[FR-005-tolerate-typos-and-spellings]]", "[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-048-glossary]]", "[[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story
@@ -30,6 +30,8 @@ As a **visitor** I want **the best results on top and grouped by kind**, so that
 
 - **Given** results of several [[DT-034-content-tag|content tags]] **when** the popup or the results page shows them **then** each page appears once, grouped by its main tag, and each group shows the name of its tag from the [[DT-047-site-vocabulary|site vocabulary]] and its hit count.
 - **Given** a query hits titles and text **then** title hits come before text hits, and exact hits before fuzzy ones, within each group.
+- **Given** a query matches terms of the [[DT-048-glossary|glossary]] **then** the popup and the results page show them in a group of their own, "Glossary", never mixed with other results. The popup always shows this group, however many other groups have hits.
+- **Given** the results page has several groups **then** links at the top name every group with its hit count and lead to it.
 - **Given** the fixed query list of the site search **then** the expected result is in first place in at least 80 % of the cases.
 - **Given** a tag has no results **then** its group is not shown.
 - **Given** a query matches [[DT-020-training-date|training dates]] **then** the group "Training date" shows only the next 3 matching dates and the link "Show all in the training finder". The link opens the [[DT-028-training-finder|training finder]] with filters preset where the query names a module, city or language ("Foundation Berlin").
@@ -42,3 +44,7 @@ As a **visitor** I want **the best results on top and grouped by kind**, so that
 
 > [!note] Open points
 > The tags are defined in [[DT-034-content-tag|content tag]].
+
+## History
+
+> Group of its own for glossary terms added by the human, 2026-12-31. The links to the groups were proposed by the agent.
