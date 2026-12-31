@@ -5,7 +5,7 @@ title: Complete site search
 status: draft
 created: 2026-12-22
 updated: 2026-12-31
-sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-065-search-aliases-other-words-visitors-use]]"]
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-065-site-search-without-training-dates-and-synonyms]]"]
 related: ["[[FR-001-site-search]]", "[[FR-005-tolerate-typos-and-spellings]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
 tags: [roadmap-entry]
 kind: deliverable

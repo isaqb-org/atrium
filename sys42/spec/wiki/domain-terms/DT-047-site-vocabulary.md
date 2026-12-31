@@ -5,8 +5,8 @@ title: site vocabulary
 status: draft
 created: 2026-12-28
 updated: 2026-12-31
-sources: ["[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-065-search-aliases-other-words-visitors-use]]"]
-related: ["[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-031-isaqb-terminology]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-039-site-repository]]", "[[STK-012-product-owner]]", "[[STK-007-editorial-team]]", "[[DT-027-atrium]]", "[[CC-001-information-architecture]]", "[[DT-054-search-alias]]", "[[FR-006-find-a-page-by-an-alias]]"]
+sources: ["[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-065-site-search-without-training-dates-and-synonyms]]", "[[SRC-066-search-aliases-other-words-visitors-use]]"]
+related: ["[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[DT-031-isaqb-terminology]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-039-site-repository]]", "[[STK-012-product-owner]]", "[[STK-007-editorial-team]]", "[[DT-027-atrium]]", "[[CC-001-information-architecture]]", "[[DT-054-search-alias]]", "[[FR-068-find-a-page-by-an-alias]]"]
 tags: [domain-term, atrium]
 aliases: []
 translations: {de: "Website-Vokabular"}

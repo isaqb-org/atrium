@@ -116,7 +116,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-003-show-all-results-on-a-results-page]]: Show all results on a results page
 - [[FR-004-rank-and-group-results]]: Rank and group results
 - [[FR-005-tolerate-typos-and-spellings]]: Tolerate typos and spellings
-- [[FR-006-find-a-page-by-an-alias]]: Find a page by an alias
+- [[FR-006-find-a-term-by-synonym]]: Find a term by synonym
 - [[FR-007-search-all-public-content]]: Search all public content
 - [[FR-008-operate-the-search-by-keyboard]]: Operate the search by keyboard
 - [[FR-009-offer-a-page-per-curriculum-version]]: Offer a page per curriculum version
@@ -177,6 +177,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-065-show-the-information-architecture-at-isaqb-org-ia]]: Show the information architecture at isaqb.org/ia
 - [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
 - [[FR-067-keep-the-search-aliases-correct]]: Keep the search aliases correct
+- [[FR-068-find-a-page-by-an-alias]]: Find a page by an alias
 
 ## Quality requirements
 
@@ -358,4 +359,5 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-062-provider-neutrality]]: Provider neutrality
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
 - [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
-- [[SRC-065-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
+- [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
+- [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use

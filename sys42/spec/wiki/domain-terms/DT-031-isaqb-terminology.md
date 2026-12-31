@@ -5,8 +5,8 @@ title: "iSAQB terminology"
 status: draft
 created: 2026-11-25
 updated: 2026-12-31
-sources: ["[[SRC-001-domain-terms]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-065-search-aliases-other-words-visitors-use]]"]
-related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[STK-007-editorial-team]]", "[[GOAL-002-excellent-usability]]", "[[GOAL-005-multilingual-platform]]", "[[FR-001-site-search]]", "[[FR-006-find-a-page-by-an-alias]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[DT-047-site-vocabulary]]", "[[DT-048-glossary]]", "[[STK-015-glossary-working-group]]", "[[DT-054-search-alias]]"]
+sources: ["[[SRC-001-domain-terms]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-065-site-search-without-training-dates-and-synonyms]]", "[[SRC-066-search-aliases-other-words-visitors-use]]"]
+related: ["[[DT-027-atrium]]", "[[DT-033-content-contributor]]", "[[STK-007-editorial-team]]", "[[GOAL-002-excellent-usability]]", "[[GOAL-005-multilingual-platform]]", "[[FR-001-site-search]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[DT-047-site-vocabulary]]", "[[DT-048-glossary]]", "[[STK-015-glossary-working-group]]", "[[DT-054-search-alias]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["public glossary"]
 translations: {}

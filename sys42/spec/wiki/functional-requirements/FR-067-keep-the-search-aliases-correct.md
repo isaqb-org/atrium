@@ -5,8 +5,8 @@ title: Keep the search aliases correct
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-065-search-aliases-other-words-visitors-use]]"]
-related: ["[[DT-054-search-alias]]", "[[FR-006-find-a-page-by-an-alias]]", "[[STK-007-editorial-team]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-051-who-reviews-the-search-aliases-and-how-often]]"]
+sources: ["[[SRC-066-search-aliases-other-words-visitors-use]]"]
+related: ["[[DT-054-search-alias]]", "[[FR-068-find-a-page-by-an-alias]]", "[[STK-007-editorial-team]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[ISS-051-who-reviews-the-search-aliases-and-how-often]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story
@@ -28,7 +28,7 @@ As the **[[STK-007-editorial-team|editorial team]]** I want **the [[DT-054-searc
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** an alias belongs to two pages, or is the name of another page **when** the site is built **then** the build stops and names both ([[SRC-065-search-aliases-other-words-visitors-use#Decisions in the opening round|SRC-065]]). If a second page fits too, it can carry the word as related.
+- **Given** an alias belongs to two pages, or is the name of another page **when** the site is built **then** the build stops and names both ([[SRC-066-search-aliases-other-words-visitors-use#Decisions in the opening round|SRC-066]]). If a second page fits too, it can carry the word as related.
 - **Given** an alias repeats the name of its own page, or differs from it only by upper case, hyphen, space or umlaut **when** the site is built **then** the build stops and names it.
 - **Given** the fixed list of typical queries ([[FR-001-site-search|FR-001]]) **then** it holds queries by alias in English and German, and every build runs them.
 - **Given** the aliases are reviewed **then** the review rests on new and renamed pages, on questions to the office and the working groups, and on the list of typical queries. Search queries are never recorded, not even those without a hit.

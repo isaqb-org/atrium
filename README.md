@@ -117,7 +117,7 @@ there twice. `tests/search-aliases.test.mjs` in the site repository holds typica
 [issue 120](https://github.com/isaqb-org/atrium/issues/120). Who does it and how often is still open.
 
 **Rules.** [What an alias is](sys42/spec/wiki/domain-terms/DT-054-search-alias.md),
-[how the search uses it](sys42/spec/wiki/functional-requirements/FR-006-find-a-page-by-an-alias.md),
+[how the search uses it](sys42/spec/wiki/functional-requirements/FR-068-find-a-page-by-an-alias.md),
 [the order of results](sys42/spec/wiki/functional-requirements/FR-004-rank-and-group-results.md) and
 [how it is checked and reviewed](sys42/spec/wiki/functional-requirements/FR-067-keep-the-search-aliases-correct.md).
 

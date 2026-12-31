@@ -1,12 +1,11 @@
 ---
-id: FR-006
+id: FR-068
 type: functional-requirement
-title: "Find a page by an alias"
-aliases: ["Find a term by synonym"]
+title: Find a page by an alias
 status: draft
-created: 2026-11-25
+created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-016-find-by-synonym]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-065-search-aliases-other-words-visitors-use]]"]
+sources: ["[[SRC-066-search-aliases-other-words-visitors-use]]"]
 related: ["[[DT-054-search-alias]]", "[[FR-067-keep-the-search-aliases-correct]]", "[[FR-004-rank-and-group-results]]", "[[FR-005-tolerate-typos-and-spellings]]", "[[DT-016-training-provider]]", "[[DT-017-trainer]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
@@ -15,7 +14,7 @@ parent: ["[[FR-001-site-search]]"]
 building-blocks: []
 priority: Should
 lane: backbone
-order: 6
+order:
 goal: ["[[GOAL-002-excellent-usability]]"]
 delivery:
 delivery-checked:

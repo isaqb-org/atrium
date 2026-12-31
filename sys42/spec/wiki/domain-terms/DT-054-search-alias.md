@@ -5,10 +5,10 @@ title: search alias
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-065-search-aliases-other-words-visitors-use]]"]
-related: ["[[FR-006-find-a-page-by-an-alias]]", "[[FR-067-keep-the-search-aliases-correct]]", "[[DT-036-site-search]]", "[[DT-047-site-vocabulary]]", "[[DT-017-trainer]]", "[[FR-005-tolerate-typos-and-spellings]]"]
+sources: ["[[SRC-066-search-aliases-other-words-visitors-use]]"]
+related: ["[[FR-068-find-a-page-by-an-alias]]", "[[FR-067-keep-the-search-aliases-correct]]", "[[DT-036-site-search]]", "[[DT-047-site-vocabulary]]", "[[DT-017-trainer]]", "[[FR-005-tolerate-typos-and-spellings]]"]
 tags: [domain-term, atrium]
-aliases: ["alias", "synonym"]
+aliases: ["alias"]
 translations: {de: "Suchalias"}
 bounded-context: atrium
 agreed: false

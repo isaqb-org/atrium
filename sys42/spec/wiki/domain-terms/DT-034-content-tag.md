@@ -5,7 +5,7 @@ title: "content tag"
 status: draft
 created: 2026-11-25
 updated: 2026-12-31
-sources: ["[[SRC-014-categorised-results]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]", "[[SRC-031-curriculum-downloads]]", "[[SRC-032-faq-page]]", "[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-044-members-page]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
+sources: ["[[SRC-014-categorised-results]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-030-list-of-certification-bodies]]", "[[SRC-031-curriculum-downloads]]", "[[SRC-032-faq-page]]", "[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-044-members-page]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-065-site-search-without-training-dates-and-synonyms]]"]
 related: ["[[DT-036-site-search]]", "[[DT-032-module-page]]", "[[DT-035-curriculum-page]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-030-provider-page]]", "[[STK-014-academic-partner]]", "[[DT-031-isaqb-terminology]]", "[[DT-002-isaqb-association]]", "[[DT-004-member]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[FR-003-show-all-results-on-a-results-page]]", "[[FR-004-rank-and-group-results]]", "[[FR-007-search-all-public-content]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-010-expert-level]]", "[[DT-038-home-page]]", "[[DT-040-certification-body-page]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-020-show-the-list-of-certification-bodies]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[DT-043-faq-entry]]", "[[FR-023-answer-frequent-questions-on-pages-of-their-own]]", "[[DT-045-topic-tag]]", "[[FR-042-show-the-public-members-page]]", "[[DT-047-site-vocabulary]]", "[[DT-048-glossary]]", "[[CC-001-information-architecture]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
@@ -24,7 +24,7 @@ stereotype:
 | Content tag | Holds |
 |---|---|
 | Module | [[DT-032-module-page|Module pages]] of the Foundation Level and the Advanced Level modules, the [[DT-010-expert-level|Expert Level]] page, and [[DT-035-curriculum-page|curriculum pages]] |
-| Training date | Upcoming [[DT-020-training-date|training dates]]. In the search: the next 3 matching dates and a link into the [[DT-028-training-finder|training finder]] |
+| Training date | Upcoming [[DT-020-training-date|training dates]]. Not in the site search: the [[DT-028-training-finder|training finder]] finds them |
 | Training provider | [[DT-030-provider-page|Provider pages]] |
 | Certification body | [[DT-040-certification-body-page|Certification body pages]] |
 | Academic partner | Pages of [[STK-014-academic-partner|academic partners]] |
