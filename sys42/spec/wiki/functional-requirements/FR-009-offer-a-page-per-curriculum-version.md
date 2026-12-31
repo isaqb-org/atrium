@@ -4,8 +4,8 @@ type: functional-requirement
 title: "Offer a page per curriculum version"
 status: draft
 created: 2026-11-25
-updated: 2026-12-24
-sources: ["[[SRC-019-curriculum-pages]]", "[[SRC-031-curriculum-downloads]]", "[[SRC-042-re-organize-curricula-downloads]]"]
+updated: 2026-12-31
+sources: ["[[SRC-019-curriculum-pages]]", "[[SRC-031-curriculum-downloads]]", "[[SRC-042-re-organize-curricula-downloads]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
 related: ["[[DT-035-curriculum-page]]", "[[DT-032-module-page]]", "[[DT-012-curriculum]]", "[[DT-034-content-tag]]", "[[EIF-001-public-isaqb-org]]", "[[DT-042-curriculum-repository]]", "[[STK-007-editorial-team]]", "[[FR-038-reach-every-curriculum-from-the-module-table]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
@@ -35,7 +35,7 @@ As a **certification prospect** I want **a page for each curriculum version**, s
 - **Given** a new curriculum version is released **then** three versions at most have a page: the upcoming (if announced), the current and the previous one.
 - **Given** the page of the previous version **then** it says that it is superseded and links to the current version, so trainers can update their material from old to new.
 - **Given** a version older than the previous one **then** it has no page of its own; its download stays in the version history on the current version's page.
-- **Given** the site search **then** curriculum pages carry the main tag "Curriculum" and module pages the main tag "Module" ([[DT-034-content-tag|content tag]]).
+- **Given** the site search **then** curriculum pages and module pages carry the main tag "Module" ([[DT-034-content-tag|content tag]]).
 
 ## Hierarchy
 

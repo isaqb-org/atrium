@@ -4,8 +4,8 @@ type: functional-requirement
 title: Show the public members page
 status: draft
 created: 2026-12-24
-updated: 2026-12-24
-sources: ["[[SRC-044-members-page]]"]
+updated: 2026-12-31
+sources: ["[[SRC-044-members-page]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
 related: ["[[DT-046-member-profile]]", "[[DT-004-member]]", "[[EIF-002-isaqb-ldap-directory]]", "[[DT-034-content-tag]]", "[[FR-043-filter-the-members-by-body-and-training]]", "[[FR-045-leave-the-members-page]]", "[[FR-046-show-the-supporting-members]]", "[[ISS-041-may-members-be-listed-publicly-by-default]]"]
 tags: [functional-requirement, member-profile]
 stereotype: agile
@@ -36,7 +36,7 @@ As a **visitor or [[STK-003-member|member]]** I want **to see who the members of
 - **Given** a change of name, status or roles in the [[EIF-002-isaqb-ldap-directory|LDAP directory]] **then** the page follows within 24 hours.
 - **Given** the page **then** all entries stand on one page, in alphabetical order by last name ([[SRC-044-members-page#Closing round|SRC-044, Q3]]).
 - **Given** the overview page "About us" and the footer column "Association" **then** both link to the page, labelled "Members", in German "Mitglieder".
-- **Given** the site search **then** the page carries the main [[DT-034-content-tag|content tag]] "Organisation" and finds a member by name ([[SRC-044-members-page#Closing round|SRC-044, Q4]]).
+- **Given** the site search **then** the page carries the main [[DT-034-content-tag|content tag]] "Page" and finds a member by name ([[SRC-044-members-page#Closing round|SRC-044, Q4]]).
 - **Given** a search engine such as Google **then** the page asks it not to list the page (noindex).
 
 ## Hierarchy
