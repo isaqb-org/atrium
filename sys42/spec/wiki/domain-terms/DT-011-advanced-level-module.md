@@ -4,9 +4,9 @@ type: domain-term
 title: "Advanced Level module"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]"]
-related: ["[[DT-009-advanced-level]]", "[[DT-012-curriculum]]", "[[DT-019-training]]", "[[DT-032-module-page]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[GOAL-004-clear-path-to-certification]]"]
+related: ["[[DT-009-advanced-level]]", "[[DT-012-curriculum]]", "[[DT-019-training]]", "[[DT-032-module-page]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[GOAL-004-clear-path-to-certification]]", "[[DT-052-credit-point]]"]
 tags: ["domain-term", "certification"]
 aliases: ["Advanced module", "CPSA-A module", "module"]
 translations: {de: "Advanced-Level-Modul"}
@@ -17,7 +17,7 @@ stereotype:
 
 # Advanced Level module
 
-**Definition.** A self-contained [[DT-009-advanced-level|Advanced Level]] topic with its own [[DT-012-curriculum|curriculum]] and a fixed number of credit points per competence area.
+**Definition.** A self-contained [[DT-009-advanced-level|Advanced Level]] topic with its own [[DT-012-curriculum|curriculum]] and a fixed number of [[DT-052-credit-point|credit points]] per competence area.
 
 **In context.** Attending an accredited [[DT-019-training|training]] for a module earns its credit points toward the Advanced Level.
 

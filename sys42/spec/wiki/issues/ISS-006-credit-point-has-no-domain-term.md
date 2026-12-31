@@ -2,18 +2,18 @@
 id: ISS-006
 type: issue
 title: "Credit point needs a domain term"
-status: open
+status: resolved
 created: 2026-11-25
-updated: 2026-11-25
-sources: ["[[SRC-001-domain-terms]]"]
-related: ["[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-015-certificate-of-attendance]]", "[[DT-032-module-page]]"]
+updated: 2026-12-31
+sources: ["[[SRC-001-domain-terms]]", "[[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch]]"]
+related: ["[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-015-certificate-of-attendance]]", "[[DT-032-module-page]]", "[[DT-052-credit-point]]"]
 tags: [issue]
 severity: minor
 kind: gap
 category: content
 raised-by: agent
 owner: "[[STK-007-editorial-team]]"
-resolved: null
+resolved: 2026-12-31
 ---
 
 # Credit point needs a domain term
@@ -28,4 +28,4 @@ resolved: null
 1. Add the domain term with the proposed definition.
 2. Leave it undefined.
 
-**Resolution.** —
+**Resolution.** Option 1: [[DT-052-credit-point|credit point]] is a domain term with the proposed definition ([[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch#Closing round|SRC-056, Q2]]).
