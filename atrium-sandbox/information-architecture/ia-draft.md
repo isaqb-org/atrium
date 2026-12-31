@@ -1,13 +1,13 @@
 ---
-title: "Information architecture of isaqb.org — draft"
-date: 2026-12-26
+title: "Information architecture of isaqb.org"
+date: 2026-12-31
 status: WIP from the atrium POs
 based-on: site repository main f46014f (23 Dec 2026), brand guide 1.3, atrium GOAL-002 and GOAL-004
 ---
 
-# Proposal for an Information Architecture of isaqb.org
+# Information Architecture of isaqb.org
 
-This proposal describes how the new isaqb.org shall be organised: its content, groups, labels,
+This document describes how the new isaqb.org shall be organised: its content, groups, labels,
 navigation, search and addresses, with a target structure. 
 
 It's work in progress, major changes need the atrium POs.
@@ -62,7 +62,7 @@ is still open.
 | Everyone | Look up a term | More → CPSA Glossary | agreed |
 | Everyone | Find a given page, e.g. the CPSA-F exam fee | Search | agreed |
 | Training provider (prospective) | Learn how to get accredited | Partners → Become a training provider | proposal |
-| Training provider | Update its own profile | Log in | proposal (RDM-002) |
+| Training provider | Update its own profile | Log in → *Training provider data maintenance* | agreed ([FR-033](../../sys42/spec/wiki/functional-requirements/FR-033-show-the-services-an-account-may-use.md), RDM-002) |
 | Training provider | Maintain its training dates | Log in → *Training dates maintenance* | agreed ([FR-034](../../sys42/spec/wiki/functional-requirements/FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live.md)) |
 | Training dates admin | Clear up dubious training dates of all providers | Log in → *Training dates maintenance* | agreed ([FR-058](../../sys42/spec/wiki/functional-requirements/FR-058-clear-up-dubious-training-dates.md)) |
 | Academic partner (prospective) | Learn how to join | Partners → Become an academic partner | proposal |
@@ -227,12 +227,13 @@ literature. Each iSAQB curriculum keeps a detailed reference list of its own. Th
 [Foundation Level curriculum](https://public.isaqb.org/curriculum-foundation/) as its example
 (decided 30 Dec 2026, [atrium#92](https://github.com/isaqb-org/atrium/issues/92)).
 
-Proposals:
+**M1. The module codes are a shared key.** One module code (`DDD`, `WEBSEC` …) ties together the
+module page, its training dates, its curriculum versions, its FAQ entries and the articles about it.
+The codes are used as topic tags where they apply (FR-039; decided 31 Dec 2026,
+[atrium#91](https://github.com/isaqb-org/atrium/issues/91)).
 
-- **M1. Reuse the module codes as a shared key.** One module code (`DDD`, `WEBSEC` …) should tie
-  together the module page, its training dates, its curriculum versions, its FAQ entries and the
-  articles about it. The blog already carries these codes in the old field `categories`. FR-039
-  replaces that field with topic tags, so keep the module codes *as* topic tags where they apply.
+Proposal:
+
 - **M2. Give the FAQ topics the same vocabulary as the sections.** Exams, Credit points,
   Trainings, Membership. Then the search can group FAQ hits next to the topic pages they belong
   to.
@@ -296,10 +297,7 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
 | P3 | What happens to Events in the header? | dated overview / swap with Blog-News / keep as is | dated overview, review with visit numbers |
 | P4 | Name of the `/service/` hub | Help and documents / Resources / Service | Help and documents |
 | P5 | The two empty pages | give a purpose / remove with redirect | remove for launch, keep "verify a certificate" for ISS-008 |
-| M1 | Module codes as topic tags | yes / no | yes |
 
-Decided: V1, one vocabulary file in English and German ([atrium#93](https://github.com/isaqb-org/atrium/issues/93), 26 Dec 2026); M3, no books
-([atrium#92](https://github.com/isaqb-org/atrium/issues/92), 30 Dec 2026).
 
 ## 11. How to validate
 

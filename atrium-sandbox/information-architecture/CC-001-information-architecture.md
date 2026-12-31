@@ -4,7 +4,7 @@ type: crosscutting-concept
 title: Information architecture
 status: draft
 created: 2026-12-26
-updated: 2026-12-26
+updated: 2026-12-31
 sources: []
 related: ["[[DT-038-home-page]]", "[[DT-032-module-page]]", "[[DT-036-site-search]]", "[[DT-045-topic-tag]]", "[[STK-004-certification-prospect]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]"]
 tags: [crosscutting-concept]
@@ -47,7 +47,7 @@ body profiles (`/partner/`) sit under Certifications.
 
 | Content type | Facets |
 |---|---|
-| Training date | level, module, language, format, place, date, provider |
+| Training date | level, module, training format, language, country, city, month, provider |
 | Module | area of competence, code, credit points |
 | Article | [[DT-045-topic-tag\|topic tag]], date |
 | FAQ entry | topic |
@@ -59,8 +59,9 @@ FAQ entries and its articles.
 appears in the menu, the breadcrumb, the page title and the search groups.
 
 **Search.** [[DT-036-site-search|Search]] groups results by content type,
-in this order: pages and modules, trainings, FAQ, glossary terms, providers
-and partners, articles.
+in this order: modules, pages, training dates, FAQ answers, glossary,
+training providers, academic partners, certification bodies, blog articles,
+news items.
 
 **Addresses.** Every address starts with its language and uses English
 words. Today's addresses keep working through redirects.
@@ -71,4 +72,4 @@ words. Today's addresses keep working through redirects.
 > [!note] Open points
 > The open decisions are tracked in
 > [atrium#85](https://github.com/isaqb-org/atrium/issues/85) and its
-> sub-issues: P1 to P5, M1, M3 and V1.
+> sub-issues: P1 to P5.
