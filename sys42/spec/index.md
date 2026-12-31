@@ -55,6 +55,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-048-glossary]]: glossary
 - [[DT-049-glossary-topic]]: glossary topic
 - [[DT-050-glossary-graph]]: glossary graph
+- [[DT-051-cooperating-provider]]: cooperating provider
 
 ## Goals
 
@@ -85,6 +86,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[STK-013-technical-owner]]: technical owner
 - [[STK-014-academic-partner]]: academic partner
 - [[STK-015-glossary-working-group]]: glossary working group
+- [[STK-016-training-dates-admin]]: training dates admin
 
 ## Context
 - [[CTX-001-atrium-context]]: atrium context
@@ -157,6 +159,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]: Look up a glossary term on a page of its own
 - [[FR-051-browse-the-glossary-from-a-to-z-and-by-topic]]: Browse the glossary from A to Z and by topic
 - [[FR-052-explore-the-glossary-as-a-graph]]: Explore the glossary as a graph
+- [[FR-053-find-an-accredited-training]]: Find an accredited training
+- [[FR-054-share-the-search-as-a-link]]: Share the search as a link
+- [[FR-055-add-a-training-date-to-the-calendar]]: Add a training date to the calendar
+- [[FR-056-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
+- [[FR-057-check-training-dates-by-rules]]: Check training dates by rules
+- [[FR-058-clear-up-dubious-training-dates]]: Clear up dubious training dates
 
 ## Quality requirements
 
@@ -169,6 +177,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[QR-007-a-first-time-user-completes-a-profile-unaided]]: A first-time user completes a profile unaided
 - [[QR-008-profile-data-never-breaks-the-site-build]]: Profile data never breaks the site build
 - [[QR-009-every-profile-change-is-traceable]]: Every profile change is traceable
+- [[QR-010-the-training-finder-keeps-up-with-filtering]]: The training finder keeps up with filtering
 
 ## Constraints
 
@@ -252,6 +261,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]: Does the glossary working group build the export file, and where is it published?
 - [[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]: How does the server keep the statistics page and its shared links behind the login?
 - [[ISS-045-how-does-a-personal-login-identify-roles-and-organisations]]: How does a personal login identify roles and organisations?
+- [[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]: How does atrium check that a training date is accredited?
 
 ## Sources
 
@@ -303,3 +313,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-046-status-link-in-footer]]: Status link in footer
 - [[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]: Glossary and glossary graph on isaqb.org
 - [[SRC-048-statistics-in-atrium]]: Statistics in atrium
+- [[SRC-049-find-an-accredited-training]]: Find an accredited training
+- [[SRC-050-share-the-search-as-a-link]]: Share the search as a link
+- [[SRC-051-add-training-dates-to-the-calendar]]: Add training dates to the calendar
+- [[SRC-052-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
+- [[SRC-053-check-training-dates-by-rules]]: Check training dates by rules
+- [[SRC-054-clear-up-dubious-training-dates]]: Clear up dubious training dates
+- [[SRC-055-email-from-the-board-on-the-training-finder]]: Email from the board on the training finder

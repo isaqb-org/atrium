@@ -4,9 +4,9 @@ type: domain-term
 title: "eLearning"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]"]
-related: ["[[DT-021-training-format]]", "[[DT-023-online-training]]", "[[DT-022-classroom-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]"]
+related: ["[[DT-021-training-format]]", "[[DT-023-online-training]]", "[[DT-022-classroom-training]]", "[[ISS-002-training-format-and-diwan]]", "[[ISS-003-german-names-of-training-formats]]", "[[FR-055-add-a-training-date-to-the-calendar]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["e-learning", "self-paced training"]
 translations: {}

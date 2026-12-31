@@ -4,9 +4,9 @@ type: goal
 title: "Find a fitting training date fast"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-31
 sources: ["[[SRC-005-fast-training-date-search]]"]
-related: ["[[DT-019-training]]", "[[DT-020-training-date]]", "[[DT-021-training-format]]", "[[DT-028-training-finder]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]"]
+related: ["[[DT-019-training]]", "[[DT-020-training-date]]", "[[DT-021-training-format]]", "[[DT-028-training-finder]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-053-find-an-accredited-training]]", "[[FR-054-share-the-search-as-a-link]]", "[[FR-055-add-a-training-date-to-the-calendar]]", "[[FR-056-use-the-finder-s-filters-on-small-screens]]", "[[FR-057-check-training-dates-by-rules]]", "[[FR-058-clear-up-dubious-training-dates]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-002-excellent-usability]]"]
