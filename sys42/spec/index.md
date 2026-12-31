@@ -58,6 +58,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-051-cooperating-provider]]: cooperating provider
 - [[DT-052-credit-point]]: credit point
 - [[DT-053-organisation-profile-app]]: organisation profile app
+- [[DT-054-search-alias]]: search alias
 
 ## Goals
 
@@ -175,6 +176,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-064-count-the-visits-without-cookies]]: Count the visits without cookies
 - [[FR-065-show-the-information-architecture-at-isaqb-org-ia]]: Show the information architecture at isaqb.org/ia
 - [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
+- [[FR-067-keep-the-search-aliases-correct]]: Keep the search aliases correct
+- [[FR-068-find-a-page-by-an-alias]]: Find a page by an alias
 
 ## Quality requirements
 
@@ -288,6 +291,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-048-does-ldap-hold-website-contact-data-and-logo-of-an-organisat]]: Does LDAP hold website, contact data and logo of an organisation?
 - [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
 - [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
+- [[ISS-051-who-reviews-the-search-aliases-and-how-often]]: Who reviews the search aliases, and how often?
 
 ## Sources
 
@@ -356,3 +360,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
 - [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
 - [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
+- [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
