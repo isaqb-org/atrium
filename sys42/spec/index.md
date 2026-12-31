@@ -173,6 +173,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-062-take-over-the-existing-profiles]]: Take over the existing profiles
 - [[FR-063-send-profile-changes-to-ldap]]: Send profile changes to LDAP
 - [[FR-064-count-the-visits-without-cookies]]: Count the visits without cookies
+- [[FR-065-show-the-information-architecture-at-isaqb-org-ia]]: Show the information architecture at isaqb.org/ia
+- [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
 
 ## Quality requirements
 
@@ -213,6 +215,10 @@ every capture (the `sys42-capture` skill, step 7).
 
 - [[BB-001-glossary]]: Glossary
 
+## Crosscutting concepts
+
+- [[CC-001-information-architecture]]: Information architecture
+
 ## Decisions
 
 - [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
@@ -228,6 +234,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-011-separate-the-apps-for-organisation-and-member-profiles]]: Separate the apps for organisation and member profiles
 - [[DR-012-keep-organisation-profiles-in-sqlite]]: Keep organisation profiles in SQLite
 - [[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]: Sync address and descriptions with LDAP in both directions
+- [[DR-014-keep-the-information-architecture-s-master-in-the-site-repos]]: Keep the information architecture's master in the site repository
 
 ## Issues
 
@@ -347,3 +354,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-061-open-source-only]]: Open source only
 - [[SRC-062-provider-neutrality]]: Provider neutrality
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
+- [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
