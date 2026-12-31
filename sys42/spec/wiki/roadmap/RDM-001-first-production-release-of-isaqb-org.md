@@ -4,8 +4,8 @@ type: roadmap-entry
 title: First production release of isaqb.org
 status: draft
 created: 2026-12-22
-updated: 2026-12-28
-sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]"]
+updated: 2026-12-31
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-049-find-an-accredited-training]]", "[[SRC-051-add-training-dates-to-the-calendar]]", "[[SRC-053-check-training-dates-by-rules]]", "[[SRC-054-clear-up-dubious-training-dates]]"]
 related: ["[[FR-001-site-search]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-003-complete-site-search]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[GOAL-005-multilingual-platform]]", "[[DT-020-training-date]]", "[[DT-026-diwan]]", "[[ISS-013-how-does-atrium-get-the-training-data-from-diwan]]", "[[RDM-006-curriculum-pages-and-certification-body-maintenance]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]", "[[ISS-028-how-long-do-the-old-addresses-redirect]]", "[[ISS-029-which-server-answers-with-the-redirects]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-031-which-special-addresses-does-isaqb-org-need]]", "[[ISS-032-how-does-the-search-handle-incomplete-input-and-weigh-result]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]", "[[ISS-034-who-decides-whether-the-first-release-goes-ahead]]", "[[DT-045-topic-tag]]", "[[FR-039-tag-articles-from-one-list]]", "[[FR-040-show-the-topic-tags-of-an-article]]", "[[DT-047-site-vocabulary]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]"]
 tags: [roadmap-entry]
 kind: release
@@ -30,6 +30,12 @@ targets:
   - { to: "[[FR-032-log-in-from-every-page]]" }
   - { to: "[[FR-033-show-the-services-an-account-may-use]]" }
   - { to: "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]" }
+  - { to: "[[FR-053-find-an-accredited-training]]" }
+  - { to: "[[FR-054-share-the-search-as-a-link]]" }
+  - { to: "[[FR-055-add-a-training-date-to-the-calendar]]" }
+  - { to: "[[FR-056-use-the-finder-s-filters-on-small-screens]]" }
+  - { to: "[[FR-057-check-training-dates-by-rules]]" }
+  - { to: "[[FR-058-clear-up-dubious-training-dates]]" }
 uses: []
 ---
 
@@ -44,7 +50,8 @@ uses: []
 - All redirects from today's page addresses and download links, for a grace period ([[ISS-028-how-long-do-the-old-addresses-redirect|ISS-028]]).
 - A login page, reached through the hamburger menu of the top navigation. It uses Keycloak ([[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap|CON-003]]) and shows each account its services ([[FR-032-log-in-from-every-page|FR-032]], [[FR-033-show-the-services-an-account-may-use|FR-033]], [[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]]).
 - Special addresses such as `/brand`, `/imprint`, `/privacy`, `/terms` and `/.well-known/security.txt` ([[ISS-031-which-special-addresses-does-isaqb-org-need|ISS-031]]).
-- An interim app in which [[DT-016-training-provider|training providers]] maintain their [[DT-020-training-date|training dates]] until [[DT-026-diwan|DIWAN]] is live. It stores them in SQLite ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]). More requirements are collected in [atrium#52](https://github.com/isaqb-org/atrium/issues/52), its interface to DIWAN is open ([[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]]).
+- The [[DT-028-training-finder|training finder]] ([[FR-053-find-an-accredited-training|FR-053]]) without its trainer filter and without eLearning, with the search as a link ([[FR-054-share-the-search-as-a-link|FR-054]]), "Add to calendar" ([[FR-055-add-a-training-date-to-the-calendar|FR-055]]) and filters for small screens ([[FR-056-use-the-finder-s-filters-on-small-screens|FR-056]]).
+- An interim app in which [[DT-016-training-provider|training providers]] maintain their [[DT-020-training-date|training dates]] until [[DT-026-diwan|DIWAN]] is live. It stores them in SQLite ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]), checks them by rules ([[FR-057-check-training-dates-by-rules|FR-057]]) and shows the [[STK-016-training-dates-admin|training dates admin]] the dubious ones ([[FR-058-clear-up-dubious-training-dates|FR-058]]). More requirements are collected in [atrium#52](https://github.com/isaqb-org/atrium/issues/52), its interface to DIWAN is open ([[ISS-013-how-does-atrium-get-the-training-data-from-diwan|ISS-013]]).
 
 **If the interim app is late.** The release does not wait for it. The site then shows the training dates from a static data file, filled from today's site on 2027-01-07, and changes are entered by hand.
 

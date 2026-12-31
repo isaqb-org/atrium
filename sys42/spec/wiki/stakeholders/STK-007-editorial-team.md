@@ -4,9 +4,9 @@ type: stakeholder
 title: "editorial team"
 status: draft
 created: 2026-11-25
-updated: 2026-12-28
+updated: 2026-12-31
 sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
-related: ["[[DT-033-content-contributor]]", "[[DT-006-reviewer]]", "[[DT-031-isaqb-terminology]]", "[[DT-003-isaqb-gmbh]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-001-site-search]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[DT-040-certification-body-page]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]", "[[ISS-026-who-edits-the-certification-body-profiles]]", "[[DT-045-topic-tag]]", "[[DT-047-site-vocabulary]]"]
+related: ["[[DT-033-content-contributor]]", "[[DT-006-reviewer]]", "[[DT-031-isaqb-terminology]]", "[[DT-003-isaqb-gmbh]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-009-keep-clear-path-to-certification-as-objective]]", "[[FR-001-site-search]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[DT-040-certification-body-page]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-029-link-isaqb-s-social-media-accounts-in-the-footer]]", "[[ISS-026-who-edits-the-certification-body-profiles]]", "[[DT-045-topic-tag]]", "[[DT-047-site-vocabulary]]", "[[STK-016-training-dates-admin]]", "[[FR-054-share-the-search-as-a-link]]", "[[FR-058-clear-up-dubious-training-dates]]"]
 tags: [stakeholder]
 aliases: ["editors", "content team"]
 translations: {de: "Redaktion"}

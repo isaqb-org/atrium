@@ -30,19 +30,17 @@ module already chosen.
 3. The prospect sets one or more filters. atrium updates list and hit count
    at once.
 4. atrium lists the matching dates by the rules below.
-5. The prospect compares the dates and opens one.
-6. atrium shows the date's details: zero to three trainers, the provider
-   (logo, name, description, link to its provider page) and the booking
-   link.
-7. The prospect follows the booking link. The provider's booking page opens
-   in a new tab, and the finder keeps its filters. Booking and payment
-   happen at the provider, outside atrium.
+5. The prospect compares the dates in the list. There is no separate view of
+   a single date: the provider's name leads to its provider page.
+6. The prospect follows the booking link of a date. The provider's booking
+   page opens in a new tab, and the finder keeps its filters. Booking and
+   payment happen at the provider, outside atrium.
 
 ## Filters
 
-All filters are optional and combined with AND. Several values within one
-filter combine with OR. Each set filter is visible and removable on its
-own, and the others stay set.
+All filters are optional and combined with AND. Each filter takes one value,
+except Provider, which takes several and combines them with OR. Each set
+filter is visible and removable on its own, and the others stay set.
 
 | Filter | Values and rule | Priority |
 |---|---|---|
@@ -50,10 +48,22 @@ own, and the others stay set.
 | Module | Only modules with upcoming dates, each with its count. Depends on the level; choosing a module sets the level. Can be passed in preset (A2). | Must |
 | Training format | Classroom, online, eLearning, hybrid. | Must |
 | Language | The language the training is held in. | Must |
-| Country, city | City lists only cities of the chosen country that have dates. Hybrid behaves like classroom. If online is also chosen, online dates stay visible: the location filter narrows only dates with a location. | Must |
-| Period | The start lies in the period. eLearning with an availability period fits if it overlaps the period. | Must |
-| Provider | Alphabetical, no highlighting, each with its count. Never preset. | Should |
+| Location: country, city | Two separate filters. City lists only cities of the chosen country that have dates. A chosen country or city shows only dates held there: classroom and hybrid, no online or eLearning dates. | Must |
+| Month | One list of months with their year, for example "March 2027", up to 18 months ahead. No separate year filter. The start lies in the month. eLearning with an availability period fits if it overlaps the month. | Must |
+| Provider | Tag-style: the prospect types part of a name, picks from the matching providers, and each picked provider appears as a tag with its own remove button. Dates of any picked provider match. Alphabetical, no highlighting, each with its count. Never preset. | Should |
 | Trainer | Alphabetical. Finds every date that names the trainer, across providers. | Should |
+
+No filter leads to a dead end:
+
+- A filter that cannot apply is cleared and switched off, and says why in its
+  place. With level "Foundation", the module filter reads "Advanced Level
+  only". With training format "online" or "eLearning", country and city are
+  switched off the same way.
+- A value that would find nothing together with the other set filters stays
+  visible but is greyed out.
+- A link may still hold a combination that cannot apply, for example
+  Foundation with an Advanced Level module. The level wins, and the module is
+  dropped.
 
 ## Rules
 
@@ -65,11 +75,12 @@ own, and the others stay set.
 - **No highlighting.** No date is shown larger, coloured or otherwise
   preferred. No paid placement.
 - **List entry.** Module, level, start and end, training format, language,
-  location (city and country, "online", or both for hybrid), provider.
-  Online dates with time and time zone.
+  location (city and country, "online", or both for hybrid), provider,
+  booking link and "Add to calendar". Trainer names follow later, together
+  with the trainer filter.
 - **No prices, no availability.** atrium shows neither training prices nor
   booking status ("almost full", "waiting list") anywhere: not in the list,
-  the details, the provider pages or the exports. The only prices shown are
+  the provider pages or the exports. The only prices shown are
   the exam fees iSAQB sets itself.
 - **Visibility.** A date drops out after its end date. Dates of providers
   without a valid accreditation do not appear.

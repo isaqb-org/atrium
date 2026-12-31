@@ -4,9 +4,9 @@ type: context
 title: atrium context
 status: draft
 created: 2026-12-17
-updated: 2026-12-30
-sources: ["[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-044-members-page]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-048-statistics-in-atrium]]"]
-related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[STK-003-member]]", "[[FR-041-members-page-and-member-self-service]]", "[[EIF-010-glossary-repository]]", "[[DT-048-glossary]]", "[[STK-015-glossary-working-group]]"]
+updated: 2026-12-31
+sources: ["[[SRC-035-context-systems]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-044-members-page]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-048-statistics-in-atrium]]", "[[SRC-054-clear-up-dubious-training-dates]]"]
+related: ["[[DT-027-atrium]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-003-diwan]]", "[[EIF-004-mail-server]]", "[[EIF-005-map-provider]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-007-forgejo]]", "[[EIF-008-keycloak]]", "[[EIF-009-curriculum-repositories]]", "[[STK-001-training-provider]]", "[[STK-004-certification-prospect]]", "[[STK-007-editorial-team]]", "[[STK-008-operator]]", "[[STK-014-academic-partner]]", "[[FR-032-log-in-from-every-page]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[STK-003-member]]", "[[FR-041-members-page-and-member-self-service]]", "[[EIF-010-glossary-repository]]", "[[DT-048-glossary]]", "[[STK-015-glossary-working-group]]", "[[STK-016-training-dates-admin]]"]
 tags: [context]
 kind: technical
 diagram: generated
@@ -41,6 +41,7 @@ user roles' `provides:`/`receives:` edges; not hand-maintained here.
 **User roles.**
 - [[STK-004-certification-prospect|Certification prospect]] and other visitors — read the public site, sign up for the newsletter.
 - [[STK-001-training-provider|Training provider]] and [[STK-014-academic-partner|academic partner]] — maintain their profile in the admin app.
+- [[STK-016-training-dates-admin|Training dates admin]] — clears up the training dates of all providers, until DIWAN goes live.
 - [[STK-003-member|Member]] — edits the own entry on the members page.
 - [[STK-007-editorial-team|Editorial team]] — maintains the site's content.
 - [[STK-008-operator|Operator]] — issues logins, maintains LDAP, watches profile changes.
