@@ -32,6 +32,7 @@ organisations and correct mistakes.
 12. Operator and editorial team can both hide, restore an earlier state and delete. Deleting needs two confirmations.
 13. The text at the name field tells people to ask the iSAQB office.
 14. The goal for the first version stays 14 days after the first release (RDM-002). It covers step 1 below, without LDAP.
+15. Logos: files up to 1 MB. The app resizes and converts them during the upload. Existing logos stay as they are until someone uploads a new one.
 
 ## What this changes in the wiki
 
@@ -114,31 +115,39 @@ limit applies from the first change on.
 **Logo**
 
 - **Given** I upload a file **then** the app checks its real content, not only its name, and refuses what does not fit, with the reason.
-- **Given** a valid logo **then** I see how it looks in the list, on the profile and on a dark background before I publish.
+- **Given** a valid logo **then** I see how it looks in the white circle, in the list and on the profile before I publish.
 - **Given** a new logo **then** the previous one is kept and can be restored.
+- **Given** a valid logo **then** the app makes the sizes the site needs from it. It keeps the uploaded file, but never publishes it.
 - **Given** an SVG **then** it cannot bring scripts or external references to isaqb.org.
 
-Starting point for the rules is FR-012: PNG, JPG or SVG, landscape, at least
-600 px wide, at most 500 KB. **Many of today's logos miss it:** 30 of 66
-providers' and at least 23 of 44 academic partners' logos are narrower than
-600 px or not landscape. None is larger than 500 KB. So
-either the rules become milder or existing logos stay until they are replaced.
+**Rules for new logos.** They replace those of FR-012 (landscape only, at most
+500 KB). Decided by Gernot on 2026-12-31:
 
-The app can check all of this during the upload (proposal):
-
-| Check | If it fails |
+| Check during the upload | If it fails |
 |---|---|
 | The content really is PNG, JPG or SVG | refused |
-| At most 500 KB | refused |
-| PNG, JPG: at least 600 px wide | refused, with the measured width |
-| Wider than high; for an SVG by its drawing area | refused |
+| At most 1 MB | refused |
+| Landscape or square, not portrait | refused |
+| PNG, JPG: the longer side has at least 600 px | refused, with the measured size. The app never enlarges a logo |
 | SVG without scripts and external references | refused |
-| PNG with transparent background | hint only, it is "preferred" |
+| Not wider than 4:1 | hint: hardly readable in the circle |
+| PNG with transparent background | hint only |
 
-**No rule for dpi.** The wiki has none, and it would say nothing about quality on
-a screen: dpi is only a note in the file on how large to print it. Only the
-number of pixels counts. The 600 px fit the largest display of 300 px: twice
-the pixels, for sharp logos on high-resolution screens.
+**What the app does with the file:** cut off empty margins, scale the longer side
+down to at most 1200 px, convert to WebP, remove notes in the file such as place
+and camera. An SVG is converted as well, so no SVG from outside gets onto isaqb.org.
+
+**Why square is fine.** The home page shows logos in white circles of 120 px, and
+a square fills a circle better than a wide logo does. There a square logo is to
+appear at 80 × 80 px. Until now the site gave every logo a box of 84 × 48 px, so
+a square one appeared at only 48 × 48 px. This can change again if people complain.
+
+**No rule for dpi.** It is only a note in the file on how large to print it. On a
+screen only the number of pixels counts.
+
+**Today's logos,** measured on 2026-12-31, 109 files without the one SVG: none is
+portrait, 9 are square, 18 are wider than 4:1. In 46 the longer side has less than
+600 px. All of them stay.
 
 **Taking over the data**
 
@@ -211,4 +220,3 @@ LDAP), accreditation itself, certification bodies (FR-019), the member app.
 | 1 | Do SQLite and writing to LDAP replace DR-007 and DR-005? | Gernot, Gerrit | yes |
 | 2 | How does the login say which organisations a person acts for? | Gerrit | see issue 116 |
 | 3 | Where do a provider's accredited trainings come from? | Gerrit | see ISS-014 |
-| 4 | Logo rules, and what happens to logos that miss them | Gernot | existing ones stay until replaced |
