@@ -50,7 +50,10 @@ Without this line the list fills up with misspellings and nobody can maintain it
 
 "Trainer" is only related to training providers: a trainer is the person who
 conducts the training, usually employed or contracted by a training provider
-(DT-016, DT-017). Issue 115 still lists it as an alias.
+(DT-016, DT-017). One person can have both roles, for example a self-employed
+trainer with a training provider organisation of their own. That person is
+then a trainer and has a provider, but the two words still mean two different
+things, so "Trainer" does not become an alias.
 
 ## Example: training providers (proposal)
 
@@ -144,11 +147,10 @@ Read in its code on 2026-12-31:
 By Gernot Starke on 2026-12-31:
 
 1. Aliases live in the site vocabulary and in the pages, not in the terminology. This replaces the decision in SRC-045.
-2. "Trainer" is related to training providers, not an alias.
+2. "Trainer" is related to training providers, not an alias. One person can have both roles.
 3. A start list is part of the first release. RDM-003 planned synonyms for later.
 4. Searches must not be recorded. The vocabulary is reviewed by people, as a task in two issues.
 
 Still open: who in the editorial team does the review, and how often.
 
-To follow at Capture: change FR-006, FR-047, DT-031, DT-036, DT-047 and RDM-003,
-and correct point 5 of issue 115 ("trainer" is no alias).
+To follow at Capture: change FR-006, FR-047, DT-031, DT-036, DT-047 and RDM-003.

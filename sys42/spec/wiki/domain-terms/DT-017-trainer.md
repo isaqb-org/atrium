@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** Trainers are named on [[DT-020-training-date|training dates]]. Trainer names are personal data.
 
-**Distinguish from.** [[DT-016-training-provider|Training provider]]: the organisation that offers the training.
+**Distinguish from.** [[DT-016-training-provider|Training provider]]: the organisation or individual that offers the training. Trainers are usually employed or contracted by one. One person can have both roles, for example a self-employed trainer with a training provider organisation of their own ([atrium#120](https://github.com/isaqb-org/atrium/issues/120)).
