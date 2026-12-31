@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Edit the own provider profile"
 status: draft
 created: 2026-11-26
-updated: 2026-12-23
-sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
-related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-015-show-the-public-provider-page]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]"]
+updated: 2026-12-31
+sources: ["[[SRC-022-provider-profile]]", "[[SRC-027-provider-profile-pages]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-057-rules-for-uploaded-logos]]"]
+related: ["[[DT-030-provider-page]]", "[[DT-029-admin-app]]", "[[DT-037-partner-logo-marquee]]", "[[GOAL-005-multilingual-platform]]", "[[FR-011-provider-profile-maintenance]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[FR-015-show-the-public-provider-page]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[QR-007-a-first-time-user-completes-a-profile-unaided]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[FR-060-upload-a-logo]]"]
 tags: [functional-requirement, provider-profile]
 stereotype: agile
 level: story
@@ -40,7 +40,7 @@ As a [[STK-001-training-provider|training provider]] I want **to create and upda
 - **Given** the accredited CPSA trainings of my profile **then** iSAQB sets them after accreditation, and I cannot change them.
 - **Given** the description **then** it is optional in every language; a language without one falls back to English ([[GOAL-005-multilingual-platform|GOAL-005]]). It comes from LDAP ([[ISS-024-how-does-ldap-hold-descriptions-in-several-languages|ISS-024]]).
 - **Given** the description **then** it has at most 230 words per language. The operator keeps to this when maintaining it in LDAP; atrium does not check it ([[SRC-034-provider-and-academic-partner-profile-self-service#Closing round|SRC-034, Q1]]).
-- **Given** the logo **then** it is PNG (transparent background preferred), JPG or SVG; landscape; at least 600 px wide if raster; at most 500 KB. One file serves the marquee (about 160 × 64 px) and the provider page (up to 300 px wide); atrium scales it.
+- **Given** the logo **then** the rules for uploading a logo apply ([[FR-060-upload-a-logo|FR-060]]). One file serves the marquee and the provider page; atrium scales it.
 - **Given** I save a valid change **then** it is public within one hour, without review ([[DR-006-publish-profile-changes-without-review|DR-006]], [[QR-006-a-profile-change-is-public-within-one-hour|QR-006]]).
 - **Given** I want my profile removed **then** I request deletion in the admin app, and the operator deletes it ([[FR-014-manage-provider-accounts|FR-014]]).
 

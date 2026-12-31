@@ -167,6 +167,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-057-check-training-dates-by-rules]]: Check training dates by rules
 - [[FR-058-clear-up-dubious-training-dates]]: Clear up dubious training dates
 - [[FR-059-find-a-small-game-in-the-search]]: Find a small game in the search
+- [[FR-060-upload-a-logo]]: Upload a logo
 
 ## Quality requirements
 
@@ -323,3 +324,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-054-clear-up-dubious-training-dates]]: Clear up dubious training dates
 - [[SRC-055-email-from-the-board-on-the-training-finder]]: Email from the board on the training finder
 - [[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch]]: Easter egg in the site search: the game "Credit Crunch"
+- [[SRC-057-rules-for-uploaded-logos]]: Rules for uploaded logos

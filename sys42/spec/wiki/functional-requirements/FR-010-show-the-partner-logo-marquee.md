@@ -4,9 +4,9 @@ type: functional-requirement
 title: "Show the partner logo marquee"
 status: draft
 created: 2026-11-26
-updated: 2026-12-23
-sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-038-login-on-the-public-site]]"]
-related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]", "[[DT-038-home-page]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DT-014-certification-body]]", "[[DR-006-publish-profile-changes-without-review]]"]
+updated: 2026-12-31
+sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]", "[[SRC-029-certification-body-profiles]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-057-rules-for-uploaded-logos]]"]
+related: ["[[DT-037-partner-logo-marquee]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[GOAL-006-technical-excellence-of-the-running-site]]", "[[DT-016-training-provider]]", "[[DT-030-provider-page]]", "[[STK-001-training-provider]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[DT-006-reviewer]]", "[[DT-038-home-page]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DT-014-certification-body]]", "[[DR-006-publish-profile-changes-without-review]]", "[[FR-060-upload-a-logo]]"]
 tags: [functional-requirement, fairness]
 stereotype: agile
 level: story
@@ -37,7 +37,7 @@ As a [[STK-001-training-provider|training provider]] I want **my logo on the [[D
 - **Given** the mouse pointer is on the marquee or a logo has the keyboard focus **then** the marquee stops.
 - **Given** the marquee **then** it has a visible control to stop it (WCAG 2.2.2).
 - **Given** the visitor has set reduced motion **then** the marquee does not move and shows the logos static, in the random order.
-- **Given** any two logos **then** they get the same area and the same time in the visible area.
+- **Given** any two logos **then** each gets a white circle of the same size, for the same time in the visible area. Inside the circle, each logo is as large as fits without touching the edge ([[SRC-057-rules-for-uploaded-logos#Decisions in the opening round|SRC-057]]).
 - **Given** many visits **then** each provider is about equally often among the first visible logos, measured as in [[GOAL-009-fairness-towards-providers-and-trainers|GOAL-009]] (share of top-k positions within ±10 % of k/n).
 - **Given** the marquee **then** the home page still reaches Lighthouse performance ≥ 95 ([[GOAL-006-technical-excellence-of-the-running-site|GOAL-006]]); logos outside the visible area load only when needed.
 - **Given** the marquee **then** it sets no cookies, tracks nothing and stores no order shown.
