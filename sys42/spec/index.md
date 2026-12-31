@@ -355,3 +355,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-062-provider-neutrality]]: Provider neutrality
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
 - [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
+- [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
