@@ -4,9 +4,9 @@ type: functional-requirement
 title: Show the usage statistics after the login
 status: draft
 created: 2026-12-23
-updated: 2026-12-30
-sources: ["[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-048-statistics-in-atrium]]"]
-related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-008-keycloak]]", "[[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]", "[[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[STK-011-executive-board]]", "[[STK-012-product-owner]]", "[[STK-013-technical-owner]]", "[[STK-008-operator]]"]
+updated: 2026-12-31
+sources: ["[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-048-statistics-in-atrium]]", "[[SRC-063-usage-statistics-without-cookies]]"]
+related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-006-visitor-statistics-service]]", "[[EIF-008-keycloak]]", "[[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]", "[[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[STK-011-executive-board]]", "[[STK-012-product-owner]]", "[[STK-013-technical-owner]]", "[[STK-008-operator]]", "[[FR-064-count-the-visits-without-cookies]]"]
 tags: [functional-requirement, statistics]
 stereotype: agile
 level: story
@@ -46,7 +46,7 @@ As a member of the **[[STK-011-executive-board|executive board]]**, as **CTO** o
 - **Given** the login is enforced for the first time **then** new shared links replace those used before. Until then the page may be open.
 - **Given** the dashboards load from plausible.io **then** the privacy policy says so ([[SRC-048-statistics-in-atrium#Closing round|SRC-048, Q5]]).
 
-Out of scope: atrium's own figures, such as the number of providers, training dates or profile changes. They become a story of their own once someone names the figures they need.
+Out of scope: data from Google Search Console ([[SRC-063-usage-statistics-without-cookies#Closing round|SRC-063, Q4]]), and atrium's own figures, such as the number of providers, training dates or profile changes. The own figures become a story of their own once someone names the figures they need.
 
 ## Hierarchy
 

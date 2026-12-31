@@ -4,9 +4,9 @@ type: functional-requirement
 title: Show the list of certification bodies
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-030-list-of-certification-bodies]]"]
-related: ["[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-016-find-the-right-contact-for-a-concern]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]"]
+updated: 2026-12-31
+sources: ["[[SRC-030-list-of-certification-bodies]]", "[[SRC-062-provider-neutrality]]"]
+related: ["[[DT-014-certification-body]]", "[[DT-040-certification-body-page]]", "[[DT-041-exam-type]]", "[[FR-018-show-the-public-certification-body-page]]", "[[FR-016-find-the-right-contact-for-a-concern]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[CON-008-atrium-favours-no-provider-trainer-or-certification-body]]"]
 tags: [functional-requirement, certification-body]
 stereotype: agile
 level: story

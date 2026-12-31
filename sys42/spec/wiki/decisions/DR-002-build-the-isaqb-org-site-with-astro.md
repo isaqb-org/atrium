@@ -4,9 +4,9 @@ type: decision-record
 title: Build the isaqb.org site with Astro
 status: draft
 created: 2026-12-15
-updated: 2026-12-15
-sources: ["[[SRC-025-site-repository-on-forgejo]]"]
-related: ["[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[STK-012-product-owner]]"]
+updated: 2026-12-31
+sources: ["[[SRC-025-site-repository-on-forgejo]]", "[[SRC-061-open-source-only]]"]
+related: ["[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[STK-012-product-owner]]", "[[CON-007-atrium-is-made-of-open-source-software-only]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture

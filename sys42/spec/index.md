@@ -33,7 +33,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-026-diwan]]: DIWAN
 - [[DT-027-atrium]]: atrium
 - [[DT-028-training-finder]]: training finder
-- [[DT-029-admin-app]]: admin app
+- [[DT-029-admin-apps]]: admin apps
 - [[DT-030-provider-page]]: provider page
 - [[DT-031-isaqb-terminology]]: iSAQB terminology
 - [[DT-032-module-page]]: module page
@@ -56,6 +56,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-049-glossary-topic]]: glossary topic
 - [[DT-050-glossary-graph]]: glossary graph
 - [[DT-051-cooperating-provider]]: cooperating provider
+- [[DT-052-credit-point]]: credit point
+- [[DT-053-organisation-profile-app]]: organisation profile app
 
 ## Goals
 
@@ -165,6 +167,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-056-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
 - [[FR-057-check-training-dates-by-rules]]: Check training dates by rules
 - [[FR-058-clear-up-dubious-training-dates]]: Clear up dubious training dates
+- [[FR-059-find-a-small-game-in-the-search]]: Find a small game in the search
+- [[FR-060-upload-a-logo]]: Upload a logo
+- [[FR-061-maintain-every-organisation-s-profile]]: Maintain every organisation's profile
+- [[FR-062-take-over-the-existing-profiles]]: Take over the existing profiles
+- [[FR-063-send-profile-changes-to-ldap]]: Send profile changes to LDAP
+- [[FR-064-count-the-visits-without-cookies]]: Count the visits without cookies
 
 ## Quality requirements
 
@@ -185,6 +193,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]: The site repository is hosted on iSAQB's Forgejo
 - [[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]: Every atrium login goes through iSAQB's Keycloak with LDAP
 - [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]: atrium runs on iSAQB's infrastructure at Hetzner
+- [[CON-005-the-public-site-needs-no-consent-banner]]: The public site needs no consent banner
+- [[CON-006-atrium-shows-no-training-prices-and-no-availability]]: atrium shows no training prices and no availability
+- [[CON-007-atrium-is-made-of-open-source-software-only]]: atrium is made of open-source software only
+- [[CON-008-atrium-favours-no-provider-trainer-or-certification-body]]: atrium favours no provider, trainer or certification body
 
 ## Roadmap
 
@@ -213,6 +225,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-008-keep-addresses-in-english-in-every-language]]: Keep addresses in English in every language
 - [[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]: Keep the brand guide's master in the site repository
 - [[DR-010-build-the-glossary-pages-from-an-export-of-the-glossary-repo]]: Build the glossary pages from an export of the glossary repository
+- [[DR-011-separate-the-apps-for-organisation-and-member-profiles]]: Separate the apps for organisation and member profiles
+- [[DR-012-keep-organisation-profiles-in-sqlite]]: Keep organisation profiles in SQLite
+- [[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]: Sync address and descriptions with LDAP in both directions
 
 ## Issues
 
@@ -262,6 +277,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]: How does the server keep the statistics page and its shared links behind the login?
 - [[ISS-045-how-does-a-personal-login-identify-roles-and-organisations]]: How does a personal login identify roles and organisations?
 - [[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]: How does atrium check that a training date is accredited?
+- [[ISS-047-may-the-organisation-profile-app-write-to-ldap-and-how]]: May the organisation profile app write to LDAP, and how?
+- [[ISS-048-does-ldap-hold-website-contact-data-and-logo-of-an-organisat]]: Does LDAP hold website, contact data and logo of an organisation?
+- [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
+- [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
 
 ## Sources
 
@@ -320,3 +339,11 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-053-check-training-dates-by-rules]]: Check training dates by rules
 - [[SRC-054-clear-up-dubious-training-dates]]: Clear up dubious training dates
 - [[SRC-055-email-from-the-board-on-the-training-finder]]: Email from the board on the training finder
+- [[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch]]: Easter egg in the site search: the game "Credit Crunch"
+- [[SRC-057-rules-for-uploaded-logos]]: Rules for uploaded logos
+- [[SRC-058-self-service-for-organisation-profiles]]: Self-service for organisation profiles
+- [[SRC-059-no-consent-banner-usage-measurement-without-cookies]]: No consent banner, usage measurement without cookies
+- [[SRC-060-no-training-prices-no-availability]]: No training prices, no availability
+- [[SRC-061-open-source-only]]: Open source only
+- [[SRC-062-provider-neutrality]]: Provider neutrality
+- [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies

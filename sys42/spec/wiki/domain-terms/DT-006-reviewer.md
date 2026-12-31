@@ -6,7 +6,7 @@ status: draft
 created: 2026-11-25
 updated: 2026-12-17
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[DT-033-content-contributor]]", "[[DT-029-admin-app]]", "[[DT-030-provider-page]]", "[[DT-013-accreditation]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[STK-007-editorial-team]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DR-006-publish-profile-changes-without-review]]"]
+related: ["[[DT-033-content-contributor]]", "[[DT-029-admin-apps]]", "[[DT-030-provider-page]]", "[[DT-013-accreditation]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[STK-007-editorial-team]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[DR-006-publish-profile-changes-without-review]]"]
 tags: ["domain-term", "organisation"]
 aliases: ["iSAQB reviewer"]
 translations: {}

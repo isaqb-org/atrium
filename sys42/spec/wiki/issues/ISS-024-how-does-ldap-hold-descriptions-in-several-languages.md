@@ -4,9 +4,9 @@ type: issue
 title: How does LDAP hold descriptions in several languages?
 status: open
 created: 2026-12-17
-updated: 2026-12-17
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[GOAL-005-multilingual-platform]]"]
+updated: 2026-12-31
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[GOAL-005-multilingual-platform]]", "[[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]", "[[FR-063-send-profile-changes-to-ldap]]"]
 tags: [issue]
 severity: major
 kind: question
@@ -18,7 +18,7 @@ resolved: null
 
 # How does LDAP hold descriptions in several languages?
 
-**What's unresolved.** Descriptions come from LDAP in every language ([[DR-005-split-profile-data-between-ldap-and-atrium|DR-005]]). LDAP can hold as many descriptions as needed, but it is not known how the language of each is marked, and which languages today's entries hold.
+**What's unresolved.** Descriptions are kept in step with LDAP in every language ([[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions|DR-013]]). LDAP can hold as many descriptions as needed, but it is not known how the language of each is marked, and which languages today's entries hold.
 
 **Affects.** [[FR-012-edit-the-own-provider-profile|FR-012]], [[FR-015-show-the-public-provider-page|FR-015]], [[FR-026-copy-ldap-data-into-the-profiles|FR-026]], [[EIF-002-isaqb-ldap-directory|EIF-002]]
 

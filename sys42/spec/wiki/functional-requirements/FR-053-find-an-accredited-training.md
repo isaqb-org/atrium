@@ -5,8 +5,8 @@ title: Find an accredited training
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-049-find-an-accredited-training]]", "[[SRC-055-email-from-the-board-on-the-training-finder]]"]
-related: ["[[DT-028-training-finder]]", "[[DT-020-training-date]]", "[[DT-021-training-format]]", "[[DT-030-provider-page]]", "[[DT-032-module-page]]", "[[DT-051-cooperating-provider]]", "[[STK-001-training-provider]]", "[[EIF-003-diwan]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[FR-057-check-training-dates-by-rules]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[QR-010-the-training-finder-keeps-up-with-filtering]]", "[[RDM-001-first-production-release-of-isaqb-org]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]"]
+sources: ["[[SRC-049-find-an-accredited-training]]", "[[SRC-055-email-from-the-board-on-the-training-finder]]", "[[SRC-060-no-training-prices-no-availability]]"]
+related: ["[[DT-028-training-finder]]", "[[DT-020-training-date]]", "[[DT-021-training-format]]", "[[DT-030-provider-page]]", "[[DT-032-module-page]]", "[[DT-051-cooperating-provider]]", "[[STK-001-training-provider]]", "[[EIF-003-diwan]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[FR-057-check-training-dates-by-rules]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[QR-010-the-training-finder-keeps-up-with-filtering]]", "[[RDM-001-first-production-release-of-isaqb-org]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]", "[[CON-006-atrium-shows-no-training-prices-and-no-availability]]"]
 tags: [functional-requirement, training-finder]
 stereotype: use-case
 level: sea
@@ -79,7 +79,7 @@ All filters are optional and combine with AND. Each takes one value, except Prov
 - **Order.** Grouped by month, then by first day. Dates with the same first day appear in random order, stable for the day ([[GOAL-009-fairness-towards-providers-and-trainers|GOAL-009]]). eLearning without a fixed start forms the last group, "eLearning, available any time".
 - **Entry.** Module, level, first and last day, training format, language, location (city and country, "online", or both for hybrid), provider with a link to its [[DT-030-provider-page|provider page]], booking link and "Add to calendar" ([[FR-055-add-a-training-date-to-the-calendar|FR-055]]).
 - **Neutral.** No date is larger, coloured or otherwise preferred. No paid placement.
-- **No prices, no availability.** Neither here nor on the provider page.
+- **No prices, no availability.** Neither here nor on the provider page ([[CON-006-atrium-shows-no-training-prices-and-no-availability|CON-006]]).
 - **Visibility.** A date drops out after its last day. Dates of providers without a valid accreditation do not appear.
 - **Booking link.** The provider is responsible for it. atrium does not check it and asks for no personal data.
 

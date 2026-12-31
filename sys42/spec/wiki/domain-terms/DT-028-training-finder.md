@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** Usable without login. Shows only training dates delivered by [[DT-026-diwan|DIWAN]] or, until it goes live, by atrium's interim service ([[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live|FR-034]]). Each provider has a [[DT-030-provider-page|provider page]].
 
-**Distinguish from.** [[DT-029-admin-app|Admin app]]: not public, behind a login. [[DT-036-site-search|Site search]]: the search over all public content, which hands over to the finder for training dates.
+**Distinguish from.** [[DT-029-admin-apps|Admin apps]]: not public, behind a login. [[DT-036-site-search|Site search]]: the search over all public content, which hands over to the finder for training dates.

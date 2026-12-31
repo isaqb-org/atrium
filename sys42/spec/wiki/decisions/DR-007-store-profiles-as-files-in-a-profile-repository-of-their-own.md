@@ -2,11 +2,11 @@
 id: DR-007
 type: decision-record
 title: Store profiles as files in a profile repository of their own
-status: draft
+status: deprecated
 created: 2026-12-17
-updated: 2026-12-24
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]"]
-related: ["[[DT-044-profile-repository]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DT-029-admin-app]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-040-where-are-member-profiles-stored]]"]
+updated: 2026-12-31
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[DT-044-profile-repository]]", "[[DT-039-site-repository]]", "[[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DT-029-admin-apps]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-040-where-are-member-profiles-stored]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -16,12 +16,14 @@ consulted: []
 informed: []
 drivers: ["[[FR-011-provider-profile-maintenance]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[QR-005-the-public-site-works-without-the-admin-app]]", "[[QR-008-profile-data-never-breaks-the-site-build]]", "[[QR-009-every-profile-change-is-traceable]]", "[[GOAL-008-low-cost-of-ownership]]"]
 amends: []
-superseded-by: []
+superseded-by: ["[[DR-012-keep-organisation-profiles-in-sqlite]]"]
 ---
 
 # Store profiles as files in a profile repository of their own
 
 > follows [[MADR]]
+
+> [!note] Replaced by [[DR-012-keep-organisation-profiles-in-sqlite|DR-012]].
 
 ## Context and Problem Statement
 
