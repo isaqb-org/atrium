@@ -194,6 +194,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]: atrium runs on iSAQB's infrastructure at Hetzner
 - [[CON-005-the-public-site-needs-no-consent-banner]]: The public site needs no consent banner
 - [[CON-006-atrium-shows-no-training-prices-and-no-availability]]: atrium shows no training prices and no availability
+- [[CON-007-atrium-is-made-of-open-source-software-only]]: atrium is made of open-source software only
 
 ## Roadmap
 
@@ -339,3 +340,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-058-self-service-for-organisation-profiles]]: Self-service for organisation profiles
 - [[SRC-059-no-consent-banner-usage-measurement-without-cookies]]: No consent banner, usage measurement without cookies
 - [[SRC-060-no-training-prices-no-availability]]: No training prices, no availability
+- [[SRC-061-open-source-only]]: Open source only
