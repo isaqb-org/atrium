@@ -35,7 +35,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-028-training-finder]]: training finder
 - [[DT-029-admin-app]]: admin app
 - [[DT-030-provider-page]]: provider page
-- [[DT-031-public-glossary]]: public glossary
+- [[DT-031-isaqb-terminology]]: iSAQB terminology
 - [[DT-032-module-page]]: module page
 - [[DT-033-content-contributor]]: content contributor
 - [[DT-034-content-tag]]: content tag
@@ -50,6 +50,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-043-faq-entry]]: FAQ entry
 - [[DT-044-profile-repository]]: profile repository
 - [[DT-045-topic-tag]]: topic tag
+- [[DT-046-member-profile]]: member profile
+- [[DT-047-site-vocabulary]]: site vocabulary
+- [[DT-048-glossary]]: glossary
+- [[DT-049-glossary-topic]]: glossary topic
+- [[DT-050-glossary-graph]]: glossary graph
+- [[DT-051-cooperating-provider]]: cooperating provider
 
 ## Goals
 
@@ -79,6 +85,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[STK-012-product-owner]]: product owner
 - [[STK-013-technical-owner]]: technical owner
 - [[STK-014-academic-partner]]: academic partner
+- [[STK-015-glossary-working-group]]: glossary working group
+- [[STK-016-training-dates-admin]]: training dates admin
 
 ## Context
 - [[CTX-001-atrium-context]]: atrium context
@@ -94,6 +102,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[EIF-007-forgejo]]: Forgejo
 - [[EIF-008-keycloak]]: Keycloak
 - [[EIF-009-curriculum-repositories]]: Curriculum repositories
+- [[EIF-010-glossary-repository]]: Glossary repository
 
 ## Diagrams
 
@@ -138,6 +147,24 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-038-reach-every-curriculum-from-the-module-table]]: Reach every curriculum from the module table
 - [[FR-039-tag-articles-from-one-list]]: Tag articles from one list
 - [[FR-040-show-the-topic-tags-of-an-article]]: Show the topic tags of an article
+- [[FR-041-members-page-and-member-self-service]]: Members page and member self-service
+- [[FR-042-show-the-public-members-page]]: Show the public members page
+- [[FR-043-filter-the-members-by-body-and-training]]: Filter the members by body and training
+- [[FR-044-edit-the-own-member-profile]]: Edit the own member profile
+- [[FR-045-leave-the-members-page]]: Leave the members page
+- [[FR-046-show-the-supporting-members]]: Show the supporting members
+- [[FR-047-use-one-name-for-each-part-of-the-site]]: Use one name for each part of the site
+- [[FR-048-reach-the-service-status-from-the-footer]]: Reach the service status from the footer
+- [[FR-049-glossary-of-software-architecture-terms-on-the-site]]: Glossary of software architecture terms on the site
+- [[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]: Look up a glossary term on a page of its own
+- [[FR-051-browse-the-glossary-from-a-to-z-and-by-topic]]: Browse the glossary from A to Z and by topic
+- [[FR-052-explore-the-glossary-as-a-graph]]: Explore the glossary as a graph
+- [[FR-053-find-an-accredited-training]]: Find an accredited training
+- [[FR-054-share-the-search-as-a-link]]: Share the search as a link
+- [[FR-055-add-a-training-date-to-the-calendar]]: Add a training date to the calendar
+- [[FR-056-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
+- [[FR-057-check-training-dates-by-rules]]: Check training dates by rules
+- [[FR-058-clear-up-dubious-training-dates]]: Clear up dubious training dates
 
 ## Quality requirements
 
@@ -150,6 +177,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[QR-007-a-first-time-user-completes-a-profile-unaided]]: A first-time user completes a profile unaided
 - [[QR-008-profile-data-never-breaks-the-site-build]]: Profile data never breaks the site build
 - [[QR-009-every-profile-change-is-traceable]]: Every profile change is traceable
+- [[QR-010-the-training-finder-keeps-up-with-filtering]]: The training finder keeps up with filtering
 
 ## Constraints
 
@@ -166,8 +194,12 @@ every capture (the `sys42-capture` skill, step 7).
 - [[RDM-004-complete-provider-profile-self-service]]: Complete provider profile self-service
 - [[RDM-005-academic-partner-profile-self-service]]: Academic-partner profile self-service
 - [[RDM-006-curriculum-pages-and-certification-body-maintenance]]: Curriculum pages and certification body maintenance
+- [[RDM-007-members-page-with-self-service]]: Members page with self-service
+- [[RDM-008-glossary-pages-and-glossary-graph]]: Glossary pages and glossary graph
 
 ## Building blocks
+
+- [[BB-001-glossary]]: Glossary
 
 ## Decisions
 
@@ -180,6 +212,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-007-store-profiles-as-files-in-a-profile-repository-of-their-own]]: Store profiles as files in a profile repository of their own
 - [[DR-008-keep-addresses-in-english-in-every-language]]: Keep addresses in English in every language
 - [[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]: Keep the brand guide's master in the site repository
+- [[DR-010-build-the-glossary-pages-from-an-export-of-the-glossary-repo]]: Build the glossary pages from an export of the glossary repository
 
 ## Issues
 
@@ -221,7 +254,14 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-036-how-does-the-interim-service-store-and-publish-training-date]]: How does the interim service store and publish training dates?
 - [[ISS-037-how-do-the-training-dates-move-from-atrium-to-diwan]]: How do the training dates move from atrium to DIWAN?
 - [[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]: How does atrium get the visit numbers from Plausible?
+- [[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]: Does LDAP hold the member data that the members page needs?
+- [[ISS-040-where-are-member-profiles-stored]]: Where are member profiles stored?
+- [[ISS-041-may-members-be-listed-publicly-by-default]]: May members be listed publicly by default?
+- [[ISS-042-how-does-isaqb-org-show-the-service-status]]: How does isaqb.org show the service status?
+- [[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]: Does the glossary working group build the export file, and where is it published?
 - [[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]: How does the server keep the statistics page and its shared links behind the login?
+- [[ISS-045-how-does-a-personal-login-identify-roles-and-organisations]]: How does a personal login identify roles and organisations?
+- [[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]: How does atrium check that a training date is accredited?
 
 ## Sources
 
@@ -268,4 +308,15 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-041-quality-page-of-the-public-site]]: Quality page of the public site
 - [[SRC-042-re-organize-curricula-downloads]]: Re-organize curricula downloads
 - [[SRC-043-topic-tags-for-blog-posts]]: Topic tags for blog posts
+- [[SRC-044-members-page]]: Members page
+- [[SRC-045-one-vocabulary-for-the-names-on-the-site]]: One vocabulary for the names on the site
+- [[SRC-046-status-link-in-footer]]: Status link in footer
+- [[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]: Glossary and glossary graph on isaqb.org
 - [[SRC-048-statistics-in-atrium]]: Statistics in atrium
+- [[SRC-049-find-an-accredited-training]]: Find an accredited training
+- [[SRC-050-share-the-search-as-a-link]]: Share the search as a link
+- [[SRC-051-add-training-dates-to-the-calendar]]: Add training dates to the calendar
+- [[SRC-052-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
+- [[SRC-053-check-training-dates-by-rules]]: Check training dates by rules
+- [[SRC-054-clear-up-dubious-training-dates]]: Clear up dubious training dates
+- [[SRC-055-email-from-the-board-on-the-training-finder]]: Email from the board on the training finder

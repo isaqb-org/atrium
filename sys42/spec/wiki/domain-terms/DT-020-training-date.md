@@ -4,9 +4,9 @@ type: domain-term
 title: "training date"
 status: draft
 created: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
-related: ["[[DT-019-training]]", "[[DT-021-training-format]]", "[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-017-trainer]]", "[[DT-030-provider-page]]", "[[ISS-002-training-format-and-diwan]]", "[[GOAL-003-fast-training-date-search]]", "[[FR-004-rank-and-group-results]]", "[[DT-034-content-tag]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[RDM-001-first-production-release-of-isaqb-org]]"]
+related: ["[[DT-019-training]]", "[[DT-021-training-format]]", "[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-017-trainer]]", "[[DT-030-provider-page]]", "[[ISS-002-training-format-and-diwan]]", "[[GOAL-003-fast-training-date-search]]", "[[FR-004-rank-and-group-results]]", "[[DT-034-content-tag]]", "[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[RDM-001-first-production-release-of-isaqb-org]]", "[[FR-053-find-an-accredited-training]]", "[[FR-055-add-a-training-date-to-the-calendar]]", "[[FR-057-check-training-dates-by-rules]]", "[[FR-058-clear-up-dubious-training-dates]]", "[[DT-051-cooperating-provider]]", "[[STK-016-training-dates-admin]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["date", "session", "course date"]
 translations: {de: "Termin"}

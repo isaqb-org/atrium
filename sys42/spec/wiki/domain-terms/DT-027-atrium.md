@@ -6,7 +6,7 @@ status: draft
 created: 2026-11-25
 updated: 2026-12-17
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]", "[[SRC-035-context-systems]]"]
-related: ["[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-029-admin-app]]", "[[DT-031-public-glossary]]", "[[DT-030-provider-page]]", "[[DT-032-module-page]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[GOAL-001-atrium-vision]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[CTX-001-atrium-context]]"]
+related: ["[[DT-026-diwan]]", "[[DT-028-training-finder]]", "[[DT-029-admin-app]]", "[[DT-031-isaqb-terminology]]", "[[DT-030-provider-page]]", "[[DT-032-module-page]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[GOAL-001-atrium-vision]]", "[[DT-038-home-page]]", "[[CON-001-atrium-lives-under-the-isaqb-org-domain]]", "[[CTX-001-atrium-context]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["iSAQB atrium"]
 translations: {}

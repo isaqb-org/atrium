@@ -4,9 +4,9 @@ type: stakeholder
 title: "product owner"
 status: draft
 created: 2026-11-25
-updated: 2026-12-23
+updated: 2026-12-31
 sources: ["[[SRC-002-stakeholder-names]]", "[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
-related: ["[[STK-013-technical-owner]]", "[[STK-011-executive-board]]", "[[DT-026-diwan]]", "[[FR-001-site-search]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[ISS-012-does-the-showcase-need-pages-of-its-own]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]"]
+related: ["[[STK-013-technical-owner]]", "[[STK-011-executive-board]]", "[[DT-026-diwan]]", "[[FR-001-site-search]]", "[[DR-001-publish-the-whole-wiki-as-a-public-static-site]]", "[[ISS-012-does-the-showcase-need-pages-of-its-own]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[STK-016-training-dates-admin]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]"]
 tags: [stakeholder]
 aliases: ["PO"]
 translations: {de: "Product Owner"}

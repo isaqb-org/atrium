@@ -4,9 +4,9 @@ type: quality-requirement
 title: "Every JavaScript feature has a fallback"
 status: draft
 created: 2026-11-26
-updated: 2026-12-16
-sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-030-list-of-certification-bodies]]"]
-related: ["[[FR-010-show-the-partner-logo-marquee]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[DT-028-training-finder]]", "[[GOAL-002-excellent-usability]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[FR-020-show-the-list-of-certification-bodies]]"]
+updated: 2026-12-28
+sources: ["[[SRC-021-partner-logo-marquee]]", "[[SRC-030-list-of-certification-bodies]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[FR-010-show-the-partner-logo-marquee]]", "[[FR-001-site-search]]", "[[FR-002-show-results-while-typing]]", "[[DT-028-training-finder]]", "[[GOAL-002-excellent-usability]]", "[[QR-003-every-core-task-by-keyboard-alone]]", "[[FR-020-show-the-list-of-certification-bodies]]", "[[FR-050-look-up-a-glossary-term-on-a-page-of-its-own]]", "[[FR-051-browse-the-glossary-from-a-to-z-and-by-topic]]", "[[FR-052-explore-the-glossary-as-a-graph]]"]
 tags: [quality-requirement]
 dimensions: [usable]
 priority: must
@@ -24,7 +24,7 @@ testable: true
 - **Response.** atrium shows the page's content. Features that need JavaScript fall back to a simpler form, for example a static logo order, a search form that opens the results page, or finder filters sent as a form.
 - **Measure.** Every core task of [[GOAL-002-excellent-usability|GOAL-002]] can be completed with JavaScript off.
 
-**Applies to.** [[FR-010-show-the-partner-logo-marquee|FR-010]], [[FR-001-site-search|FR-001]], [[FR-002-show-results-while-typing|FR-002]], [[DT-028-training-finder|training finder]], [[FR-020-show-the-list-of-certification-bodies|FR-020]]
+**Applies to.** [[FR-010-show-the-partner-logo-marquee|FR-010]], [[FR-001-site-search|FR-001]], [[FR-002-show-results-while-typing|FR-002]], [[DT-028-training-finder|training finder]], [[FR-020-show-the-list-of-certification-bodies|FR-020]], [[FR-050-look-up-a-glossary-term-on-a-page-of-its-own|FR-050]], [[FR-051-browse-the-glossary-from-a-to-z-and-by-topic|FR-051]], [[FR-052-explore-the-glossary-as-a-graph|FR-052]]
 **Tensions.** —
 
 > [!note] Notes

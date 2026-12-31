@@ -4,9 +4,9 @@ type: domain-term
 title: "training provider"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-029-certification-body-profiles]]"]
-related: ["[[DT-017-trainer]]", "[[DT-019-training]]", "[[DT-013-accreditation]]", "[[DT-014-certification-body]]", "[[DT-030-provider-page]]", "[[DT-012-curriculum]]", "[[DT-015-certificate-of-attendance]]", "[[DT-026-diwan]]", "[[DT-029-admin-app]]", "[[DT-033-content-contributor]]", "[[STK-001-training-provider]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DT-037-partner-logo-marquee]]"]
+related: ["[[DT-017-trainer]]", "[[DT-019-training]]", "[[DT-013-accreditation]]", "[[DT-014-certification-body]]", "[[DT-030-provider-page]]", "[[DT-012-curriculum]]", "[[DT-015-certificate-of-attendance]]", "[[DT-026-diwan]]", "[[DT-029-admin-app]]", "[[DT-033-content-contributor]]", "[[STK-001-training-provider]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DT-037-partner-logo-marquee]]", "[[DT-051-cooperating-provider]]", "[[STK-016-training-dates-admin]]"]
 tags: ["domain-term", "training-market"]
 aliases: ["provider", "accredited training provider"]
 translations: {de: "Trainingsanbieter"}

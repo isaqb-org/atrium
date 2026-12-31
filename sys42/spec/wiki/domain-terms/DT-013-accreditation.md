@@ -4,9 +4,9 @@ type: domain-term
 title: "accreditation"
 status: draft
 created: 2026-11-25
-updated: 2026-12-16
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-029-certification-body-profiles]]"]
-related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-019-training]]", "[[DT-014-certification-body]]", "[[DT-006-reviewer]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]"]
+related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-019-training]]", "[[DT-014-certification-body]]", "[[DT-006-reviewer]]", "[[ISS-005-licensed-or-accredited-certification-bodies]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]"]
 tags: ["domain-term", "certification"]
 aliases: ["accredited"]
 translations: {de: "Akkreditierung"}

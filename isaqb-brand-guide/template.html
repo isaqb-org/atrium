@@ -797,6 +797,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
     <div><b>Fixed</b><span>No stock photos. Original logo artwork. Free typefaces only. WCAG 2.2 AA contrast. A static site built from Markdown.</span></div>
     
     <div><b>Credits</b><span>The design builds on the 2025 design of Wolkenhart and the iSAQB board, see <a href="#a1">appendix A</a>.</span></div>
+    <div><b>Changes</b><span>What changed from version to version: <a href="#a2">appendix B</a>.</span></div>
     <div><b>Example content</b><span>Headlines, figures and provider tiles are placeholders. Check every figure before it goes live.</span></div>
   </div>
   <ol class="toc">
@@ -807,7 +808,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
     <li><a href="#c09"><i>09</i>Motion and states</a></li><li><a href="#c10"><i>10</i>Accessibility</a></li>
     <li><a href="#c11"><i>11</i>Languages</a></li><li><a href="#c12"><i>12</i>Voice and wording</a></li>
     <li><a href="#c13"><i>13</i>Building it</a></li><li><a href="#c14"><i>14</i>Open decisions</a></li>
-    <li><a href="#a1"><i>A</i>Wolkenhart and iSAQB-Board 2025 Design</a></li>
+    <li><a href="#a1"><i>A</i>Wolkenhart and iSAQB-Board 2025 Design</a></li><li><a href="#a2"><i>B</i>Changes</a></li>
   </ol>
 </header>
 
@@ -1160,10 +1161,10 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 <p class="cap">Selected topic and current page are filled, the topic with a check mark. "Previous" and "Next" are words, and "Previous" is left out on the first page.</p></div>
 <h3 class="lbl" id="c07-teaser">Article teaser</h3>
 <div class="spec"><div class="tzs">
-  <div class="tz"><div class="photo-ph">Real photo, 3:2, only where one exists</div><span class="tz-t">Advanced Level</span><b>On the new Advanced Level module Green Software (GREEN)</b><span class="tz-m">28 August 2024 · 4 min read · Name of the author</span><span class="tz-x">The module covers the development of resource-efficient IT systems from the view of software architects.</span></div>
-  <div class="tz"><span class="tz-t">Foundation Level</span><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 6 min read · Name of the author</span><span class="tz-x">An excerpt has two or three lines and ends with a whole sentence, not with three dots.</span></div>
+  <div class="tz"><div class="photo-ph">Real photo, 3:2, only where one exists</div><span class="tz-t">Advanced Level</span><b>On the new Advanced Level module Green Software (GREEN)</b><span class="tz-m">28 August 2024 · Name of the author</span><span class="tz-x">The module covers the development of resource-efficient IT systems from the view of software architects.</span></div>
+  <div class="tz"><span class="tz-t">Foundation Level</span><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · Name of the author</span><span class="tz-x">An excerpt has two or three lines and ends with a whole sentence, not with three dots.</span></div>
 </div>
-<p class="cap">Topic, title, then date, reading time and author in the Metadata size, then the excerpt. A teaser works without a picture. The whole teaser is one link, and on hover its title gains a 2px line. On the article page the author and the topic are links.</p></div>
+<p class="cap">Topic, title, then date and author in the Metadata size, then the excerpt. No reading time: it adds no content and makes the line longer. A teaser works without a picture. The whole teaser is one link, and on hover its title gains a 2px line. On the article page the author and the topic are links.</p></div>
 <h3 class="lbl" id="c07-messages">Messages</h3>
 <div class="spec"><div class="notes">
   <div class="note">{{I_INFO}}<div><b>This article exists in English only.</b>The rest of the site stays in German.</div></div>
@@ -1222,7 +1223,8 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>The home page names no module.</b> It shows the Advanced Level as its three areas of competence, each with its number of modules, and links to the full list. Naming a few modules would favour them and the providers who teach them.</li>
   <li><b>An overview page guides.</b> The page a main entry leads to opens with a short introduction and a few facts, then gives each entry one line that says when to go there. It does not repeat links the page already shows. Its text is a draft until iSAQB has checked it.</li>
   <li><b>One job per section.</b> A section has one heading, one idea and at most one action.</li>
-  <li><b>Pages for search and data.</b> Proposal: the search results page and the training finder use the sixth pattern, Results. Pages for a curriculum, a module or a provider use Article, with a table of facts above the text. The glossary and the FAQ use List, the FAQ with jump links in place of the filter. The Partners page uses Hub, with two partner cards in place of the entry cards. The way to the certificate uses Article, with numbered steps in place of the text.</li>
+  <li><b>Pages for search and data.</b> Proposal: the search results page and the training finder use the sixth pattern, Results. Pages for a curriculum, a module or a provider use Article, with a table of facts above the text. The entry page of the glossary, the iSAQB terminology and the FAQ use List, the FAQ with jump links in place of the filter. The page of a glossary term uses Article. The Partners page uses Hub, with two partner cards in place of the entry cards. The way to the certificate uses Article, with numbered steps in place of the text.</li>
+  <li><b>One page shows the header bar only.</b> The full glossary graph fills the window below the header bar. The bar holds the way back to the glossary, a search field for terms and references, and the language switch. The page has no title band, no newsletter band, no provider logos and no footer. It is the one exception to the six patterns. The entry page of the glossary, one step back, uses List and carries the footer.</li>
   <li><b>Printing.</b> An article and a curriculum page print as dark text on White, without header, newsletter band and footer lists. A printed link shows its address.</li>
 </ul>
 <h3 class="lbl">The six patterns</h3>
@@ -1230,7 +1232,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 </section>
 
 <section class="ch" id="c09"><header class="ch-h"><span class="ch-n">09</span><h2>Motion and states</h2>
-<p>Things respond when touched. Nothing moves on its own, except the provider marquee.</p></header>
+<p>Things respond when touched. Nothing moves on its own, except the provider marquee and the glossary graph while it arranges itself.</p></header>
 <h3 class="lbl">Rules</h3>
 <ul class="rules">
   <li><b>State changes take 180ms, ease-out.</b> Colour and shadow change. Size, position and text do not move.</li>
@@ -1244,6 +1246,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>No disabled buttons.</b> A form keeps its button active and answers with messages. A control that cannot be used is left out, or a sentence says why. A filter says it in its own field (<a href="#c07-dates">chapter 07</a>).</li>
   <li><b>No scroll effects.</b> No parallax, no scroll hijacking, no content that stays invisible until it scrolls into view.</li>
   <li><b>Provider marquee.</b> Two rows at 24px per second, in an order drawn at random on every visit. It stops while the pointer is on it and while a logo has the keyboard focus, and a visible button stops it for good. All logos get the same area. With "reduce motion" set it does not move and shows the logos as a static row.</li>
+  <li><b>Glossary graph.</b> The graph of the glossary arranges itself for about two seconds after it loads and after a change of its options. Then it stands still. After that it moves only while a visitor drags a node, and the node stays where it is dropped. With "reduce motion" set it appears already arranged.</li>
   <li><b>Reduced motion.</b> With that setting, all transitions and smooth scrolling are off.</li>
 </ul>
 <h3 class="lbl">Every state of every control</h3>
@@ -1264,7 +1267,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
 <div class="grid3">
   <div class="state"><span class="cap">Topic, hover</span><span class="chip is-hover">Advanced Level</span></div>
   <div class="state"><span class="cap">Field, keyboard focus</span><div class="fld is-focus"><label for="s1">Email address</label><input id="s1" type="email" value="name@example.com" autocomplete="off"></div></div>
-  <div class="state"><span class="cap">Teaser, hover</span><div class="tz is-hover"><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024 · 9 min read</span></div></div>
+  <div class="state"><span class="cap">Teaser, hover</span><div class="tz is-hover"><b>What the Foundation Level exam asks</b><span class="tz-m">16 May 2024</span></div></div>
 </div>
 <div class="mq"><span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>&nbsp;Stop the logos</span><span class="cap">The button of the marquee. It stands at the end of the logo section and becomes "Start the logos" once the movement has stopped.</span></div>
 <p class="cap">The ring is always the same: 3px, 3px away from the control. The button states are shown in <a href="#c07-buttons">chapter 07</a>.</p></div>
@@ -1283,7 +1286,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>Images.</b> Alt text says what the photo shows. A diagram has a text that says what it shows. Decorative shapes are hidden from screen readers.</li>
   <li><b>Not by colour alone.</b> Errors, success and the current navigation entry also carry text, a symbol or a line.</li>
   <li><b>Forms.</b> Each label is tied to its field. Fields for name, email and phone carry <code>autocomplete</code>. An error message is tied to its field and names the fix.</li>
-  <li><b>Movement.</b> Nothing moves for longer than five seconds without a visible button that stops it. That is the rule behind the button of the marquee in <a href="#c09">chapter 09</a>.</li>
+  <li><b>Movement.</b> Nothing moves for longer than five seconds without a visible button that stops it. That is the rule behind the button of the marquee in <a href="#c09">chapter 09</a>. The glossary graph needs no button, because it stops by itself after about two seconds.</li>
   <li><b>Sound and video.</b> A video has captions and does not start on its own. A recording without pictures has a transcript.</li>
   <li><b>Checked, not assumed.</b> Before release each template passes an automated check and one pass by keyboard alone. Each core task has a test that uses no mouse.</li>
   <li><b>Statement and contact.</b> Proposal: one page says how accessible the site is and where to report a barrier. The footer links to it.</li>
@@ -1369,7 +1372,7 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <li><b>One template per page pattern.</b> The six patterns of <a href="#c08">chapter 08</a> are six templates. Editors write Markdown and pick a pattern. They do not style a page.</li>
   <li><b>No styling per page.</b> A colour or font size set by hand on one page is a defect.</li>
   <li><b>Fonts stay local.</b> WOFF2 files in the repository, split by script, served from isaqb.org.</li>
-  <li><b>It works without JavaScript.</b> Every page shows its content with scripts off. Search, the logo marquee and filters fall back to a simpler form.</li>
+  <li><b>It works without JavaScript.</b> Every page shows its content with scripts off. Search, the logo marquee, the glossary graph and filters fall back to a simpler form.</li>
   <li><b>The build checks the guide.</b> Proposal: the build fails when a template uses a colour outside the tokens, when a pairing of <a href="#c03">chapter 03</a> falls below its limit, or when an image has no alternative text.</li>
 </ul>
 <h3 class="lbl">Build settings</h3>
@@ -1419,6 +1422,16 @@ pre{margin:0;max-width:100%;padding:16px;background:var(--surface);border-radius
   <figure><img src="{{WK_CONTACT}}" alt="Contact page: gradient title band, centred heading, three address blocks in a row. The photo is blurred." width="960" height="700"><figcaption>Contact</figcaption></figure>
 </div>
 <p class="cap">First screens of four of the 15 pages, reduced. <b>The photos are blurred</b>: they are stock photos, and their licence may not cover this guide.</p>
+</section>
+
+<section class="ch" id="a2"><header class="ch-h"><span class="ch-n">B</span><h2>Changes</h2>
+<p>What each version changed. The newest comes first.</p></header>
+<ul class="rules plain">
+  <li><b>1.3, 29 December 2026.</b> Article teasers and article pages show no reading time (<a href="#c07-teaser">chapter 07</a>). This list of changes is new. The tokens are unchanged.</li>
+  <li><b>1.2, 28 December 2026.</b> The glossary graph moves for about two seconds, then stands still (<a href="#c09">chapter 09</a>). Its page shows the header bar only (<a href="#c08">chapter 08</a>).</li>
+  <li><b>1.1, 23 December 2026.</b> "Log in" is the last line of the More panel and the menu, and the last link of the footer bar.</li>
+  <li><b>1.0, 21 December 2026.</b> First release.</li>
+</ul>
 </section>
 
 </main>

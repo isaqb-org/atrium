@@ -35,7 +35,7 @@ isaqb.org-site/
 │   ├── providers/             training provider profiles (first version here, long-term per DR-007)
 │   ├── academic-partners/     academic partner profiles (first version here, long-term per DR-007)
 │   ├── cert-bodies/           certification body profiles (FR-017)
-│   ├── glossary/              (later) public glossary entries with search synonyms (DT-031, FR-006)
+│   ├── terminology/           (later) entries of the iSAQB terminology with search synonyms (DT-031, FR-006)
 │   ├── curriculum-notes/      (later) editorial notes for curriculum versions (FR-009)
 │   ├── languages.yml          active languages and their metadata (GOAL-005, DR-004)
 │   ├── navigation.yml         menu structure using keys (labels live in ui/<lang>.yml)
@@ -75,7 +75,7 @@ isaqb.org-site/
 2. **Strict content contract.** `src/content.config.ts` defines all allowed fields with strict schemas (reject unknown fields so typos fail the build with file, field and reason). Check unique routes, cross-record references and media targets. `docs/content-model.md` explains the fields for editors.
 3. **Two i18n patterns.**
    - Pages, FAQ, blog and news: one folder per language, and the same file name in each. Example: `pages/en/exam-tips.md` and `pages/de/exam-tips.md` are the same page in English and German. The file name is also the address in every language: `/en/exam-tips/` and `/de/exam-tips/` ([DR-008](../../wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
-   - Entity records (`providers`, `academic-partners`, `cert-bodies`, `glossary`) use one file per entity, with shared fields once. How descriptions in several languages are held follows the answer to [ISS-024](../../wiki/issues/ISS-024-how-does-ldap-hold-descriptions-in-several-languages.md); until then a profile carries the description it has today.
+   - Entity records (`providers`, `academic-partners`, `cert-bodies`, `terminology`) use one file per entity, with shared fields once. How descriptions in several languages are held follows the answer to [ISS-024](../../wiki/issues/ISS-024-how-does-ldap-hold-descriptions-in-several-languages.md); until then a profile carries the description it has today.
    - `navigation.yml` stores keys only. Translated labels live in `content/ui/<lang>.yml`. Active languages live in `content/languages.yml`.
 4. **Media and downloads hygiene.** Content images in `content/media/` flow through Astro's asset pipeline. Locally hosted documents live in `content/files/` using `<topic>-<version>-<lang>.pdf` ([FR-021](../../wiki/functional-requirements/FR-021-offer-a-downloads-page-for-documents.md)); the build publishes them into the output. Nothing is copied into `public/` or any other tracked folder. Curricula and other files on [public.isaqb.org](../../wiki/external-interfaces/EIF-001-public-isaqb-org.md) are linked, never copied ([FR-009](../../wiki/functional-requirements/FR-009-offer-a-page-per-curriculum-version.md)).
 5. **Tools stay independent of the design.** Scripts in `tools/` operate on `content/` or on built HTML in `dist/`, never by importing components or parsing rendered prose for structured data.

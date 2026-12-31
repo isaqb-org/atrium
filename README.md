@@ -14,7 +14,7 @@ certification, the training market and the association's work.
 This repository holds atrium's requirements and architecture, worked out in
 the open. It contains no production code yet.
 
-**Read the specification:** https://isaqb-atrium.netlify.app/demo/
+**Read the specification:** https://isaqb-atrium.netlify.app/
 
 ## What atrium covers
 
@@ -42,7 +42,7 @@ mark. The [iSAQB brand guide](isaqb-brand-guide/) sets the look of the new isaqb
 | [`sys42/spec/index.md`](sys42/spec/index.md) | The index of all wiki pages |
 | [`sys42/spec/inbox/`](sys42/spec/inbox/) | Sources that wait to be captured: notes, interviews, research |
 | [`sys42/spec/archive/`](sys42/spec/archive/) | Captured sources: the originals in `captured/`, their source records in `sources/` |
-| [`isaqb-brand-guide/`](isaqb-brand-guide/) | The iSAQB brand and web design guide, version 1.1: its source, the built guide and the tokens the site imports. It moves to the site repository ([DR-009](sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)) |
+| [`isaqb-brand-guide/`](isaqb-brand-guide/) | The iSAQB brand and web design guide, version 1.2: its source, the built guide and the tokens the site imports. It moves to the site repository ([DR-009](sys42/spec/wiki/decisions/DR-009-keep-the-brand-guide-s-master-in-the-site-repository.md)) |
 | [`site-guides/`](site-guides/) | Copies of how-to guides of the isaqb.org site, such as working with Astro |
 | [`atrium-sandbox/`](atrium-sandbox/) | Material the team still has to discuss before it becomes a source, such as emails and chat messages |
 | [`sys42/custom/`](sys42/custom/) | atrium's own conventions, brand and About page |
@@ -84,7 +84,7 @@ day-to-day work is in the git history.
 
 ## Working with the specification
 
-- **Read it** on the [public site](https://isaqb-atrium.netlify.app/demo/),
+- **Read it** on the [public site](https://isaqb-atrium.netlify.app/),
   which every push to `main` rebuilds, or locally with
   `make dashboard` at `http://localhost:8080`. It needs Docker or
   Podman, and finds the one that runs. `make` lists the other commands.
@@ -111,7 +111,7 @@ atrium runs on two things from Systems42 that are released separately:
    footer: it names the release, and warns on every page when that release
    does not support atrium's metamodel version.
 3. Commit `sys42/sys42.yaml` as `Dashboard <version>` and push. The push to
-   `main` rebuilds the [public site](https://isaqb-atrium.netlify.app/demo/)
+   `main` rebuilds the [public site](https://isaqb-atrium.netlify.app/)
    with that release, in about three minutes. Its footer then names the new
    release. Reload the page if it still shows the old one.
 

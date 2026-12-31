@@ -4,9 +4,9 @@ type: quality-requirement
 title: "Every core task by keyboard alone"
 status: draft
 created: 2026-12-07
-updated: 2026-12-16
+updated: 2026-12-31
 sources: ["[[SRC-023-requirement-every-core-task-by-keyboard-alone]]"]
-related: ["[[GOAL-002-excellent-usability]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[FR-008-operate-the-search-by-keyboard]]", "[[DT-029-admin-app]]", "[[DT-028-training-finder]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]"]
+related: ["[[GOAL-002-excellent-usability]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[FR-008-operate-the-search-by-keyboard]]", "[[DT-029-admin-app]]", "[[DT-028-training-finder]]", "[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[ISS-008-core-tasks-for-alumni-members-and-employers]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[FR-053-find-an-accredited-training]]"]
 tags: [quality-requirement, accessibility]
 dimensions: [usable]
 priority: must

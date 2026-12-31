@@ -4,9 +4,9 @@ type: domain-term
 title: "module page"
 status: draft
 created: 2026-11-25
-updated: 2026-11-25
+updated: 2026-12-31
 sources: ["[[SRC-001-domain-terms]]", "[[SRC-019-curriculum-pages]]"]
-related: ["[[DT-027-atrium]]", "[[DT-008-foundation-level]]", "[[DT-011-advanced-level-module]]", "[[DT-012-curriculum]]", "[[DT-028-training-finder]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[FR-001-site-search]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-034-content-tag]]", "[[DT-035-curriculum-page]]"]
+related: ["[[DT-027-atrium]]", "[[DT-008-foundation-level]]", "[[DT-011-advanced-level-module]]", "[[DT-012-curriculum]]", "[[DT-028-training-finder]]", "[[ISS-006-credit-point-has-no-domain-term]]", "[[FR-001-site-search]]", "[[FR-009-offer-a-page-per-curriculum-version]]", "[[DT-034-content-tag]]", "[[DT-035-curriculum-page]]", "[[FR-053-find-an-accredited-training]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
 translations: {de: "Modulseite"}

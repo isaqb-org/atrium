@@ -4,9 +4,9 @@ type: domain-term
 title: FAQ entry
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
-sources: ["[[SRC-032-faq-page]]"]
-related: ["[[DT-034-content-tag]]", "[[DT-031-public-glossary]]", "[[DT-036-site-search]]", "[[FR-023-answer-frequent-questions-on-pages-of-their-own]]", "[[STK-007-editorial-team]]"]
+updated: 2026-12-28
+sources: ["[[SRC-032-faq-page]]", "[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
+related: ["[[DT-034-content-tag]]", "[[DT-031-isaqb-terminology]]", "[[DT-036-site-search]]", "[[FR-023-answer-frequent-questions-on-pages-of-their-own]]", "[[STK-007-editorial-team]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["FAQ question"]
 translations: {}
@@ -21,4 +21,4 @@ stereotype:
 
 **In context.** Main [[DT-034-content-tag|content tag]] "FAQ", further tags by topic. Each entry belongs to one FAQ topic, under which the FAQ overview page lists it. An answer links facts that have a home elsewhere, such as the exam fees, and does not repeat them.
 
-**Distinguish from.** [[DT-031-public-glossary|Public glossary]]: explains a term, not a question. FAQ topic: a heading on the FAQ overview page, not a [[DT-034-content-tag|content tag]].
+**Distinguish from.** [[DT-031-isaqb-terminology|iSAQB terminology]]: explains a term, not a question. FAQ topic: a heading on the FAQ overview page, not a [[DT-034-content-tag|content tag]].

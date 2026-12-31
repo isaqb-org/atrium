@@ -1,10 +1,10 @@
-# Builds the whole wiki as a static site (DR-001) and publishes it as a demo
-# on https://isaqb-atrium.netlify.app/demo/.
+# Builds the whole wiki as a static site (DR-001) and publishes it on
+# https://isaqb-atrium.netlify.app/.
 #
 # Pull requests only build. Pushes to main build and deploy.
 # The build stops when the dashboard reports a version mismatch.
 # Needs two repository secrets: NETLIFY_AUTH_TOKEN and NETLIFY_SITE_ID.
-name: Publish demo site
+name: Publish specification
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
         with:
           path: atrium
 
-      # The demo site uses the dashboard release this wiki names, so it shows
+      # The public site uses the dashboard release this wiki names, so it shows
       # what ./sys42/dashboard.sh shows locally, and a change on the dashboard's
       # main branch cannot break the deploy unseen (DR-001, atrium#6).
       - name: Read the pinned dashboard release
@@ -49,14 +49,31 @@ jobs:
       - name: Build static site
         env:
           DEMO_WIKI: ${{ github.workspace }}/atrium
-          SITE_OUT: ${{ runner.temp }}/build
+          SITE_OUT: ${{ runner.temp }}/site
+          # Only this wiki, at the root of the site: no product website, no demos.
+          SITE_WIKI_ONLY: 1
         run: dashboard/site/build.sh
 
-      - name: Assemble site folder
+      # The footer names the project and the wiki commit the pages were built
+      # from. The build stops when a new dashboard release changed the footer.
+      - name: Name the project and the content version in the footer
         env:
-          CONTENT_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
-          SITE_TITLE: iSAQB atrium
-        run: atrium/.github/scripts/assemble-demo-site.sh "$RUNNER_TEMP/build" "$RUNNER_TEMP/site" atrium
+          COMMIT_URL: ${{ github.server_url }}/${{ github.repository }}/commit
+        run: |
+          sha=$(git -C atrium rev-parse HEAD)
+          day=$(git -C atrium log -1 --format=%cs)
+          export CONTENT="<span title=\"Wiki commit the content was built from\">Content <a href=\"$COMMIT_URL/$sha\">${sha:0:7}</a> ($day)</span> ·"
+          find "$RUNNER_TEMP/site" -name '*.html' -print0 | xargs -0 perl -pi -e '
+            s{(<span class="foot-title">Read-only dashboard for )Systems42( <a )}{$1iSAQB atrium$2};
+            s{(<a href="/help/">Help</a> ·)}{$1\n      $ENV{CONTENT}};'
+          for text in "Read-only dashboard for iSAQB atrium" "Content <a href=\"$COMMIT_URL/$sha\">"; do
+            grep -qF "$text" "$RUNNER_TEMP/site/index.html" || { echo "::error::The footer lacks: $text"; exit 1; }
+          done
+
+      # Netlify sends this header with every page.
+      - name: Keep search engines out
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex\n' > "$RUNNER_TEMP/site/_headers"
 
       # A dashboard release that does not support this wiki's metamodel version,
       # or is not the release sys42.yaml names, still builds every page. It only
@@ -99,7 +116,7 @@ jobs:
             state=$(curl -sSf -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
               "https://api.netlify.com/api/v1/deploys/$id" | jq -r .state)
             case "$state" in
-              ready) echo "Published: https://isaqb-atrium.netlify.app/demo/"; exit 0 ;;
+              ready) echo "Published: https://isaqb-atrium.netlify.app/"; exit 0 ;;
               error) echo "::error::Netlify deploy $id failed"; exit 1 ;;
             esac
             sleep 5
