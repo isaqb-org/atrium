@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1280 450" width="1280" height="450" font-family="Montserrat, 'Helvetica Neue', Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The chevron: one shape from the logo, four uses on the site</title>
+  <desc id="d">Left: the iSAQB logo, and its chevron abstracted: the upper arm falls at 35 degrees, the lower arm rises at 24 degrees. Second: a hero band whose lower right corner is cut at 24 degrees, with a teal bar along the cut. Third: the small chevron mark after a link that leads on and between the steps of a breadcrumb. Right: the two CPSA levels with trainings, Foundation and Advanced, as a path of two steps pointing right.</desc>
+  <style>
+    .ink{fill:#091C24}.body{fill:#2B3A42}
+    .h{font-size:17px;font-weight:700}.s{font-size:14px}
+    .line{stroke:#091C24;stroke-width:1.5;fill:none}
+  </style>
+  <rect width="1280" height="450" fill="#FFFFFF"/>
+
+  <!-- 1 read off the logo -->
+  <g transform="translate(30 0)">
+    <text class="h ink" x="0" y="40">1 · Read off the logo</text>
+    <image href="../images/isaqb-logo.png" xlink:href="../images/isaqb-logo.png" x="0" y="62" width="150" height="70"/>
+    <!-- abstract chevron, apex at (230,250) -->
+    <path d="M115.3 169.7L230 250 102.1 306.9" stroke="#6B7C87" stroke-width="14" stroke-linejoin="miter" fill="none"/>
+    <path d="M110 342L220 293.1" stroke="#F39200" stroke-width="10" fill="none"/>
+    <!-- reference lines and angles -->
+    <path class="line" d="M60 169.7H170" stroke-dasharray="4 4"/>
+    <path class="line" d="M60 306.9H170" stroke-dasharray="4 4"/>
+    <path d="M165.3 169.7A50 50 0 0 1 156.3 198.4" stroke="#F39200" stroke-width="2" fill="none"/>
+    <text class="s ink" x="176" y="196" font-weight="700">35°</text>
+    <path d="M162.1 306.9A60 60 0 0 0 156.9 282.5" stroke="#F39200" stroke-width="2" fill="none"/>
+    <text class="s ink" x="170" y="302" font-weight="700">24°</text>
+    <text class="s body" x="0" y="372">upper arm falls at 35°, lower arm</text>
+    <text class="s body" x="0" y="391">rises at 24°, the bar runs parallel</text>
+  </g>
+
+  <!-- 2 one cut per band -->
+  <g transform="translate(345 0)">
+    <text class="h ink" x="0" y="40">2 · One cut per band</text>
+    <defs>
+      <linearGradient id="g" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="#F36321"/><stop offset=".55" stop-color="#FD9800"/><stop offset="1" stop-color="#FDB619"/>
+      </linearGradient>
+    </defs>
+    <!-- band 270 x 170, cut 110 wide at 24deg: rise 49 -->
+    <path d="M0 70H270V191L160 240H0Z" fill="url(#g)"/>
+    <path d="M168 240L270 194.6V203.4L188 240Z" fill="#0E3C4C"/>
+    <rect x="18" y="92" width="140" height="12" rx="6" fill="#091C24" opacity=".85"/>
+    <rect x="18" y="114" width="190" height="12" rx="6" fill="#091C24" opacity=".85"/>
+    <rect x="18" y="146" width="160" height="7" rx="3.5" fill="#091C24" opacity=".55"/>
+    <rect x="18" y="160" width="130" height="7" rx="3.5" fill="#091C24" opacity=".55"/>
+    <rect x="18" y="188" width="70" height="22" rx="11" fill="#FFFFFF"/>
+    <rect x="96" y="188" width="70" height="22" rx="11" fill="#0E3C4C"/>
+    <path class="line" d="M160 240H262" stroke-dasharray="4 4"/>
+    <path d="M222 240A62 62 0 0 0 216.6 215" stroke="#F39200" stroke-width="2" fill="none"/>
+    <text class="s ink" x="226" y="262" font-weight="700">24°</text>
+    <text class="s body" x="0" y="290">hero and title band lose their</text>
+    <text class="s body" x="0" y="309">lower right corner, with one</text>
+    <text class="s body" x="0" y="328">teal bar along the cut; the footer</text>
+    <text class="s body" x="0" y="347">its upper left, with an orange bar</text>
+  </g>
+
+  <!-- 3 the mark -->
+  <g transform="translate(660 0)">
+    <text class="h ink" x="0" y="40">3 · The mark leads on</text>
+    <text class="s" x="0" y="100" fill="#0E3C4C" font-weight="600" text-decoration="underline">All modules explained</text>
+    <path d="M166 90.6l9.8 6.8-9.8 4.4" stroke="#0E3C4C" stroke-width="2.4" fill="none"/>
+    <text class="s" x="0" y="150" fill="#0E3C4C" text-decoration="underline">Home</text>
+    <path d="M48 140.6l9.8 6.8-9.8 4.4" stroke="#091C24" stroke-width="2.2" fill="none"/>
+    <text class="s" x="68" y="150" fill="#0E3C4C" text-decoration="underline">Certifications</text>
+    <path d="M172 140.6l9.8 6.8-9.8 4.4" stroke="#091C24" stroke-width="2.2" fill="none"/>
+    <text class="s ink" x="192" y="150" font-weight="700">Foundation</text>
+    <!-- enlarged mark -->
+    <g transform="translate(40 180) scale(7)">
+      <path d="M2 2.2 10.2 7.9 2 11.6" stroke="#F39200" stroke-width="2.2" fill="none" stroke-linejoin="miter"/>
+    </g>
+    <text class="s body" x="130" y="230">the same two</text>
+    <text class="s body" x="130" y="249">angles, small</text>
+    <text class="s body" x="0" y="310">after a link that stands alone,</text>
+    <text class="s body" x="0" y="329">between breadcrumb steps;</text>
+    <text class="s body" x="0" y="348">never in a button, never alone</text>
+  </g>
+
+  <!-- 4 the levels are a path -->
+  <g transform="translate(975 0)">
+    <text class="h ink" x="0" y="40">4 · The levels are a path</text>
+    <!-- step: 44 high, apex at y 26.9, point 38.4 deep -->
+    <g transform="translate(0 80)">
+      <path d="M0 0H84L122.4 26.9 84 44H0Z" fill="#F0F4F8" stroke="#091C24" stroke-width="1.5"/>
+      <text class="s ink" x="12" y="28" font-weight="700">CPSA-F</text>
+    </g>
+    <g transform="translate(0 140)">
+      <path d="M0 0H84L122.4 26.9 84 44H0Z" fill="#FFFFFF" stroke="#F39200" stroke-width="2"/>
+      <text class="s ink" x="12" y="28" font-weight="700">CPSA-A</text>
+    </g>
+    <text class="s body" x="150" y="108">Foundation</text>
+    <text class="s body" x="150" y="168">Advanced</text>
+        <text class="s body" x="0" y="290">two steps that point right,</text>
+    <text class="s body" x="0" y="309">each a link to its level; in a row</text>
+    <text class="s body" x="0" y="328">on wide screens, stacked on</text>
+    <text class="s body" x="0" y="347">a phone (below 544px)</text>
+  </g>
+
+  <text class="s body" x="30" y="436">After brand guide 1.0, chapter 05 “Shape and space”: two angles, fixed, and no others.</text>
+</svg>
