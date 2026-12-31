@@ -30,6 +30,8 @@ organisations and correct mistakes.
 10. An organisation's name is changed in LDAP only. The app says so right at the field.
 11. Organisations may change their postal address and descriptions.
 12. Operator and editorial team can both hide, restore an earlier state and delete. Deleting needs two confirmations.
+13. The text at the name field tells people to ask the iSAQB office.
+14. The goal for the first version stays 14 days after the first release (RDM-002). It covers step 1 below, without LDAP.
 
 ## What this changes in the wiki
 
@@ -46,7 +48,7 @@ Capture has to settle these points:
 | QR-004 | An account reaches only its own profile | Needs the editorial team as an exception |
 | QR-008, QR-009 | Rules and history sit in the profile repository | They move to the app: checks before saving, a change log in the database |
 | ISS-035 | What can people change under "Master data self-service"? | Option 2, and the tile is probably no longer needed |
-| RDM-002, RDM-004 | First version 14 days after the first release, for providers only | See "Steps". The date needs a new look |
+| RDM-002, RDM-004 | First version 14 days after the first release, for providers only | The date stays. The first version is step 1 of "Steps" |
 
 Two reasons for a database that DR-007 did not weigh: changes waiting for LDAP
 need a place to be stored, and so does the last state both sides agreed on.
@@ -97,7 +99,7 @@ limit applies from the first change on.
 - **Given** a value breaks a rule **then** the app says which one, next to the field, and does not publish.
 - **Given** someone else has changed the same profile since I opened it **then** nothing is overwritten, and I see what differs.
 - **Given** I publish **then** the change is public within one hour, whether LDAP is available or not.
-- **Given** the edit page **then** the name is shown but cannot be edited, for the editorial team either. A text right at the field, visible without a click, says that the name is changed only in iSAQB's directory (LDAP), and whom to ask.
+- **Given** the edit page **then** the name is shown but cannot be edited, for the editorial team either. A text right at the field, visible without a click, says that the name is changed only in iSAQB's directory (LDAP), and to ask the iSAQB office.
 - **Given** the name was changed in LDAP **then** the app takes it over. The address name in the URL stays.
 - **Given** another field that only iSAQB changes, such as the accredited trainings **then** I see its value and whom to ask.
 - **Given** a published change **then** the change log holds who, when, and the old and new values. An earlier state can be restored.
@@ -121,6 +123,22 @@ Starting point for the rules is FR-012: PNG, JPG or SVG, landscape, at least
 providers' and at least 23 of 44 academic partners' logos are narrower than
 600 px or not landscape. None is larger than 500 KB. So
 either the rules become milder or existing logos stay until they are replaced.
+
+The app can check all of this during the upload (proposal):
+
+| Check | If it fails |
+|---|---|
+| The content really is PNG, JPG or SVG | refused |
+| At most 500 KB | refused |
+| PNG, JPG: at least 600 px wide | refused, with the measured width |
+| Wider than high; for an SVG by its drawing area | refused |
+| SVG without scripts and external references | refused |
+| PNG with transparent background | hint only, it is "preferred" |
+
+**No rule for dpi.** The wiki has none, and it would say nothing about quality on
+a screen: dpi is only a note in the file on how large to print it. Only the
+number of pixels counts. The 600 px fit the largest display of 300 px: twice
+the pixels, for sharp logos on high-resolution screens.
 
 **Taking over the data**
 
@@ -194,5 +212,3 @@ LDAP), accreditation itself, certification bodies (FR-019), the member app.
 | 2 | How does the login say which organisations a person acts for? | Gerrit | see issue 116 |
 | 3 | Where do a provider's accredited trainings come from? | Gerrit | see ISS-014 |
 | 4 | Logo rules, and what happens to logos that miss them | Gernot | existing ones stay until replaced |
-| 5 | Is the date of RDM-002, 14 days after the first release, still the goal? | Gernot | only for step 1, if at all |
-| 6 | Whom does the text at the name field tell people to ask? | Gernot | the iSAQB office |
