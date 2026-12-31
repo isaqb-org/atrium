@@ -5,8 +5,8 @@ title: Check training dates by rules
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-053-check-training-dates-by-rules]]", "[[SRC-055-email-from-the-board-on-the-training-finder]]"]
-related: ["[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[FR-053-find-an-accredited-training]]", "[[FR-058-clear-up-dubious-training-dates]]", "[[DT-020-training-date]]", "[[DT-051-cooperating-provider]]", "[[STK-016-training-dates-admin]]", "[[RDM-001-first-production-release-of-isaqb-org]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]"]
+sources: ["[[SRC-053-check-training-dates-by-rules]]", "[[SRC-055-email-from-the-board-on-the-training-finder]]", "[[SRC-060-no-training-prices-no-availability]]"]
+related: ["[[FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live]]", "[[FR-053-find-an-accredited-training]]", "[[FR-058-clear-up-dubious-training-dates]]", "[[DT-020-training-date]]", "[[DT-051-cooperating-provider]]", "[[STK-016-training-dates-admin]]", "[[RDM-001-first-production-release-of-isaqb-org]]", "[[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]", "[[CON-006-atrium-shows-no-training-prices-and-no-availability]]"]
 tags: [functional-requirement, training-dates]
 stereotype: agile
 level: story
@@ -37,6 +37,7 @@ As a [[STK-001-training-provider|training provider]] I want **atrium to check my
 | R7 | The city field names a city, not a country. | refuses |
 | R8 | Accreditation. | open |
 | R9 | The main provider of a date cannot be its cooperating provider too. | refuses |
+| R10 | No text names an amount of money, such as "€", "$", "EUR" or "Euro" ([[CON-006-atrium-shows-no-training-prices-and-no-availability\|CON-006]]). | warns |
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
