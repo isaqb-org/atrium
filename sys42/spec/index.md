@@ -212,6 +212,7 @@ every capture (the `sys42-capture` skill, step 7).
 ## Building blocks
 
 - [[BB-001-glossary]]: Glossary
+- [[BB-002-training-finder]]: Training finder
 
 ## Decisions
 
@@ -347,3 +348,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-061-open-source-only]]: Open source only
 - [[SRC-062-provider-neutrality]]: Provider neutrality
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
+- [[SRC-067-how-filtering-in-the-training-finder-stays-fast]]: How filtering in the training finder stays fast
