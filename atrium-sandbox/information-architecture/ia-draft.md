@@ -63,6 +63,8 @@ is still open.
 | Everyone | Find a given page, e.g. the CPSA-F exam fee | Search | agreed |
 | Training provider (prospective) | Learn how to get accredited | Partners → Become a training provider | proposal |
 | Training provider | Update its own profile | Log in | proposal (RDM-002) |
+| Training provider | Maintain its training dates | Log in → *Training dates maintenance* | agreed ([FR-034](../../sys42/spec/wiki/functional-requirements/FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live.md)) |
+| Training dates admin | Clear up dubious training dates of all providers | Log in → *Training dates maintenance* | agreed ([FR-058](../../sys42/spec/wiki/functional-requirements/FR-058-clear-up-dubious-training-dates.md)) |
 | Academic partner (prospective) | Learn how to join | Partners → Become an academic partner | proposal |
 | Alumni | Stay current, meet others | More → News / Blog; About us → Community | proposal |
 | Member | Find association matters | Footer → About us | proposal |
@@ -93,7 +95,7 @@ Counted in the site repository, English unless noted. German counts in brackets.
 | News items | 23 (17) | `/news/<slug>/` | Article |
 | FAQ entries | 34 (33) | `/faq/<slug>/`, topics as headings on `/faq/` | List |
 | Documents to download | 52 files | `/service/downloads/` + files | List (tables by topic) |
-| Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/` | Results |
+| Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/`, no page per date ([FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) | Results |
 | Utility pages | 8 | `/search/`, `/login/`, `/login/services/`, `/quality/`, `/brand/`, imprint, privacy, trademarks | various |
 | External: service status | 1 | `https://status.isaqb.org`, linked from the footer bar | outside the site |
 
@@ -136,7 +138,7 @@ it moves labels and links, not addresses. The orange tags mark the decisions tha
 | Global: footer | Association · Service · Partners columns; legal bar with Status (external, `https://status.isaqb.org`) left of Log in; social links | [[Brandguide]](#ref-brandguide), ch. 08; FR-029 |
 | Local: overview pages | Intro, a few facts, one "Go here if …" line per entry | [[Brandguide]](#ref-brandguide), 08.6; `src/lib/hub-drafts.ts` |
 | Location: breadcrumb | On every page below Home, in the title band | [[Brandguide]](#ref-brandguide), ch. 08 |
-| Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040 |
+| Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; training finder → provider page, and without a match → module page and list of providers; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040, [FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md) |
 | Supplemental: search, glossary, FAQ | Direct access that bypasses the tree | FR-001 ff., DT-031, FR-023 |
 
 What works well:
@@ -196,6 +198,9 @@ The labels of the main concepts:
 | About us | `about` | About us | Über uns |
 | Login | `log-in` | Log in | Anmelden |
 
+The tile after the login where providers and training dates admins maintain the training dates is
+called "Training dates maintenance", in German "Pflege der Trainingstermine" ([FR-033](../../sys42/spec/wiki/functional-requirements/FR-033-show-the-services-an-account-may-use.md)).
+
 > **Open, to be fixed as soon as possible** ([site#62](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/62)). Four points in atrium still
 > touch labels: the "CPSA" prefix ([atrium#87](https://github.com/isaqb-org/atrium/issues/87), "Levels" next to "CPSA Examinations"),
 > the term for credit point (ISS-006), Modules under Advanced Level ([atrium#86](https://github.com/isaqb-org/atrium/issues/86)) and the
@@ -208,7 +213,7 @@ The organisation schemes the site uses, by content type:
 
 | Content type | Organised by | Facets (metadata) |
 |---|---|---|
-| Training date | task: find a date | level, module, language, format (classroom/online), place, date, provider |
+| Training date | task: find a date | level, module, training format (classroom, online, hybrid; eLearning later), language, country, city, month, provider ([FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) |
 | Module | area of competence | code, credit points per area, curriculum versions (FR-009) |
 | Provider / partner / body | alphabet; country | languages, modules accredited, location (map) |
 | Blog post | date; topic | topic tag (required, from one list), author |
@@ -258,8 +263,8 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
   query that is a module code puts its module page first.
 - **Results page.** It narrows by content type and topic tag, and its address holds the query
   (FR-003).
-- **No results.** The page says so, offers the closest terms and the main entry points, and the
-  query is recorded without personal data for the editorial team (FR-036).
+- **No results.** The page says so and offers the closest terms and the main entry points.
+  Queries are never recorded.
 - **Static.** The index is built per language at build time and searched in the browser, without an
   external service. The popup loads it on first focus.
 - **Measured.** A fixed list of typical queries runs with every build; the expected page is first
@@ -275,6 +280,9 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
 - Every address of the 2026 site keeps working. Every changed or removed address gets a rule in
   `content/redirects.yml` (FR-031, FR-022).
 - Utility pages have a short address: `/brand/`, `/quality/`.
+- The training finder keeps every set filter as a readable parameter in its address ([FR-054](../../sys42/spec/wiki/functional-requirements/FR-054-share-the-search-as-a-link.md)). This
+  lets module pages, news and emails link to a preset finder, for example all Foundation trainings
+  in Austria.
 - The inherited addresses `/isaqbproviders/`, `/partner/` (certification bodies), `/service/`
   (help) and the pair `advanced-level/` and `cpsa-advanced-level/` stay for the launch. The
   breadcrumb and the labels hide them (P1, P4). They are renamed only together with a redirect.
@@ -302,8 +310,7 @@ Decided: V1, one vocabulary file in English and German ([atrium#93](https://gith
 - **Open card sort** of the More panel and the footer only (about 20 cards). Those are the parts
   with the least certain grouping. Card sorts find a structure, tree tests check one, see
   [[NNg-Testing]](#ref-nng-testing).
-- **After launch:** search queries without results and the visit numbers per section (FR-036)
-  show where the structure fails.
+- **After launch:** the visit numbers per section (FR-036) show where the structure fails.
 
 ## References
 
