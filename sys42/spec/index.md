@@ -56,6 +56,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-049-glossary-topic]]: glossary topic
 - [[DT-050-glossary-graph]]: glossary graph
 - [[DT-051-cooperating-provider]]: cooperating provider
+- [[DT-052-credit-point]]: credit point
 
 ## Goals
 
@@ -165,6 +166,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-056-use-the-finder-s-filters-on-small-screens]]: Use the finder's filters on small screens
 - [[FR-057-check-training-dates-by-rules]]: Check training dates by rules
 - [[FR-058-clear-up-dubious-training-dates]]: Clear up dubious training dates
+- [[FR-059-find-a-small-game-in-the-search]]: Find a small game in the search
 
 ## Quality requirements
 
@@ -320,3 +322,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-053-check-training-dates-by-rules]]: Check training dates by rules
 - [[SRC-054-clear-up-dubious-training-dates]]: Clear up dubious training dates
 - [[SRC-055-email-from-the-board-on-the-training-finder]]: Email from the board on the training finder
+- [[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch]]: Easter egg in the site search: the game "Credit Crunch"
