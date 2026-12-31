@@ -2,11 +2,11 @@
 id: DR-005
 type: decision-record
 title: Split profile data between LDAP and atrium
-status: draft
+status: deprecated
 created: 2026-12-17
-updated: 2026-12-23
-sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]"]
-related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DT-029-admin-app]]", "[[DT-044-profile-repository]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]"]
+updated: 2026-12-31
+sources: ["[[SRC-034-provider-and-academic-partner-profile-self-service]]", "[[SRC-036-social-media-links-on-isaqb-org]]", "[[SRC-038-login-on-the-public-site]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[EIF-002-isaqb-ldap-directory]]", "[[DT-029-admin-apps]]", "[[DT-044-profile-repository]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-026-copy-ldap-data-into-the-profiles]]", "[[ISS-024-how-does-ldap-hold-descriptions-in-several-languages]]", "[[ISS-014-who-enters-a-provider-s-accredited-cpsa-trainings]]", "[[DR-003-keep-provider-and-academic-partner-profiles-in-atrium]]", "[[ISS-035-what-can-people-change-under-master-data-self-service]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -16,12 +16,14 @@ consulted: []
 informed: []
 drivers: ["[[FR-011-provider-profile-maintenance]]", "[[FR-024-academic-partner-profile-maintenance]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]"]
 amends: []
-superseded-by: []
+superseded-by: ["[[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]"]
 ---
 
 # Split profile data between LDAP and atrium
 
 > follows [[MADR]]
+
+> [!note] Replaced by [[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions|DR-013]].
 
 ## Context and Problem Statement
 
@@ -30,7 +32,7 @@ Every [[DT-016-training-provider|training provider]] and [[STK-014-academic-part
 ## Decision Drivers
 
 - Organisation data that iSAQB already keeps in LDAP should not be kept twice.
-- The [[DT-029-admin-app|admin app]] should need no write access to LDAP.
+- The [[DT-029-admin-apps|admin app]] should need no write access to LDAP.
 - The non-public contact person of an organisation must not end up in a store that others can read.
 
 ## Considered Options

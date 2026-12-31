@@ -4,9 +4,9 @@ type: decision-record
 title: Keep provider and academic-partner profiles in atrium
 status: draft
 created: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-31
 sources: ["[[SRC-026-diwan-and-atrium-content-repository]]"]
-related: ["[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-029-admin-app]]", "[[DT-026-diwan]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]"]
+related: ["[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-029-admin-apps]]", "[[DT-026-diwan]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -45,7 +45,7 @@ Chosen option: **1**. Profiles of training providers and academic partners stay 
 
 - Good: atrium decides on its profile data, review and publication ([[FR-011-provider-profile-maintenance|FR-011]]).
 - Bad: providers maintain data in two applications.
-- Neutral: atrium needs its [[DT-029-admin-app|admin app]].
+- Neutral: atrium needs its [[DT-029-admin-apps|admin apps]].
 
 ## More Information
 

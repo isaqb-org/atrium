@@ -4,9 +4,9 @@ type: issue
 title: How does a personal login identify roles and organisations?
 status: open
 created: 2026-12-30
-updated: 2026-12-30
-sources: ["[[SRC-038-login-on-the-public-site]]", "[[SRC-044-members-page]]"]
-related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[FR-044-edit-the-own-member-profile]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]", "[[STK-012-product-owner]]", "[[STK-009-is-wg]]"]
+updated: 2026-12-31
+sources: ["[[SRC-038-login-on-the-public-site]]", "[[SRC-044-members-page]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[FR-044-edit-the-own-member-profile]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]", "[[STK-012-product-owner]]", "[[STK-009-is-wg]]", "[[DT-053-organisation-profile-app]]", "[[FR-012-edit-the-own-provider-profile]]"]
 tags: [issue]
 severity: major
 kind: question
@@ -26,7 +26,7 @@ What does “Your services” show beside the username? Where do the optional pe
 
 **Affects.** [[FR-032-log-in-from-every-page|FR-032]], [[FR-033-show-the-services-an-account-may-use|FR-033]], [[EIF-008-keycloak|EIF-008]], [[QR-004-every-account-reaches-only-its-own-profile|QR-004]].
 
-**Context / evidence.** [[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]] combines the services of all roles. The login interface describes one organisation. [[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs|ISS-039]] asks which member data the [[EIF-002-isaqb-ldap-directory|directory]] holds. The personal photo shown after login may differ from the photo a member publishes under [[FR-044-edit-the-own-member-profile|FR-044]]. GitHub: [isaqb-org/atrium issue 116](https://github.com/isaqb-org/atrium/issues/116).
+**Context / evidence.** [[ISS-030-what-does-the-login-page-offer-each-group|ISS-030]] combines the services of all roles. The login interface describes one organisation. [[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs|ISS-039]] asks which member data the [[EIF-002-isaqb-ldap-directory|directory]] holds. The personal photo shown after login may differ from the photo a member publishes under [[FR-044-edit-the-own-member-profile|FR-044]]. In the [[DT-053-organisation-profile-app|organisation profile app]], a person who belongs to several organisations chooses one first ([[FR-012-edit-the-own-provider-profile|FR-012]]). The assignment to a training provider comes from LDAP ([[SRC-058-self-service-for-organisation-profiles#Closing round|SRC-058, Q10]]). GitHub: [isaqb-org/atrium issue 116](https://github.com/isaqb-org/atrium/issues/116).
 
 **Options.**
 1. Show the person once. Ask which organisation to act for only when a service offers a choice. Personal services remain available throughout.
