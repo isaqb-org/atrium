@@ -65,6 +65,18 @@ Until that move is done, the table above applies.
 Changes that matter to readers are in [`CHANGELOG.md`](CHANGELOG.md); the
 day-to-day work is in the git history.
 
+## Search aliases
+
+An alias is another word for a page of isaqb.org: "Schulungsfirma" finds the training providers.
+
+- **The rules** are here: [what an alias is](sys42/spec/wiki/domain-terms/DT-054-search-alias.md),
+  [how the search uses it](sys42/spec/wiki/functional-requirements/FR-006-find-a-page-by-an-alias.md) and
+  [how it is checked and reviewed](sys42/spec/wiki/functional-requirements/FR-067-keep-the-search-aliases-correct.md).
+- **The words** are in the site repository, next to the thing they name: in `content/vocabulary.yml`,
+  `content/modules.yml` or the file of the page or FAQ answer. Its README explains how to add one
+  ("Search aliases"). atrium holds no second list.
+- **The review** happens in [issue 120](https://github.com/isaqb-org/atrium/issues/120), with a snapshot of all words.
+
 ## How input reaches the specification
 
 1. **GitHub issues.** Anyone can propose an idea or ask a question in the
