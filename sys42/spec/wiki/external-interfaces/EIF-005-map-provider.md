@@ -4,9 +4,9 @@ type: external-interface
 title: Map provider
 status: draft
 created: 2026-12-17
-updated: 2026-12-17
-sources: ["[[SRC-035-context-systems]]"]
-related: ["[[CTX-001-atrium-context]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[STK-014-academic-partner]]"]
+updated: 2026-12-31
+sources: ["[[SRC-035-context-systems]]", "[[SRC-059-no-consent-banner-usage-measurement-without-cookies]]"]
+related: ["[[CTX-001-atrium-context]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[STK-014-academic-partner]]", "[[CON-005-the-public-site-needs-no-consent-banner]]"]
 tags: [external-interface]
 partner: "A map provider for map tiles and for geocoding addresses, not chosen yet"
 tier: support
@@ -26,4 +26,4 @@ flows:
 
 > [!note] Open points
 > - The map is planned for a later release; which provider is open.
-> - Map tiles loaded from a third party send visitors' IP addresses to it, which may need their consent.
+> - Map tiles loaded from a third party send visitors' IP addresses to it, which may need their consent. A map therefore loads only on a click ([[CON-005-the-public-site-needs-no-consent-banner|CON-005]]).
