@@ -172,6 +172,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-061-maintain-every-organisation-s-profile]]: Maintain every organisation's profile
 - [[FR-062-take-over-the-existing-profiles]]: Take over the existing profiles
 - [[FR-063-send-profile-changes-to-ldap]]: Send profile changes to LDAP
+- [[FR-064-count-the-visits-without-cookies]]: Count the visits without cookies
 
 ## Quality requirements
 
@@ -278,6 +279,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-046-how-does-atrium-check-that-a-training-date-is-accredited]]: How does atrium check that a training date is accredited?
 - [[ISS-047-may-the-organisation-profile-app-write-to-ldap-and-how]]: May the organisation profile app write to LDAP, and how?
 - [[ISS-048-does-ldap-hold-website-contact-data-and-logo-of-an-organisat]]: Does LDAP hold website, contact data and logo of an organisation?
+- [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
+- [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
 
 ## Sources
 
@@ -343,3 +346,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-060-no-training-prices-no-availability]]: No training prices, no availability
 - [[SRC-061-open-source-only]]: Open source only
 - [[SRC-062-provider-neutrality]]: Provider neutrality
+- [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies

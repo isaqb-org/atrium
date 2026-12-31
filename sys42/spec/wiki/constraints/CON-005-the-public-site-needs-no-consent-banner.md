@@ -5,8 +5,8 @@ title: The public site needs no consent banner
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-059-no-consent-banner-usage-measurement-without-cookies]]"]
-related: ["[[EIF-006-visitor-statistics-service]]", "[[EIF-005-map-provider]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DT-002-isaqb-association]]", "[[DT-029-admin-apps]]", "[[FR-036-show-the-usage-statistics-after-the-login]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]"]
+sources: ["[[SRC-059-no-consent-banner-usage-measurement-without-cookies]]", "[[SRC-063-usage-statistics-without-cookies]]"]
+related: ["[[EIF-006-visitor-statistics-service]]", "[[EIF-005-map-provider]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DT-002-isaqb-association]]", "[[DT-029-admin-apps]]", "[[FR-036-show-the-usage-statistics-after-the-login]]", "[[ISS-027-what-do-the-automated-tests-in-the-build-check]]", "[[FR-064-count-the-visits-without-cookies]]", "[[ISS-049-may-isaqb-org-count-visits-without-consent]]"]
 tags: [constraint]
 category: legal
 ---
@@ -27,4 +27,4 @@ category: legal
 **Impact.** Rules out usage measurement with consent, and embedded content that loads with the page. A test in the build of the site opens each page type in an empty browser. It fails if the page sets a cookie, writes to browser storage, or loads anything from another domain than the visitor statistics service ([[SRC-059-no-consent-banner-usage-measurement-without-cookies#Closing round|SRC-059, Q1]]).
 
 > [!note] Open points
-> - Whether the data protection officer confirms this reading of § 25 TDDDG. This is not legal advice.
+> - Whether the data protection officer confirms this reading of § 25 TDDDG. This is not legal advice. For the visitor statistics: [[ISS-049-may-isaqb-org-count-visits-without-consent|ISS-049]].
