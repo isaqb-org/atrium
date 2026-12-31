@@ -5,8 +5,8 @@ title: Upload a logo
 status: draft
 created: 2026-12-31
 updated: 2026-12-31
-sources: ["[[SRC-057-rules-for-uploaded-logos]]"]
-related: ["[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DR-006-publish-profile-changes-without-review]]", "[[QR-008-profile-data-never-breaks-the-site-build]]", "[[QR-009-every-profile-change-is-traceable]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]", "[[DT-029-admin-app]]", "[[DT-038-home-page]]", "[[STK-008-operator]]", "[[FR-014-manage-provider-accounts]]", "[[FR-046-show-the-supporting-members]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-004-complete-provider-profile-self-service]]"]
+sources: ["[[SRC-057-rules-for-uploaded-logos]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[FR-012-edit-the-own-provider-profile]]", "[[FR-025-edit-the-own-academic-partner-profile]]", "[[FR-019-maintain-the-certification-body-profiles]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DR-006-publish-profile-changes-without-review]]", "[[QR-008-profile-data-never-breaks-the-site-build]]", "[[QR-009-every-profile-change-is-traceable]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]", "[[DT-029-admin-apps]]", "[[DT-038-home-page]]", "[[STK-008-operator]]", "[[FR-014-manage-provider-accounts]]", "[[FR-046-show-the-supporting-members]]", "[[RDM-002-first-version-of-the-provider-profile-self-service]]", "[[RDM-004-complete-provider-profile-self-service]]", "[[DT-053-organisation-profile-app]]"]
 tags: [functional-requirement, provider-profile, academic-partner-profile]
 stereotype: agile
 level: story
@@ -28,7 +28,7 @@ As a [[STK-001-training-provider|training provider]] or [[STK-014-academic-partn
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** I upload a file in the [[DT-029-admin-app|admin app]] **then** the app checks its real content, not only its name, by these rules. If it refuses the file, it gives the reason:
+- **Given** I upload a file in the [[DT-053-organisation-profile-app|organisation profile app]] **then** the app checks its real content, not only its name, by these rules. If it refuses the file, it gives the reason:
 
 | Check | If it fails |
 |---|---|

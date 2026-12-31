@@ -5,8 +5,8 @@ title: Show the supporting members
 status: draft
 created: 2026-12-24
 updated: 2026-12-31
-sources: ["[[SRC-044-members-page]]", "[[SRC-057-rules-for-uploaded-logos]]"]
-related: ["[[DT-004-member]]", "[[DT-016-training-provider]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-042-show-the-public-members-page]]", "[[ISS-007-english-labels-of-member-types]]", "[[FR-060-upload-a-logo]]"]
+sources: ["[[SRC-044-members-page]]", "[[SRC-057-rules-for-uploaded-logos]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
+related: ["[[DT-004-member]]", "[[DT-016-training-provider]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-042-show-the-public-members-page]]", "[[ISS-007-english-labels-of-member-types]]", "[[FR-060-upload-a-logo]]", "[[DT-053-organisation-profile-app]]"]
 tags: [functional-requirement, member-profile]
 stereotype: agile
 level: story
@@ -40,4 +40,4 @@ As a **supporting [[STK-003-member|member]]** I want **my company to appear with
 - **Children:** none.
 
 > [!note] Open points
-> None.
+> - A company can be a training provider and a supporting member. A mark on its profile in the [[DT-053-organisation-profile-app|organisation profile app]] could then replace a second logo.

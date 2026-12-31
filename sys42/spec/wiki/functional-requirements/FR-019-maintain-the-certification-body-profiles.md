@@ -38,7 +38,7 @@ As the [[STK-007-editorial-team|editorial team]] I want **to enter and update th
 - **Given** the exam types **then** only online and on site can be chosen.
 - **Given** a body loses its licence **when** the editorial team removes its profile **then** its page disappears, and its address redirects to the [[FR-020-show-the-list-of-certification-bodies|list of certification bodies]] ([[SRC-029-certification-body-profiles#Closing round|SRC-029, Q2]]).
 
-How the editorial team edits a profile (for example in the [[DT-029-admin-app|admin app]] or as a content file in the [[DT-039-site-repository|site repository]]) is an architecture decision.
+How the editorial team edits a profile (for example in one of the [[DT-029-admin-apps|admin apps]] or as a content file in the [[DT-039-site-repository|site repository]]) is an architecture decision.
 
 ## Hierarchy
 
