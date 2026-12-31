@@ -4,9 +4,9 @@ type: external-interface
 title: Visitor statistics service
 status: draft
 created: 2026-12-17
-updated: 2026-12-30
-sources: ["[[SRC-035-context-systems]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-048-statistics-in-atrium]]"]
-related: ["[[CTX-001-atrium-context]]", "[[GOAL-008-low-cost-of-ownership]]", "[[FR-036-show-the-usage-statistics-after-the-login]]", "[[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]", "[[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]"]
+updated: 2026-12-31
+sources: ["[[SRC-035-context-systems]]", "[[SRC-040-statistics-for-the-board-the-cto-and-atrium-members]]", "[[SRC-048-statistics-in-atrium]]", "[[SRC-059-no-consent-banner-usage-measurement-without-cookies]]"]
+related: ["[[CTX-001-atrium-context]]", "[[GOAL-008-low-cost-of-ownership]]", "[[FR-036-show-the-usage-statistics-after-the-login]]", "[[ISS-038-how-does-atrium-get-the-visit-numbers-from-plausible]]", "[[ISS-044-how-does-the-server-keep-the-statistics-page-and-its-shared]]", "[[CON-005-the-public-site-needs-no-consent-banner]]"]
 tags: [external-interface]
 partner: "Plausible (plausible.io), a service that counts visits without cookies, hosted by the vendor in the EU"
 tier: support

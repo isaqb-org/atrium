@@ -192,6 +192,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[CON-002-the-site-repository-is-hosted-on-isaqb-s-forgejo]]: The site repository is hosted on iSAQB's Forgejo
 - [[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]: Every atrium login goes through iSAQB's Keycloak with LDAP
 - [[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]: atrium runs on iSAQB's infrastructure at Hetzner
+- [[CON-005-the-public-site-needs-no-consent-banner]]: The public site needs no consent banner
+- [[CON-006-atrium-shows-no-training-prices-and-no-availability]]: atrium shows no training prices and no availability
+- [[CON-007-atrium-is-made-of-open-source-software-only]]: atrium is made of open-source software only
+- [[CON-008-atrium-favours-no-provider-trainer-or-certification-body]]: atrium favours no provider, trainer or certification body
 
 ## Roadmap
 
@@ -335,3 +339,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-056-easter-egg-in-the-site-search-the-game-credit-crunch]]: Easter egg in the site search: the game "Credit Crunch"
 - [[SRC-057-rules-for-uploaded-logos]]: Rules for uploaded logos
 - [[SRC-058-self-service-for-organisation-profiles]]: Self-service for organisation profiles
+- [[SRC-059-no-consent-banner-usage-measurement-without-cookies]]: No consent banner, usage measurement without cookies
+- [[SRC-060-no-training-prices-no-availability]]: No training prices, no availability
+- [[SRC-061-open-source-only]]: Open source only
+- [[SRC-062-provider-neutrality]]: Provider neutrality
