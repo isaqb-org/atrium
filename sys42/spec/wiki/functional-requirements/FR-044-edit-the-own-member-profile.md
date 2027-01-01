@@ -4,7 +4,7 @@ type: functional-requirement
 title: Edit the own member profile
 status: draft
 created: 2026-12-24
-updated: 2026-12-31
+updated: 2027-01-01
 sources: ["[[SRC-044-members-page]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
 related: ["[[DT-046-member-profile]]", "[[DT-017-trainer]]", "[[DT-029-admin-apps]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[FR-045-leave-the-members-page]]", "[[DR-005-split-profile-data-between-ldap-and-atrium]]", "[[DR-006-publish-profile-changes-without-review]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[QR-006-a-profile-change-is-public-within-one-hour]]", "[[CON-003-every-atrium-login-goes-through-isaqb-s-keycloak-with-ldap]]"]
 tags: [functional-requirement, member-profile]
@@ -28,7 +28,7 @@ As a [[STK-003-member|member]] I want **to edit my [[DT-046-member-profile|membe
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
-- **Given** I am logged in and I am a member **then** the tile "My member profile" ([[FR-033-show-the-services-an-account-may-use|FR-033]]) opens my own profile, and no other ([[QR-004-every-account-reaches-only-its-own-profile|QR-004]]).
+- **Given** I am logged in and I am a member **then** the tile "Member data maintenance" ([[FR-033-show-the-services-an-account-may-use|FR-033]]) opens my own profile, and no other ([[QR-004-every-account-reaches-only-its-own-profile|QR-004]]).
 - **Given** my account belongs to no member **then** I see no such tile.
 - **Given** my profile **then** I can add, change and remove my photo, company, city, a short text, website and social media links. All of them are optional.
 - **Given** the photo **then** it is JPG or PNG, at least 400 × 400 px and at most 2 MB. atrium crops it to a square ([[SRC-044-members-page#Closing round|SRC-044, Q5]]).
