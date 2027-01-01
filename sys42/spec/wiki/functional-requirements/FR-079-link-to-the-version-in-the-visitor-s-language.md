@@ -12,7 +12,7 @@ stereotype: agile
 level: story
 parent: []
 building-blocks: []
-priority:
+priority: Must
 lane: display
 order:
 goal: ["[[GOAL-005-multilingual-platform]]"]
@@ -37,4 +37,4 @@ As a **visitor** I want **every link to lead to the version in my language**, so
 - **Children:** none.
 
 > [!note] Open points
-> - The priority is not set yet.
+> None.

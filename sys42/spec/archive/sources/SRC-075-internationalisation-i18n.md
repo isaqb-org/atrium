@@ -25,6 +25,8 @@ Collection note on languages: what an i18n concept has to cover, the languages o
 5. When does a page count as not translated? → When its main text is missing. Each page type names one main field.
 6. How do editors notice outdated translations? → Each translation records its English version, and the build lists those that are behind. The page "Site Metrics" shows their number with links to the pages, below its existing tables.
 7. Drop the question whether Chinese would be Simplified or Traditional? → Yes.
+8. Does the link to an article's original (FR-078) have to be in the first release? → No.
+9. Which priority does the rule for links (FR-079) have? → Must.
 
 ## Decisions in the opening round
 - The language switcher always stays on the same page. Without a translation, the page opens with navigation in the chosen language, the English text and a note.
