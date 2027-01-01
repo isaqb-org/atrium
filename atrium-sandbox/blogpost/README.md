@@ -3,8 +3,7 @@
 Draft of a blog post that tells how the 2027 isaqb.org got its layout: from today's
 WordPress site, over the seven directions of round 1 and the choice of A (Warm), to wave
 or chevron in round 2, the verdict for the chevron and brand guide 1.0 (21 December 2026).
-An appendix quotes Per Starke's review of round 1 (`../layout/Feedback Per - iSAQB - 2026-12-09.pdf`),
-translated from German.
+An appendix quotes Per Starke's review of round 1, translated from German.
 
 | Path | What |
 |---|---|
