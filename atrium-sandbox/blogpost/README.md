@@ -30,7 +30,7 @@ marquee on the full home pages), they are blurred.
 
 Node 22 or later and Google Chrome. In a scratch folder: `npm i puppeteer-core@23`,
 copy `tools/*` there together with `montserrat.woff2` from
-`../layout/brand-guide-v5/assets/fonts/` (not on main yet), then
+`../layout/brand-guide-v5/assets/fonts/`, then
 
 ```sh
 node shoot.mjs jobs.json <blogpost>/screenshots      # screenshots (re-apply the blurs afterwards)
