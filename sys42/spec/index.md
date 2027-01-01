@@ -363,3 +363,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
 - [[SRC-067-how-filtering-in-the-training-finder-stays-fast]]: How filtering in the training finder stays fast
+- [[SRC-068-results-page-without-narrowing-by-tag]]: Results page without narrowing by tag
