@@ -4,8 +4,8 @@ type: decision-record
 title: Keep provider and academic-partner profiles in atrium
 status: draft
 created: 2026-12-16
-updated: 2026-12-31
-sources: ["[[SRC-026-diwan-and-atrium-content-repository]]"]
+updated: 2027-01-01
+sources: ["[[SRC-026-diwan-and-atrium-content-repository]]", "[[SRC-073-context-notes]]"]
 related: ["[[ISS-004-provider-profiles-in-atrium-or-diwan]]", "[[DT-029-admin-apps]]", "[[DT-026-diwan]]", "[[STK-001-training-provider]]", "[[STK-014-academic-partner]]"]
 tags: [decision-record]
 aliases: []
