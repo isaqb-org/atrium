@@ -361,3 +361,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
 - [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
+- [[SRC-068-results-page-without-narrowing-by-tag]]: Results page without narrowing by tag
