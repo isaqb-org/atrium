@@ -1,9 +1,9 @@
 # i18n and language URLs for www.isaqb.org: overall recommendation
 
 Status: proposal by Claude, 2026-12-16, not yet decided. It combines four
-research answers ([Claude](astro-18n-claude-fable.md),
-[Codex](astro-18n-codex-astra.md), [agy](astro-i18n-agy-neon.md),
-[Perplexity](astro-18n-perplexity.md)) with a check of the live site.
+research answers ([Claude](https://github.com/isaqb-org/atrium/blob/9bec4490af/atrium-sandbox/astro-framework/astro-18n-claude-fable.md),
+[Codex](https://github.com/isaqb-org/atrium/blob/9bec4490af/atrium-sandbox/astro-framework/astro-18n-codex-astra.md), [agy](https://github.com/isaqb-org/atrium/blob/9bec4490af/atrium-sandbox/astro-framework/astro-i18n-agy-neon.md),
+[Perplexity](https://github.com/isaqb-org/atrium/blob/9bec4490af/atrium-sandbox/astro-framework/astro-18n-perplexity.md)) with a check of the live site.
 Guiding priority, set by the human: low maintenance later counts more than an
 easy migration now.
 
@@ -73,7 +73,7 @@ whether English stays at `/about/` (recommended) or moves to `/en/about/`
     case as prefix. This leaves room for the other script and avoids the URL
     helper error that Claude's test found with the short path `zh`. Use system
     fonts. Chinese is exempt from the limit of one person-day
-    ([[new-language-without-technology-change]]), but must still work
+    ([inbox note](https://github.com/isaqb-org/atrium/blob/9bec4490af/sys42/spec/inbox/languages/new-language-without-technology-change.md)), but must still work
     without a code change.
 16. **Right-to-left scripts** are out of scope
     ([[GOAL-005-multilingual-platform]]). Use logical CSS properties from the
