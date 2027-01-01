@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-31
 updated: 2027-01-01
 sources: ["[[SRC-062-provider-neutrality]]"]
-related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-014-certification-body]]", "[[STK-014-academic-partner]]", "[[DT-004-member]]", "[[DT-028-training-finder]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[FR-020-show-the-list-of-certification-bodies]]", "[[FR-046-show-the-supporting-members]]", "[[FR-053-find-an-accredited-training]]", "[[CON-006-atrium-shows-no-training-prices-and-no-availability]]", "[[FR-069-show-both-kinds-of-partner-on-one-page]]", "[[FR-070-show-the-list-of-academic-partners]]"]
+related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-014-certification-body]]", "[[STK-014-academic-partner]]", "[[DT-004-member]]", "[[DT-028-training-finder]]", "[[GOAL-009-fairness-towards-providers-and-trainers]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[FR-020-show-the-list-of-certification-bodies]]", "[[FR-046-show-the-supporting-members]]", "[[FR-053-find-an-accredited-training]]", "[[CON-006-atrium-shows-no-training-prices-and-no-availability]]", "[[FR-069-show-both-kinds-of-partner-on-one-page]]", "[[FR-070-show-the-list-of-academic-partners]]", "[[FR-072-point-to-the-curricula-instead-of-recommending-books]]"]
 tags: [constraint]
 category: organizational
 ---

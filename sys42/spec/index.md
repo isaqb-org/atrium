@@ -181,6 +181,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-069-show-both-kinds-of-partner-on-one-page]]: Show both kinds of partner on one page
 - [[FR-070-show-the-list-of-academic-partners]]: Show the list of academic partners
 - [[FR-071-show-the-public-academic-partner-page]]: Show the public academic partner page
+- [[FR-072-point-to-the-curricula-instead-of-recommending-books]]: Point to the curricula instead of recommending books
 
 ## Quality requirements
 
@@ -365,3 +366,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
 - [[SRC-069-partners-page]]: Partners page
+- [[SRC-070-no-literature-page]]: No literature page

@@ -4,9 +4,9 @@ type: functional-requirement
 title: Answer frequent questions on pages of their own
 status: draft
 created: 2026-12-16
-updated: 2026-12-31
-sources: ["[[SRC-032-faq-page]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
-related: ["[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[FR-004-rank-and-group-results]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-023-which-language-version-does-a-link-point-to]]", "[[DT-047-site-vocabulary]]", "[[CC-001-information-architecture]]"]
+updated: 2027-01-01
+sources: ["[[SRC-032-faq-page]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-070-no-literature-page]]"]
+related: ["[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[FR-004-rank-and-group-results]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-023-which-language-version-does-a-link-point-to]]", "[[DT-047-site-vocabulary]]", "[[CC-001-information-architecture]]", "[[FR-072-point-to-the-curricula-instead-of-recommending-books]]"]
 tags: [functional-requirement, faq]
 stereotype: agile
 level: story
