@@ -380,3 +380,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-071-events-page]]: Events page
 - [[SRC-072-event-history]]: Event history
 - [[SRC-073-context-notes]]: Context notes
+- [[SRC-076-information-architecture-of-isaqb-org-version-1-1]]: Information architecture of isaqb.org, version 1.1
