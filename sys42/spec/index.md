@@ -59,6 +59,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-052-credit-point]]: credit point
 - [[DT-053-organisation-profile-app]]: organisation profile app
 - [[DT-054-search-alias]]: search alias
+- [[DT-055-event]]: event
 
 ## Goals
 
@@ -182,6 +183,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-070-show-the-list-of-academic-partners]]: Show the list of academic partners
 - [[FR-071-show-the-public-academic-partner-page]]: Show the public academic partner page
 - [[FR-072-point-to-the-curricula-instead-of-recommending-books]]: Point to the curricula instead of recommending books
+- [[FR-073-show-upcoming-and-past-events]]: Show upcoming and past events
 
 ## Quality requirements
 
@@ -296,6 +298,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
 - [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
 - [[ISS-051-who-reviews-the-search-aliases-and-how-often]]: Who reviews the search aliases, and how often?
+- [[ISS-052-does-the-events-page-list-every-community-meetup]]: Does the events page list every community meetup?
+- [[ISS-053-who-belongs-to-the-editorial-team-and-how-does-atrium-know]]: Who belongs to the editorial team, and how does atrium know?
 
 ## Sources
 
@@ -367,3 +371,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
 - [[SRC-069-partners-page]]: Partners page
 - [[SRC-070-no-literature-page]]: No literature page
+- [[SRC-071-events-page]]: Events page
