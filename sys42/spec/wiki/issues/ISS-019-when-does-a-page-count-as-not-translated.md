@@ -2,18 +2,18 @@
 id: ISS-019
 type: issue
 title: When does a page count as not translated?
-status: open
+status: resolved
 created: 2026-12-16
-updated: 2026-12-17
-sources: []
-related: ["[[GOAL-005-multilingual-platform]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-001-site-search]]"]
+updated: 2027-01-01
+sources: ["[[SRC-075-internationalisation-i18n]]"]
+related: ["[[GOAL-005-multilingual-platform]]", "[[FR-015-show-the-public-provider-page]]", "[[FR-001-site-search]]", "[[FR-077-show-untranslated-text-in-english-with-a-note]]"]
 tags: [issue]
 severity: minor
 kind: question
 category: requirements
 raised-by: agent
 owner: "[[STK-012-product-owner]]"
-resolved: null
+resolved: 2027-01-01
 ---
 
 # When does a page count as not translated?
@@ -29,4 +29,4 @@ resolved: null
 2. A page counts as translated only if no field falls back. Strict: one missing optional field hides the page from search engines in that language.
 3. A page counts as translated as soon as one field is translated. Pages with mostly English text then appear as translations.
 
-**Resolution.** —
+**Resolution.** Option 1: one main field per page type decides ([[SRC-075-internationalisation-i18n#Closing round|SRC-075, Q5]]). See [[FR-077-show-untranslated-text-in-english-with-a-note|FR-077]].

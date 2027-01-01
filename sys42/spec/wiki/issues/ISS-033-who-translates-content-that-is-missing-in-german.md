@@ -2,18 +2,18 @@
 id: ISS-033
 type: issue
 title: Who translates content that is missing in German?
-status: open
+status: resolved
 created: 2026-12-23
-updated: 2026-12-23
-sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
-related: ["[[RDM-001-first-production-release-of-isaqb-org]]", "[[GOAL-005-multilingual-platform]]", "[[ISS-018-what-happens-to-content-that-exists-only-in-german]]", "[[ISS-020-how-do-editors-notice-outdated-translations]]", "[[STK-007-editorial-team]]"]
+updated: 2027-01-01
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-075-internationalisation-i18n]]"]
+related: ["[[RDM-001-first-production-release-of-isaqb-org]]", "[[GOAL-005-multilingual-platform]]", "[[ISS-018-what-happens-to-content-that-exists-only-in-german]]", "[[ISS-020-how-do-editors-notice-outdated-translations]]", "[[STK-007-editorial-team]]", "[[FR-078-lead-from-a-translated-article-to-its-original]]"]
 tags: [issue]
 severity: major
 kind: question
 category: content
 raised-by: human
 owner: "[[STK-012-product-owner]]"
-resolved: null
+resolved: 2027-01-01
 ---
 
 # Who translates content that is missing in German?
@@ -29,4 +29,4 @@ resolved: null
 2. Translate news and the FAQ entry, and blog posts only on request (recommended by the agent). Old blog posts have few readers left.
 3. Translate nothing and keep the note.
 
-**Resolution.** —
+**Resolution.** Option 2, extended: the editorial team translates the 6 news items and the FAQ entry, and blog posts only on request. The 12 blog posts that link to their German original need no translation ([[SRC-075-internationalisation-i18n#Closing round|SRC-075, Q2]], [[FR-078-lead-from-a-translated-article-to-its-original|FR-078]]). The [[STK-007-editorial-team|editorial team]] checks the translations.
