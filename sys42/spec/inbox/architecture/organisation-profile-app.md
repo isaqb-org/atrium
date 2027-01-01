@@ -5,9 +5,10 @@ Status: draft, 2026-12-31. Written by Claude on request of Gernot Starke. Descri
 ## Purpose
 
 People of training providers and academic partners maintain the public profile of their organisation. The editorial team
-maintains all profiles. Implements DT-053. Its tile is called "Training provider data maintenance" (FR-033).
+maintains all profiles. Implements DT-053. The app is called "Organisation data maintenance". Two tiles lead to it:
+"Training provider data maintenance" and "Academic partner data maintenance" (FR-033).
 
-- Code: https://forgejo.isaqb.org/atrium/provider-data-maintenance
+- Code: https://forgejo.isaqb.org/atrium/organisation-data-maintenance
 - Demo: https://isaqb-provider-data-test.fly.dev/ (open to everyone, test data)
 
 ## Inside
@@ -18,7 +19,8 @@ No database server, no queue, no other service.
 | Part | Does |
 |---|---|
 | Pages | profile form with preview, choice of organisation, list and history for the editorial team |
-| Profile rules | which fields exist, their checks, what differs between two versions |
+| Kinds of organisation | one table in the code with everything that differs between training providers and academic partners: fields, required fields, length of descriptions, what only iSAQB sets |
+| Profile rules | the checks of the fields, what differs between two versions |
 | Profile service | publish, hide, restore. Writes profile and change log in one transaction |
 | Logo processing | checks an upload, trims it, converts it to WebP (library sharp) |
 | Identity | who is logged in, for which organisations, and whether on the editorial team. The only place that will know Keycloak's names |
@@ -36,6 +38,8 @@ No database server, no queue, no other service.
 
 ## Decisions in the code
 
+- One app for both kinds of organisation. Their differences are configured in the code, not in the app: each one is a requirement, and is changed with tests.
+- Academic partners choose the CPSA curricula they teach from the list of isaqb.org. Both descriptions are required with their next change (FR-025).
 - Several people can act for one organisation, and one person for several. The app stores no list of people: the session keeps what the login said, for at most 8 hours.
 - The organisation comes from the session, never from a form or an address.
 - No drafts on the server: unpublished input stays in the browser, except uploaded logos, which go after a day.
@@ -63,4 +67,4 @@ Built from the same code base as the training dates app (FR-034), but with its o
 4. Hosting: Fly.io is for the demo only, production belongs on iSAQB's infrastructure (CON-004)
 5. No regular backup and no tested restore yet
 6. Missing from the requirements: German user interface, deleting a profile, restoring by the organisation itself, weekly email,
-   and for academic partners map position and curricula
+   and the map position of academic partners, which needs their postal address from LDAP

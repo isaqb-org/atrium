@@ -9,7 +9,7 @@ attributes named in the code are assumptions, and nothing here comes from the re
 Members of iSAQB maintain their own data and portrait, and decide whether the members list shows them. Implements FR-044
 and the switch of FR-045, in the separate app that DR-011 asks for. The public members list (FR-042) is a later topic.
 
-- Code: https://forgejo.isaqb.org/gstarke/member-data-maintenance
+- Code: https://forgejo.isaqb.org/atrium/member-data-maintenance
 - Demo: https://isaqb-member-data-test.fly.dev/ (open to everyone, made-up data, starts again from the samples once a day)
 - Name of app and tile: "Member data maintenance", in German "Pflege der Mitgliederdaten"
 
@@ -114,7 +114,6 @@ The library tries to report usage to Google. The app's Content-Security-Policy b
 
 - FR-044: phone and second email are new fields. Preview and confirmation are new. Background removal is new. The limit for the file is 5 MB instead of 2 MB. The original is not uploaded, only the finished square.
 - FR-045: a switch in the app, as required. "I leave the association" means deletion in LDAP.
-- FR-033: the tile is called "Member data maintenance", not "My member profile".
 - EIF-002: changes of members go back to LDAP too, portrait included.
 - ISS-040: the master is LDAP, with a copy in the app's SQLite file.
 - A decision record: LDAP wins conflicts about members, and deletes them.
@@ -129,4 +128,4 @@ The library tries to report usage to Google. The app's Content-Security-Policy b
 6. Export for the members list, when that is built
 7. Hosting: Fly.io is for the demo only (CON-004)
 
-Questions 1 to 3 are listed in detail in https://forgejo.isaqb.org/gstarke/member-data-maintenance/issues/1
+Questions 1 to 3 are listed in detail in https://forgejo.isaqb.org/atrium/member-data-maintenance/issues/1
