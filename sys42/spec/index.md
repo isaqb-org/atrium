@@ -387,3 +387,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-073-context-notes]]: Context notes
 - [[SRC-074-curriculum-downloads-from-public-isaqb-org-only]]: Curriculum downloads from public.isaqb.org only
 - [[SRC-075-internationalisation-i18n]]: Internationalisation (i18n)
+- [[SRC-076-information-architecture-of-isaqb-org-version-1-1]]: Information architecture of isaqb.org, version 1.1
