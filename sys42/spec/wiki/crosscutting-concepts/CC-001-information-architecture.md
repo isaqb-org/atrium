@@ -4,9 +4,9 @@ type: crosscutting-concept
 title: Information architecture
 status: draft
 created: 2026-12-31
-updated: 2026-12-31
+updated: 2027-01-01
 sources: ["[[SRC-064-information-architecture-of-isaqb-org]]"]
-related: ["[[GOAL-002-excellent-usability]]", "[[GOAL-004-clear-path-to-certification]]", "[[FR-001-site-search]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]", "[[FR-065-show-the-information-architecture-at-isaqb-org-ia]]", "[[DT-047-site-vocabulary]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-036-site-search]]", "[[DT-043-faq-entry]]", "[[DT-039-site-repository]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]", "[[STK-012-product-owner]]"]
+related: ["[[GOAL-002-excellent-usability]]", "[[GOAL-004-clear-path-to-certification]]", "[[FR-001-site-search]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]", "[[FR-065-show-the-information-architecture-at-isaqb-org-ia]]", "[[DT-047-site-vocabulary]]", "[[DT-034-content-tag]]", "[[DT-045-topic-tag]]", "[[DT-036-site-search]]", "[[DT-043-faq-entry]]", "[[DT-039-site-repository]]", "[[FR-047-use-one-name-for-each-part-of-the-site]]", "[[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]", "[[STK-012-product-owner]]", "[[FR-069-show-both-kinds-of-partner-on-one-page]]"]
 tags: [crosscutting-concept]
 category: user-experience
 applies-to: []

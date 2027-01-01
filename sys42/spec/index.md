@@ -178,6 +178,9 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
 - [[FR-067-keep-the-search-aliases-correct]]: Keep the search aliases correct
 - [[FR-068-find-a-page-by-an-alias]]: Find a page by an alias
+- [[FR-069-show-both-kinds-of-partner-on-one-page]]: Show both kinds of partner on one page
+- [[FR-070-show-the-list-of-academic-partners]]: Show the list of academic partners
+- [[FR-071-show-the-public-academic-partner-page]]: Show the public academic partner page
 
 ## Quality requirements
 
@@ -361,3 +364,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
 - [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
+- [[SRC-069-partners-page]]: Partners page

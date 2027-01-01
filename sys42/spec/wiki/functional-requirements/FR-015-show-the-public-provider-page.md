@@ -6,7 +6,7 @@ status: draft
 created: 2026-12-16
 updated: 2026-12-16
 sources: ["[[SRC-027-provider-profile-pages]]"]
-related: ["[[DT-030-provider-page]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]"]
+related: ["[[DT-030-provider-page]]", "[[FR-012-edit-the-own-provider-profile]]", "[[FR-014-manage-provider-accounts]]", "[[FR-071-show-the-public-academic-partner-page]]"]
 tags: [functional-requirement]
 stereotype: agile
 level: story
