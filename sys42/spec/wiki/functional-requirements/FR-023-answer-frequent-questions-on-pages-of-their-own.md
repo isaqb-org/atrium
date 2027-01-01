@@ -5,8 +5,8 @@ title: Answer frequent questions on pages of their own
 status: draft
 created: 2026-12-16
 updated: 2027-01-01
-sources: ["[[SRC-032-faq-page]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-068-results-page-without-narrowing-by-tag]]", "[[SRC-070-no-literature-page]]"]
-related: ["[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[FR-004-rank-and-group-results]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-023-which-language-version-does-a-link-point-to]]", "[[DT-047-site-vocabulary]]", "[[CC-001-information-architecture]]", "[[FR-072-point-to-the-curricula-instead-of-recommending-books]]"]
+sources: ["[[SRC-032-faq-page]]", "[[SRC-064-information-architecture-of-isaqb-org]]", "[[SRC-068-results-page-without-narrowing-by-tag]]", "[[SRC-070-no-literature-page]]", "[[SRC-075-internationalisation-i18n]]"]
+related: ["[[DT-043-faq-entry]]", "[[DT-034-content-tag]]", "[[DT-036-site-search]]", "[[FR-004-rank-and-group-results]]", "[[QR-002-every-javascript-feature-has-a-fallback]]", "[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-023-which-language-version-does-a-link-point-to]]", "[[DT-047-site-vocabulary]]", "[[CC-001-information-architecture]]", "[[FR-072-point-to-the-curricula-instead-of-recommending-books]]", "[[FR-079-link-to-the-version-in-the-visitor-s-language]]"]
 tags: [functional-requirement, faq]
 stereotype: agile
 level: story
@@ -41,4 +41,4 @@ As a **visitor** I want **each frequent question answered at an address of its o
 - **Children:** none.
 
 > [!note] Open points
-> - Which language version a link in an answer points to: [[ISS-023-which-language-version-does-a-link-point-to|ISS-023]].
+> None.

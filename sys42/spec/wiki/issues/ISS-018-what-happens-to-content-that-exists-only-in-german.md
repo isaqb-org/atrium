@@ -2,18 +2,18 @@
 id: ISS-018
 type: issue
 title: What happens to content that exists only in German?
-status: open
+status: resolved
 created: 2026-12-16
-updated: 2026-12-23
-sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]"]
-related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]"]
+updated: 2027-01-01
+sources: ["[[SRC-037-roadmap-first-production-release-of-isaqb-org]]", "[[SRC-075-internationalisation-i18n]]"]
+related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[ISS-033-who-translates-content-that-is-missing-in-german]]", "[[FR-077-show-untranslated-text-in-english-with-a-note]]"]
 tags: [issue]
 severity: minor
 kind: question
 category: requirements
 raised-by: agent
 owner: "[[STK-012-product-owner]]"
-resolved: null
+resolved: 2027-01-01
 ---
 
 # What happens to content that exists only in German?
@@ -29,4 +29,4 @@ resolved: null
 2. German-only content is allowed and shown only under `/de/`. The language switcher then has no target for the other languages.
 3. German-only content is allowed and shown in German, with a note, in every other language.
 
-**Resolution.** —
+**Resolution.** Option 1: every page written by iSAQB needs an English version ([[SRC-075-internationalisation-i18n#Closing round|SRC-075, Q3]]). See [[FR-077-show-untranslated-text-in-english-with-a-note|FR-077]].

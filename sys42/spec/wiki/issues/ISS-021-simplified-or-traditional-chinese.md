@@ -2,10 +2,10 @@
 id: ISS-021
 type: issue
 title: Simplified or Traditional Chinese?
-status: open
+status: wontfix
 created: 2026-12-16
-updated: 2026-12-17
-sources: []
+updated: 2027-01-01
+sources: ["[[SRC-075-internationalisation-i18n]]"]
 related: ["[[GOAL-005-multilingual-platform]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]"]
 tags: [issue]
 severity: minor
@@ -13,7 +13,7 @@ kind: question
 category: requirements
 raised-by: agent
 owner: "[[STK-012-product-owner]]"
-resolved: null
+resolved: 2027-01-01
 ---
 
 # Simplified or Traditional Chinese?
@@ -29,4 +29,4 @@ resolved: null
 2. Traditional (`/zh-hant/`), mainly for Taiwan and Hong Kong.
 3. Both. Two sets of translations to maintain.
 
-**Resolution.** —
+**Resolution.** Chinese is not planned, so the question is dropped ([[SRC-075-internationalisation-i18n#Closing round|SRC-075, Q7]]). It can be reopened if Chinese gets a date.
