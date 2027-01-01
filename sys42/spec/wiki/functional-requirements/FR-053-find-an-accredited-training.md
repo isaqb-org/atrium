@@ -11,7 +11,7 @@ tags: [functional-requirement, training-finder]
 stereotype: use-case
 level: sea
 parent: []
-building-blocks: []
+building-blocks: ["[[BB-002-training-finder]]"]
 priority: Must
 lane: backbone
 order:
