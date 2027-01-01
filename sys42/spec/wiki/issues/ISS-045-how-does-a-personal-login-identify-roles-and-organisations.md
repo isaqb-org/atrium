@@ -4,9 +4,9 @@ type: issue
 title: How does a personal login identify roles and organisations?
 status: open
 created: 2026-12-30
-updated: 2026-12-31
+updated: 2027-01-01
 sources: ["[[SRC-038-login-on-the-public-site]]", "[[SRC-044-members-page]]", "[[SRC-058-self-service-for-organisation-profiles]]"]
-related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[FR-044-edit-the-own-member-profile]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]", "[[STK-012-product-owner]]", "[[STK-009-is-wg]]", "[[DT-053-organisation-profile-app]]", "[[FR-012-edit-the-own-provider-profile]]"]
+related: ["[[FR-032-log-in-from-every-page]]", "[[FR-033-show-the-services-an-account-may-use]]", "[[EIF-002-isaqb-ldap-directory]]", "[[EIF-008-keycloak]]", "[[QR-004-every-account-reaches-only-its-own-profile]]", "[[FR-044-edit-the-own-member-profile]]", "[[ISS-030-what-does-the-login-page-offer-each-group]]", "[[ISS-039-does-ldap-hold-the-member-data-that-the-members-page-needs]]", "[[STK-012-product-owner]]", "[[STK-009-is-wg]]", "[[DT-053-organisation-profile-app]]", "[[FR-012-edit-the-own-provider-profile]]", "[[ISS-053-who-belongs-to-the-editorial-team-and-how-does-atrium-know]]"]
 tags: [issue]
 severity: major
 kind: question

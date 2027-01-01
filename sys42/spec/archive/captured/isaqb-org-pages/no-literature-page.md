@@ -14,7 +14,5 @@ Status: decided by the product owner, 2026-12-17.
 - The table of old and new addresses does not exist yet (ISS-017). This
   redirect belongs in it, with the German address of the page.
 
-## Open
-
-- The FAQ topic of the entry. Proposal: Foundation Level, because the example
-  is its curriculum.
+- add a second, more specific question to FAQ ("What is recommended for the Foundation Level Training and Examination"?) THe answer shall be a brief paragraph pointing readers to the extensive reference list within the curriculum itself, pointing to public.isaqb.org again.
+-

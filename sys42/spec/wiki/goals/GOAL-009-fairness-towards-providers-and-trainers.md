@@ -4,9 +4,9 @@ type: goal
 title: "Fairness towards providers and trainers"
 status: draft
 created: 2026-11-25
-updated: 2026-12-31
+updated: 2027-01-01
 sources: ["[[SRC-010-fairness-towards-providers-and-trainers]]", "[[SRC-021-partner-logo-marquee]]", "[[SRC-062-provider-neutrality]]"]
-related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-028-training-finder]]", "[[STK-011-executive-board]]", "[[GOAL-003-fast-training-date-search]]", "[[GOAL-005-multilingual-platform]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DT-037-partner-logo-marquee]]", "[[FR-053-find-an-accredited-training]]", "[[CON-008-atrium-favours-no-provider-trainer-or-certification-body]]"]
+related: ["[[DT-016-training-provider]]", "[[DT-017-trainer]]", "[[DT-028-training-finder]]", "[[STK-011-executive-board]]", "[[GOAL-003-fast-training-date-search]]", "[[GOAL-005-multilingual-platform]]", "[[ISS-011-how-providers-with-several-companies-count]]", "[[FR-010-show-the-partner-logo-marquee]]", "[[DT-037-partner-logo-marquee]]", "[[FR-053-find-an-accredited-training]]", "[[CON-008-atrium-favours-no-provider-trainer-or-certification-body]]", "[[FR-069-show-both-kinds-of-partner-on-one-page]]", "[[FR-070-show-the-list-of-academic-partners]]"]
 tags: [goal]
 stereotype: objective
 parent: ["[[GOAL-001-atrium-vision]]"]

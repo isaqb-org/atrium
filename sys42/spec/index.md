@@ -59,6 +59,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-052-credit-point]]: credit point
 - [[DT-053-organisation-profile-app]]: organisation profile app
 - [[DT-054-search-alias]]: search alias
+- [[DT-055-event]]: event
+- [[DT-056-software-architecture-gathering]]: Software Architecture Gathering
 
 ## Goals
 
@@ -178,6 +180,13 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
 - [[FR-067-keep-the-search-aliases-correct]]: Keep the search aliases correct
 - [[FR-068-find-a-page-by-an-alias]]: Find a page by an alias
+- [[FR-069-show-both-kinds-of-partner-on-one-page]]: Show both kinds of partner on one page
+- [[FR-070-show-the-list-of-academic-partners]]: Show the list of academic partners
+- [[FR-071-show-the-public-academic-partner-page]]: Show the public academic partner page
+- [[FR-072-point-to-the-curricula-instead-of-recommending-books]]: Point to the curricula instead of recommending books
+- [[FR-073-show-upcoming-and-past-events]]: Show upcoming and past events
+- [[FR-074-show-a-page-for-each-past-sag-edition]]: Show a page for each past SAG edition
+- [[FR-075-show-all-sag-editions-on-one-page]]: Show all SAG editions on one page
 
 ## Quality requirements
 
@@ -293,6 +302,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
 - [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
 - [[ISS-051-who-reviews-the-search-aliases-and-how-often]]: Who reviews the search aliases, and how often?
+- [[ISS-052-does-the-events-page-list-every-community-meetup]]: Does the events page list every community meetup?
+- [[ISS-053-who-belongs-to-the-editorial-team-and-how-does-atrium-know]]: Who belongs to the editorial team, and how does atrium know?
 
 ## Sources
 
@@ -364,3 +375,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
 - [[SRC-067-how-filtering-in-the-training-finder-stays-fast]]: How filtering in the training finder stays fast
 - [[SRC-068-results-page-without-narrowing-by-tag]]: Results page without narrowing by tag
+- [[SRC-069-partners-page]]: Partners page
+- [[SRC-070-no-literature-page]]: No literature page
+- [[SRC-071-events-page]]: Events page
+- [[SRC-072-event-history]]: Event history

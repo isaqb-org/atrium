@@ -2,8 +2,7 @@
 
 Status: collection, 2026-12-17, from the layout round. The product owner
 asked for both groups on one page, each with "Become a …" and a link to its
-list. The items marked "proposal" come from the clickable prototype and are
-not yet confirmed.
+list. 
 
 ## The page
 
@@ -28,12 +27,8 @@ not yet confirmed.
 - Decided by the product owner, 2026-12-17: academic partners are shown in
   purely alphabetical order. The random order of the fairness objective does
   not apply to them.
-- None is featured. Today's page on isaqb.org features four universities.
+- None is featured. 
 - The academic-partner profile (FR-024) leaves open how partners are shown
-  on the public site. This note covers the overview page only. A page per
-  academic partner is not decided.
-
-## Open
-
-- Who checks the texts of the comparison? They are shortened from today's
-  pages "Become a Training Provider" and "Become an Academic Partner".
+  on the public site. This note covers the overview page only. 
+- therew shall be a details page for each academic partner.
+- They (the people associated on ldap with them) can change their profile data, using a distinct app

@@ -6,7 +6,7 @@ status: draft
 created: 2026-11-25
 updated: 2026-12-31
 sources: ["[[SRC-017-search-all-public-content]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
-related: ["[[DT-034-content-tag]]"]
+related: ["[[DT-034-content-tag]]", "[[FR-073-show-upcoming-and-past-events]]", "[[FR-074-show-a-page-for-each-past-sag-edition]]"]
 tags: [functional-requirement, site-search]
 stereotype: agile
 level: story

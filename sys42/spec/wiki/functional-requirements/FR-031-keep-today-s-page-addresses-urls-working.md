@@ -4,9 +4,9 @@ type: functional-requirement
 title: Keep today's page addresses (URLs) working
 status: draft
 created: 2026-12-22
-updated: 2026-12-22
+updated: 2027-01-01
 sources: ["[[SRC-024-atrium-s-front-door-is-www-isaqb-org]]"]
-related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DR-008-keep-addresses-in-english-in-every-language]]", "[[FR-022-keep-today-s-download-links-working]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DT-038-home-page]]"]
+related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[DR-004-give-every-language-its-own-address-prefix-including-english]]", "[[DR-008-keep-addresses-in-english-in-every-language]]", "[[FR-022-keep-today-s-download-links-working]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[DT-038-home-page]]", "[[FR-072-point-to-the-curricula-instead-of-recommending-books]]"]
 tags: [functional-requirement, redirects]
 stereotype: agile
 level: story
