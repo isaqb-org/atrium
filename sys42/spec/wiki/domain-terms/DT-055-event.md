@@ -5,8 +5,8 @@ title: event
 status: draft
 created: 2027-01-01
 updated: 2027-01-01
-sources: ["[[SRC-071-events-page]]"]
-related: ["[[FR-073-show-upcoming-and-past-events]]", "[[DT-034-content-tag]]", "[[DT-001-isaqb]]", "[[STK-007-editorial-team]]", "[[ISS-052-does-the-events-page-list-every-community-meetup]]", "[[DT-019-training]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]"]
+sources: ["[[SRC-071-events-page]]", "[[SRC-072-event-history]]"]
+related: ["[[FR-073-show-upcoming-and-past-events]]", "[[DT-034-content-tag]]", "[[DT-001-isaqb]]", "[[STK-007-editorial-team]]", "[[ISS-052-does-the-events-page-list-every-community-meetup]]", "[[DT-019-training]]", "[[DT-020-training-date]]", "[[DT-028-training-finder]]", "[[DT-056-software-architecture-gathering]]", "[[FR-074-show-a-page-for-each-past-sag-edition]]"]
 tags: ["domain-term", "atrium"]
 aliases: []
 translations: {de: "Veranstaltung"}

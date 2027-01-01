@@ -60,6 +60,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-053-organisation-profile-app]]: organisation profile app
 - [[DT-054-search-alias]]: search alias
 - [[DT-055-event]]: event
+- [[DT-056-software-architecture-gathering]]: Software Architecture Gathering
 
 ## Goals
 
@@ -184,6 +185,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-071-show-the-public-academic-partner-page]]: Show the public academic partner page
 - [[FR-072-point-to-the-curricula-instead-of-recommending-books]]: Point to the curricula instead of recommending books
 - [[FR-073-show-upcoming-and-past-events]]: Show upcoming and past events
+- [[FR-074-show-a-page-for-each-past-sag-edition]]: Show a page for each past SAG edition
+- [[FR-075-show-all-sag-editions-on-one-page]]: Show all SAG editions on one page
 
 ## Quality requirements
 
@@ -372,3 +375,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-069-partners-page]]: Partners page
 - [[SRC-070-no-literature-page]]: No literature page
 - [[SRC-071-events-page]]: Events page
+- [[SRC-072-event-history]]: Event history
