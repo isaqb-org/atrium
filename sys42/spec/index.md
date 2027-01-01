@@ -187,6 +187,11 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-073-show-upcoming-and-past-events]]: Show upcoming and past events
 - [[FR-074-show-a-page-for-each-past-sag-edition]]: Show a page for each past SAG edition
 - [[FR-075-show-all-sag-editions-on-one-page]]: Show all SAG editions on one page
+- [[FR-076-switch-the-language-on-every-page]]: Switch the language on every page
+- [[FR-077-show-untranslated-text-in-english-with-a-note]]: Show untranslated text in English with a note
+- [[FR-078-lead-from-a-translated-article-to-its-original]]: Lead from a translated article to its original
+- [[FR-079-link-to-the-version-in-the-visitor-s-language]]: Link to the version in the visitor's language
+- [[FR-080-list-the-outdated-translations]]: List the outdated translations
 
 ## Quality requirements
 
@@ -380,4 +385,6 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-071-events-page]]: Events page
 - [[SRC-072-event-history]]: Event history
 - [[SRC-073-context-notes]]: Context notes
+- [[SRC-074-curriculum-downloads-from-public-isaqb-org-only]]: Curriculum downloads from public.isaqb.org only
+- [[SRC-075-internationalisation-i18n]]: Internationalisation (i18n)
 - [[SRC-076-information-architecture-of-isaqb-org-version-1-1]]: Information architecture of isaqb.org, version 1.1

@@ -2,18 +2,18 @@
 id: ISS-020
 type: issue
 title: How do editors notice outdated translations?
-status: open
+status: resolved
 created: 2026-12-16
-updated: 2026-12-17
-sources: []
-related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[DT-033-content-contributor]]"]
+updated: 2027-01-01
+sources: ["[[SRC-075-internationalisation-i18n]]"]
+related: ["[[GOAL-005-multilingual-platform]]", "[[STK-007-editorial-team]]", "[[DT-033-content-contributor]]", "[[FR-080-list-the-outdated-translations]]", "[[FR-037-show-the-results-of-the-automated-checks]]"]
 tags: [issue]
 severity: minor
 kind: question
 category: requirements
 raised-by: agent
 owner: "[[STK-012-product-owner]]"
-resolved: null
+resolved: 2027-01-01
 ---
 
 # How do editors notice outdated translations?
@@ -29,4 +29,4 @@ resolved: null
 2. Editors check by hand, for example once a quarter. No technical work, but easy to forget.
 3. No check. Visitors may read outdated text without knowing it.
 
-**Resolution.** —
+**Resolution.** Option 1: each translation records its English version, and the build lists those that are behind, on the page "Site Metrics" ([[SRC-075-internationalisation-i18n#Closing round|SRC-075, Q6]]). See [[FR-080-list-the-outdated-translations|FR-080]].
