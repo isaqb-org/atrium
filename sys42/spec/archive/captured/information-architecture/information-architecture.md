@@ -1,25 +1,19 @@
----
-title: "Information architecture of isaqb.org"
-date: 2026-12-31
-status: WIP from the atrium POs
-based-on: site repository main f46014f (23 Dec 2026), brand guide 1.3, atrium GOAL-002 and GOAL-004
----
+# Information architecture of isaqb.org
 
-# Information Architecture of isaqb.org
+> Snapshot of the page /en/information-architecture/ of the site repository, commit 3a8a656 of 2026-12-31.
+> The master is there: `content/pages/en/information-architecture.md`. Do not edit this copy.
 
-This document describes how the new isaqb.org shall be organised: its content, groups, labels,
-navigation, search and addresses, with a target structure. 
-
-It's work in progress, major changes need the atrium POs.
+This page describes how isaqb.org is organised: its content, groups, labels, navigation, search and
+addresses. It sets the target structure, and some parts of it are not built yet. The few open points are
+in [section 10](#10-open-points). The atrium product owners decide on major changes.
 
 ## 1. What "information architecture" means for a website
 
 The information architecture (IA) is the structure behind the pages, the combination of **organisation,
-labelling, navigation and search systems**. 
+labelling, navigation and search systems**.
 Visual design and the code that renders it are separate concerns, see [[Wikipedia-IA]](#ref-wikipedia).
 
 This notion of IA follows Rosenfeld, Morville and Arango, see [[Rosenfeld+2015]](#ref-rosenfeld2015).
-
 
 | System | Question it answers | On isaqb.org |
 |---|---|---|
@@ -28,10 +22,9 @@ This notion of IA follows Rosenfeld, Morville and Arango, see [[Rosenfeld+2015]]
 | Navigation | How do people move between pages? | Header, More panel, footer, breadcrumb, overview pages, cross-links |
 | Search | How do people find a page directly? | Site search with live list and results page |
 
-IA does more than pure navigation: Menus are only the visible part. 
-Below it sit the content model, the vocabulary and the metadata. 
+IA does more than pure navigation: Menus are only the visible part.
+Below it sit the content model, the vocabulary and the metadata.
 That taxonomy is backstage structure that supports the visible navigation, see [[NNg-IA]](#ref-nng-ia).
-
 
 | Deliverable | Section |
 |---|---|
@@ -43,14 +36,14 @@ That taxonomy is backstage structure that supports the visible navigation, see [
 | Content model and metadata | 7 |
 | Search | 8 |
 | Address rules | 9 |
-| Validation plan | 11 |
+| Open points | 10 |
 
 ## 2. Audiences and top tasks
 
 The site's structure follows the people it serves. The core tasks come from
-[GOAL-002](../../sys42/spec/wiki/goals/GOAL-002-excellent-usability.md) and
-[GOAL-004](../../sys42/spec/wiki/goals/GOAL-004-clear-path-to-certification.md). The other rows
-are **proposals**: [ISS-008](../../sys42/spec/wiki/issues/ISS-008-core-tasks-for-alumni-members-and-employers.md)
+[GOAL-002](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/goals/GOAL-002-excellent-usability.md) and
+[GOAL-004](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/goals/GOAL-004-clear-path-to-certification.md). The other rows
+are **assumptions**: [ISS-008](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/issues/ISS-008-core-tasks-for-alumni-members-and-employers.md)
 is still open.
 
 | Audience | Top task | Entry point today | Status |
@@ -61,15 +54,15 @@ is still open.
 | Prospect with credit points | Register for the Advanced exam | Certifications → CPSA Exams | agreed (GOAL-004 persona) |
 | Everyone | Look up a term | More → CPSA Glossary | agreed |
 | Everyone | Find a given page, e.g. the CPSA-F exam fee | Search | agreed |
-| Training provider (prospective) | Learn how to get accredited | Partners → Become a training provider | proposal |
-| Training provider | Update its own profile | Log in → *Training provider data maintenance* | agreed ([FR-033](../../sys42/spec/wiki/functional-requirements/FR-033-show-the-services-an-account-may-use.md), RDM-002) |
-| Training provider | Maintain its training dates | Log in → *Training dates maintenance* | agreed ([FR-034](../../sys42/spec/wiki/functional-requirements/FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live.md)) |
-| Training dates admin | Clear up dubious training dates of all providers | Log in → *Training dates maintenance* | agreed ([FR-058](../../sys42/spec/wiki/functional-requirements/FR-058-clear-up-dubious-training-dates.md)) |
-| Academic partner (prospective) | Learn how to join | Partners → Become an academic partner | proposal |
-| Alumni | Stay current, meet others | More → News / Blog; About us → Community | proposal |
-| Member | Find association matters | Footer → About us | proposal |
-| Employer | Understand what a CPSA certificate says | Certifications overview | proposal |
-| Press, curious | Who is iSAQB? | Footer → About us | proposal |
+| Training provider (prospective) | Learn how to get accredited | Partners → Become a training provider | assumption |
+| Training provider | Update its own profile | Log in | assumption (RDM-002) |
+| Training provider | Maintain its training dates | Log in → *Training dates maintenance* | agreed ([FR-034](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-034-maintain-training-dates-in-atrium-until-diwan-goes-live.md)) |
+| Training dates admin | Clear up dubious training dates of all providers | Log in → *Training dates maintenance* | agreed ([FR-058](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-058-clear-up-dubious-training-dates.md)) |
+| Academic partner (prospective) | Learn how to join | Partners → Become an academic partner | assumption |
+| Alumni | Stay current, meet others | More → News / Blog; About us → Community | assumption |
+| Member | Find association matters | Footer → About us | assumption |
+| Employer | Understand what a CPSA certificate says | Certifications overview | assumption |
+| Press, curious | Who is iSAQB? | Footer → About us | assumption |
 
 What follows from this table:
 
@@ -95,23 +88,21 @@ Counted in the site repository, English unless noted. German counts in brackets.
 | News items | 23 (17) | `/news/<slug>/` | Article |
 | FAQ entries | 34 (33) | `/faq/<slug>/`, topics as headings on `/faq/` | List |
 | Documents to download | 52 files | `/service/downloads/` + files | List (tables by topic) |
-| Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/`, no page per date ([FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) | Results |
-| Utility pages | 8 | `/search/`, `/login/`, `/login/services/`, `/quality/`, `/brand/`, imprint, privacy, trademarks | various |
+| Training dates | ~590 upcoming (snapshot) | `/trainings/find-a-training/`, no page per date ([FR-053](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) | Results |
+| Utility pages | 9 | `/search/`, `/login/`, `/login/services/`, `/site-metrics/`, `/brand/`, `/information-architecture/`, imprint, privacy, trademarks | various |
 | External: service status | 1 | `https://status.isaqb.org`, linked from the footer bar | outside the site |
 
-
-Every address has a language prefix (`/en/…`, `/de/…`, [DR-004](../../sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
-English slugs stay in German ([DR-008](../../sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
+Every address has a language prefix (`/en/…`, `/de/…`, [DR-004](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
+English slugs stay in German ([DR-008](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
 
 ## 4. Site map
 
-![Site map: Home leads to four header entries (Certifications, Trainings, Partners, Events) and the More panel; About us, the legal pages, Status and Log in are in the footer. Orange tags mark the open decisions P1 to P5.](sitemap.svg)
+[![Site map: Home leads to four header entries (Certifications, Trainings, Partners, Events) and the More panel; About us, the legal pages, Status and Log in are in the footer. Orange tags mark the open points P1 to P5.](site-map.svg)](site-map.svg "Open the site map in full size")
 
-*`sitemap.svg` is generated by `tools/sitemap.mjs`: run `node tools/sitemap.mjs` in this folder. Change the
-structure there, not in the SVG. Its labels are those of `content/vocabulary.yml` (section 6).*
+*Select the site map to open it in full size. Its labels are those of `content/vocabulary.yml` (section 6).*
 
-The structure keeps the addresses of the 2026 site ([FR-031](../../sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md)):
-it moves labels and links, not addresses. The orange tags mark the decisions that are still open:
+The structure keeps the addresses of the 2026 site ([FR-031](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-031-keep-today-s-page-addresses-urls-working.md)):
+it moves labels and links, not addresses. The orange tags mark the points that are still open (section 10):
 
 - **P1. "Advanced Level" and its "Modules" become parent and child** ([atrium#86](https://github.com/isaqb-org/atrium/issues/86)).
   Today they are siblings with near-identical labels, at routes `advanced-level/` and
@@ -137,15 +128,15 @@ it moves labels and links, not addresses. The orange tags mark the decisions tha
 | Global: More panel | Two groups (Help and documents; Stay up to date) + Log in | [[Brandguide]](#ref-brandguide), ch. 08 |
 | Global: footer | Association · Service · Partners columns; legal bar with Status (external, `https://status.isaqb.org`) left of Log in; social links | [[Brandguide]](#ref-brandguide), ch. 08; FR-029 |
 | Local: overview pages | Intro, a few facts, one "Go here if …" line per entry | [[Brandguide]](#ref-brandguide), 08.6; `src/lib/hub-drafts.ts` |
+| Local: About this website | On *About us*: links to this page and to the brand guide | this page |
 | Location: breadcrumb | On every page below Home, in the title band | [[Brandguide]](#ref-brandguide), ch. 08 |
-| Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; training finder → provider page, and without a match → module page and list of providers; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040, [FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md) |
+| Contextual: cross-links | Module → its trainings and curriculum; provider → its trainings; training finder → provider page, and without a match → module page and list of providers; FAQ ↔ topic pages; article → topic tags | FR-038, FR-040, [FR-053](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md) |
 | Supplemental: search, glossary, FAQ | Direct access that bypasses the tree | FR-001 ff., DT-031, FR-023 |
 
 What works well:
 
 - **Plain header links to overview pages.** Fewer choices at once, and each overview page
-  explains the choices it offers. This was a point in Per Starke's feedback (F14–F17), and it is
-  now in the guide.
+  explains the choices it offers.
 - **One login entry for every kind of account.**
 - **A breadcrumb that follows the content tree, not the URL.** Provider profiles sit under
   Trainings, and certification bodies under Certifications, although their addresses say
@@ -155,12 +146,12 @@ To be done:
 
 - **N1. Overview texts for Partners and Events.** `hub-drafts.ts` covers six overview pages.
   Partners uses partner cards by design; Events has no overview page at all (see P3).
-  ([atrium#112](https://github.com/isaqb-org/atrium/issues/112), [site#58](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/58))
+  ([atrium#112](https://github.com/isaqb-org/atrium/issues/112))
 - **N2. Contextual links.** Every module page links to the next dates for this module (a query of
   the training finder); every FAQ answer links to one topic page; every topic page lists the two
-  or three FAQ entries about it. ([atrium#113](https://github.com/isaqb-org/atrium/issues/113), [site#59](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/59))
+  or three FAQ entries about it. ([atrium#113](https://github.com/isaqb-org/atrium/issues/113))
 - **N3. Entry points for alumni and members** beyond News, Blog and Community. They depend on
-  ISS-008. ([atrium#114](https://github.com/isaqb-org/atrium/issues/114), [site#60](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/60))
+  ISS-008. ([atrium#114](https://github.com/isaqb-org/atrium/issues/114))
 
 ## 6. Labels and vocabulary
 
@@ -199,9 +190,9 @@ The labels of the main concepts:
 | Login | `log-in` | Log in | Anmelden |
 
 The tile after the login where providers and training dates admins maintain the training dates is
-called "Training dates maintenance", in German "Pflege der Trainingstermine" ([FR-033](../../sys42/spec/wiki/functional-requirements/FR-033-show-the-services-an-account-may-use.md)).
+called "Training dates maintenance", in German "Pflege der Trainingstermine" ([FR-033](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-033-show-the-services-an-account-may-use.md)).
 
-> **Open, to be fixed as soon as possible** ([site#62](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/62)). Four points in atrium still
+> **Open.** Four points in atrium still
 > touch labels: the "CPSA" prefix ([atrium#87](https://github.com/isaqb-org/atrium/issues/87), "Levels" next to "CPSA Examinations"),
 > the term for credit point (ISS-006), Modules under Advanced Level ([atrium#86](https://github.com/isaqb-org/atrium/issues/86)) and the
 > name of the help hub ([atrium#89](https://github.com/isaqb-org/atrium/issues/89)). Until they are decided, `content/vocabulary.yml`
@@ -213,7 +204,7 @@ The organisation schemes the site uses, by content type:
 
 | Content type | Organised by | Facets (metadata) |
 |---|---|---|
-| Training date | task: find a date | level, module, training format (classroom, online, hybrid; eLearning later), language, country, city, month, provider ([FR-053](../../sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) |
+| Training date | task: find a date | level, module, training format (classroom, online, hybrid; eLearning later), language, country, city, month, provider ([FR-053](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-053-find-an-accredited-training.md)) |
 | Module | area of competence | code, credit points per area, curriculum versions (FR-009) |
 | Provider / partner / body | alphabet; country | languages, modules accredited, location (map) |
 | Blog post | date; topic | topic tag (required, from one list), author |
@@ -227,26 +218,24 @@ literature. Each iSAQB curriculum keeps a detailed reference list of its own. Th
 [Foundation Level curriculum](https://public.isaqb.org/curriculum-foundation/) as its example
 (decided 30 Dec 2026, [atrium#92](https://github.com/isaqb-org/atrium/issues/92)).
 
-**M1. The module codes are a shared key.** One module code (`DDD`, `WEBSEC` …) ties together the
-module page, its training dates, its curriculum versions, its FAQ entries and the articles about it.
-The codes are used as topic tags where they apply (FR-039; decided 31 Dec 2026,
-[atrium#91](https://github.com/isaqb-org/atrium/issues/91)).
+### Rules for shared keys and topics
 
-Proposal:
-
-- **M2. Give the FAQ topics the same vocabulary as the sections.** Exams, Credit points,
-  Trainings, Membership. Then the search can group FAQ hits next to the topic pages they belong
-  to.
+- **M1. The module codes are a shared key.** One module code (`DDD`, `WEBSEC` …) ties together the
+  module page, its training dates, its curriculum versions, its FAQ entries and the articles about
+  it. The module codes are topic tags of the blog and the news (FR-039).
+- **M2. The FAQ topics use the same vocabulary as the sections:** Exams, Credit points, Trainings,
+  Membership. The search can then group FAQ hits next to the topic pages they belong to. This is not
+  built yet: the FAQ still has the topics of the 2026 site.
 
 ## 8. Search
 
 Search is a main way into the site, of equal rank with the navigation. It is first class:
 fuzzy, incremental, grouped by content type, and fed by the vocabulary. The requirements are
-FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/issues/115) and [site#61](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/61) detail them.
+FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/issues/115) details them.
 
 - **Scope.** Every public page in the visitor's language: titles, headings and body text, FAQ
   answers, module pages (code, name, areas of competence), profiles of providers, partners and
-  certification bodies (name, place, modules), glossary terms with their definitions, articles.
+  certification bodies (name, place, modules), glossary terms with their definitions, articles with their authors.
   Training dates appear as the next 3 with a link to the training finder (FR-004).
 - **Incremental.** Results from the second character, updated with every keystroke (FR-002,
   QR-001). The word being typed matches as a prefix: "archi" finds "architecture".
@@ -274,21 +263,22 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
 ## 9. Address rules
 
 - Every address starts with its language prefix, `/en/` or `/de/`
-  ([DR-004](../../sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
+  ([DR-004](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-004-give-every-language-its-own-address-prefix-including-english.md)).
 - Slugs are English in every language
-  ([DR-008](../../sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
+  ([DR-008](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/decisions/DR-008-keep-addresses-in-english-in-every-language.md)).
 - Slugs use lower case and hyphens, and every address ends with a slash.
 - Every address of the 2026 site keeps working. Every changed or removed address gets a rule in
   `content/redirects.yml` (FR-031, FR-022).
-- Utility pages have a short address: `/brand/`, `/quality/`.
-- The training finder keeps every set filter as a readable parameter in its address ([FR-054](../../sys42/spec/wiki/functional-requirements/FR-054-share-the-search-as-a-link.md)). This
+- Utility pages have a short address: `/brand/`, `/information-architecture/` (also `/ia/`), `/site-metrics/`.
+- The brand guide and this page exist in English only. Their German addresses redirect to the English ones.
+- The training finder keeps every set filter as a readable parameter in its address ([FR-054](https://github.com/isaqb-org/atrium/blob/main/sys42/spec/wiki/functional-requirements/FR-054-share-the-search-as-a-link.md)). This
   lets module pages, news and emails link to a preset finder, for example all Foundation trainings
   in Austria.
 - The inherited addresses `/isaqbproviders/`, `/partner/` (certification bodies), `/service/`
   (help) and the pair `advanced-level/` and `cpsa-advanced-level/` stay for the launch. The
   breadcrumb and the labels hide them (P1, P4). They are renamed only together with a redirect.
 
-## 10. Decisions needed
+## 10. Open points
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
@@ -298,17 +288,9 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
 | P4 | Name of the `/service/` hub | Help and documents / Resources / Service | Help and documents |
 | P5 | The two empty pages | give a purpose / remove with redirect | remove for launch, keep "verify a certificate" for ISS-008 |
 
-
-## 11. How to validate
-
-- **Tree test** of the site map, text only, with the core tasks of section 2 as
-  questions. For example: "Where would you register for the Advanced Level exam?" or "Where do
-  you find what CPSA-F costs?" At least 15 participants per language. This gives the target for
-  GOAL-004 an early check: ≥ 80 % name their correct next step.
-- **Open card sort** of the More panel and the footer only (about 20 cards). Those are the parts
-  with the least certain grouping. Card sorts find a structure, tree tests check one, see
-  [[NNg-Testing]](#ref-nng-testing).
-- **After launch:** the visit numbers per section (FR-036) show where the structure fails.
+Decided: M1, module codes as topic tags ([atrium#91](https://github.com/isaqb-org/atrium/issues/91)), and M2, FAQ
+topics with the vocabulary of the sections, 31 Dec 2026; V1, one vocabulary file in English and German ([atrium#93](https://github.com/isaqb-org/atrium/issues/93), 26 Dec 2026); M3, no books
+([atrium#92](https://github.com/isaqb-org/atrium/issues/92), 30 Dec 2026).
 
 ## References
 
@@ -317,12 +299,9 @@ FR-001 to FR-008 and QR-001; [atrium#115](https://github.com/isaqb-org/atrium/is
   4th ed., O'Reilly 2015.
 - <a id="ref-nng-ia"></a>**[NNg-IA]** Nielsen Norman Group:
   [Information Architecture Study Guide](https://www.nngroup.com/articles/ia-study-guide/).
-- <a id="ref-nng-testing"></a>**[NNg-Testing]** Nielsen Norman Group:
-  [Card Sorting vs. Tree Testing](https://www.nngroup.com/articles/card-sorting-tree-testing-differences/).
 - <a id="ref-wikipedia"></a>**[Wikipedia-IA]** Wikipedia:
   [Information architecture](https://en.wikipedia.org/wiki/Information_architecture).
-- <a id="ref-brandguide"></a>**[Brandguide]** iSAQB brand guide, version 1.3 of 29 December 2026,
-  [`isaqb-brand-guide/dist/isaqb-brand-guide-1.3.html`](../../isaqb-brand-guide/dist/isaqb-brand-guide-1.3.html);
+- <a id="ref-brandguide"></a>**[Brandguide]** [iSAQB brand guide](https://www.isaqb.org/brand/);
   chapter 08 for header, More panel, page patterns and overview pages.
 - isaqb.org site repository: `content/`, `src/lib/site.ts`, `content/vocabulary.yml`, `content/navigation.yml`, `src/lib/hub-drafts.ts`, `src/lib/search-index.ts`, `src/layouts/Layout.astro`
 - atrium wiki: GOAL-002, GOAL-004, ISS-006, ISS-008, DR-004, DR-008, FR-001 to FR-008, FR-009, FR-022, FR-031, FR-036, FR-038, FR-039, QR-001

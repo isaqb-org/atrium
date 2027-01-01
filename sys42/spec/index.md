@@ -58,6 +58,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DT-051-cooperating-provider]]: cooperating provider
 - [[DT-052-credit-point]]: credit point
 - [[DT-053-organisation-profile-app]]: organisation profile app
+- [[DT-054-search-alias]]: search alias
 
 ## Goals
 
@@ -173,6 +174,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-062-take-over-the-existing-profiles]]: Take over the existing profiles
 - [[FR-063-send-profile-changes-to-ldap]]: Send profile changes to LDAP
 - [[FR-064-count-the-visits-without-cookies]]: Count the visits without cookies
+- [[FR-065-show-the-information-architecture-at-isaqb-org-ia]]: Show the information architecture at isaqb.org/ia
+- [[FR-066-link-modules-training-dates-and-faq-answers-to-each-other]]: Link modules, training dates and FAQ answers to each other
+- [[FR-067-keep-the-search-aliases-correct]]: Keep the search aliases correct
+- [[FR-068-find-a-page-by-an-alias]]: Find a page by an alias
 
 ## Quality requirements
 
@@ -214,6 +219,10 @@ every capture (the `sys42-capture` skill, step 7).
 - [[BB-001-glossary]]: Glossary
 - [[BB-002-training-finder]]: Training finder
 
+## Crosscutting concepts
+
+- [[CC-001-information-architecture]]: Information architecture
+
 ## Decisions
 
 - [[DR-001-publish-the-whole-wiki-as-a-public-static-site]]: Publish the whole wiki as a public static site
@@ -229,6 +238,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-011-separate-the-apps-for-organisation-and-member-profiles]]: Separate the apps for organisation and member profiles
 - [[DR-012-keep-organisation-profiles-in-sqlite]]: Keep organisation profiles in SQLite
 - [[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]: Sync address and descriptions with LDAP in both directions
+- [[DR-014-keep-the-information-architecture-s-master-in-the-site-repos]]: Keep the information architecture's master in the site repository
 
 ## Issues
 
@@ -282,6 +292,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-048-does-ldap-hold-website-contact-data-and-logo-of-an-organisat]]: Does LDAP hold website, contact data and logo of an organisation?
 - [[ISS-049-may-isaqb-org-count-visits-without-consent]]: May isaqb.org count visits without consent?
 - [[ISS-050-who-looks-after-google-search-console-for-isaqb-org]]: Who looks after Google Search Console for isaqb.org?
+- [[ISS-051-who-reviews-the-search-aliases-and-how-often]]: Who reviews the search aliases, and how often?
 
 ## Sources
 
@@ -348,4 +359,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-061-open-source-only]]: Open source only
 - [[SRC-062-provider-neutrality]]: Provider neutrality
 - [[SRC-063-usage-statistics-without-cookies]]: Usage statistics without cookies
+- [[SRC-064-information-architecture-of-isaqb-org]]: Information architecture of isaqb.org
+- [[SRC-065-site-search-without-training-dates-and-synonyms]]: Site search without training dates and synonyms
+- [[SRC-066-search-aliases-other-words-visitors-use]]: Search aliases, other words visitors use
 - [[SRC-067-how-filtering-in-the-training-finder-stays-fast]]: How filtering in the training finder stays fast

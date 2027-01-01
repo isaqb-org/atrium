@@ -4,9 +4,9 @@ type: domain-term
 title: topic tag
 status: draft
 created: 2026-12-24
-updated: 2026-12-28
-sources: ["[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]"]
-related: ["[[DT-034-content-tag]]", "[[FR-039-tag-articles-from-one-list]]", "[[FR-040-show-the-topic-tags-of-an-article]]", "[[DT-033-content-contributor]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-039-site-repository]]", "[[STK-007-editorial-team]]", "[[STK-012-product-owner]]", "[[DT-047-site-vocabulary]]"]
+updated: 2026-12-31
+sources: ["[[SRC-043-topic-tags-for-blog-posts]]", "[[SRC-045-one-vocabulary-for-the-names-on-the-site]]", "[[SRC-064-information-architecture-of-isaqb-org]]"]
+related: ["[[DT-034-content-tag]]", "[[FR-039-tag-articles-from-one-list]]", "[[FR-040-show-the-topic-tags-of-an-article]]", "[[DT-033-content-contributor]]", "[[DT-008-foundation-level]]", "[[DT-009-advanced-level]]", "[[DT-011-advanced-level-module]]", "[[DT-039-site-repository]]", "[[STK-007-editorial-team]]", "[[STK-012-product-owner]]", "[[DT-047-site-vocabulary]]", "[[CC-001-information-architecture]]"]
 tags: ["domain-term", "atrium"]
 aliases: ["blog category", "blog tag"]
 translations: {}
@@ -34,4 +34,4 @@ A theme is on the list only if at least two articles use it. An article is a blo
 
 The [[STK-012-product-owner|product owners]] approve the first list. After that, the [[STK-007-editorial-team|editorial team]] decides on new topic tags ([[SRC-043-topic-tags-for-blog-posts#Closing round|SRC-043, Q4]]).
 
-**Distinguish from.** [[DT-034-content-tag|Content tag]]: the kind of a page, such as "News and articles". FAQ topic: a heading on the FAQ overview page. [[DT-047-site-vocabulary|Site vocabulary]]: the names of the parts of the site.
+**Distinguish from.** [[DT-034-content-tag|Content tag]]: the kind of a page, such as "Blog article". FAQ topic: a heading on the FAQ overview page. [[DT-047-site-vocabulary|Site vocabulary]]: the names of the parts of the site.
