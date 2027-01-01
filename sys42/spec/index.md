@@ -380,3 +380,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-071-events-page]]: Events page
 - [[SRC-072-event-history]]: Event history
 - [[SRC-073-context-notes]]: Context notes
+- [[SRC-074-curriculum-downloads-from-public-isaqb-org-only]]: Curriculum downloads from public.isaqb.org only

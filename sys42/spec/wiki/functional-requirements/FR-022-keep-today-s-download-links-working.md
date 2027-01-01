@@ -4,9 +4,9 @@ type: functional-requirement
 title: Keep today's download links working
 status: draft
 created: 2026-12-16
-updated: 2026-12-22
-sources: ["[[SRC-031-curriculum-downloads]]"]
-related: ["[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[EIF-001-public-isaqb-org]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]"]
+updated: 2027-01-01
+sources: ["[[SRC-031-curriculum-downloads]]", "[[SRC-074-curriculum-downloads-from-public-isaqb-org-only]]"]
+related: ["[[DT-008-foundation-level]]", "[[DT-032-module-page]]", "[[ISS-017-which-redirects-does-the-relaunch-need-and-which-requirement]]", "[[EIF-001-public-isaqb-org]]", "[[FR-021-offer-a-downloads-page-for-documents]]", "[[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner]]", "[[STK-002-trainer]]", "[[STK-001-training-provider]]", "[[FR-031-keep-today-s-page-addresses-urls-working]]"]
 tags: [functional-requirement, downloads]
 stereotype: agile
 level: story
@@ -30,7 +30,8 @@ As a [[STK-002-trainer|trainer]] with links to isaqb.org documents in my materia
 
 - **Given** the address of a curriculum PDF on today's isaqb.org **when** a visitor opens it **then** it redirects permanently (301) to the matching file on [[EIF-001-public-isaqb-org|public.isaqb.org]].
 - **Given** the address of another document on today's isaqb.org **when** a visitor opens it **then** it redirects permanently to that document's file, on atrium or on public.isaqb.org.
-- **Given** the address of a file that no longer exists **when** a visitor opens it **then** it redirects permanently to the [[FR-021-offer-a-downloads-page-for-documents|downloads page]].
+- **Given** the address of a curriculum PDF that has no matching file on public.isaqb.org, for example in one language **when** a visitor opens it **then** it redirects permanently to the page about that curriculum: the [[DT-008-foundation-level|Foundation Level]] page or the [[DT-032-module-page|module page]]. That page leads to the published languages ([[SRC-074-curriculum-downloads-from-public-isaqb-org-only#Decisions in the opening round|SRC-074]]).
+- **Given** the address of any other file that no longer exists **when** a visitor opens it **then** it redirects permanently to the [[FR-021-offer-a-downloads-page-for-documents|downloads page]].
 
 These redirects are the part of the relaunch's redirects that covers files; pages are covered by [[FR-031-keep-today-s-page-addresses-urls-working|FR-031]]. They are configured on iSAQB's web server ([[CON-004-atrium-runs-on-isaqb-s-infrastructure-at-hetzner|CON-004]]).
 
