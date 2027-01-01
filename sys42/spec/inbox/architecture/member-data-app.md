@@ -107,11 +107,12 @@ The library tries to report usage to Google. The app's Content-Security-Policy b
 - QR-004, only the own profile: whose data is shown comes only from the session. Automated tests try the data of others.
 - Data protection: phone and emails are in no preview of the public entry. Deletion removes everything in the app's database.
 - Traceable: account, time, old and new values of each change, kept for 90 days.
+- In English and German. The language comes from the website or the browser, and a switch in the header changes it.
 - Usable with keyboard and on phones. Not yet checked with a screen reader.
 
 ## What it asks the wiki to change
 
-- FR-044: phone and second email are new fields. Preview and confirmation are new. Background removal is new. The limit of 2 MB can go, because the original is not uploaded: the app accepts files up to 20 MB.
+- FR-044: phone and second email are new fields. Preview and confirmation are new. Background removal is new. The limit for the file is 5 MB instead of 2 MB. The original is not uploaded, only the finished square.
 - FR-045: a switch in the app, as required. "I leave the association" means deletion in LDAP.
 - FR-033: the tile is called "Member data maintenance", not "My member profile".
 - EIF-002: changes of members go back to LDAP too, portrait included.
@@ -127,4 +128,5 @@ The library tries to report usage to Google. The app's Content-Security-Policy b
 5. Backups still hold deleted members. How long may they be kept?
 6. Export for the members list, when that is built
 7. Hosting: Fly.io is for the demo only (CON-004)
-8. Missing: a German user interface
+
+Questions 1 to 3 are listed in detail in https://forgejo.isaqb.org/gstarke/member-data-maintenance/issues/1
