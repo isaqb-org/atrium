@@ -4,9 +4,9 @@ type: decision-record
 title: Build the glossary pages from an export of the glossary repository
 status: draft
 created: 2026-12-28
-updated: 2026-12-28
-sources: ["[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]"]
-related: ["[[DT-048-glossary]]", "[[EIF-010-glossary-repository]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-009-curriculum-repositories]]", "[[CTX-001-atrium-context]]", "[[BB-001-glossary]]", "[[DT-039-site-repository]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[STK-015-glossary-working-group]]", "[[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]"]
+updated: 2027-01-02
+sources: ["[[SRC-047-glossary-and-glossary-graph-on-isaqb-org]]", "[[SRC-077-decisions-of-the-product-owner-on-2027-01-02]]"]
+related: ["[[DT-048-glossary]]", "[[EIF-010-glossary-repository]]", "[[EIF-001-public-isaqb-org]]", "[[EIF-009-curriculum-repositories]]", "[[CTX-001-atrium-context]]", "[[BB-001-glossary]]", "[[DT-039-site-repository]]", "[[DR-002-build-the-isaqb-org-site-with-astro]]", "[[DR-009-keep-the-brand-guide-s-master-in-the-site-repository]]", "[[STK-015-glossary-working-group]]", "[[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh]]", "[[DR-015-serve-the-pictures-of-glossary-definitions-from-the-site-its]]"]
 tags: [decision-record]
 aliases: []
 kind: architecture
@@ -72,3 +72,7 @@ The site build stops when it cannot fetch or read the export file, when a link b
 
 - The working group has not yet agreed to build the export file, and the place where a release publishes it is open ([[ISS-043-does-the-glossary-working-group-build-the-export-file-and-wh|ISS-043]]).
 - The HTML file and the PDF stay on [[EIF-001-public-isaqb-org|public.isaqb.org]]. atrium links to them and holds no copy.
+
+### Amendment (2027-01-02)
+
+The export file also holds the pictures that the definitions show. The site serves them itself, so atrium holds a copy of these pictures ([[DR-015-serve-the-pictures-of-glossary-definitions-from-the-site-its|DR-015]]).

@@ -192,6 +192,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[FR-078-lead-from-a-translated-article-to-its-original]]: Lead from a translated article to its original
 - [[FR-079-link-to-the-version-in-the-visitor-s-language]]: Link to the version in the visitor's language
 - [[FR-080-list-the-outdated-translations]]: List the outdated translations
+- [[FR-081-show-a-blog-post-that-exists-in-one-language-only]]: Show a blog post that exists in one language only
 
 ## Quality requirements
 
@@ -253,6 +254,7 @@ every capture (the `sys42-capture` skill, step 7).
 - [[DR-012-keep-organisation-profiles-in-sqlite]]: Keep organisation profiles in SQLite
 - [[DR-013-sync-address-and-descriptions-with-ldap-in-both-directions]]: Sync address and descriptions with LDAP in both directions
 - [[DR-014-keep-the-information-architecture-s-master-in-the-site-repos]]: Keep the information architecture's master in the site repository
+- [[DR-015-serve-the-pictures-of-glossary-definitions-from-the-site-its]]: Serve the pictures of glossary definitions from the site itself
 
 ## Issues
 
@@ -309,6 +311,8 @@ every capture (the `sys42-capture` skill, step 7).
 - [[ISS-051-who-reviews-the-search-aliases-and-how-often]]: Who reviews the search aliases, and how often?
 - [[ISS-052-does-the-events-page-list-every-community-meetup]]: Does the events page list every community meetup?
 - [[ISS-053-who-belongs-to-the-editorial-team-and-how-does-atrium-know]]: Who belongs to the editorial team, and how does atrium know?
+- [[ISS-054-does-the-check-of-con-005-read-every-built-page]]: Does the check of CON-005 read every built page?
+- [[ISS-055-which-old-documents-come-over-to-the-new-site]]: Which old documents come over to the new site?
 
 ## Sources
 
@@ -388,3 +392,4 @@ every capture (the `sys42-capture` skill, step 7).
 - [[SRC-074-curriculum-downloads-from-public-isaqb-org-only]]: Curriculum downloads from public.isaqb.org only
 - [[SRC-075-internationalisation-i18n]]: Internationalisation (i18n)
 - [[SRC-076-information-architecture-of-isaqb-org-version-1-1]]: Information architecture of isaqb.org, version 1.1
+- [[SRC-077-decisions-of-the-product-owner-on-2027-01-02]]: Decisions of the product owner on 2027-01-02
