@@ -28,6 +28,7 @@ As a [[STK-002-trainer|trainer]] with links to isaqb.org documents in my materia
 
 **Acceptance criteria.** > follows [[acceptance-criteria]]
 
+- **Given** a document of the former isaqb.org **then** atrium or [[EIF-001-public-isaqb-org|public.isaqb.org]] holds it. An exception is very rare and has a sound reason, and the list of old addresses names it with that reason ([[ISS-055-which-old-documents-come-over-to-the-new-site|ISS-055]]).
 - **Given** the address of a curriculum PDF on today's isaqb.org **when** a visitor opens it **then** it redirects permanently (301) to the matching file on [[EIF-001-public-isaqb-org|public.isaqb.org]].
 - **Given** the address of another document on today's isaqb.org **when** a visitor opens it **then** it redirects permanently to that document's file, on atrium or on public.isaqb.org.
 - **Given** the address of a curriculum PDF that has no matching file on public.isaqb.org, for example in one language **when** a visitor opens it **then** it redirects permanently to the page about that curriculum: the [[DT-008-foundation-level|Foundation Level]] page or the [[DT-032-module-page|module page]]. That page leads to the published languages ([[SRC-074-curriculum-downloads-from-public-isaqb-org-only#Decisions in the opening round|SRC-074]]).
@@ -44,4 +45,4 @@ On 2027-01-02 the new site held 21 of the 210 old documents. For 14 it was not c
 - **Children:** none.
 
 > [!note] Open points
-> - Which of the old documents that the new site does not hold come over: [[ISS-055-which-old-documents-come-over-to-the-new-site|ISS-055]].
+> None.
