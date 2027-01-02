@@ -3,7 +3,7 @@
 - **Date:** 2026-12-30
 - **Full description and to-do list:** [isaqb.org-site, issue 56](https://forgejo.isaqb.org/atrium/isaqb.org-site/issues/56)
 - **Concept:** [td-concept-v2.md](training-dates/td-concept-v2.md), chapter 3
-- **Binding definition:** `src/lib/export.ts` in the [training dates self-service](https://forgejo.isaqb.org/atrium/training-dates-self-service)
+- **Binding definition:** `src/lib/export.ts` in the [training dates maintenance](https://forgejo.isaqb.org/atrium/training-dates-maintenance)
 
 Training dates reach isaqb.org through one JSON file. The self-service app delivers it now. DIWAN is to deliver the same
 format later, so that only the address changes.

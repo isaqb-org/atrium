@@ -5,7 +5,7 @@
 - **Changelog:**
   - `v2` — added cooperating providers (`cooperating_provider_ids`), the list of validation rules, unpublished changes with Publish for all of them, linked first and last day, summary and email after every publication, own repository, test hosting. The export stays at `schema_version: 1`, because no producer or consumer uses it yet.
   - `v1` — added required `duration_days` field (and calendar-span sanity rule) to Training records.
-- **Implementation status (2026-12-30):** Working prototype in [training-dates-self-service](https://forgejo.isaqb.org/atrium/training-dates-self-service), whose README describes the current behaviour. Steps 1, 2 and 4 of section 5 are open; step 3 is built except for the Keycloak login and the deployment at Hetzner. Two differences from this concept for now:
+- **Implementation status (2026-12-30):** Working prototype in [training-dates-maintenance](https://forgejo.isaqb.org/atrium/training-dates-maintenance), whose README describes the current behaviour. Steps 1, 2 and 4 of section 5 are open; step 3 is built except for the Keycloak login and the deployment at Hetzner. Two differences from this concept for now:
   - `provider_id` is the address name of the provider on isaqb.org (e.g. `arc42-dr-gernot-starke`), until the LDAP attribute is decided (section 6, question 1).
   - The bulk import accepts dates without `booking_url`. They stay out of the export until the provider adds the link.
 - **Scope:** Interface between training-date producers (interim self-service app → future DIWAN) and the static `isaqb.org-site` Astro build.
